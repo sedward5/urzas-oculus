@@ -40,8 +40,8 @@ final class PredictiveScoringEngineTests: XCTestCase {
             id: "card-5", name: "Front/Back Bear", setCode: "TRK",
             manaValue: 2, typeLine: "Creature",
             cardFaces: [
-                CardFaceRecord(name: "Front", power: "2", toughness: "2", typeLine: "Creature"),
-                CardFaceRecord(name: "Back", power: "8", toughness: "8", typeLine: "Creature")
+                CardFaceRecord(name: "Front", typeLine: "Creature", power: "2", toughness: "2"),
+                CardFaceRecord(name: "Back", typeLine: "Creature", power: "8", toughness: "8")
             ]
         )
         XCTAssertEqual(PredictiveScoringEngine.evaluate(card: card).baselinePower.value, 3)
