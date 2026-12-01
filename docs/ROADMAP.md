@@ -1,5 +1,9 @@
 # Roadmap and implementation status
 
+## Follow-up after metrics pipeline epic (#103–#107)
+
+- [ ] **CI reliability and speed** — after completing #107, optimize GitHub Actions without weakening regression coverage: SwiftPM caching, cancel superseded PR runs, keep PR validation focused on tests/data/artifact generation, move packaging/DMG verification and UI screenshots to main-branch or dedicated workflows, and keep CodeQL independent/scheduled. Track runtime before/after and retain mandatory tests.
+
 ## Card Explorer and scoring presentation (merged; follow-up fix PR #102)
 - [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
 - [x] Add Card Explorer navigation and guide-to-explorer links.
