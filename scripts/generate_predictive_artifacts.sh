@@ -6,15 +6,18 @@ set -euo pipefail
 OUTPUT_ROOT="${1:-dist/predictive-artifacts}"
 RELATIONSHIPS="scripts/data/reviewed_cards.json"
 
-declare -A CARD_FILES=(
-  [TRK]="website/static/data/sets/TRK/scryfall/trk-cards.json"
-  [HOB]="website/static/data/sets/HOB/scryfall/hob-cards.json"
-  [ECL]="website/static/data/sets/ECL/scryfall/ecl-cards.json"
-  [TDM]="website/static/data/sets/TDM/scryfall/tdm-cards.json"
-)
+card_source_for_set() {
+  case "$1" in
+    TRK) printf '%s' "website/static/data/sets/TRK/scryfall/trk-cards.json" ;;
+    HOB) printf '%s' "website/static/data/sets/HOB/scryfall/hob-cards.json" ;;
+    ECL) printf '%s' "website/static/data/sets/ECL/scryfall/ecl-cards.json" ;;
+    TDM) printf '%s' "website/static/data/sets/TDM/scryfall/tdm-cards.json" ;;
+    *) echo "Unsupported set: $1" >&2; return 1 ;;
+  esac
+}
 
 for set_code in TRK HOB ECL TDM; do
-  card_source="${CARD_FILES[$set_code]}"
+  card_source="$(card_source_for_set "$set_code")"
   source_manifest="website/static/data/sets/$set_code/manifest.json"
   work_dir="$(mktemp -d)"
   trap 'rm -rf "$work_dir"' EXIT
