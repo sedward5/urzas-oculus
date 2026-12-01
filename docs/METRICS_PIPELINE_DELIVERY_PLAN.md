@@ -98,8 +98,23 @@ Keep these evidence sources separate:
 - Preserve the caveat that exact upstream whole-game eligibility parity is not established. Date-range fields are provenance labels only; do not claim them unless the acquisition manifest supports them.
 - Do not manufacture empirical values for TRK or any set/event without compatible published observations.
 
+**Export command template**
+
+```bash
+swift run EmpiricalArtifactTool \\
+  --database /path/to/oculus.sqlite \\
+  --set HOB --event PremierDraft --user-group all \\
+  --snapshot <shared-game-and-draft-snapshot-id> \\
+  --game-archive /path/to/game.csv.gz \\
+  --draft-archive /path/to/draft.csv.gz \\
+  --prior-weight 40 \\
+  --output /tmp/hob-empirical.json
+```
+
+The exporter computes SHA-256 directly from both supplied archive files and reads import/source-update timestamps and record counts from the matching stored dataset components. The supplied archive files must be the exact files used to create that database snapshot; the current database schema does not independently persist archive hashes, so this relationship remains a maintainer verification step. Optional `--date-start`/`--date-end` values are descriptive scope labels and must only be supplied when supported by source metadata. The default display format is `Limited` and can be overridden with `--format`.
+
 **Maintainer test plan**
-- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft) using `EmpiricalArtifactTool`; record the exact database snapshot ID, source archive filename/hash, source update time, import time, and prior weight.
+- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft) using `EmpiricalArtifactTool`; record the exact database snapshot ID, both source archive filenames/hashes, source update times, import times, and prior weight.
 - [ ] Reconcile card counts, metric values, regularized GIH, and sample counts against the source store, baseline, and existing audit outputs.
 - [ ] Confirm export rejects missing game baseline, missing game/draft components, mixed snapshot identity, and empty/incompatible scope.
 - [ ] Confirm repeated export from identical inputs is deterministic apart from `generatedAt`; compare canonical metric payloads and provenance.
