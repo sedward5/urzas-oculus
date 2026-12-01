@@ -2,7 +2,15 @@
 
 ## Follow-up after metrics pipeline epic (#103–#107)
 
-- [ ] **CI reliability and speed** — after completing #107, optimize GitHub Actions without weakening regression coverage: SwiftPM caching, cancel superseded PR runs, keep PR validation focused on tests/data/artifact generation, move packaging/DMG verification and UI screenshots to main-branch or dedicated workflows, and keep CodeQL independent/scheduled. Track runtime before/after and retain mandatory tests.
+- [ ] **PR #108 — CI efficiency for AI-assisted development** — after completing #107, reduce workflow-run amplification and wall-clock time without weakening regression coverage.
+  - **Run cancellation and deduplication:** add concurrency groups keyed by workflow and PR/ref; cancel queued and in-progress runs for superseded commits where safe; ensure the newest commit always receives required validation; avoid duplicate push/PR triggers for the same change.
+  - **Batching-aware workflow design:** assume one assistant prompt may produce several rapid commits. Prefer one coherent push after a related batch, and use concurrency cancellation as the safety net rather than treating every intermediate SHA as a required release candidate.
+  - **Change-aware checks:** use path filters or a lightweight change-detection job to select docs/Hugo, Python, Swift core, data/artifact, app UI, and release checks. Documentation-only changes should not start macOS build/test or predictive generation. Shared contracts and workflow changes must trigger the broader relevant suite.
+  - **CodeQL separation:** stop running CodeQL on every intermediate PR commit. Keep security analysis active through main-branch and/or scheduled scans, and decide whether a final PR scan is required based on branch-protection/security needs. Do not silently remove security coverage.
+  - **Caching and job cost:** cache SwiftPM dependencies/build artifacts with safe keys and restore fallbacks; remove repeated setup/dependency work; parallelize independent lightweight checks; keep expensive packaging, DMG verification, signing, and UI screenshots on main/release or dedicated workflows unless a PR specifically changes those paths.
+  - **Required validation remains:** preserve Swift tests, Python tests, data/schema validation, deterministic predictive/empirical artifact checks, and Hugo validation when relevant. Path filtering must never turn a required check into a skipped/green bypass.
+  - **Measurement:** capture baseline and post-change workflow runs per PR, jobs per commit/prompt session, canceled/superseded run counts, queue time, runner minutes, and time-to-green. Compare equivalent changes and document trade-offs.
+  - **Maintainer review:** test rapid consecutive commits to one PR, a docs-only change, a Swift change, a data-pipeline change, and a workflow/security change. Confirm old runs cancel, newest required checks complete, and no relevant check is skipped.
 
 ## Card Explorer and scoring presentation (merged; follow-up fix PR #102)
 - [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
