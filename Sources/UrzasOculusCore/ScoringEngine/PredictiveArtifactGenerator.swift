@@ -49,11 +49,18 @@ public enum PredictiveArtifactGenerator {
         let schemaVersion: Int
         let setCode: String
         let generatedAt: String
+        let files: [SourceFile]
         enum CodingKeys: String, CodingKey {
             case schemaVersion = "schema_version"
             case setCode = "set_code"
             case generatedAt = "generated_at"
         }
+    }
+
+    private struct SourceFile: Decodable {
+        let path: String
+        let sha256: String?
+        let records: Int?
     }
 
     private struct ReviewedRelationshipCatalog: Decodable {
@@ -126,6 +133,14 @@ public enum PredictiveArtifactGenerator {
         }
         guard sourceDate <= cutoffDate else {
             throw PredictiveArtifactError.sourceSnapshotAfterCutoff
+        }
+        let scryfallFiles = sourceManifest.files.filter { $0.path.lowercased().contains("scryfall") }
+        guard scryfallFiles.count == 1,
+              scryfallFiles[0].sha256 == adapterManifest.sourceSHA256,
+              scryfallFiles[0].records == cards.count else {
+            throw PredictiveArtifactError.invalidSourceManifest(
+                "Scryfall source file hash or record count does not match the normalized adapter input."
+            )
         }
 
         var cardsByID: [String: CardRecord] = [:]
