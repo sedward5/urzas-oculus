@@ -96,6 +96,7 @@ do {
     let colorFilter = value("--color-filter", args)
     let dateStart = value("--date-start", args)
     let dateEnd = value("--date-end", args)
+    let format = value("--format", args) ?? "Limited"
     guard (dateStart == nil) == (dateEnd == nil) else { throw ExportError.invalid("Provide both --date-start and --date-end, or neither.") }
     let sourceUpdatedAt = try parseDate(value("--source-updated-at", args))
     let importedAt = try parseDate(value("--imported-at", args)) ?? .now
@@ -108,6 +109,11 @@ do {
     guard let baselineRecord = try store.baseline(datasetKey: datasetKey, snapshotID: snapshot),
           baselineRecord.gameCount > 0, let baselineRate = baselineRecord.winRate else {
         throw ExportError.invalid("No valid game baseline found for \(datasetKey), snapshot \(snapshot).")
+    }
+    let components = try store.components(datasetKey: datasetKey).filter { $0.snapshotID == snapshot }
+    let componentKinds = Set(components.map { $0.kind.rawValue })
+    guard componentKinds.contains("game"), componentKinds.contains("draft") else {
+        throw ExportError.invalid("The requested snapshot must contain both game and draft components; found: \\(componentKinds.sorted().joined(separator: ", ")).")
     }
     let records = try store.performances(snapshotID: snapshot).filter {
         $0.setCode == setCode && $0.eventType == event && $0.userGroup == userGroup && $0.colorFilter == colorFilter
@@ -137,7 +143,7 @@ do {
     let artifact = Artifact(
         schemaVersion: 1, artifactType: "observed-17lands", source: "17lands-public-datasets",
         generatedAt: .now, snapshotID: snapshot,
-        scope: Scope(setCode: setCode, format: event, eventType: event, userGroup: userGroup,
+        scope: Scope(setCode: setCode, format: format, eventType: event, userGroup: userGroup,
                      colorFilter: colorFilter, dateStart: dateStart, dateEnd: dateEnd),
         archive: ArchiveProvenance(fileName: archiveName, sha256: archiveHash.lowercased(),
                                    sourceUpdatedAt: sourceUpdatedAt, importedAt: importedAt),
