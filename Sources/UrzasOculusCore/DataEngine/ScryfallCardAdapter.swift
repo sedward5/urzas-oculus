@@ -41,27 +41,28 @@ public enum ScryfallCardAdapter {
 
         var cards: [CardRecord] = []
         var seen = Set<String>()
-        let trimmedInput = data.drop(while: { $0 == 0x20 || $0 == 0x09 || $0 == 0x0D || $0 == 0x0A })
+        var trimmedInput = data
+        // Strip a UTF-8 BOM before whitespace detection.
+        if trimmedInput.starts(with: [0xEF, 0xBB, 0xBF]) { trimmedInput.removeFirst(3) }
+        trimmedInput = Data(trimmedInput.drop(while: { $0 == 0x20 || $0 == 0x09 || $0 == 0x0D || $0 == 0x0A }))
         let decoded: [ScryfallCardDTO]
 
-        if trimmedInput.first == 0x5B { // JSON array, as used by the repository's per-set Scryfall bundles
+        if trimmedInput.first == 0x5B { // JSON array
             do {
-                decoded = try JSONDecoder().decode([ScryfallCardDTO].self, from: data)
+                decoded = try JSONDecoder().decode([ScryfallCardDTO].self, from: trimmedInput)
             } catch {
                 throw DataEngineError.invalidCardRecord("Unable to decode Scryfall card array: \(error)")
             }
-        } else {
-            var lines: [ScryfallCardDTO] = []
-            for (index, rawLine) in data.split(separator: 0x0A, omittingEmptySubsequences: false).enumerated() {
-                let trimmed = rawLine.drop(while: { $0 == 0x20 || $0 == 0x09 || $0 == 0x0D })
-                guard !trimmed.isEmpty else { continue }
-                do {
-                    lines.append(try JSONDecoder().decode(ScryfallCardDTO.self, from: Data(trimmed)))
-                } catch {
-                    throw DataEngineError.invalidJSONLine(index + 1)
-                }
+        } else if trimmedInput.first == 0x7B { // API list wrapper or JSONL
+            struct ListWrapper: Decodable { let data: [ScryfallCardDTO]?; let cards: [ScryfallCardDTO]? }
+            if let wrapper = try? JSONDecoder().decode(ListWrapper.self, from: trimmedInput),
+               let wrapped = wrapper.data ?? wrapper.cards {
+                decoded = wrapped
+            } else {
+                decoded = try decodeJSONLines(trimmedInput)
             }
-            decoded = lines
+        } else {
+            decoded = try decodeJSONLines(trimmedInput)
         }
 
         for dto in decoded {
@@ -88,6 +89,20 @@ public enum ScryfallCardAdapter {
             sourceUpdatedAt: sourceUpdatedAt, adapterVersion: version
         )
         return ScryfallNormalizedInput(manifest: manifest, cards: cards)
+    }
+
+    private static func decodeJSONLines(_ data: Data) throws -> [ScryfallCardDTO] {
+        var lines: [ScryfallCardDTO] = []
+        for (index, rawLine) in data.split(separator: 0x0A, omittingEmptySubsequences: false).enumerated() {
+            let trimmed = rawLine.drop(while: { $0 == 0x20 || $0 == 0x09 || $0 == 0x0D })
+            guard !trimmed.isEmpty else { continue }
+            do {
+                lines.append(try JSONDecoder().decode(ScryfallCardDTO.self, from: Data(trimmed)))
+            } catch {
+                throw DataEngineError.invalidJSONLine(index + 1)
+            }
+        }
+        return lines
     }
 
     public static func encodeCards(_ cards: [CardRecord]) throws -> Data {
