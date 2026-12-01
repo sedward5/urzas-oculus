@@ -105,7 +105,7 @@ The macOS app is distributed through automated GitHub Releases as a DMG and ZIP.
 - [x] Add separate predictive-dimension and empirical-17Lands presentation to the macOS cockpit mockup and Hugo archetype cards. The website renders only when a published score artifact exists.
 - [ ] Review feature rules and ordinal anchors against TRK; record false positives, false negatives, and low-confidence cases.
 - [x] Add reviewed relationship-catalog ingestion to the shared Swift predictive artifact generator; match only reviewed relationships by Scryfall printing ID.
-- [x] Add immutable, cutoff-aware prediction-run artifacts, source manifests/hashes, stable run IDs, and canonical prediction output (PR #104; CI validation pending).
+- [x] Add immutable, cutoff-aware prediction-run artifacts, source manifests/hashes, stable run IDs, and canonical prediction output (PR #104; merged and CI-validated).
 - [ ] Generate a pre-release TRK prediction using only inputs available at a declared cutoff.
 - [ ] Generate retrospective HOB, ECL, and TDM runs with historical cutoffs.
 - [ ] Compare pick behavior, play rate, and game performance separately, including coverage, sample counts, missingness, and outliers.
