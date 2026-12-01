@@ -1,7 +1,7 @@
 # Metrics generation and publication delivery plan
 
 **Delivery window:** PRs #103–#107  
-**Status:** Planned; each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Status:** In progress — PR #103 is merged and PR #104 is under review; #105–#107 remain planned. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
 **Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
 
 ## Product and data contracts
