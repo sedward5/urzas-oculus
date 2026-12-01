@@ -16,7 +16,7 @@ public struct ScryfallNormalizedInputManifest: Codable, Equatable, Sendable {
         self.schemaVersion = 1
         self.adapterVersion = adapterVersion
         self.setCode = setCode.uppercased()
-        self.source = "Scryfall default_cards JSONL"
+        self.source = "Scryfall per-set card catalog"
         self.sourceSHA256 = sourceSHA256
         self.sourceUpdatedAt = sourceUpdatedAt
         self.cardCount = cardCount
@@ -28,7 +28,7 @@ public struct ScryfallNormalizedInput: Codable, Equatable, Sendable {
     public let cards: [CardRecord]
 }
 
-/// Converts a pinned Scryfall default_cards JSONL file into the core CardRecord
+/// Converts a pinned Scryfall per-set JSON array or JSONL file into the core CardRecord
 /// contract. Output ordering and JSON encoding are stable for identical inputs.
 public enum ScryfallCardAdapter {
     public static let version = "scryfall-card-adapter-1.0.0"
@@ -48,7 +48,7 @@ public enum ScryfallCardAdapter {
             do {
                 decoded = try JSONDecoder().decode([ScryfallCardDTO].self, from: data)
             } catch {
-                throw DataEngineError.invalidCardRecord("Unable to decode Scryfall card array: \\(error)")
+                throw DataEngineError.invalidCardRecord("Unable to decode Scryfall card array: \(error)")
             }
         } else {
             var lines: [ScryfallCardDTO] = []
@@ -68,11 +68,11 @@ public enum ScryfallCardAdapter {
             let card = dto.record
             guard card.setCode == expected else {
                 throw DataEngineError.invalidCardRecord(
-                    "Card \\(card.id) has set \\(card.setCode); expected \\(expected)."
+                    "Card \(card.id) has set \(card.setCode); expected \(expected)."
                 )
             }
             guard seen.insert(card.id).inserted else {
-                throw DataEngineError.invalidCardRecord("Duplicate Scryfall printing ID: \\(card.id)")
+                throw DataEngineError.invalidCardRecord("Duplicate Scryfall printing ID: \(card.id)")
             }
             cards.append(card)
         }
