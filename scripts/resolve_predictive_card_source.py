@@ -33,7 +33,11 @@ def main() -> int:
         print("Usage: resolve_predictive_card_source.py SET MANIFEST FALLBACK", file=sys.stderr)
         return 2
     set_code, manifest, fallback = sys.argv[1:]
-    print(resolve(set_code, pathlib.Path(manifest), pathlib.Path(fallback)))
+    selected = resolve(set_code, pathlib.Path(manifest), pathlib.Path(fallback))
+    raw = selected.read_bytes()
+    prefix = raw[:24]
+    print(f"Resolved {set_code} source: {selected} ({len(raw)} bytes; prefix={prefix!r})", file=sys.stderr)
+    print(selected)
     return 0
 
 
