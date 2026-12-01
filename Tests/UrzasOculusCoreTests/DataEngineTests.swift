@@ -159,4 +159,18 @@ final class DataEngineTests: XCTestCase {
         XCTAssertEqual(normalized.manifest.cardCount, 1)
     }
 
+    func testScryfallAdapterAcceptsAPIListWrapperAndCardsWrapper() throws {
+        let apiList = #"{\"object\":\"list\",\"data\":[{\"id\":\"wrapped-printing\",\"name\":\"Wrapped Card\",\"set\":\"TST\",\"cmc\":3}]}"#
+        let cardsWrapper = #"{\"cards\":[{\"id\":\"wrapped-printing\",\"name\":\"Wrapped Card\",\"set\":\"TST\",\"cmc\":3}]}"#
+        XCTAssertEqual(try ScryfallCardAdapter.normalize(data: Data(apiList.utf8), expectedSetCode: "TST").cards.map(\\.id), ["wrapped-printing"])
+        XCTAssertEqual(try ScryfallCardAdapter.normalize(data: Data(cardsWrapper.utf8), expectedSetCode: "TST").cards.map(\\.id), ["wrapped-printing"])
+    }
+
+    func testScryfallAdapterAcceptsUTF8BOMBeforeJSONArray() throws {
+        let json = #"[{"id":"bom-printing","name":"BOM Card","set":"TST"}]"#
+        let bytes = Data([0xEF, 0xBB, 0xBF]) + Data(json.utf8)
+        let normalized = try ScryfallCardAdapter.normalize(data: bytes, expectedSetCode: "TST")
+        XCTAssertEqual(normalized.cards.map(\\.id), ["bom-printing"])
+    }
+
 }
