@@ -165,8 +165,8 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
 
     func testRejectsSourceSnapshotAfterDeclaredCutoff() throws {
         XCTAssertThrowsError(try generate(
-            cutoff: "2026-11-23T12:00:00Z",
-            source: sourceManifest(set: "HOB", generatedAt: "2026-11-24T12:00:00Z")
+            source: sourceManifest(set: "HOB", generatedAt: "2026-11-24T12:00:00Z"),
+            cutoff: "2026-11-23T12:00:00Z"
         )) { error in
             XCTAssertEqual(error as? PredictiveArtifactError, .sourceSnapshotAfterCutoff)
         }
