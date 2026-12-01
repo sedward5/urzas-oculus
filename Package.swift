@@ -9,7 +9,8 @@ let package = Package(
         .executable(name: "SeventeenLandsArchiveProbe", targets: ["SeventeenLandsArchiveProbe"]),
         .executable(name: "CardEvaluationTool", targets: ["CardEvaluationTool"]),
         .executable(name: "ScryfallCardAdapter", targets: ["ScryfallCardAdapter"]),
-        .executable(name: "PredictiveArtifactTool", targets: ["PredictiveArtifactTool"])
+        .executable(name: "PredictiveArtifactTool", targets: ["PredictiveArtifactTool"]),
+        .executable(name: "EmpiricalArtifactTool", targets: ["EmpiricalArtifactTool"])
     ],
     targets: [
         .systemLibrary(name: "CSQLite"),
@@ -20,6 +21,7 @@ let package = Package(
         .executableTarget(name: "CardEvaluationTool", dependencies: ["UrzasOculusCore"]),
         .executableTarget(name: "ScryfallCardAdapter", dependencies: ["UrzasOculusCore"]),
         .executableTarget(name: "PredictiveArtifactTool", dependencies: ["UrzasOculusCore"]),
+        .executableTarget(name: "EmpiricalArtifactTool", dependencies: ["UrzasOculusCore"]),
         .testTarget(name: "UrzasOculusCoreTests", dependencies: ["UrzasOculusCore"])
     ],
     swiftLanguageVersions: [.v5]
