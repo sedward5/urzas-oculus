@@ -49,32 +49,39 @@ Keep these evidence sources separate:
 
 ### PR #104 — Predictive run artifacts
 
-**Purpose:** Generate immutable, cutoff-aware predictions for TRK and retrospective runs for HOB, ECL, and TDM.
+**Purpose:** Generate immutable, reproducible predictions for TRK, HOB, ECL, and TDM from pinned source snapshots. TRK is a prediction-only set at this stage; HOB, ECL, and TDM also receive only their explicitly reviewed archetype relationships.
 
 **Implementation scope**
-- Invoke the shared Swift predictor; do not port scoring rules into Python or JavaScript.
-- Supply only explicitly reviewed card-to-archetype relationships.
-- Record model version, adapter version, input hashes, relationship catalog version/hash, cutoff, generation timestamp, and limitations.
-- Keep all five dimensions independent. Preserve per-dimension confidence, rationale, feature IDs, roles, archetype fits, and limitations.
-- Write immutable run outputs under a documented versioned path. Do not overwrite historical runs.
+- Add a shared-core `PredictiveArtifactGenerator` and `PredictiveArtifactTool` executable. The tool consumes normalized `CardRecord` JSON, its #103 adapter manifest, the set acquisition manifest, and the reviewed relationship catalog.
+- Match relationships only by Scryfall printing ID. Include only records with `review_status: reviewed`; reject duplicate reviewed identities, duplicate relationships, unknown printing IDs, and set mismatches. Missing relationship sets (currently TRK) produce valid predictions with no archetype fits.
+- Record model version, adapter version, exact source-card hash, set-manifest hash, relationship-catalog hash, source acquisition timestamp, declared cutoff, prediction payload hash, card/relationship counts, and limitations.
+- Derive a stable run ID from the set, model/adapter versions, exact input hashes, relationship catalog hash, and cutoff. Keep the generation timestamp in the manifest but outside the run identity and prediction payload so repeated runs remain byte-reproducible.
+- Require the declared cutoff to be at or after the set catalog's `generated_at` acquisition timestamp. Do not mislabel that acquisition timestamp as Scryfall's upstream `updated_at`.
+- Explicitly document that a pinned source snapshot is reproducible but does not, by itself, reconstruct every fact that was publicly knowable at an earlier historical date. The relationship catalog is separately versioned by its exact hash.
+- Generate per-set outputs under `runs/<SET>/<RUN_ID>/` in CI and upload the four-set bundle for maintainer inspection (90-day GitHub Actions artifact retention). Refuse to overwrite an existing run directory with different bytes.
+- Do not publish website/app current pointers or integrate either consumer in this PR; permanent publication and consumer integration remain #107.
 
 **Maintainer test plan**
-- [ ] Generate TRK twice from identical pinned inputs and verify identical prediction payload hashes (excluding any explicitly non-deterministic envelope timestamp, if present).
-- [ ] Verify each output printing ID exists exactly once in the input set.
-- [ ] Confirm all dimensions remain ordinal 1–5 and no aggregate grade is emitted.
+- [ ] Run `swift test` and review predictive artifact generator tests.
+- [ ] Confirm the CI artifact contains exactly four run directories: TRK, HOB, ECL, and TDM, each with `predictions.json` and `manifest.json`.
+- [ ] Confirm each prediction count equals the normalized input card count and each printing ID appears exactly once.
+- [ ] Generate TRK twice from the same pinned inputs; compare prediction payload bytes, payload hashes, and run IDs. Generation timestamps may differ.
+- [ ] Verify the source snapshot timestamp is recorded as acquisition time and a cutoff earlier than that timestamp is rejected.
+- [ ] Confirm TRK has no archetype fits unless reviewed relationships are added to the source catalog.
+- [ ] Confirm HOB/ECL/TDM archetype fits use only explicitly reviewed relationships; compare relationship counts against the source catalog.
+- [ ] Confirm all five dimensions remain independent ordinal 1–5 values and no aggregate grade is emitted.
 - [ ] Confirm no rarity, pick, win-rate, or 17Lands observation enters predictor inputs.
-- [ ] Confirm archetype fits appear only for reviewed relationships.
 - [ ] Review representative cards across colors, rarities, types, multi-face layouts, and archetype roles.
 - [ ] Record false positives, false negatives, and low-confidence cases for future model review.
-- [ ] For retrospective runs, verify source cutoffs and exclude post-cutoff metadata.
 
 **Review checklist**
-- [ ] Can a reviewer reproduce a run from its manifest?
+- [ ] Can a reviewer reproduce a run from its manifests and exact input files?
 - [ ] Is the model clearly labelled experimental and uncalibrated?
-- [ ] Are missing dimensions represented as unavailable rather than zero?
-- [ ] Are historical artifacts immutable?
+- [ ] Are missing dimensions and archetype fits represented as unavailable/absent rather than zero?
+- [ ] Are historical artifacts immutable within their run ID, with generation time excluded from deterministic identity?
+- [ ] Does the documentation avoid claiming a reconstructed historical knowledge state where source evidence does not support it?
 
-**Exit criteria:** four inspectable prediction runs with manifests and deterministic payloads. TRK is explicitly labelled as a pre-release/cutoff-valid prediction only if its source cutoff supports that claim.
+**Exit criteria:** CI produces four inspectable per-set prediction bundles with manifests, stable run IDs, and deterministic payload hashes. Durable publication and app/website consumption are deferred to #107.
 
 ### PR #105 — Empirical 17Lands artifact export
 
