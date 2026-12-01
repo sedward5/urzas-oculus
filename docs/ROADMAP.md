@@ -1,5 +1,9 @@
 # Roadmap and implementation status
 
+## Follow-up after metrics pipeline epic (#103–#107)
+
+- [ ] **CI reliability and speed** — after completing #107, optimize GitHub Actions without weakening regression coverage: SwiftPM caching, cancel superseded PR runs, keep PR validation focused on tests/data/artifact generation, move packaging/DMG verification and UI screenshots to main-branch or dedicated workflows, and keep CodeQL independent/scheduled. Track runtime before/after and retain mandatory tests.
+
 ## Card Explorer and scoring presentation (merged; follow-up fix PR #102)
 - [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
 - [x] Add Card Explorer navigation and guide-to-explorer links.
@@ -19,7 +23,7 @@ The five-PR sequence is specified in [Metrics Pipeline Delivery Plan](METRICS_PI
 | PR | Scope | Maintainer review focus |
 |---|---|---|
 | #103 | Scryfall-to-CardRecord adapter, deterministic normalized inputs, and this roadmap | Multi-face identity, optional fields, duplicate rejection, stable output hash, CLI acceptance |
-| #104 | Immutable predictive runs for TRK, HOB, ECL, and TDM | Cutoffs, reviewed relationships only, independent dimensions, no empirical leakage |
+| #104 | Immutable predictive runs for TRK, HOB, ECL, and TDM | Cutoffs, reviewed relationships only, independent dimensions, deterministic payload hashes |
 | #105 | Empirical 17Lands artifact export | Source scope, sample counts, missingness, copy-weighting, eligibility caveats |
 | #106 | Canonical combined schema and validator | Printing identity, source separation, deterministic serialization, invalid-artifact rejection |
 | #107 | Automated publication, native app/Hugo integration, complete docs and website content | Publication gating/recovery, same artifact in both clients, public explanation and usability |
@@ -92,8 +96,8 @@ The macOS app is distributed through automated GitHub Releases as a DMG and ZIP.
 - [x] Expose per-set prediction output through `CardEvaluationTool --predictions`, with optional explicit reviewed relationship input.
 - [x] Add separate predictive-dimension and empirical-17Lands presentation to the macOS cockpit mockup and Hugo archetype cards. The website renders only when a published score artifact exists.
 - [ ] Review feature rules and ordinal anchors against TRK; record false positives, false negatives, and low-confidence cases.
-- [ ] Build the reviewed set catalog adapter that supplies explicit per-card relationships to the predictor.
-- [ ] Add immutable, cutoff-aware prediction-run artifacts, source manifests/hashes, and canonical output.
+- [x] Add reviewed relationship-catalog ingestion to the shared Swift predictive artifact generator; match only reviewed relationships by Scryfall printing ID.
+- [x] Add immutable, cutoff-aware prediction-run artifacts, source manifests/hashes, stable run IDs, and canonical prediction output (PR #104; CI validation pending).
 - [ ] Generate a pre-release TRK prediction using only inputs available at a declared cutoff.
 - [ ] Generate retrospective HOB, ECL, and TDM runs with historical cutoffs.
 - [ ] Compare pick behavior, play rate, and game performance separately, including coverage, sample counts, missingness, and outliers.
@@ -153,7 +157,7 @@ Do not describe Oculus as a complete draft companion until capture is validated 
 ## Predictive model and operations console (new priority)
 
 - [x] Publish a static, unlinked `/ops` inventory with set acquisition, archetype image, Wizards guide, public 17Lands freshness, prediction artifact, and GitHub Actions status.
-- [ ] Add immutable, cutoff-aware prediction-run artifacts and deterministic canonical output.
+- [x] Add immutable, cutoff-aware prediction-run artifacts and deterministic canonical output in shared Swift core; CI generates run-scoped bundles for all four supported sets (PR #104; validation pending).
 - [x] Implement the first experimental algorithmic card feature model in shared Swift core; normal runs do not require manual per-card ordinal ratings.
 - [ ] Generate a cutoff-valid pre-release prediction for TRK and retrospective predictions for HOB/ECL/TDM.
 - [ ] Add comparison reports for pick behavior, play rate, and game performance separately, including sample sizes and coverage.
