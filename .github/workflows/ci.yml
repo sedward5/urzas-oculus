@@ -34,6 +34,9 @@ jobs:
               - 'Resources/**'
               - 'scripts/package-app.sh'
               - 'scripts/capture-ui-review.sh'
+              - 'scripts/generate_predictive_artifacts.sh'
+              - 'scripts/data/reviewed_cards.json'
+              - 'website/static/data/sets/**'
             python:
               - 'scripts/*.py'
 
@@ -67,6 +70,23 @@ jobs:
 
       - name: Run tests
         run: swift test
+
+      - name: Generate predictive artifacts for TRK, HOB, ECL, and TDM
+        run: bash scripts/generate_predictive_artifacts.sh "$RUNNER_TEMP/predictive-artifacts"
+
+      - name: Upload immutable predictive run bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: UrzasOculus-predictive-runs-${{ github.run_number }}
+          path: ${{ runner.temp }}/predictive-artifacts/runs/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Summarize predictive runs
+        run: |
+          echo "## Predictive artifacts" >> "$GITHUB_STEP_SUMMARY"
+          echo "Generated deterministic, run-scoped predictions for TRK, HOB, ECL, and TDM." >> "$GITHUB_STEP_SUMMARY"
+          echo "Download **UrzasOculus-predictive-runs-${{ github.run_number }}** from this workflow run to inspect the per-set manifests and prediction payloads." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Package application
         run: bash ./scripts/package-app.sh
