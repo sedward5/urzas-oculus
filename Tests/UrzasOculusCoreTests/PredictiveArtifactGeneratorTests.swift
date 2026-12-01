@@ -156,7 +156,8 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         XCTAssertThrowsError(try generate(
             source: sourceManifest(set: "HOB", sourceSHA256: String(repeating: "b", count: 64))
         )) { error in
-            guard case .invalidSourceManifest = error as? PredictiveArtifactError else {
+            guard let artifactError = error as? PredictiveArtifactError,
+                  case .invalidSourceManifest = artifactError else {
                 return XCTFail("Expected source manifest mismatch, got \(error)")
             }
         }
