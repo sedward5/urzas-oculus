@@ -6,7 +6,7 @@ set -euo pipefail
 OUTPUT_ROOT="${1:-dist/predictive-artifacts}"
 RELATIONSHIPS="scripts/data/reviewed_cards.json"
 
-card_source_for_set() {
+card_source_fallback_for_set() {
   case "$1" in
     TRK) printf '%s' "website/static/data/sets/TRK/scryfall/trk-cards.json" ;;
     HOB) printf '%s' "website/static/data/sets/HOB/scryfall/hob-cards.json" ;;
@@ -17,7 +17,7 @@ card_source_for_set() {
 }
 
 for set_code in TRK HOB ECL TDM; do
-  card_source="$(card_source_for_set "$set_code")"
+  card_source="$(python3 scripts/resolve_predictive_card_source.py "$set_code" "website/static/data/sets/$set_code/manifest.json" "$(card_source_fallback_for_set "$set_code")")"
   source_manifest="website/static/data/sets/$set_code/manifest.json"
   work_dir="$(mktemp -d)"
   trap 'rm -rf "$work_dir"' EXIT
