@@ -81,6 +81,15 @@ private struct Metric: Codable {
     let pickCount: Int?
     let averageTakenAt: Double?
 }
+private struct Coverage: Codable {
+    let cardMetricCount: Int
+    let metricsWithGIHSample: Int
+    let metricsWithDraftSample: Int
+    let metricsWithoutGIHSample: Int
+    let metricsWithoutDraftSample: Int
+    let printingIDsLinked: Int
+    let printingIDsUnlinked: Int
+}
 private struct Artifact: Codable {
     let schemaVersion: Int
     let artifactType: String
@@ -90,6 +99,7 @@ private struct Artifact: Codable {
     let scope: Scope
     let archive: ArchiveProvenance
     let baseline: Baseline
+    let coverage: Coverage
     let regularization: [String: Double]
     let metrics: [Metric]
     let limitations: [String]
@@ -181,6 +191,15 @@ do {
         ),
         baseline: Baseline(gameCount: baselineRecord.gameCount, gameWins: baselineRecord.gameWins,
                            winRate: baselineRate),
+        coverage: Coverage(
+            cardMetricCount: metrics.count,
+            metricsWithGIHSample: metrics.filter { ($0.gamesInHandCount ?? 0) > 0 }.count,
+            metricsWithDraftSample: metrics.filter { ($0.seenCount ?? 0) > 0 || ($0.pickCount ?? 0) > 0 }.count,
+            metricsWithoutGIHSample: metrics.filter { ($0.gamesInHandCount ?? 0) == 0 }.count,
+            metricsWithoutDraftSample: metrics.filter { ($0.seenCount ?? 0) == 0 && ($0.pickCount ?? 0) == 0 }.count,
+            printingIDsLinked: metrics.filter { $0.scryfallID != nil }.count,
+            printingIDsUnlinked: metrics.filter { $0.scryfallID == nil }.count
+        ),
         regularization: ["priorWeight": prior], metrics: metrics,
         limitations: [
             "GIH and related card rates are copy-weighted observations, not independent game samples.",
