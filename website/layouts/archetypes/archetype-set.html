@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $code := .Params.set_code }}{{ $set := index site.Data.reviewed_archetypes.sets $code }}{{ $cardSet := index site.Data.reviewed_cards.sets $code }}
 <article class="page-content archetype-set-page"><div class="eyebrow"><span class="eyebrow-line"></span> {{ $code }} · LIMITED FORMAT</div>
-<h1>{{ .Title }}</h1><p class="page-lede">{{ .Description }}</p>
+<h1>{{ .Title }}</h1><p class="page-lede">{{ .Description }}</p><p><a class="text-link" href="/cards/{{ lower $code }}/">Browse all set cards and metrics ↗</a></p>
 <figure class="archetype-overview"><img src="{{ $set.overview_image.source_url }}" alt="{{ $set.overview_image.alt }}" width="{{ $set.overview_image.width }}" height="{{ $set.overview_image.height }}" fetchpriority="high"><figcaption>{{ $set.overview_image.attribution }} · <a href="{{ $set.source_url }}" rel="external noopener">Official Wizards source ↗</a></figcaption></figure>
 {{ $clans := where $set.archetypes "archetype_type" "three_color_clan" }}{{ $themes := where $set.archetypes "archetype_type" "two_color_theme" }}
 {{ if gt (len $clans) 0 }}<h2>Three-color clans</h2><div class="archetype-grid">{{ range $clans }}{{ partial "archetype-card.html" (dict "archetype" . "cards" $cardSet.cards "setCode" $code) }}{{ end }}</div><h2>Two-color themes</h2><div class="archetype-grid">{{ range $themes }}{{ partial "archetype-card.html" (dict "archetype" . "cards" $cardSet.cards "setCode" $code) }}{{ end }}</div>

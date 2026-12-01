@@ -1,5 +1,13 @@
 # Roadmap and implementation status
 
+## Card Explorer and scoring presentation (PR in progress)
+- [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
+- [x] Add Card Explorer navigation and guide-to-explorer links.
+- [x] Extend shared card-preview and card-image shortcodes with optional score labels; preserve mobile-accessible click/expand preview.
+- [x] Build the score artifact read path into explorer and existing card scoring partials.
+- [ ] Publish real predictive and empirical score artifacts; current repository score artifact is empty, so score columns correctly show unavailable until datasets are generated and published.
+- [ ] Validate full Hugo build and rendered explorer pages in CI.
+
 Last reviewed: 2026-11-28
 
 This page distinguishes implemented foundations from an integrated, user-ready feature. Code and tests existing does not mean a feature is connected to the macOS workflow or validated with real users.
