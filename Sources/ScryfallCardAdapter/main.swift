@@ -7,7 +7,7 @@ enum AdapterError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case .usage:
-            return "Usage: ScryfallCardAdapter --input default-cards.jsonl --set TRK --output cards.json --manifest manifest.json"
+            return "Usage: ScryfallCardAdapter --input set-cards.json --set TRK --output cards.json --manifest manifest.json"
         }
     }
 }
