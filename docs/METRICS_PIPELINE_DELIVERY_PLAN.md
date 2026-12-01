@@ -22,19 +22,20 @@ Keep these evidence sources separate:
 **Purpose:** Establish a deterministic path from the reviewed Scryfall catalog to normalized `CardRecord` input accepted by `CardEvaluationTool`. This PR also records the full delivery plan and the review tasks below.
 
 **Implementation scope**
-- Build a small adapter from the repository's enriched Scryfall card catalog to normalized `CardRecord` JSON, reusing the existing core model and decoder contracts.
-- Select one set explicitly; reject unknown sets, malformed records, duplicate printing IDs, and records whose set identity disagrees with the requested set.
+- Add the `ScryfallCardAdapter` Swift executable and shared core adapter. It reads a pinned Scryfall default_cards JSONL input and emits a sorted `[CardRecord]` JSON file plus a separate manifest. It reuses the existing Scryfall DTO and core `CardRecord` model rather than defining a second card schema.
+- Require one explicit set code; reject malformed lines, duplicate printing IDs, empty inputs, and any record whose set identity disagrees with the requested set.
 - Preserve multi-face cards and relevant Scryfall identity/feature fields. Do not flatten away adventure, MDFC, transform, or other multi-face semantics.
 - Keep reviewed archetype relationships as a separate explicit input. Never infer relationships from color identity or card text.
-- Emit stable, sorted JSON and a concise manifest with set, input hash, card count, source/update metadata, and adapter version.
+- Emit byte-stable, sorted card JSON and a separate concise manifest with schema version, set, SHA-256 of the exact source bytes, card count, source name, and adapter version. Source update timestamps remain in the upstream set-data manifest and are not fabricated by this adapter.
 - Do not generate or publish scores in this PR.
 
 **Maintainer test plan**
-- [ ] Run adapter tests for a normal card, a multi-face card, a card with optional/null fields, and a card with unusual numeric stats.
-- [ ] Verify printing ID and Oracle ID remain distinct and intact.
+- [ ] Run adapter tests for a normal card, a multi-face/adventure card, a sparse card with omitted optional fields, and a non-integer mana value.
+- [ ] Verify printing ID and Oracle ID remain distinct and intact; confirm cards are sorted by printing ID.
 - [ ] Verify duplicate IDs and wrong-set records fail loudly.
 - [ ] Run the adapter twice on identical input and compare output hashes byte-for-byte.
-- [ ] Run `CardEvaluationTool --input <normalized.json> --predictions` for TRK and confirm one prediction per input printing ID.
+- [ ] Run `swift run ScryfallCardAdapter --input <set-cards.jsonl> --set TRK --output /tmp/trk-cards.json --manifest /tmp/trk-manifest.json`.
+- [ ] Run `swift run CardEvaluationTool --input /tmp/trk-cards.json --predictions` and confirm one prediction per input printing ID.
 - [ ] Spot-check a sample against Scryfall source data, including at least one multi-face card.
 - [ ] Confirm no 17Lands fields or inferred archetype relationships enter predictive input.
 
