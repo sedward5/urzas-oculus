@@ -9,7 +9,7 @@ public struct PredictiveRunManifest: Codable, Equatable, Sendable {
     public let modelVersion: String
     public let adapterVersion: String
     public let sourceCardSHA256: String
-    public let sourceSnapshotManifestSHA256: String
+    public let scryfallSnapshotDescriptorSHA256: String
     public let sourceSnapshotGeneratedAt: String
     public let relationshipCatalogSHA256: String
     public let relationshipCatalogSchemaVersion: Int
@@ -61,6 +61,15 @@ public enum PredictiveArtifactGenerator {
         let path: String
         let sha256: String?
         let records: Int?
+    }
+
+    private struct ScryfallSnapshotDescriptor: Encodable {
+        let schemaVersion: Int
+        let setCode: String
+        let generatedAt: String
+        let cardCatalogPath: String
+        let cardCatalogSHA256: String
+        let cardCount: Int
     }
 
     private struct ReviewedRelationshipCatalog: Decodable {
@@ -136,12 +145,24 @@ public enum PredictiveArtifactGenerator {
         }
         let scryfallFiles = sourceManifest.files.filter { $0.path.lowercased().contains("scryfall") }
         guard scryfallFiles.count == 1,
-              scryfallFiles[0].sha256 == adapterManifest.sourceSHA256,
+              let scryfallFileHash = scryfallFiles[0].sha256,
+              scryfallFileHash == adapterManifest.sourceSHA256,
               scryfallFiles[0].records == cards.count else {
             throw PredictiveArtifactError.invalidSourceManifest(
                 "Scryfall source file hash or record count does not match the normalized adapter input."
             )
         }
+        let snapshotDescriptor = ScryfallSnapshotDescriptor(
+            schemaVersion: sourceManifest.schemaVersion,
+            setCode: setCode,
+            generatedAt: sourceManifest.generatedAt,
+            cardCatalogPath: scryfallFiles[0].path,
+            cardCatalogSHA256: scryfallFileHash,
+            cardCount: cards.count
+        )
+        let descriptorEncoder = JSONEncoder()
+        descriptorEncoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let snapshotDescriptorHash = sha256(try descriptorEncoder.encode(snapshotDescriptor))
 
         var cardsByID: [String: CardRecord] = [:]
         for card in cards {
@@ -211,12 +232,11 @@ public enum PredictiveArtifactGenerator {
             return PredictiveScoringEngine.evaluate(card: card, relationships: relationships)
         }
         let predictionData = try encodePredictions(predictions)
-        let sourceManifestHash = sha256(sourceManifestData)
         let relationshipHash = sha256(relationshipCatalogData)
         let payloadHash = sha256(predictionData)
         let runIdentity = [
             setCode, PredictiveScoringEngine.modelVersion, adapterManifest.adapterVersion,
-            adapterManifest.sourceSHA256, sourceManifestHash, relationshipHash, cutoff
+            adapterManifest.sourceSHA256, snapshotDescriptorHash, relationshipHash, cutoff
         ].joined(separator: "|")
         let runID = sha256(Data(runIdentity.utf8))
         let manifest = PredictiveRunManifest(
@@ -227,7 +247,7 @@ public enum PredictiveArtifactGenerator {
             modelVersion: PredictiveScoringEngine.modelVersion,
             adapterVersion: adapterManifest.adapterVersion,
             sourceCardSHA256: adapterManifest.sourceSHA256,
-            sourceSnapshotManifestSHA256: sourceManifestHash,
+            scryfallSnapshotDescriptorSHA256: snapshotDescriptorHash,
             sourceSnapshotGeneratedAt: sourceManifest.generatedAt,
             relationshipCatalogSHA256: relationshipHash,
             relationshipCatalogSchemaVersion: catalog.schemaVersion,
