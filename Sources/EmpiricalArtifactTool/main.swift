@@ -153,12 +153,15 @@ do {
     let metrics = records.map { record -> Metric in
         let raw = record.winRate
         let count = record.gamesInHandCount
-        let adjusted = if let raw, let count {
-            ScoringEngine.regularizedGIHRate(
+        let adjusted: Double?
+        if let raw, let count {
+            adjusted = ScoringEngine.regularizedGIHRate(
                 observedRate: raw, sampleCount: count,
                 baselineRate: baselineRate, priorWeight: prior
             )
-        } else { nil }
+        } else {
+            adjusted = nil
+        }
         return Metric(
             scryfallID: record.cardScryfallID, cardName: record.cardName,
             color: record.color, rarity: record.rarity,
