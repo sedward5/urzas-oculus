@@ -54,8 +54,14 @@ for set_code in TRK HOB ECL TDM; do
 
   # Refuse to silently replace an existing immutable run directory.
   if [[ -e "$destination/predictions.json" || -e "$destination/manifest.json" ]]; then
+    test -s "$destination/predictions.json"
+    test -s "$destination/manifest.json"
     cmp "$work_dir/predictions.json" "$destination/predictions.json"
-    cmp "$work_dir/run-manifest.json" "$destination/manifest.json"
+    # Generation time is descriptive, not part of run identity. Preserve the
+    # first manifest for an identical run; reject any substantive difference.
+    jq -S 'del(.generatedAt)' "$work_dir/run-manifest.json" > "$work_dir/new-manifest-stable.json"
+    jq -S 'del(.generatedAt)' "$destination/manifest.json" > "$work_dir/existing-manifest-stable.json"
+    cmp "$work_dir/new-manifest-stable.json" "$work_dir/existing-manifest-stable.json"
   else
     cp "$work_dir/predictions.json" "$destination/predictions.json"
     cp "$work_dir/run-manifest.json" "$destination/manifest.json"
