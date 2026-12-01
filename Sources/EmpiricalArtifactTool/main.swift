@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import UrzasOculusCore
 
 private enum ExportError: Error, CustomStringConvertible {
@@ -7,7 +8,7 @@ private enum ExportError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case .usage:
-            return "Usage: EmpiricalArtifactTool --database DB --set SET --event EVENT --snapshot ID --archive-sha256 SHA256 --archive-name FILE --prior-weight N --output FILE [--user-group all] [--color-filter WU] [--source-updated-at ISO8601] [--imported-at ISO8601] [--date-start YYYY-MM-DD] [--date-end YYYY-MM-DD]"
+            return "Usage: EmpiricalArtifactTool --database DB --set SET --event EVENT --snapshot ID --game-archive FILE --draft-archive FILE --game-imported-at ISO8601 --draft-imported-at ISO8601 --prior-weight N --output FILE [--user-group all] [--color-filter WU] [--game-source-updated-at ISO8601] [--draft-source-updated-at ISO8601] [--date-start YYYY-MM-DD] [--date-end YYYY-MM-DD]"
         case .invalid(let message): return message
         }
     }
@@ -24,6 +25,15 @@ private func parseDate(_ text: String?) throws -> Date? {
     return date
 }
 
+private func sha256(of fileURL: URL) throws -> String {
+    let handle = try FileHandle(forReadingFrom: fileURL)
+    defer { try? handle.close() }
+    var hasher = SHA256()
+    while let chunk = try handle.read(upToCount: 1024 * 1024), !chunk.isEmpty {
+        hasher.update(data: chunk)
+    }
+    return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+}
 private struct Scope: Codable {
     let setCode: String
     let format: String
@@ -33,11 +43,15 @@ private struct Scope: Codable {
     let dateStart: String?
     let dateEnd: String?
 }
-private struct ArchiveProvenance: Codable {
+private struct ArchiveFile: Codable {
     let fileName: String
     let sha256: String
     let sourceUpdatedAt: Date?
     let importedAt: Date
+}
+private struct ArchiveProvenance: Codable {
+    let game: ArchiveFile
+    let draft: ArchiveFile
 }
 private struct Baseline: Codable {
     let gameCount: Int
@@ -85,21 +99,30 @@ do {
     let args = Array(CommandLine.arguments.dropFirst())
     guard let db = value("--database", args), let set = value("--set", args),
           let event = value("--event", args), let snapshot = value("--snapshot", args),
-          let archiveHash = value("--archive-sha256", args),
-          let archiveName = value("--archive-name", args),
+          let gameArchivePath = value("--game-archive", args),
+          let draftArchivePath = value("--draft-archive", args),
+          let gameImportedText = value("--game-imported-at", args),
+          let draftImportedText = value("--draft-imported-at", args),
           let priorText = value("--prior-weight", args), let prior = Double(priorText), prior.isFinite, prior >= 0,
           let output = value("--output", args) else { throw ExportError.usage }
-    guard archiveHash.range(of: "^[0-9a-fA-F]{64}$", options: .regularExpression) != nil else {
-        throw ExportError.invalid("--archive-sha256 must be a 64-character hexadecimal SHA-256.")
+    let gameArchiveURL = URL(fileURLWithPath: gameArchivePath)
+    let draftArchiveURL = URL(fileURLWithPath: draftArchivePath)
+    guard FileManager.default.fileExists(atPath: gameArchiveURL.path),
+          FileManager.default.fileExists(atPath: draftArchiveURL.path) else {
+        throw ExportError.invalid("Both source archive files must exist.")
     }
+    guard let gameImportedAt = try parseDate(gameImportedText),
+          let draftImportedAt = try parseDate(draftImportedText) else {
+        throw ExportError.invalid("Both archive import timestamps must be valid ISO-8601 values.")
+    }
+    let gameSourceUpdatedAt = try parseDate(value("--game-source-updated-at", args))
+    let draftSourceUpdatedAt = try parseDate(value("--draft-source-updated-at", args))
     let userGroup = value("--user-group", args) ?? "all"
     let colorFilter = value("--color-filter", args)
     let dateStart = value("--date-start", args)
     let dateEnd = value("--date-end", args)
     let format = value("--format", args) ?? "Limited"
     guard (dateStart == nil) == (dateEnd == nil) else { throw ExportError.invalid("Provide both --date-start and --date-end, or neither.") }
-    let sourceUpdatedAt = try parseDate(value("--source-updated-at", args))
-    let importedAt = try parseDate(value("--imported-at", args)) ?? .now
     let setCode = set.uppercased()
     let datasetKey = "\(setCode):\(event):\(userGroup):\(colorFilter ?? "all")"
     let storeURL = URL(fileURLWithPath: db)
@@ -148,8 +171,14 @@ do {
         generatedAt: .now, snapshotID: snapshot,
         scope: Scope(setCode: setCode, format: format, eventType: event, userGroup: userGroup,
                      colorFilter: colorFilter, dateStart: dateStart, dateEnd: dateEnd),
-        archive: ArchiveProvenance(fileName: archiveName, sha256: archiveHash.lowercased(),
-                                   sourceUpdatedAt: sourceUpdatedAt, importedAt: importedAt),
+        archive: ArchiveProvenance(
+            game: ArchiveFile(fileName: gameArchiveURL.lastPathComponent,
+                              sha256: try sha256(of: gameArchiveURL),
+                              sourceUpdatedAt: gameSourceUpdatedAt, importedAt: gameImportedAt),
+            draft: ArchiveFile(fileName: draftArchiveURL.lastPathComponent,
+                               sha256: try sha256(of: draftArchiveURL),
+                               sourceUpdatedAt: draftSourceUpdatedAt, importedAt: draftImportedAt)
+        ),
         baseline: Baseline(gameCount: baselineRecord.gameCount, gameWins: baselineRecord.gameWins,
                            winRate: baselineRate),
         regularization: ["priorWeight": prior], metrics: metrics,
