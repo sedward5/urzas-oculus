@@ -20,7 +20,7 @@ private func value(_ flag: String, _ args: [String]) -> String? {
 private func parseDate(_ text: String?) throws -> Date? {
     guard let text else { return nil }
     let formatter = ISO8601DateFormatter()
-    guard let date = formatter.date(from: text) else { throw ExportError.invalid("Invalid ISO-8601 date: \\(text)") }
+    guard let date = formatter.date(from: text) else { throw ExportError.invalid("Invalid ISO-8601 date: \(text)") }
     return date
 }
 
@@ -100,14 +100,14 @@ do {
     let sourceUpdatedAt = try parseDate(value("--source-updated-at", args))
     let importedAt = try parseDate(value("--imported-at", args)) ?? .now
     let setCode = set.uppercased()
-    let datasetKey = "\\(setCode):\\(event):\\(userGroup):\\(colorFilter ?? "all")"
+    let datasetKey = "\(setCode):\(event):\(userGroup):\(colorFilter ?? "all")"
     let storeURL = URL(fileURLWithPath: db)
-    guard FileManager.default.fileExists(atPath: storeURL.path) else { throw ExportError.invalid("Database does not exist: \\(db)") }
+    guard FileManager.default.fileExists(atPath: storeURL.path) else { throw ExportError.invalid("Database does not exist: \(db)") }
     let store = try LocalDataStore(url: storeURL)
     defer { try? store.close() }
     guard let baselineRecord = try store.baseline(datasetKey: datasetKey, snapshotID: snapshot),
           baselineRecord.gameCount > 0, let baselineRate = baselineRecord.winRate else {
-        throw ExportError.invalid("No valid game baseline found for \\(datasetKey), snapshot \\(snapshot).")
+        throw ExportError.invalid("No valid game baseline found for \(datasetKey), snapshot \(snapshot).")
     }
     let records = try store.performances(snapshotID: snapshot).filter {
         $0.setCode == setCode && $0.eventType == event && $0.userGroup == userGroup && $0.colorFilter == colorFilter
@@ -156,6 +156,6 @@ do {
     encoder.dateEncodingStrategy = .iso8601
     try encoder.encode(artifact).write(to: URL(fileURLWithPath: output), options: .atomic)
 } catch {
-    FileHandle.standardError.write(Data("EmpiricalArtifactTool: \\(error)\\n".utf8))
+    FileHandle.standardError.write(Data("EmpiricalArtifactTool: \(error)\n".utf8))
     exit(EXIT_FAILURE)
 }
