@@ -38,26 +38,38 @@ public enum ScryfallCardAdapter {
 
         var cards: [CardRecord] = []
         var seen = Set<String>()
-        var lineNumber = 0
+        let trimmedInput = data.drop(while: { $0 == 0x20 || $0 == 0x09 || $0 == 0x0D || $0 == 0x0A })
+        let decoded: [ScryfallCardDTO]
 
-        for rawLine in data.split(separator: 0x0A, omittingEmptySubsequences: false) {
-            lineNumber += 1
-            let trimmed = rawLine.drop(while: { $0 == 0x20 || $0 == 0x09 || $0 == 0x0D })
-            guard !trimmed.isEmpty else { continue }
-            let dto: ScryfallCardDTO
+        if trimmedInput.first == 0x5B { // JSON array, as used by the repository's per-set Scryfall bundles
             do {
-                dto = try JSONDecoder().decode(ScryfallCardDTO.self, from: Data(trimmed))
+                decoded = try JSONDecoder().decode([ScryfallCardDTO].self, from: data)
             } catch {
-                throw DataEngineError.invalidJSONLine(lineNumber)
+                throw DataEngineError.invalidCardRecord("Unable to decode Scryfall card array: \\(error)")
             }
+        } else {
+            var lines: [ScryfallCardDTO] = []
+            for (index, rawLine) in data.split(separator: 0x0A, omittingEmptySubsequences: false).enumerated() {
+                let trimmed = rawLine.drop(while: { $0 == 0x20 || $0 == 0x09 || $0 == 0x0D })
+                guard !trimmed.isEmpty else { continue }
+                do {
+                    lines.append(try JSONDecoder().decode(ScryfallCardDTO.self, from: Data(trimmed)))
+                } catch {
+                    throw DataEngineError.invalidJSONLine(index + 1)
+                }
+            }
+            decoded = lines
+        }
+
+        for dto in decoded {
             let card = dto.record
             guard card.setCode == expected else {
                 throw DataEngineError.invalidCardRecord(
-                    "Line \(lineNumber) has set \(card.setCode); expected \(expected)."
+                    "Card \\(card.id) has set \\(card.setCode); expected \\(expected)."
                 )
             }
             guard seen.insert(card.id).inserted else {
-                throw DataEngineError.invalidCardRecord("Duplicate Scryfall printing ID: \(card.id)")
+                throw DataEngineError.invalidCardRecord("Duplicate Scryfall printing ID: \\(card.id)")
             }
             cards.append(card)
         }
