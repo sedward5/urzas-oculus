@@ -1,7 +1,7 @@
 # Metrics generation and publication delivery plan
 
 **Delivery window:** PRs #103–#107  
-**Status:** In progress — PR #103 is merged and PR #104 is under review; #105–#107 remain planned. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Status:** In progress — PRs #103 and #104 are merged; PR #105 is in progress; #106–#107 remain planned. CI optimization is tracked separately as #108 after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
 **Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
 
 ## Product and data contracts
@@ -180,6 +180,10 @@ Keep these evidence sources separate:
 - [ ] Are all unavailable metrics visibly unavailable, never zero-filled?
 
 **Exit criteria:** end-to-end automated publication works; native app and website consume the same versioned artifacts; public docs and website content explain the completed milestone and its limitations.
+
+## Post-epic CI follow-up — PR #108
+
+The CI optimization is deliberately sequenced after #107 so the metrics pipeline ships first. The target is to reduce the number of redundant workflow runs created by rapid AI-assisted commit sequences, not merely to make one run faster. See [the roadmap](ROADMAP.md) for the detailed implementation and acceptance checklist. Preserve required tests and security scanning; optimize scheduling, selection, caching, and workflow boundaries rather than weakening validation.
 
 ## How to work through this plan in short sessions
 
