@@ -11,7 +11,7 @@ public struct PredictiveRunManifest: Codable, Equatable, Sendable {
     public let sourceCardSHA256: String
     public let scryfallSnapshotDescriptorSHA256: String
     public let sourceSnapshotGeneratedAt: String
-    public let relationshipCatalogSHA256: String
+    public let effectiveReviewedRelationshipsSHA256: String
     public let relationshipCatalogSchemaVersion: Int
     public let cutoff: String
     public let generatedAt: String
@@ -264,7 +264,6 @@ public enum PredictiveArtifactGenerator {
             return PredictiveScoringEngine.evaluate(card: card, relationships: relationships)
         }
         let predictionData = try encodePredictions(predictions)
-        let relationshipHash = sha256(relationshipCatalogData)
         let payloadHash = sha256(predictionData)
         let effectiveCatalog = EffectiveReviewedCatalog(
             schemaVersion: catalog.schemaVersion,
@@ -289,7 +288,7 @@ public enum PredictiveArtifactGenerator {
             sourceCardSHA256: adapterManifest.sourceSHA256,
             scryfallSnapshotDescriptorSHA256: snapshotDescriptorHash,
             sourceSnapshotGeneratedAt: sourceManifest.generatedAt,
-            relationshipCatalogSHA256: relationshipHash,
+            effectiveReviewedRelationshipsSHA256: relationshipHash,
             relationshipCatalogSchemaVersion: catalog.schemaVersion,
             cutoff: cutoff,
             generatedAt: formatISO8601(generatedAt),
