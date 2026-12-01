@@ -8,7 +8,7 @@ private enum ExportError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case .usage:
-            return "Usage: EmpiricalArtifactTool --database DB --set SET --event EVENT --snapshot ID --game-archive FILE --draft-archive FILE --game-imported-at ISO8601 --draft-imported-at ISO8601 --prior-weight N --output FILE [--user-group all] [--color-filter WU] [--game-source-updated-at ISO8601] [--draft-source-updated-at ISO8601] [--date-start YYYY-MM-DD] [--date-end YYYY-MM-DD]"
+            return "Usage: EmpiricalArtifactTool --database DB --set SET --event EVENT --snapshot ID --game-archive FILE --draft-archive FILE --prior-weight N --output FILE [--user-group all] [--color-filter WU] [--date-start YYYY-MM-DD] [--date-end YYYY-MM-DD]"
         case .invalid(let message): return message
         }
     }
@@ -48,6 +48,7 @@ private struct ArchiveFile: Codable {
     let sha256: String
     let sourceUpdatedAt: Date?
     let importedAt: Date
+    let importedRecordCount: Int
 }
 private struct ArchiveProvenance: Codable {
     let game: ArchiveFile
@@ -111,8 +112,6 @@ do {
           let event = value("--event", args), let snapshot = value("--snapshot", args),
           let gameArchivePath = value("--game-archive", args),
           let draftArchivePath = value("--draft-archive", args),
-          let gameImportedText = value("--game-imported-at", args),
-          let draftImportedText = value("--draft-imported-at", args),
           let priorText = value("--prior-weight", args), let prior = Double(priorText), prior.isFinite, prior >= 0,
           let output = value("--output", args) else { throw ExportError.usage }
     let gameArchiveURL = URL(fileURLWithPath: gameArchivePath)
@@ -121,12 +120,6 @@ do {
           FileManager.default.fileExists(atPath: draftArchiveURL.path) else {
         throw ExportError.invalid("Both source archive files must exist.")
     }
-    guard let gameImportedAt = try parseDate(gameImportedText),
-          let draftImportedAt = try parseDate(draftImportedText) else {
-        throw ExportError.invalid("Both archive import timestamps must be valid ISO-8601 values.")
-    }
-    let gameSourceUpdatedAt = try parseDate(value("--game-source-updated-at", args))
-    let draftSourceUpdatedAt = try parseDate(value("--draft-source-updated-at", args))
     let userGroup = value("--user-group", args) ?? "all"
     let colorFilter = value("--color-filter", args)
     let dateStart = value("--date-start", args)
@@ -145,6 +138,10 @@ do {
     }
     let components = try store.components(datasetKey: datasetKey).filter { $0.snapshotID == snapshot }
     let componentKinds = Set(components.map { $0.kind.rawValue })
+    guard let gameComponent = components.first(where: { $0.kind.rawValue == "game" }),
+          let draftComponent = components.first(where: { $0.kind.rawValue == "draft" }) else {
+        throw ExportError.invalid("The requested snapshot must contain both game and draft components.")
+    }
     guard componentKinds.contains("game"), componentKinds.contains("draft") else {
         throw ExportError.invalid("The requested snapshot must contain both game and draft components; found: \(componentKinds.sorted().joined(separator: ", ")).")
     }
@@ -184,10 +181,12 @@ do {
         archive: ArchiveProvenance(
             game: ArchiveFile(fileName: gameArchiveURL.lastPathComponent,
                               sha256: try sha256(of: gameArchiveURL),
-                              sourceUpdatedAt: gameSourceUpdatedAt, importedAt: gameImportedAt),
+                              sourceUpdatedAt: gameComponent.sourceUpdatedAt, importedAt: gameComponent.importedAt,
+                              importedRecordCount: gameComponent.recordCount),
             draft: ArchiveFile(fileName: draftArchiveURL.lastPathComponent,
                                sha256: try sha256(of: draftArchiveURL),
-                               sourceUpdatedAt: draftSourceUpdatedAt, importedAt: draftImportedAt)
+                               sourceUpdatedAt: draftComponent.sourceUpdatedAt, importedAt: draftComponent.importedAt,
+                               importedRecordCount: draftComponent.recordCount)
         ),
         baseline: Baseline(gameCount: baselineRecord.gameCount, gameWins: baselineRecord.gameWins,
                            winRate: baselineRate),
