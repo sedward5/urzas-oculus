@@ -109,6 +109,23 @@ public enum PredictiveArtifactGenerator {
         }
     }
 
+    private struct EffectiveRelationship: Encodable {
+        let archetypeID: String
+        let role: String
+        let evidence: String?
+    }
+
+    private struct EffectiveReviewedCard: Encodable {
+        let scryfallID: String
+        let relationships: [EffectiveRelationship]
+    }
+
+    private struct EffectiveReviewedCatalog: Encodable {
+        let schemaVersion: Int
+        let setCode: String
+        let cards: [EffectiveReviewedCard]
+    }
+
     public static func generate(
         cards: [CardRecord],
         adapterManifest: ScryfallNormalizedInputManifest,
@@ -188,6 +205,7 @@ public enum PredictiveArtifactGenerator {
         var relationshipsByID: [String: [PredictiveArchetypeRelationship]] = [:]
         var seenRelationships = Set<String>()
         var reviewedRelationshipCount = 0
+        var effectiveReviewedCards: [EffectiveReviewedCard] = []
 
         for reviewedCard in reviewedCards {
             guard seenReviewedCards.insert(reviewedCard.scryfallID).inserted else {
@@ -201,6 +219,7 @@ public enum PredictiveArtifactGenerator {
             guard cardsByID[reviewedCard.scryfallID] != nil else {
                 throw PredictiveArtifactError.relationshipReferencesUnknownCard(reviewedCard.scryfallID)
             }
+            var effectiveRelationships: [EffectiveRelationship] = []
             for relationship in relationships {
                 let archetypeID = relationship.archetypeID.trimmingCharacters(in: .whitespacesAndNewlines)
                 let role = relationship.role.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -219,7 +238,20 @@ public enum PredictiveArtifactGenerator {
                         evidence: relationship.evidence
                     )
                 )
+                effectiveRelationships.append(EffectiveRelationship(
+                    archetypeID: archetypeID, role: role, evidence: relationship.evidence
+                ))
                 reviewedRelationshipCount += 1
+            }
+            if !effectiveRelationships.isEmpty {
+                effectiveReviewedCards.append(EffectiveReviewedCard(
+                    scryfallID: reviewedCard.scryfallID,
+                    relationships: effectiveRelationships.sorted {
+                        if $0.archetypeID != $1.archetypeID { return $0.archetypeID < $1.archetypeID }
+                        if $0.role != $1.role { return $0.role < $1.role }
+                        return ($0.evidence ?? "") < ($1.evidence ?? "")
+                    }
+                ))
             }
         }
 
@@ -234,6 +266,14 @@ public enum PredictiveArtifactGenerator {
         let predictionData = try encodePredictions(predictions)
         let relationshipHash = sha256(relationshipCatalogData)
         let payloadHash = sha256(predictionData)
+        let effectiveCatalog = EffectiveReviewedCatalog(
+            schemaVersion: catalog.schemaVersion,
+            setCode: setCode,
+            cards: effectiveReviewedCards.sorted { $0.scryfallID < $1.scryfallID }
+        )
+        let relationshipEncoder = JSONEncoder()
+        relationshipEncoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let relationshipHash = sha256(try relationshipEncoder.encode(effectiveCatalog))
         let runIdentity = [
             setCode, PredictiveScoringEngine.modelVersion, adapterManifest.adapterVersion,
             adapterManifest.sourceSHA256, snapshotDescriptorHash, relationshipHash, cutoff
