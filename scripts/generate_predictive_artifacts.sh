@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Generate deterministic, source-pinned predictive runs for all supported sets.
+# Outputs are run-scoped; this script never updates a mutable "current" pointer.
+OUTPUT_ROOT="${1:-dist/predictive-artifacts}"
+RELATIONSHIPS="scripts/data/reviewed_cards.json"
+
+declare -A CARD_FILES=(
+  [TRK]="website/static/data/sets/TRK/scryfall/trk-cards.json"
+  [HOB]="website/static/data/sets/HOB/scryfall/hob-cards.json"
+  [ECL]="website/static/data/sets/ECL/scryfall/ecl-cards.json"
+  [TDM]="website/static/data/sets/TDM/scryfall/tdm-cards.json"
+)
+
+for set_code in TRK HOB ECL TDM; do
+  card_source="${CARD_FILES[$set_code]}"
+  source_manifest="website/static/data/sets/$set_code/manifest.json"
+  work_dir="$(mktemp -d)"
+  trap 'rm -rf "$work_dir"' EXIT
+
+  test -s "$card_source"
+  test -s "$source_manifest"
+  test -s "$RELATIONSHIPS"
+
+  swift run ScryfallCardAdapter \
+    --input "$card_source" \
+    --set "$set_code" \
+    --output "$work_dir/cards.json" \
+    --manifest "$work_dir/adapter-manifest.json"
+
+  source_set="$(jq -r '.set_code' "$source_manifest")"
+  cutoff="$(jq -r '.generated_at' "$source_manifest")"
+  test "$source_set" = "$set_code"
+  test -n "$cutoff"
+  test "$cutoff" != "null"
+
+  swift run PredictiveArtifactTool \
+    --cards "$work_dir/cards.json" \
+    --adapter-manifest "$work_dir/adapter-manifest.json" \
+    --source-manifest "$source_manifest" \
+    --relationships "$RELATIONSHIPS" \
+    --set "$set_code" \
+    --cutoff "$cutoff" \
+    --output "$work_dir/predictions.json" \
+    --manifest "$work_dir/run-manifest.json"
+
+  run_id="$(jq -r '.runID' "$work_dir/run-manifest.json")"
+  destination="$OUTPUT_ROOT/runs/$set_code/$run_id"
+  mkdir -p "$destination"
+
+  # Refuse to silently replace an existing immutable run directory.
+  if [[ -e "$destination/predictions.json" || -e "$destination/manifest.json" ]]; then
+    cmp "$work_dir/predictions.json" "$destination/predictions.json"
+    cmp "$work_dir/run-manifest.json" "$destination/manifest.json"
+  else
+    cp "$work_dir/predictions.json" "$destination/predictions.json"
+    cp "$work_dir/run-manifest.json" "$destination/manifest.json"
+  fi
+
+  echo "Generated $set_code run $run_id at $destination"
+  rm -rf "$work_dir"
+  trap - EXIT
+done
+
+echo "Predictive run artifacts written beneath $OUTPUT_ROOT/runs/"
