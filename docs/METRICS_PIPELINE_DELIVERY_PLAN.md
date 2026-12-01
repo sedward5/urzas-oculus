@@ -149,6 +149,7 @@ Keep these evidence sources separate:
 - Add complete documentation updates: architecture, artifact schema, source provenance, cutoff semantics, generation/re-run instructions, publication/recovery procedure, known limitations, and maintainer checklist.
 - Add complete website content updates explaining the milestone: what predictive scores mean, what 17Lands metrics mean, why they are separate, when each is available, how to interpret confidence/sample sizes, provenance/cutoffs, known caveats, and links to methodology/source documentation.
 - Update the project landing page, Card Explorer help/intro, relevant archetype pages, and operations/status view where appropriate. Do not imply the experimental predictor is calibrated or that empirical data is available for every set.
+- Make `/ops` a maintainer-facing, per-set coverage dashboard that answers whether each set needs a 17Lands public-data collection visit. Show predictive artifact status/version/cutoff; observed 17Lands availability and scope (format, event/population, date range); sample/coverage counts; last successful import and artifact generation; source freshness; and explicit readiness states such as missing, partial, stale, current, or not yet eligible. Distinguish 'no compatible public data exists' from 'data exists but has not been imported' and from 'data is imported but coverage/sample size is weak.' Include a clear next-action/collection-priority signal based on actual coverage gaps and set lifecycle—not an invented quality score. Link each status to the relevant run, source manifest, and import/audit details. A successful workflow must never be presented as proof that a set has adequate public data.
 
 **Maintainer test plan**
 - [ ] Run the workflow manually for TRK and a historical set; inspect all generated artifacts.
@@ -160,6 +161,8 @@ Keep these evidence sources separate:
 - [ ] Review all public copy for accurate distinction, scope, confidence, sample size, cutoff, and caveats.
 - [ ] Verify the website does not duplicate scoring calculations.
 - [ ] Complete a maintainer walkthrough from source selection through publication and rollback/recovery.
+- [ ] Review `/ops` across sets representing no public 17Lands data, data available but not imported, partial/low-coverage data, stale imports, and healthy current coverage; confirm each state gives the maintainer an accurate next action.
+- [ ] Verify collection priority is traceable to visible coverage/freshness facts and never treats workflow success as evidence of adequate public data.
 
 **Review checklist**
 - [ ] Is publication atomic and gated by validation?
