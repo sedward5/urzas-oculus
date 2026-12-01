@@ -6,6 +6,19 @@ final class RecommendationServiceTests: XCTestCase {
     private let dataset = RecommendationDatasetRequest(setCode: "TST")
     private let snapshotID = "snapshot-shared"
 
+    func testSharedGIHRegularizationUsesBaselineAndPriorWeight() throws {
+        let rate = try XCTUnwrap(ScoringEngine.regularizedGIHRate(
+            observedRate: 0.70, sampleCount: 100, baselineRate: 0.55, priorWeight: 40
+        ))
+        XCTAssertEqual(rate, 0.6571428571, accuracy: 0.0000001)
+        XCTAssertNil(ScoringEngine.regularizedGIHRate(
+            observedRate: 1.2, sampleCount: 100, baselineRate: 0.55, priorWeight: 40
+        ))
+        XCTAssertNil(ScoringEngine.regularizedGIHRate(
+            observedRate: 0.70, sampleCount: 0, baselineRate: 0.55, priorWeight: 40
+        ))
+    }
+
     func testLoadsCandidatesAndEvaluatesThroughSharedEngine() throws {
         let store = try makeReadyStore()
         defer { try? store.close() }

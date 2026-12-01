@@ -1,7 +1,7 @@
 # Metrics generation and publication delivery plan
 
 **Delivery window:** PRs #103–#107  
-**Status:** In progress — PR #103 is merged and PR #104 is under review; #105–#107 remain planned. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Status:** In progress — PRs #103 and #104 are merged; PR #105 is in progress; #106–#107 remain planned. CI optimization is tracked separately as #108 after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
 **Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
 
 ## Product and data contracts
@@ -89,20 +89,39 @@ Keep these evidence sources separate:
 **Purpose:** Export observed metrics from the existing verified ingestion and aggregation pipeline without mixing them into predictive scores.
 
 **Implementation scope**
-- Reuse the existing Swift data store and aggregation results.
-- Export regularized GIH, raw GIH, sample counts, and the exact event/population/date scope available in the source.
-- Include coverage and missingness summaries, import timestamps, source archive identity/hash, and readiness/caveat status.
+- Add `EmpiricalArtifactTool`, a deterministic JSON exporter over the existing `LocalDataStore`; do not reimplement 17Lands aggregation.
+- Export only records belonging to one exact imported snapshot and scope (set, format/event type, user group, optional color filter). Require both game and draft components plus the matching unweighted game baseline from that same snapshot.
+- Export raw GIH, regularized GIH, copy-weighted sample counts, GP/GP WR, OH/OH WR, GD/GD WR, GNS/GNS WR, IIH, play rate, ALSA, and ATA where present. Regularization uses the existing documented same-scope baseline and an explicit prior-weight argument.
+- Include archive filename and caller-supplied SHA-256, upstream update time when known, local import time, snapshot ID, generation time, scope, baseline counts/rate, regularization configuration, and limitations.
+- Preserve missing metrics as JSON null/absent values. Include printing identity when the imported card-name link is unambiguous; retain card name for unlinked/ambiguous records.
 - Keep copy-weighted GIH semantics explicit; do not describe copy observations as independent game samples.
-- Preserve the current caveat that exact upstream whole-game eligibility parity is not established.
+- Preserve the caveat that exact upstream whole-game eligibility parity is not established. Date-range fields are provenance labels only; do not claim them unless the acquisition manifest supports them.
 - Do not manufacture empirical values for TRK or any set/event without compatible published observations.
 
+**Export command template**
+
+```bash
+swift run EmpiricalArtifactTool \\
+  --database /path/to/oculus.sqlite \\
+  --set HOB --event PremierDraft --user-group all \\
+  --snapshot <shared-game-and-draft-snapshot-id> \\
+  --game-archive /path/to/game.csv.gz \\
+  --draft-archive /path/to/draft.csv.gz \\
+  --prior-weight 40 \\
+  --output /tmp/hob-empirical.json
+```
+
+The exporter computes SHA-256 directly from both supplied archive files and reads import/source-update timestamps and record counts from the matching stored dataset components. The supplied archive files must be the exact files used to create that database snapshot; the current database schema does not independently persist archive hashes, so this relationship remains a maintainer verification step. Optional `--date-start`/`--date-end` values are descriptive scope labels and must only be supplied when supported by source metadata. The default display format is `Limited` and can be overridden with `--format`.
+
 **Maintainer test plan**
-- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft).
-- [ ] Reconcile card counts, metric values, and sample counts against the source store and existing audit outputs.
+- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft) using `EmpiricalArtifactTool`; record the exact database snapshot ID, both source archive filenames/hashes, source update times, import times, and prior weight.
+- [ ] Reconcile card counts, metric values, regularized GIH, and sample counts against the source store, baseline, and existing audit outputs.
+- [ ] Confirm export rejects missing game baseline, missing game/draft components, mixed snapshot identity, and empty/incompatible scope.
+- [ ] Confirm repeated export from identical inputs is deterministic apart from `generatedAt`; compare canonical metric payloads and provenance.
 - [ ] Verify scope fields distinguish format, event type, population/rank, and date range when those fields exist.
 - [ ] Verify cards with no observations have absent metrics and are not represented as 0%.
 - [ ] Verify incompatible or stale datasets are marked unavailable or caveated, not silently combined.
-- [ ] Confirm GIH copy-weighting and eligibility caveats appear in the artifact and report.
+- [ ] Confirm GIH copy-weighting, prior weight, baseline scope, and eligibility caveats appear in the artifact and report.
 - [ ] Confirm no empirical metric is used as an input to the predictive engine.
 
 **Review checklist**
@@ -180,6 +199,10 @@ Keep these evidence sources separate:
 - [ ] Are all unavailable metrics visibly unavailable, never zero-filled?
 
 **Exit criteria:** end-to-end automated publication works; native app and website consume the same versioned artifacts; public docs and website content explain the completed milestone and its limitations.
+
+## Post-epic CI follow-up — PR #108
+
+The CI optimization is deliberately sequenced after #107 so the metrics pipeline ships first. The target is to reduce the number of redundant workflow runs created by rapid AI-assisted commit sequences, not merely to make one run faster. See [the roadmap](ROADMAP.md) for the detailed implementation and acceptance checklist. Preserve required tests and security scanning; optimize scheduling, selection, caching, and workflow boundaries rather than weakening validation.
 
 ## How to work through this plan in short sessions
 

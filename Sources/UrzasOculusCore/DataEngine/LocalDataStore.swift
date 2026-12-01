@@ -269,6 +269,23 @@ public final class LocalDataStore: @unchecked Sendable {
         }
     }
 
+    /// Returns all card metrics for one immutable imported snapshot in stable order.
+    public func performances(snapshotID: String) throws -> [CardPerformanceRecord] {
+        try withStatement("""
+        SELECT payload FROM card_performance WHERE snapshot_id = ?
+        ORDER BY COALESCE(scryfall_id, normalized_name), normalized_name
+        """) { statement in
+            bind(snapshotID, 1, statement)
+            var result: [CardPerformanceRecord] = []
+            while sqlite3_step(statement) == SQLITE_ROW {
+                if let data = columnData(statement, 0) {
+                    result.append(try decoder.decode(CardPerformanceRecord.self, from: data))
+                }
+            }
+            return result
+        }
+    }
+
     public func cardCount() throws -> Int { try scalarInt("SELECT COUNT(*) FROM cards") }
     public func performanceCount() throws -> Int { try scalarInt("SELECT COUNT(*) FROM card_performance") }
 

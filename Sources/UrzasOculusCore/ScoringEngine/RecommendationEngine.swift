@@ -157,6 +157,22 @@ public struct RecommendationResult: Codable, Equatable, Sendable {
 public enum ScoringEngine {
     public static let engineVersion = "0.1.0"
 
+    /// Regularizes a copy-weighted observed GIH rate toward its matching
+    /// dataset baseline. Prior weight is a configured shrinkage strength,
+    /// not an independent-observation count.
+    public static func regularizedGIHRate(
+        observedRate: Double, sampleCount: Int, baselineRate: Double, priorWeight: Double
+    ) -> Double? {
+        guard observedRate.isFinite, (0...1).contains(observedRate),
+              baselineRate.isFinite, (0...1).contains(baselineRate),
+              sampleCount > 0, priorWeight.isFinite, priorWeight >= 0 else { return nil }
+        let sample = Double(sampleCount)
+        let denominator = sample + priorWeight
+        return denominator > 0
+            ? ((observedRate * sample) + (baselineRate * priorWeight)) / denominator
+            : observedRate
+    }
+
     public static func evaluate(
         _ request: RecommendationEvaluationRequest
     ) throws -> RecommendationResult {
@@ -228,12 +244,15 @@ public enum ScoringEngine {
                 continue
             }
 
-            let sample = Double(sampleCount)
-            let prior = configuration.priorWeight
-            let score = prior + sample > 0
-                ? ((observedRate * sample) +
-                   (configuration.baselineWinRate * prior)) / (sample + prior)
-                : observedRate
+            guard let score = regularizedGIHRate(
+                observedRate: observedRate, sampleCount: sampleCount,
+                baselineRate: configuration.baselineWinRate, priorWeight: configuration.priorWeight
+            ) else {
+                excluded.append(ExcludedRecommendation(
+                    id: card.id, cardName: card.name, reason: .missingGamesInHandSample
+                ))
+                continue
+            }
 
             ranked.append(ScoredRecommendation(
                 id: card.id,
