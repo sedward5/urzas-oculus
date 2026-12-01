@@ -106,6 +106,29 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         XCTAssertNotEqual(first.manifest.generatedAt, second.manifest.generatedAt)
     }
 
+    func testUnreviewedCandidatesDoNotChangeRunIdentityOrPredictions() throws {
+        let withCandidate = try generate()
+        let reviewedOnly = relationshipCatalog("""
+        [
+          {
+            "scryfall_id": "printing-1",
+            "set_code": "HOB",
+            "relationships": [
+              {
+                "archetype_id": "humans",
+                "role": "payoff",
+                "review_status": "reviewed",
+                "evidence": "Explicitly named in the official guide."
+              }
+            ]
+          }
+        ]
+        """)
+        let withoutCandidate = try generate(relationships: reviewedOnly)
+        XCTAssertEqual(withCandidate.manifest.runID, withoutCandidate.manifest.runID)
+        XCTAssertEqual(withCandidate.manifest.predictionPayloadSHA256, withoutCandidate.manifest.predictionPayloadSHA256)
+    }
+
     func testSetWithoutReviewedRelationshipsStillProducesPredictions() throws {
         let card = CardRecord(id: "trk-printing", name: "TRK Card", setCode: "TRK", manaValue: 2)
         let artifact = try generate(
