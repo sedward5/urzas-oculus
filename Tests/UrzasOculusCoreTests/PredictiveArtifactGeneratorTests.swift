@@ -129,6 +129,27 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         XCTAssertEqual(withCandidate.manifest.predictionPayloadSHA256, withoutCandidate.manifest.predictionPayloadSHA256)
     }
 
+    func testUnrelated17LandsManifestMetadataDoesNotChangePredictiveRun() throws {
+        let sourceWithEmpiricalMetadata = Data("""
+        {
+          "schema_version": 1,
+          "set_code": "HOB",
+          "generated_at": "2026-11-24T12:00:00Z",
+          "files": [
+            {"path":"scryfall/test-cards.json","sha256":"\(sourceHash)","records":1}
+          ],
+          "17lands": {"catalog_status":"updated","archives":{"draft":{"sha256":"different"}}}
+        }
+        """.utf8)
+        let baseline = try generate()
+        let withEmpiricalMetadata = try generate(source: sourceWithEmpiricalMetadata)
+        XCTAssertEqual(baseline.manifest.runID, withEmpiricalMetadata.manifest.runID)
+        XCTAssertEqual(
+            baseline.manifest.predictionPayloadSHA256,
+            withEmpiricalMetadata.manifest.predictionPayloadSHA256
+        )
+    }
+
     func testSetWithoutReviewedRelationshipsStillProducesPredictions() throws {
         let card = CardRecord(id: "trk-printing", name: "TRK Card", setCode: "TRK", manaValue: 2)
         let artifact = try generate(
