@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-25T04:27:47.378234+00:00",
+  "generated_at": "2026-11-30T23:28:32.909682+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -8,7 +8,7 @@
       "released_at": "2027-04-09",
       "set_type": "expansion",
       "card_count": 12,
-      "age_days": -135,
+      "age_days": -130,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -62,7 +62,7 @@
       "released_at": "2027-02-05",
       "set_type": "expansion",
       "card_count": 24,
-      "age_days": -72,
+      "age_days": -67,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -116,13 +116,13 @@
       "released_at": "2026-11-13",
       "set_type": "expansion",
       "card_count": 587,
-      "age_days": 12,
+      "age_days": 17,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
           "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TRK.PremierDraft.csv.gz",
-          "status": "url_not_available",
-          "http_status": 404
+          "status": "available",
+          "http_status": 206
         },
         "game": {
           "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.TRK.PremierDraft.csv.gz",
@@ -130,7 +130,7 @@
           "http_status": 404
         }
       },
-      "17lands_status": "url_not_available",
+      "17lands_status": "candidate_url_available",
       "local_archetypes": "missing",
       "local_reviewed_cards": "missing",
       "acquisition": {
@@ -174,7 +174,7 @@
       "released_at": "2026-10-19",
       "set_type": "draft_innovation",
       "card_count": 80,
-      "age_days": 37,
+      "age_days": 42,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -228,7 +228,7 @@
       "released_at": "2026-10-02",
       "set_type": "expansion",
       "card_count": 462,
-      "age_days": 54,
+      "age_days": 59,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -282,7 +282,7 @@
       "released_at": "2026-08-14",
       "set_type": "expansion",
       "card_count": 321,
-      "age_days": 103,
+      "age_days": 108,
       "17lands": [
         {
           "event_type": "PremierDraft",
@@ -373,7 +373,7 @@
       "released_at": "2026-06-26",
       "set_type": "expansion",
       "card_count": 453,
-      "age_days": 152,
+      "age_days": 157,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -427,7 +427,7 @@
       "released_at": "2026-04-24",
       "set_type": "expansion",
       "card_count": 368,
-      "age_days": 215,
+      "age_days": 220,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -481,7 +481,7 @@
       "released_at": "2026-03-06",
       "set_type": "expansion",
       "card_count": 320,
-      "age_days": 264,
+      "age_days": 269,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -535,7 +535,7 @@
       "released_at": "2026-01-23",
       "set_type": "expansion",
       "card_count": 408,
-      "age_days": 306,
+      "age_days": 311,
       "17lands": [
         {
           "event_type": "PremierDraft",
@@ -611,7 +611,7 @@
       "released_at": "2025-11-21",
       "set_type": "expansion",
       "card_count": 394,
-      "age_days": 369,
+      "age_days": 374,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -665,7 +665,7 @@
       "released_at": "2025-09-26",
       "set_type": "expansion",
       "card_count": 286,
-      "age_days": 425,
+      "age_days": 430,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -719,7 +719,7 @@
       "released_at": "2025-08-01",
       "set_type": "expansion",
       "card_count": 400,
-      "age_days": 481,
+      "age_days": 486,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -773,7 +773,7 @@
       "released_at": "2025-06-13",
       "set_type": "expansion",
       "card_count": 598,
-      "age_days": 530,
+      "age_days": 535,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -827,7 +827,7 @@
       "released_at": "2025-04-11",
       "set_type": "expansion",
       "card_count": 426,
-      "age_days": 593,
+      "age_days": 598,
       "17lands": [
         {
           "event_type": "PremierDraft",
@@ -903,7 +903,7 @@
       "released_at": "2025-02-14",
       "set_type": "expansion",
       "card_count": 553,
-      "age_days": 649,
+      "age_days": 654,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -957,7 +957,7 @@
       "released_at": "2025-01-24",
       "set_type": "masters",
       "card_count": 495,
-      "age_days": 670,
+      "age_days": 675,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1011,7 +1011,7 @@
       "released_at": "2024-11-15",
       "set_type": "draft_innovation",
       "card_count": 779,
-      "age_days": 740,
+      "age_days": 745,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1065,7 +1065,7 @@
       "released_at": "2024-11-15",
       "set_type": "core",
       "card_count": 771,
-      "age_days": 740,
+      "age_days": 745,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1119,7 +1119,7 @@
       "released_at": "2024-09-27",
       "set_type": "expansion",
       "card_count": 417,
-      "age_days": 789,
+      "age_days": 794,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1173,7 +1173,7 @@
       "released_at": "2024-08-02",
       "set_type": "masters",
       "card_count": 385,
-      "age_days": 845,
+      "age_days": 850,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1227,7 +1227,7 @@
       "released_at": "2024-08-02",
       "set_type": "expansion",
       "card_count": 397,
-      "age_days": 845,
+      "age_days": 850,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1281,7 +1281,7 @@
       "released_at": "2024-07-05",
       "set_type": "draft_innovation",
       "card_count": 309,
-      "age_days": 873,
+      "age_days": 878,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1335,7 +1335,7 @@
       "released_at": "2024-06-14",
       "set_type": "draft_innovation",
       "card_count": 524,
-      "age_days": 894,
+      "age_days": 899,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1389,7 +1389,7 @@
       "released_at": "2024-06-14",
       "set_type": "draft_innovation",
       "card_count": 16,
-      "age_days": 894,
+      "age_days": 899,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1443,7 +1443,7 @@
       "released_at": "2024-04-19",
       "set_type": "expansion",
       "card_count": 374,
-      "age_days": 950,
+      "age_days": 955,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1497,7 +1497,7 @@
       "released_at": "2024-04-19",
       "set_type": "expansion",
       "card_count": 95,
-      "age_days": 950,
+      "age_days": 955,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1551,7 +1551,7 @@
       "released_at": "2024-02-23",
       "set_type": "draft_innovation",
       "card_count": 284,
-      "age_days": 1006,
+      "age_days": 1011,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1605,7 +1605,7 @@
       "released_at": "2024-02-09",
       "set_type": "expansion",
       "card_count": 451,
-      "age_days": 1020,
+      "age_days": 1025,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1659,7 +1659,7 @@
       "released_at": "2024-01-12",
       "set_type": "masters",
       "card_count": 531,
-      "age_days": 1048,
+      "age_days": 1053,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1713,7 +1713,7 @@
       "released_at": "2023-11-17",
       "set_type": "expansion",
       "card_count": 415,
-      "age_days": 1104,
+      "age_days": 1109,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1767,7 +1767,7 @@
       "released_at": "2023-09-08",
       "set_type": "expansion",
       "card_count": 381,
-      "age_days": 1174,
+      "age_days": 1179,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1821,7 +1821,7 @@
       "released_at": "2023-08-04",
       "set_type": "masters",
       "card_count": 1067,
-      "age_days": 1209,
+      "age_days": 1214,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1875,7 +1875,7 @@
       "released_at": "2023-06-23",
       "set_type": "draft_innovation",
       "card_count": 854,
-      "age_days": 1251,
+      "age_days": 1256,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1929,7 +1929,7 @@
       "released_at": "2023-05-12",
       "set_type": "expansion",
       "card_count": 230,
-      "age_days": 1293,
+      "age_days": 1298,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -1983,7 +1983,7 @@
       "released_at": "2023-04-21",
       "set_type": "expansion",
       "card_count": 387,
-      "age_days": 1314,
+      "age_days": 1319,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2037,7 +2037,7 @@
       "released_at": "2023-02-10",
       "set_type": "expansion",
       "card_count": 479,
-      "age_days": 1384,
+      "age_days": 1389,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2091,7 +2091,7 @@
       "released_at": "2023-01-13",
       "set_type": "masters",
       "card_count": 457,
-      "age_days": 1412,
+      "age_days": 1417,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2145,7 +2145,7 @@
       "released_at": "2022-12-02",
       "set_type": "draft_innovation",
       "card_count": 835,
-      "age_days": 1454,
+      "age_days": 1459,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2199,7 +2199,7 @@
       "released_at": "2022-11-18",
       "set_type": "expansion",
       "card_count": 387,
-      "age_days": 1468,
+      "age_days": 1473,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2253,7 +2253,7 @@
       "released_at": "2022-09-09",
       "set_type": "expansion",
       "card_count": 436,
-      "age_days": 1538,
+      "age_days": 1543,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2307,7 +2307,7 @@
       "released_at": "2022-07-08",
       "set_type": "masters",
       "card_count": 579,
-      "age_days": 1601,
+      "age_days": 1606,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2361,7 +2361,7 @@
       "released_at": "2022-06-10",
       "set_type": "draft_innovation",
       "card_count": 936,
-      "age_days": 1629,
+      "age_days": 1634,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2415,7 +2415,7 @@
       "released_at": "2022-04-29",
       "set_type": "expansion",
       "card_count": 469,
-      "age_days": 1671,
+      "age_days": 1676,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2469,7 +2469,7 @@
       "released_at": "2022-03-03",
       "set_type": "masters",
       "card_count": 30,
-      "age_days": 1728,
+      "age_days": 1733,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2523,7 +2523,7 @@
       "released_at": "2022-02-18",
       "set_type": "expansion",
       "card_count": 515,
-      "age_days": 1741,
+      "age_days": 1746,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2577,7 +2577,7 @@
       "released_at": "2022-01-28",
       "set_type": "draft_innovation",
       "card_count": 535,
-      "age_days": 1762,
+      "age_days": 1767,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2631,7 +2631,7 @@
       "released_at": "2021-11-19",
       "set_type": "expansion",
       "card_count": 412,
-      "age_days": 1832,
+      "age_days": 1837,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2685,7 +2685,7 @@
       "released_at": "2021-09-24",
       "set_type": "expansion",
       "card_count": 392,
-      "age_days": 1888,
+      "age_days": 1893,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2739,7 +2739,7 @@
       "released_at": "2021-07-23",
       "set_type": "expansion",
       "card_count": 402,
-      "age_days": 1951,
+      "age_days": 1956,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2793,7 +2793,7 @@
       "released_at": "2021-06-18",
       "set_type": "draft_innovation",
       "card_count": 492,
-      "age_days": 1986,
+      "age_days": 1991,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2847,7 +2847,7 @@
       "released_at": "2021-06-18",
       "set_type": "draft_innovation",
       "card_count": 40,
-      "age_days": 1986,
+      "age_days": 1991,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2901,7 +2901,7 @@
       "released_at": "2021-04-23",
       "set_type": "expansion",
       "card_count": 383,
-      "age_days": 2042,
+      "age_days": 2047,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -2955,7 +2955,7 @@
       "released_at": "2021-03-19",
       "set_type": "masters",
       "card_count": 411,
-      "age_days": 2077,
+      "age_days": 2082,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3009,7 +3009,7 @@
       "released_at": "2021-02-05",
       "set_type": "expansion",
       "card_count": 407,
-      "age_days": 2119,
+      "age_days": 2124,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3063,7 +3063,7 @@
       "released_at": "2020-11-20",
       "set_type": "draft_innovation",
       "card_count": 718,
-      "age_days": 2196,
+      "age_days": 2201,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3117,7 +3117,7 @@
       "released_at": "2020-09-26",
       "set_type": "masters",
       "card_count": 5742,
-      "age_days": 2251,
+      "age_days": 2256,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3171,7 +3171,7 @@
       "released_at": "2020-09-25",
       "set_type": "expansion",
       "card_count": 392,
-      "age_days": 2252,
+      "age_days": 2257,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3225,7 +3225,7 @@
       "released_at": "2020-08-07",
       "set_type": "masters",
       "card_count": 384,
-      "age_days": 2301,
+      "age_days": 2306,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3279,7 +3279,7 @@
       "released_at": "2020-07-17",
       "set_type": "draft_innovation",
       "card_count": 496,
-      "age_days": 2322,
+      "age_days": 2327,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3333,7 +3333,7 @@
       "released_at": "2020-07-03",
       "set_type": "core",
       "card_count": 397,
-      "age_days": 2336,
+      "age_days": 2341,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3387,7 +3387,7 @@
       "released_at": "2020-04-24",
       "set_type": "expansion",
       "card_count": 389,
-      "age_days": 2406,
+      "age_days": 2411,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3441,7 +3441,7 @@
       "released_at": "2020-01-24",
       "set_type": "expansion",
       "card_count": 358,
-      "age_days": 2497,
+      "age_days": 2502,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3495,7 +3495,7 @@
       "released_at": "2019-10-04",
       "set_type": "expansion",
       "card_count": 397,
-      "age_days": 2609,
+      "age_days": 2614,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3549,7 +3549,7 @@
       "released_at": "2019-07-12",
       "set_type": "core",
       "card_count": 345,
-      "age_days": 2693,
+      "age_days": 2698,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3603,7 +3603,7 @@
       "released_at": "2019-06-14",
       "set_type": "draft_innovation",
       "card_count": 255,
-      "age_days": 2721,
+      "age_days": 2726,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3657,7 +3657,7 @@
       "released_at": "2019-05-03",
       "set_type": "expansion",
       "card_count": 311,
-      "age_days": 2763,
+      "age_days": 2768,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3711,7 +3711,7 @@
       "released_at": "2019-01-25",
       "set_type": "expansion",
       "card_count": 273,
-      "age_days": 2861,
+      "age_days": 2866,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3765,7 +3765,7 @@
       "released_at": "2018-12-07",
       "set_type": "masters",
       "card_count": 254,
-      "age_days": 2910,
+      "age_days": 2915,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3819,7 +3819,7 @@
       "released_at": "2018-10-05",
       "set_type": "expansion",
       "card_count": 273,
-      "age_days": 2973,
+      "age_days": 2978,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3873,7 +3873,7 @@
       "released_at": "2018-07-13",
       "set_type": "core",
       "card_count": 314,
-      "age_days": 3057,
+      "age_days": 3062,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3927,7 +3927,7 @@
       "released_at": "2018-06-08",
       "set_type": "draft_innovation",
       "card_count": 256,
-      "age_days": 3092,
+      "age_days": 3097,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -3981,7 +3981,7 @@
       "released_at": "2018-04-27",
       "set_type": "expansion",
       "card_count": 280,
-      "age_days": 3134,
+      "age_days": 3139,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4035,7 +4035,7 @@
       "released_at": "2018-03-16",
       "set_type": "masters",
       "card_count": 249,
-      "age_days": 3176,
+      "age_days": 3181,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4089,7 +4089,7 @@
       "released_at": "2018-01-19",
       "set_type": "expansion",
       "card_count": 205,
-      "age_days": 3232,
+      "age_days": 3237,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4143,7 +4143,7 @@
       "released_at": "2017-11-17",
       "set_type": "masters",
       "card_count": 249,
-      "age_days": 3295,
+      "age_days": 3300,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4197,7 +4197,7 @@
       "released_at": "2017-09-29",
       "set_type": "expansion",
       "card_count": 289,
-      "age_days": 3344,
+      "age_days": 3349,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4251,7 +4251,7 @@
       "released_at": "2017-07-14",
       "set_type": "expansion",
       "card_count": 209,
-      "age_days": 3421,
+      "age_days": 3426,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4305,7 +4305,7 @@
       "released_at": "2017-04-28",
       "set_type": "expansion",
       "card_count": 287,
-      "age_days": 3498,
+      "age_days": 3503,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4359,7 +4359,7 @@
       "released_at": "2017-03-17",
       "set_type": "masters",
       "card_count": 249,
-      "age_days": 3540,
+      "age_days": 3545,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4413,7 +4413,7 @@
       "released_at": "2017-01-20",
       "set_type": "expansion",
       "card_count": 197,
-      "age_days": 3596,
+      "age_days": 3601,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4467,7 +4467,7 @@
       "released_at": "2016-09-30",
       "set_type": "expansion",
       "card_count": 278,
-      "age_days": 3708,
+      "age_days": 3713,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4521,7 +4521,7 @@
       "released_at": "2016-08-26",
       "set_type": "draft_innovation",
       "card_count": 222,
-      "age_days": 3743,
+      "age_days": 3748,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4575,7 +4575,7 @@
       "released_at": "2016-07-22",
       "set_type": "expansion",
       "card_count": 208,
-      "age_days": 3778,
+      "age_days": 3783,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4629,7 +4629,7 @@
       "released_at": "2016-06-10",
       "set_type": "masters",
       "card_count": 249,
-      "age_days": 3820,
+      "age_days": 3825,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4683,7 +4683,7 @@
       "released_at": "2016-04-08",
       "set_type": "expansion",
       "card_count": 302,
-      "age_days": 3883,
+      "age_days": 3888,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4737,7 +4737,7 @@
       "released_at": "2016-01-22",
       "set_type": "expansion",
       "card_count": 187,
-      "age_days": 3960,
+      "age_days": 3965,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4791,7 +4791,7 @@
       "released_at": "2015-10-02",
       "set_type": "expansion",
       "card_count": 299,
-      "age_days": 4072,
+      "age_days": 4077,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4845,7 +4845,7 @@
       "released_at": "2015-07-17",
       "set_type": "core",
       "card_count": 288,
-      "age_days": 4149,
+      "age_days": 4154,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4899,7 +4899,7 @@
       "released_at": "2015-05-22",
       "set_type": "masters",
       "card_count": 249,
-      "age_days": 4205,
+      "age_days": 4210,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -4953,7 +4953,7 @@
       "released_at": "2015-03-27",
       "set_type": "expansion",
       "card_count": 264,
-      "age_days": 4261,
+      "age_days": 4266,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5007,7 +5007,7 @@
       "released_at": "2015-01-23",
       "set_type": "expansion",
       "card_count": 191,
-      "age_days": 4324,
+      "age_days": 4329,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5061,7 +5061,7 @@
       "released_at": "2014-09-26",
       "set_type": "expansion",
       "card_count": 293,
-      "age_days": 4443,
+      "age_days": 4448,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5115,7 +5115,7 @@
       "released_at": "2014-07-18",
       "set_type": "core",
       "card_count": 284,
-      "age_days": 4513,
+      "age_days": 4518,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5169,7 +5169,7 @@
       "released_at": "2014-06-06",
       "set_type": "draft_innovation",
       "card_count": 210,
-      "age_days": 4555,
+      "age_days": 4560,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5223,7 +5223,7 @@
       "released_at": "2014-05-02",
       "set_type": "expansion",
       "card_count": 165,
-      "age_days": 4590,
+      "age_days": 4595,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5277,7 +5277,7 @@
       "released_at": "2014-02-07",
       "set_type": "expansion",
       "card_count": 165,
-      "age_days": 4674,
+      "age_days": 4679,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5331,7 +5331,7 @@
       "released_at": "2013-09-27",
       "set_type": "expansion",
       "card_count": 249,
-      "age_days": 4807,
+      "age_days": 4812,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5385,7 +5385,7 @@
       "released_at": "2013-07-19",
       "set_type": "core",
       "card_count": 249,
-      "age_days": 4877,
+      "age_days": 4882,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5439,7 +5439,7 @@
       "released_at": "2013-06-07",
       "set_type": "masters",
       "card_count": 229,
-      "age_days": 4919,
+      "age_days": 4924,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5493,7 +5493,7 @@
       "released_at": "2013-05-03",
       "set_type": "expansion",
       "card_count": 156,
-      "age_days": 4954,
+      "age_days": 4959,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5547,7 +5547,7 @@
       "released_at": "2013-02-01",
       "set_type": "expansion",
       "card_count": 249,
-      "age_days": 5045,
+      "age_days": 5050,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5601,7 +5601,7 @@
       "released_at": "2012-10-05",
       "set_type": "expansion",
       "card_count": 274,
-      "age_days": 5164,
+      "age_days": 5169,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5655,7 +5655,7 @@
       "released_at": "2012-07-13",
       "set_type": "core",
       "card_count": 249,
-      "age_days": 5248,
+      "age_days": 5253,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5709,7 +5709,7 @@
       "released_at": "2012-05-04",
       "set_type": "expansion",
       "card_count": 244,
-      "age_days": 5318,
+      "age_days": 5323,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5763,7 +5763,7 @@
       "released_at": "2012-02-03",
       "set_type": "expansion",
       "card_count": 158,
-      "age_days": 5409,
+      "age_days": 5414,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5817,7 +5817,7 @@
       "released_at": "2011-09-30",
       "set_type": "expansion",
       "card_count": 264,
-      "age_days": 5535,
+      "age_days": 5540,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5871,7 +5871,7 @@
       "released_at": "2011-07-15",
       "set_type": "core",
       "card_count": 249,
-      "age_days": 5612,
+      "age_days": 5617,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5925,7 +5925,7 @@
       "released_at": "2011-05-13",
       "set_type": "expansion",
       "card_count": 175,
-      "age_days": 5675,
+      "age_days": 5680,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -5979,7 +5979,7 @@
       "released_at": "2011-02-04",
       "set_type": "expansion",
       "card_count": 155,
-      "age_days": 5773,
+      "age_days": 5778,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6033,7 +6033,7 @@
       "released_at": "2010-10-01",
       "set_type": "expansion",
       "card_count": 249,
-      "age_days": 5899,
+      "age_days": 5904,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6087,7 +6087,7 @@
       "released_at": "2010-07-16",
       "set_type": "core",
       "card_count": 249,
-      "age_days": 5976,
+      "age_days": 5981,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6141,7 +6141,7 @@
       "released_at": "2010-04-23",
       "set_type": "expansion",
       "card_count": 248,
-      "age_days": 6060,
+      "age_days": 6065,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6195,7 +6195,7 @@
       "released_at": "2010-02-05",
       "set_type": "expansion",
       "card_count": 145,
-      "age_days": 6137,
+      "age_days": 6142,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6249,7 +6249,7 @@
       "released_at": "2009-10-02",
       "set_type": "expansion",
       "card_count": 269,
-      "age_days": 6263,
+      "age_days": 6268,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6303,7 +6303,7 @@
       "released_at": "2009-07-17",
       "set_type": "core",
       "card_count": 249,
-      "age_days": 6340,
+      "age_days": 6345,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6357,7 +6357,7 @@
       "released_at": "2009-04-30",
       "set_type": "expansion",
       "card_count": 145,
-      "age_days": 6418,
+      "age_days": 6423,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6411,7 +6411,7 @@
       "released_at": "2009-02-06",
       "set_type": "expansion",
       "card_count": 145,
-      "age_days": 6501,
+      "age_days": 6506,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6465,7 +6465,7 @@
       "released_at": "2008-10-03",
       "set_type": "expansion",
       "card_count": 250,
-      "age_days": 6627,
+      "age_days": 6632,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6519,7 +6519,7 @@
       "released_at": "2008-07-25",
       "set_type": "expansion",
       "card_count": 180,
-      "age_days": 6697,
+      "age_days": 6702,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6573,7 +6573,7 @@
       "released_at": "2008-05-02",
       "set_type": "expansion",
       "card_count": 302,
-      "age_days": 6781,
+      "age_days": 6786,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6627,7 +6627,7 @@
       "released_at": "2008-02-01",
       "set_type": "expansion",
       "card_count": 150,
-      "age_days": 6872,
+      "age_days": 6877,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6681,7 +6681,7 @@
       "released_at": "2007-10-12",
       "set_type": "expansion",
       "card_count": 301,
-      "age_days": 6984,
+      "age_days": 6989,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6735,7 +6735,7 @@
       "released_at": "2007-07-13",
       "set_type": "core",
       "card_count": 510,
-      "age_days": 7075,
+      "age_days": 7080,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6789,7 +6789,7 @@
       "released_at": "2007-05-04",
       "set_type": "expansion",
       "card_count": 180,
-      "age_days": 7145,
+      "age_days": 7150,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6843,7 +6843,7 @@
       "released_at": "2007-02-02",
       "set_type": "expansion",
       "card_count": 165,
-      "age_days": 7236,
+      "age_days": 7241,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6897,7 +6897,7 @@
       "released_at": "2006-10-06",
       "set_type": "expansion",
       "card_count": 301,
-      "age_days": 7355,
+      "age_days": 7360,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -6951,7 +6951,7 @@
       "released_at": "2006-10-06",
       "set_type": "expansion",
       "card_count": 121,
-      "age_days": 7355,
+      "age_days": 7360,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7005,7 +7005,7 @@
       "released_at": "2006-07-21",
       "set_type": "expansion",
       "card_count": 155,
-      "age_days": 7432,
+      "age_days": 7437,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7059,7 +7059,7 @@
       "released_at": "2006-05-05",
       "set_type": "expansion",
       "card_count": 180,
-      "age_days": 7509,
+      "age_days": 7514,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7113,7 +7113,7 @@
       "released_at": "2006-02-03",
       "set_type": "expansion",
       "card_count": 167,
-      "age_days": 7600,
+      "age_days": 7605,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7167,7 +7167,7 @@
       "released_at": "2005-10-07",
       "set_type": "expansion",
       "card_count": 306,
-      "age_days": 7719,
+      "age_days": 7724,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7221,7 +7221,7 @@
       "released_at": "2005-07-29",
       "set_type": "core",
       "card_count": 710,
-      "age_days": 7789,
+      "age_days": 7794,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7275,7 +7275,7 @@
       "released_at": "2005-06-03",
       "set_type": "expansion",
       "card_count": 165,
-      "age_days": 7845,
+      "age_days": 7850,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7329,7 +7329,7 @@
       "released_at": "2005-02-04",
       "set_type": "expansion",
       "card_count": 165,
-      "age_days": 7964,
+      "age_days": 7969,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7383,7 +7383,7 @@
       "released_at": "2004-10-01",
       "set_type": "expansion",
       "card_count": 307,
-      "age_days": 8090,
+      "age_days": 8095,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7437,7 +7437,7 @@
       "released_at": "2004-06-04",
       "set_type": "expansion",
       "card_count": 165,
-      "age_days": 8209,
+      "age_days": 8214,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7491,7 +7491,7 @@
       "released_at": "2004-02-06",
       "set_type": "expansion",
       "card_count": 165,
-      "age_days": 8328,
+      "age_days": 8333,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7545,7 +7545,7 @@
       "released_at": "2003-10-02",
       "set_type": "expansion",
       "card_count": 306,
-      "age_days": 8455,
+      "age_days": 8460,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7599,7 +7599,7 @@
       "released_at": "2003-07-28",
       "set_type": "core",
       "card_count": 711,
-      "age_days": 8521,
+      "age_days": 8526,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7653,7 +7653,7 @@
       "released_at": "2003-05-26",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 8584,
+      "age_days": 8589,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7707,7 +7707,7 @@
       "released_at": "2003-02-03",
       "set_type": "expansion",
       "card_count": 145,
-      "age_days": 8696,
+      "age_days": 8701,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7761,7 +7761,7 @@
       "released_at": "2002-10-07",
       "set_type": "expansion",
       "card_count": 351,
-      "age_days": 8815,
+      "age_days": 8820,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7815,7 +7815,7 @@
       "released_at": "2002-05-27",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 8948,
+      "age_days": 8953,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7869,7 +7869,7 @@
       "released_at": "2002-02-04",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 9060,
+      "age_days": 9065,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7923,7 +7923,7 @@
       "released_at": "2001-10-01",
       "set_type": "expansion",
       "card_count": 353,
-      "age_days": 9186,
+      "age_days": 9191,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -7977,7 +7977,7 @@
       "released_at": "2001-06-04",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 9305,
+      "age_days": 9310,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8031,7 +8031,7 @@
       "released_at": "2001-04-11",
       "set_type": "core",
       "card_count": 708,
-      "age_days": 9359,
+      "age_days": 9364,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8085,7 +8085,7 @@
       "released_at": "2001-02-05",
       "set_type": "expansion",
       "card_count": 146,
-      "age_days": 9424,
+      "age_days": 9429,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8139,7 +8139,7 @@
       "released_at": "2000-10-02",
       "set_type": "expansion",
       "card_count": 354,
-      "age_days": 9550,
+      "age_days": 9555,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8193,7 +8193,7 @@
       "released_at": "2000-06-05",
       "set_type": "expansion",
       "card_count": 144,
-      "age_days": 9669,
+      "age_days": 9674,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8247,7 +8247,7 @@
       "released_at": "2000-02-14",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 9781,
+      "age_days": 9786,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8301,7 +8301,7 @@
       "released_at": "1999-10-04",
       "set_type": "expansion",
       "card_count": 350,
-      "age_days": 9914,
+      "age_days": 9919,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8355,7 +8355,7 @@
       "released_at": "1999-06-07",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 10033,
+      "age_days": 10038,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8409,7 +8409,7 @@
       "released_at": "1999-04-21",
       "set_type": "core",
       "card_count": 351,
-      "age_days": 10080,
+      "age_days": 10085,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8463,7 +8463,7 @@
       "released_at": "1999-02-15",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 10145,
+      "age_days": 10150,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8517,7 +8517,7 @@
       "released_at": "1998-10-12",
       "set_type": "expansion",
       "card_count": 357,
-      "age_days": 10271,
+      "age_days": 10276,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8571,7 +8571,7 @@
       "released_at": "1998-06-15",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 10390,
+      "age_days": 10395,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8625,7 +8625,7 @@
       "released_at": "1998-03-02",
       "set_type": "expansion",
       "card_count": 143,
-      "age_days": 10495,
+      "age_days": 10500,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8679,7 +8679,7 @@
       "released_at": "1997-10-14",
       "set_type": "expansion",
       "card_count": 350,
-      "age_days": 10634,
+      "age_days": 10639,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8733,7 +8733,7 @@
       "released_at": "1997-06-09",
       "set_type": "expansion",
       "card_count": 167,
-      "age_days": 10761,
+      "age_days": 10766,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8787,7 +8787,7 @@
       "released_at": "1997-03-24",
       "set_type": "core",
       "card_count": 460,
-      "age_days": 10838,
+      "age_days": 10843,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8841,7 +8841,7 @@
       "released_at": "1997-02-03",
       "set_type": "expansion",
       "card_count": 167,
-      "age_days": 10887,
+      "age_days": 10892,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8895,7 +8895,7 @@
       "released_at": "1996-10-08",
       "set_type": "expansion",
       "card_count": 353,
-      "age_days": 11005,
+      "age_days": 11010,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -8949,7 +8949,7 @@
       "released_at": "1996-06-10",
       "set_type": "expansion",
       "card_count": 199,
-      "age_days": 11125,
+      "age_days": 11130,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9003,7 +9003,7 @@
       "released_at": "1995-10-01",
       "set_type": "expansion",
       "card_count": 140,
-      "age_days": 11378,
+      "age_days": 11383,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9057,7 +9057,7 @@
       "released_at": "1995-08-01",
       "set_type": "masters",
       "card_count": 69,
-      "age_days": 11439,
+      "age_days": 11444,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9111,7 +9111,7 @@
       "released_at": "1995-08-01",
       "set_type": "masters",
       "card_count": 122,
-      "age_days": 11439,
+      "age_days": 11444,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9165,7 +9165,7 @@
       "released_at": "1995-07-01",
       "set_type": "masters",
       "card_count": 125,
-      "age_days": 11470,
+      "age_days": 11475,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9219,7 +9219,7 @@
       "released_at": "1995-07-01",
       "set_type": "masters",
       "card_count": 125,
-      "age_days": 11470,
+      "age_days": 11475,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9273,7 +9273,7 @@
       "released_at": "1995-06-03",
       "set_type": "expansion",
       "card_count": 383,
-      "age_days": 11498,
+      "age_days": 11503,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9327,7 +9327,7 @@
       "released_at": "1995-04-01",
       "set_type": "core",
       "card_count": 380,
-      "age_days": 11561,
+      "age_days": 11566,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9381,7 +9381,7 @@
       "released_at": "1995-04-01",
       "set_type": "core",
       "card_count": 378,
-      "age_days": 11561,
+      "age_days": 11566,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9435,7 +9435,7 @@
       "released_at": "1994-11-01",
       "set_type": "expansion",
       "card_count": 187,
-      "age_days": 11712,
+      "age_days": 11717,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9489,7 +9489,7 @@
       "released_at": "1994-08-01",
       "set_type": "expansion",
       "card_count": 122,
-      "age_days": 11804,
+      "age_days": 11809,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9543,7 +9543,7 @@
       "released_at": "1994-06-21",
       "set_type": "core",
       "card_count": 306,
-      "age_days": 11845,
+      "age_days": 11850,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9597,7 +9597,7 @@
       "released_at": "1994-06-01",
       "set_type": "expansion",
       "card_count": 310,
-      "age_days": 11865,
+      "age_days": 11870,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9651,7 +9651,7 @@
       "released_at": "1994-04-11",
       "set_type": "core",
       "card_count": 307,
-      "age_days": 11916,
+      "age_days": 11921,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9705,7 +9705,7 @@
       "released_at": "1994-04-11",
       "set_type": "core",
       "card_count": 306,
-      "age_days": 11916,
+      "age_days": 11921,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9759,7 +9759,7 @@
       "released_at": "1994-03-04",
       "set_type": "expansion",
       "card_count": 102,
-      "age_days": 11954,
+      "age_days": 11959,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9813,7 +9813,7 @@
       "released_at": "1993-12-17",
       "set_type": "expansion",
       "card_count": 92,
-      "age_days": 12031,
+      "age_days": 12036,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9867,7 +9867,7 @@
       "released_at": "1993-12-01",
       "set_type": "core",
       "card_count": 302,
-      "age_days": 12047,
+      "age_days": 12052,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9921,7 +9921,7 @@
       "released_at": "1993-10-04",
       "set_type": "core",
       "card_count": 302,
-      "age_days": 12105,
+      "age_days": 12110,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -9975,7 +9975,7 @@
       "released_at": "1993-08-05",
       "set_type": "core",
       "card_count": 295,
-      "age_days": 12165,
+      "age_days": 12170,
       "17lands": [],
       "17lands_candidates": {
         "draft": {
@@ -10031,11 +10031,11 @@
   "source_status": {
     "scryfall": {
       "status": "available",
-      "retrieved_at": "2026-11-25T04:27:47.378234+00:00"
+      "retrieved_at": "2026-11-30T23:28:32.909682+00:00"
     },
     "17lands": {
       "status": "unavailable",
-      "retrieved_at": "2026-11-25T04:27:47.378234+00:00",
+      "retrieved_at": "2026-11-30T23:28:32.909682+00:00",
       "error_type": "ValueError",
       "error": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The response may be an access-denied page or changed markup. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/static/favicon-32x32.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16"
     }
@@ -10050,11 +10050,22 @@
     {
       "workflow": "discover-limited-sets.yml",
       "name": "Discover Limited Sets and Refresh Ops Inventory",
-      "run_number": 7,
+      "run_number": 8,
       "status": "in_progress",
       "conclusion": null,
+      "created_at": "2026-11-30T23:28:26Z",
+      "updated_at": "2026-11-30T23:28:30Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46536917701",
+      "event": "schedule"
+    },
+    {
+      "workflow": "discover-limited-sets.yml",
+      "name": "Discover Limited Sets and Refresh Ops Inventory",
+      "run_number": 7,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-11-25T04:27:31Z",
-      "updated_at": "2026-11-25T04:27:35Z",
+      "updated_at": "2026-11-25T04:29:05Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45546904033",
       "event": "workflow_dispatch"
     },
@@ -10145,17 +10156,6 @@
       "updated_at": "2026-11-24T01:40:06Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45306707077",
       "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "discover-limited-sets.yml",
-      "name": "Optional - Discover Limited Sets (Read-only)",
-      "run_number": 3,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-11-23T22:06:15Z",
-      "updated_at": "2026-11-23T22:06:23Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45276353865",
-      "event": "schedule"
     }
   ],
   "workflow_urls": {
