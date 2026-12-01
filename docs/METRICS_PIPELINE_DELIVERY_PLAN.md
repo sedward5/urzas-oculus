@@ -22,7 +22,7 @@ Keep these evidence sources separate:
 **Purpose:** Establish a deterministic path from the reviewed Scryfall catalog to normalized `CardRecord` input accepted by `CardEvaluationTool`. This PR also records the full delivery plan and the review tasks below.
 
 **Implementation scope**
-- Add the `ScryfallCardAdapter` Swift executable and shared core adapter. It reads a pinned Scryfall default_cards JSONL input and emits a sorted `[CardRecord]` JSON file plus a separate manifest. It reuses the existing Scryfall DTO and core `CardRecord` model rather than defining a second card schema.
+- Add the `ScryfallCardAdapter` Swift executable and shared core adapter. It reads a pinned, single-set Scryfall card JSON array or JSONL input and emits a sorted `[CardRecord]` JSON file plus a separate manifest. It reuses the existing Scryfall DTO and core `CardRecord` model rather than defining a second card schema.
 - Require one explicit set code; reject malformed lines, duplicate printing IDs, empty inputs, and any record whose set identity disagrees with the requested set.
 - Preserve multi-face cards and relevant Scryfall identity/feature fields. Do not flatten away adventure, MDFC, transform, or other multi-face semantics.
 - Keep reviewed archetype relationships as a separate explicit input. Never infer relationships from color identity or card text.
@@ -34,7 +34,7 @@ Keep these evidence sources separate:
 - [ ] Verify printing ID and Oracle ID remain distinct and intact; confirm cards are sorted by printing ID.
 - [ ] Verify duplicate IDs and wrong-set records fail loudly.
 - [ ] Run the adapter twice on identical input and compare output hashes byte-for-byte.
-- [ ] Run `swift run ScryfallCardAdapter --input <set-cards.jsonl> --set TRK --output /tmp/trk-cards.json --manifest /tmp/trk-manifest.json`.
+- [ ] Run `swift run ScryfallCardAdapter --input <set-cards.json --set TRK --output /tmp/trk-cards.json --manifest /tmp/trk-manifest.json`.
 - [ ] Run `swift run CardEvaluationTool --input /tmp/trk-cards.json --predictions` and confirm one prediction per input printing ID.
 - [ ] Spot-check a sample against Scryfall source data, including at least one multi-face card.
 - [ ] Confirm no 17Lands fields or inferred archetype relationships enter predictive input.
