@@ -1,6 +1,6 @@
 # Roadmap and implementation status
 
-## Card Explorer and scoring presentation (PR in progress)
+## Card Explorer and scoring presentation (merged; follow-up fix PR #102)
 - [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
 - [x] Add Card Explorer navigation and guide-to-explorer links.
 - [x] Extend shared card-preview and card-image shortcodes with optional score labels; preserve mobile-accessible click/expand preview.
@@ -8,9 +8,23 @@
 - [ ] Publish real predictive and empirical score artifacts; current repository score artifact is empty, so score columns correctly show unavailable until datasets are generated and published.
 - [ ] Validate full Hugo build and rendered explorer pages in CI.
 
-Last reviewed: 2026-11-28
+Last reviewed: 2026-12-01
 
 This page distinguishes implemented foundations from an integrated, user-ready feature. Code and tests existing does not mean a feature is connected to the macOS workflow or validated with real users.
+
+## Next delivery milestone: metrics generation and publication (PRs #103–#107)
+
+The five-PR sequence is specified in [Metrics Pipeline Delivery Plan](METRICS_PIPELINE_DELIVERY_PLAN.md). Each PR includes implementation scope, a maintainer test plan, review checklist, and explicit exit criteria. This is designed for short, resumable work sessions: CI completion does not replace the maintainer's hands-on review.
+
+| PR | Scope | Maintainer review focus |
+|---|---|---|
+| #103 | Scryfall-to-CardRecord adapter, deterministic normalized inputs, and this roadmap | Multi-face identity, optional fields, duplicate rejection, stable output hash, CLI acceptance |
+| #104 | Immutable predictive runs for TRK, HOB, ECL, and TDM | Cutoffs, reviewed relationships only, independent dimensions, no empirical leakage |
+| #105 | Empirical 17Lands artifact export | Source scope, sample counts, missingness, copy-weighting, eligibility caveats |
+| #106 | Canonical combined schema and validator | Printing identity, source separation, deterministic serialization, invalid-artifact rejection |
+| #107 | Automated publication, native app/Hugo integration, complete docs and website content | Publication gating/recovery, same artifact in both clients, public explanation and usability |
+
+**Important:** PR #107 is not complete when the workflow merely publishes JSON. It must also update project documentation and public website content to explain the milestone, predictive versus observed metrics, provenance/cutoffs, confidence and sample counts, availability states, and known limitations. The complete content checklist is in the delivery plan.
 
 ## Current milestone: Phase 0 real-world capture validation
 

@@ -1,0 +1,180 @@
+# Metrics generation and publication delivery plan
+
+**Delivery window:** PRs #103–#107  
+**Status:** Planned; each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
+
+## Product and data contracts
+
+Keep these evidence sources separate:
+
+- **Predictive:** deterministic experimental rules using normalized Scryfall card features and explicitly reviewed archetype relationships. This is available before release. It is not a trained model, a probability, or a combined pick grade.
+- **Observed:** 17Lands-derived measurements with explicit event/population/date scope, coverage, and sample counts. These are unavailable before compatible observations exist. Current aggregation must not be described as exact 17Lands parity because whole-game eligibility is unresolved.
+- **Identity:** join records by Scryfall printing ID. Oracle ID is a secondary cross-printing identity, not a replacement for printing identity.
+- **Missingness:** absent data stays absent. Never serialize an unavailable metric as zero.
+- **Time:** every generated run records its source cutoff and immutable provenance. A retrospective run must not use information newer than its declared cutoff.
+- **Presentation:** show modelled and observed values in distinct sections with clear labels and caveats. No aggregate score is introduced.
+
+## PR sequence and maintainer review checklist
+
+### PR #103 — Input adapter and roadmap (this PR)
+
+**Purpose:** Establish a deterministic path from the reviewed Scryfall catalog to normalized `CardRecord` input accepted by `CardEvaluationTool`. This PR also records the full delivery plan and the review tasks below.
+
+**Implementation scope**
+- Add the `ScryfallCardAdapter` Swift executable and shared core adapter. It reads a pinned, single-set Scryfall card JSON array or JSONL input and emits a sorted `[CardRecord]` JSON file plus a separate manifest. It reuses the existing Scryfall DTO and core `CardRecord` model rather than defining a second card schema.
+- Require one explicit set code; reject malformed lines, duplicate printing IDs, empty inputs, and any record whose set identity disagrees with the requested set.
+- Preserve multi-face cards and relevant Scryfall identity/feature fields. Do not flatten away adventure, MDFC, transform, or other multi-face semantics.
+- Keep reviewed archetype relationships as a separate explicit input. Never infer relationships from color identity or card text.
+- Emit byte-stable, sorted card JSON and a separate concise manifest with schema version, set, SHA-256 of the exact source bytes, card count, source name, optional upstream `updated_at`, and adapter version. Source update timestamps remain in the upstream set-data manifest and are not fabricated by this adapter.
+- Do not generate or publish scores in this PR.
+
+**Maintainer test plan**
+- [ ] Run adapter tests for a normal card, a multi-face/adventure card, a sparse card with omitted optional fields, and a non-integer mana value.
+- [ ] Verify printing ID and Oracle ID remain distinct and intact; confirm cards are sorted by printing ID.
+- [ ] Verify duplicate IDs and wrong-set records fail loudly.
+- [ ] Run the adapter twice on identical input and compare output hashes byte-for-byte.
+- [ ] Run `swift run ScryfallCardAdapter --input <set-cards.json --set TRK --output /tmp/trk-cards.json --manifest /tmp/trk-manifest.json --source-updated-at <upstream-updated_at>`.
+- [ ] Run `swift run CardEvaluationTool --input /tmp/trk-cards.json --predictions` and confirm one prediction per input printing ID.
+- [ ] Spot-check a sample against Scryfall source data, including at least one multi-face card.
+- [ ] Confirm no 17Lands fields or inferred archetype relationships enter predictive input.
+
+**Review checklist**
+- [ ] Does the adapter reuse core decoding/types instead of maintaining a second card schema?
+- [ ] Are source timestamps and hashes retained?
+- [ ] Are failures actionable and missing optional values handled without inventing defaults?
+- [ ] Are deterministic output and multi-face behavior covered by automated tests?
+
+**Exit criteria:** normalized TRK input is reproducible, validated, and accepted by the existing prediction CLI. No score artifact is published yet.
+
+### PR #104 — Predictive run artifacts
+
+**Purpose:** Generate immutable, cutoff-aware predictions for TRK and retrospective runs for HOB, ECL, and TDM.
+
+**Implementation scope**
+- Invoke the shared Swift predictor; do not port scoring rules into Python or JavaScript.
+- Supply only explicitly reviewed card-to-archetype relationships.
+- Record model version, adapter version, input hashes, relationship catalog version/hash, cutoff, generation timestamp, and limitations.
+- Keep all five dimensions independent. Preserve per-dimension confidence, rationale, feature IDs, roles, archetype fits, and limitations.
+- Write immutable run outputs under a documented versioned path. Do not overwrite historical runs.
+
+**Maintainer test plan**
+- [ ] Generate TRK twice from identical pinned inputs and verify identical prediction payload hashes (excluding any explicitly non-deterministic envelope timestamp, if present).
+- [ ] Verify each output printing ID exists exactly once in the input set.
+- [ ] Confirm all dimensions remain ordinal 1–5 and no aggregate grade is emitted.
+- [ ] Confirm no rarity, pick, win-rate, or 17Lands observation enters predictor inputs.
+- [ ] Confirm archetype fits appear only for reviewed relationships.
+- [ ] Review representative cards across colors, rarities, types, multi-face layouts, and archetype roles.
+- [ ] Record false positives, false negatives, and low-confidence cases for future model review.
+- [ ] For retrospective runs, verify source cutoffs and exclude post-cutoff metadata.
+
+**Review checklist**
+- [ ] Can a reviewer reproduce a run from its manifest?
+- [ ] Is the model clearly labelled experimental and uncalibrated?
+- [ ] Are missing dimensions represented as unavailable rather than zero?
+- [ ] Are historical artifacts immutable?
+
+**Exit criteria:** four inspectable prediction runs with manifests and deterministic payloads. TRK is explicitly labelled as a pre-release/cutoff-valid prediction only if its source cutoff supports that claim.
+
+### PR #105 — Empirical 17Lands artifact export
+
+**Purpose:** Export observed metrics from the existing verified ingestion and aggregation pipeline without mixing them into predictive scores.
+
+**Implementation scope**
+- Reuse the existing Swift data store and aggregation results.
+- Export regularized GIH, raw GIH, sample counts, and the exact event/population/date scope available in the source.
+- Include coverage and missingness summaries, import timestamps, source archive identity/hash, and readiness/caveat status.
+- Keep copy-weighted GIH semantics explicit; do not describe copy observations as independent game samples.
+- Preserve the current caveat that exact upstream whole-game eligibility parity is not established.
+- Do not manufacture empirical values for TRK or any set/event without compatible published observations.
+
+**Maintainer test plan**
+- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft).
+- [ ] Reconcile card counts, metric values, and sample counts against the source store and existing audit outputs.
+- [ ] Verify scope fields distinguish format, event type, population/rank, and date range when those fields exist.
+- [ ] Verify cards with no observations have absent metrics and are not represented as 0%.
+- [ ] Verify incompatible or stale datasets are marked unavailable or caveated, not silently combined.
+- [ ] Confirm GIH copy-weighting and eligibility caveats appear in the artifact and report.
+- [ ] Confirm no empirical metric is used as an input to the predictive engine.
+
+**Review checklist**
+- [ ] Is every observed value traceable to an archive and aggregation version?
+- [ ] Are sample count and scope adjacent to the displayed rate?
+- [ ] Are missingness and exclusions visible?
+- [ ] Does the documentation avoid claiming exact 17Lands parity?
+
+**Exit criteria:** at least one empirical artifact can be reproduced and audited; unsupported sets remain explicitly unavailable.
+
+### PR #106 — Canonical combined schema and validation
+
+**Purpose:** Define one stable artifact contract for both app and website while preserving source separation.
+
+**Implementation scope**
+- Define a versioned per-set schema with independent `predictive` and `observed` sections.
+- Join by Scryfall printing ID; retain Oracle ID as secondary identity.
+- Include immutable run IDs, source manifests/hashes, model/engine versions, cutoffs, generation times, set metadata, and readiness/caveat information.
+- Define schema validation and compatibility checks in shared code or a single authoritative validator.
+- Provide migration/versioning rules; reject unsupported schema versions instead of guessing.
+- Generate canonical sorted JSON suitable for reproducible diffs.
+
+**Maintainer test plan**
+- [ ] Validate a predictive-only set artifact.
+- [ ] Validate an observed-only artifact.
+- [ ] Validate a combined artifact.
+- [ ] Validate partial/missing card metrics and confirm absence is preserved.
+- [ ] Reject duplicate printing IDs, mismatched set codes, invalid scales, malformed manifests, and unsupported schema versions.
+- [ ] Verify predictive and observed provenance cannot overwrite or masquerade as each other.
+- [ ] Verify deterministic canonical serialization and stable hashes.
+- [ ] Verify app and website fixtures parse the same schema contract.
+
+**Review checklist**
+- [ ] Is the schema minimal but sufficient for provenance and audit?
+- [ ] Is identity unambiguous for reprints and multi-face cards?
+- [ ] Are source and model versions explicit?
+- [ ] Can a future schema version be introduced without mutating old artifacts?
+
+**Exit criteria:** one validated artifact contract, fixture coverage, and documented compatibility policy.
+
+### PR #107 — Automated publication, app/web integration, and milestone documentation
+
+**Purpose:** Complete the end-to-end metrics milestone. Generate, validate, publish, consume, and explain the artifacts.
+
+**Implementation scope**
+- Add a reproducible GitHub Actions workflow that builds artifacts from pinned inputs and the shared Swift core.
+- Separate generation from publication. Publish only after schema validation and deterministic checks pass.
+- Preserve immutable historical runs and update a stable per-set current pointer only after validation.
+- Integrate the same artifact into the macOS app and Hugo Card Explorer; presentation code must not calculate scores.
+- Display predictive and observed metrics separately, with confidence, sample counts, scope, provenance, and caveats.
+- Handle predictive-only, observed-only, combined, stale, and unavailable states.
+- Add complete documentation updates: architecture, artifact schema, source provenance, cutoff semantics, generation/re-run instructions, publication/recovery procedure, known limitations, and maintainer checklist.
+- Add complete website content updates explaining the milestone: what predictive scores mean, what 17Lands metrics mean, why they are separate, when each is available, how to interpret confidence/sample sizes, provenance/cutoffs, known caveats, and links to methodology/source documentation.
+- Update the project landing page, Card Explorer help/intro, relevant archetype pages, and operations/status view where appropriate. Do not imply the experimental predictor is calibrated or that empirical data is available for every set.
+- Make `/ops` a maintainer-facing, per-set coverage dashboard that answers whether each set needs a 17Lands public-data collection visit. Show predictive artifact status/version/cutoff; observed 17Lands availability and scope (format, event/population, date range); sample/coverage counts; last successful import and artifact generation; source freshness; and explicit readiness states such as missing, partial, stale, current, or not yet eligible. Distinguish 'no compatible public data exists' from 'data exists but has not been imported' and from 'data is imported but coverage/sample size is weak.' Include a clear next-action/collection-priority signal based on actual coverage gaps and set lifecycle—not an invented quality score. Link each status to the relevant run, source manifest, and import/audit details. A successful workflow must never be presented as proof that a set has adequate public data.
+
+**Maintainer test plan**
+- [ ] Run the workflow manually for TRK and a historical set; inspect all generated artifacts.
+- [ ] Confirm failed validation prevents publication and leaves the current pointer unchanged.
+- [ ] Confirm a successful run preserves the previous immutable artifact and advances only the intended current pointer.
+- [ ] Download published artifacts and verify hashes against workflow outputs.
+- [ ] Test predictive-only, observed-only, combined, stale, and unavailable states in both app and website.
+- [ ] Verify Card Explorer search/filter/sort still works when score data is absent or partial.
+- [ ] Review all public copy for accurate distinction, scope, confidence, sample size, cutoff, and caveats.
+- [ ] Verify the website does not duplicate scoring calculations.
+- [ ] Complete a maintainer walkthrough from source selection through publication and rollback/recovery.
+- [ ] Review `/ops` across sets representing no public 17Lands data, data available but not imported, partial/low-coverage data, stale imports, and healthy current coverage; confirm each state gives the maintainer an accurate next action.
+- [ ] Verify collection priority is traceable to visible coverage/freshness facts and never treats workflow success as evidence of adequate public data.
+
+**Review checklist**
+- [ ] Is publication atomic and gated by validation?
+- [ ] Can a maintainer reproduce and recover a run without editing generated JSON by hand?
+- [ ] Do app and website consume the same artifact version?
+- [ ] Do docs and website describe the behavior actually shipped?
+- [ ] Are all unavailable metrics visibly unavailable, never zero-filled?
+
+**Exit criteria:** end-to-end automated publication works; native app and website consume the same versioned artifacts; public docs and website content explain the completed milestone and its limitations.
+
+## How to work through this plan in short sessions
+
+Each PR has a maintainer test plan that can be completed in separate sittings. Before starting a PR, read its scope and checklist. During implementation, check off only automated tests that the CI actually runs. After merge, return to the maintainer checklist and complete the hands-on review. Do not mark an exit criterion complete solely because CI passed.
+
+**Session rule:** one PR at a time. If a session ends mid-PR, leave a short handoff comment with the current branch, last successful test, failing test (if any), and the next single action. The PR description should link back to this plan and identify which checklist items remain for the maintainer.

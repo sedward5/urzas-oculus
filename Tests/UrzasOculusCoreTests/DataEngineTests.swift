@@ -103,4 +103,60 @@ final class DataEngineTests: XCTestCase {
             eventType: "PremierDraft", cardName: "No Snapshot", winRate: 0.5)
         XCTAssertThrowsError(try store.upsert(performance: metric))
     }
+
+    func testScryfallAdapterNormalizesAndSortsCardsDeterministically() throws {
+        let source = """
+        {"id":"z-printing","oracle_id":"oracle-z","name":"Split // Result","set":"tst","layout":"adventure","cmc":4.5,"card_faces":[{"name":"Split","mana_cost":"{1}{U}","type_line":"Instant","oracle_text":"Draw a card"},{"name":"Result","mana_cost":"{3}{U}","type_line":"Sorcery","oracle_text":"Return a creature"}]}
+        {"id":"a-printing","oracle_id":"oracle-a","name":"Vanilla Example","set":"TST","layout":"normal","cmc":1,"colors":["W"],"color_identity":["W"]}
+        """
+        let first = try ScryfallCardAdapter.normalize(data: Data(source.utf8), expectedSetCode: "tst")
+        let second = try ScryfallCardAdapter.normalize(data: Data(source.utf8), expectedSetCode: "TST")
+
+        XCTAssertEqual(first.cards.map(\.id), ["a-printing", "z-printing"])
+        XCTAssertEqual(first.manifest.setCode, "TST")
+        XCTAssertEqual(first.manifest.cardCount, 2)
+        XCTAssertEqual(first.manifest.sourceSHA256, second.manifest.sourceSHA256)
+        XCTAssertEqual(try ScryfallCardAdapter.encodeCards(first.cards),
+                       try ScryfallCardAdapter.encodeCards(second.cards))
+
+        let adventure = try XCTUnwrap(first.cards.first { $0.id == "z-printing" })
+        XCTAssertEqual(adventure.oracleID, "oracle-z")
+        XCTAssertEqual(adventure.manaValue, 4.5)
+        XCTAssertEqual(adventure.cardFaces.map(\.name), ["Split", "Result"])
+        XCTAssertEqual(adventure.cardFaces.first?.oracleText, "Draw a card")
+
+        let sparse = try XCTUnwrap(first.cards.first { $0.id == "a-printing" })
+        XCTAssertEqual(sparse.oracleID, "oracle-a")
+        XCTAssertNil(sparse.manaCost)
+        XCTAssertNil(sparse.imageURI)
+    }
+
+    func testScryfallAdapterRejectsDuplicatePrintingIDs() throws {
+        let source = """
+        {"id":"same","name":"First","set":"TST"}
+        {"id":"same","name":"Second","set":"TST"}
+        """
+        XCTAssertThrowsError(try ScryfallCardAdapter.normalize(
+            data: Data(source.utf8), expectedSetCode: "TST"
+        ))
+    }
+
+    func testScryfallAdapterRejectsWrongSetAndMalformedLines() throws {
+        XCTAssertThrowsError(try ScryfallCardAdapter.normalize(
+            data: Data(#"{"id":"x","name":"Other","set":"ABC"}"#.utf8),
+            expectedSetCode: "TST"
+        ))
+        XCTAssertThrowsError(try ScryfallCardAdapter.normalize(
+            data: Data("{not-json}".utf8), expectedSetCode: "TST"
+        ))
+    }
+
+
+    func testScryfallAdapterAcceptsPerSetJSONArrays() throws {
+        let source = #"[{"id":"array-printing","oracle_id":"oracle-array","name":"Array Card","set":"TST","cmc":2}]"#
+        let normalized = try ScryfallCardAdapter.normalize(data: Data(source.utf8), expectedSetCode: "TST")
+        XCTAssertEqual(normalized.cards.map(\.id), ["array-printing"])
+        XCTAssertEqual(normalized.manifest.cardCount, 1)
+    }
+
 }

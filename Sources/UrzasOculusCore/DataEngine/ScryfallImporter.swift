@@ -65,7 +65,7 @@ public enum ScryfallImporter {
     }
 }
 
-private struct ScryfallCardDTO: Decodable {
+struct ScryfallCardDTO: Decodable {
     let id: String
     let oracleID: String?
     let arenaID: Int?
@@ -121,9 +121,9 @@ private struct ScryfallCardDTO: Decodable {
     }
 }
 
-private struct ScryfallImageURIs: Decodable { let normal: String? }
+struct ScryfallImageURIs: Decodable { let normal: String? }
 
-private struct ScryfallFaceDTO: Decodable {
+struct ScryfallFaceDTO: Decodable {
     let name: String
     let manaCost: String?
     let typeLine: String?
