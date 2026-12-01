@@ -151,4 +151,12 @@ final class DataEngineTests: XCTestCase {
         ))
     }
 
+
+    func testScryfallAdapterAcceptsPerSetJSONArrays() throws {
+        let source = #"[{"id":"array-printing","oracle_id":"oracle-array","name":"Array Card","set":"TST","cmc":2}]"#
+        let normalized = try ScryfallCardAdapter.normalize(data: Data(source.utf8), expectedSetCode: "TST")
+        XCTAssertEqual(normalized.cards.map(\.id), ["array-printing"])
+        XCTAssertEqual(normalized.manifest.cardCount, 1)
+    }
+
 }
