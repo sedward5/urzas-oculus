@@ -10,7 +10,10 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         {
           "schema_version": 1,
           "set_code": "\(set)",
-          "generated_at": "\(generatedAt)"
+          "generated_at": "\(generatedAt)",
+          "files": [
+            {"path":"scryfall/test-cards.json","sha256":"\(sourceHash)","records":1}
+          ]
         }
         """.utf8)
     }
