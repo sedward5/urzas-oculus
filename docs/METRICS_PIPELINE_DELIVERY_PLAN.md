@@ -89,20 +89,24 @@ Keep these evidence sources separate:
 **Purpose:** Export observed metrics from the existing verified ingestion and aggregation pipeline without mixing them into predictive scores.
 
 **Implementation scope**
-- Reuse the existing Swift data store and aggregation results.
-- Export regularized GIH, raw GIH, sample counts, and the exact event/population/date scope available in the source.
-- Include coverage and missingness summaries, import timestamps, source archive identity/hash, and readiness/caveat status.
+- Add `EmpiricalArtifactTool`, a deterministic JSON exporter over the existing `LocalDataStore`; do not reimplement 17Lands aggregation.
+- Export only records belonging to one exact imported snapshot and scope (set, format/event type, user group, optional color filter). Require both game and draft components plus the matching unweighted game baseline from that same snapshot.
+- Export raw GIH, regularized GIH, copy-weighted sample counts, GP/GP WR, OH/OH WR, GD/GD WR, GNS/GNS WR, IIH, play rate, ALSA, and ATA where present. Regularization uses the existing documented same-scope baseline and an explicit prior-weight argument.
+- Include archive filename and caller-supplied SHA-256, upstream update time when known, local import time, snapshot ID, generation time, scope, baseline counts/rate, regularization configuration, and limitations.
+- Preserve missing metrics as JSON null/absent values. Include printing identity when the imported card-name link is unambiguous; retain card name for unlinked/ambiguous records.
 - Keep copy-weighted GIH semantics explicit; do not describe copy observations as independent game samples.
-- Preserve the current caveat that exact upstream whole-game eligibility parity is not established.
+- Preserve the caveat that exact upstream whole-game eligibility parity is not established. Date-range fields are provenance labels only; do not claim them unless the acquisition manifest supports them.
 - Do not manufacture empirical values for TRK or any set/event without compatible published observations.
 
 **Maintainer test plan**
-- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft).
-- [ ] Reconcile card counts, metric values, and sample counts against the source store and existing audit outputs.
+- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft) using `EmpiricalArtifactTool`; record the exact database snapshot ID, source archive filename/hash, source update time, import time, and prior weight.
+- [ ] Reconcile card counts, metric values, regularized GIH, and sample counts against the source store, baseline, and existing audit outputs.
+- [ ] Confirm export rejects missing game baseline, missing game/draft components, mixed snapshot identity, and empty/incompatible scope.
+- [ ] Confirm repeated export from identical inputs is deterministic apart from `generatedAt`; compare canonical metric payloads and provenance.
 - [ ] Verify scope fields distinguish format, event type, population/rank, and date range when those fields exist.
 - [ ] Verify cards with no observations have absent metrics and are not represented as 0%.
 - [ ] Verify incompatible or stale datasets are marked unavailable or caveated, not silently combined.
-- [ ] Confirm GIH copy-weighting and eligibility caveats appear in the artifact and report.
+- [ ] Confirm GIH copy-weighting, prior weight, baseline scope, and eligibility caveats appear in the artifact and report.
 - [ ] Confirm no empirical metric is used as an input to the predictive engine.
 
 **Review checklist**
