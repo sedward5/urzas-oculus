@@ -27,7 +27,10 @@ do {
     }
 
     let source = try Data(contentsOf: URL(fileURLWithPath: input))
-    let normalized = try ScryfallCardAdapter.normalize(data: source, expectedSetCode: setCode)
+    let normalized = try ScryfallCardAdapter.normalize(
+        data: source, expectedSetCode: setCode,
+        sourceUpdatedAt: value("--source-updated-at", in: args)
+    )
     let cardsData = try ScryfallCardAdapter.encodeCards(normalized.cards)
     let manifestData = try ScryfallCardAdapter.encodeManifest(normalized.manifest)
 
