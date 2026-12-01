@@ -113,7 +113,7 @@ do {
     let components = try store.components(datasetKey: datasetKey).filter { $0.snapshotID == snapshot }
     let componentKinds = Set(components.map { $0.kind.rawValue })
     guard componentKinds.contains("game"), componentKinds.contains("draft") else {
-        throw ExportError.invalid("The requested snapshot must contain both game and draft components; found: \\(componentKinds.sorted().joined(separator: ", ")).")
+        throw ExportError.invalid("The requested snapshot must contain both game and draft components; found: \(componentKinds.sorted().joined(separator: ", ")).")
     }
     let records = try store.performances(snapshotID: snapshot).filter {
         $0.setCode == setCode && $0.eventType == event && $0.userGroup == userGroup && $0.colorFilter == colorFilter
