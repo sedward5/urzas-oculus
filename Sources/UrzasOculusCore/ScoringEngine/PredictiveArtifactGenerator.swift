@@ -54,6 +54,7 @@ public enum PredictiveArtifactGenerator {
             case schemaVersion = "schema_version"
             case setCode = "set_code"
             case generatedAt = "generated_at"
+            case files
         }
     }
 
