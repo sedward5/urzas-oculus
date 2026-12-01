@@ -26,7 +26,7 @@ Keep these evidence sources separate:
 - Require one explicit set code; reject malformed lines, duplicate printing IDs, empty inputs, and any record whose set identity disagrees with the requested set.
 - Preserve multi-face cards and relevant Scryfall identity/feature fields. Do not flatten away adventure, MDFC, transform, or other multi-face semantics.
 - Keep reviewed archetype relationships as a separate explicit input. Never infer relationships from color identity or card text.
-- Emit byte-stable, sorted card JSON and a separate concise manifest with schema version, set, SHA-256 of the exact source bytes, card count, source name, and adapter version. Source update timestamps remain in the upstream set-data manifest and are not fabricated by this adapter.
+- Emit byte-stable, sorted card JSON and a separate concise manifest with schema version, set, SHA-256 of the exact source bytes, card count, source name, optional upstream `updated_at`, and adapter version. Source update timestamps remain in the upstream set-data manifest and are not fabricated by this adapter.
 - Do not generate or publish scores in this PR.
 
 **Maintainer test plan**
@@ -34,7 +34,7 @@ Keep these evidence sources separate:
 - [ ] Verify printing ID and Oracle ID remain distinct and intact; confirm cards are sorted by printing ID.
 - [ ] Verify duplicate IDs and wrong-set records fail loudly.
 - [ ] Run the adapter twice on identical input and compare output hashes byte-for-byte.
-- [ ] Run `swift run ScryfallCardAdapter --input <set-cards.json --set TRK --output /tmp/trk-cards.json --manifest /tmp/trk-manifest.json`.
+- [ ] Run `swift run ScryfallCardAdapter --input <set-cards.json --set TRK --output /tmp/trk-cards.json --manifest /tmp/trk-manifest.json --source-updated-at <upstream-updated_at>`.
 - [ ] Run `swift run CardEvaluationTool --input /tmp/trk-cards.json --predictions` and confirm one prediction per input printing ID.
 - [ ] Spot-check a sample against Scryfall source data, including at least one multi-face card.
 - [ ] Confirm no 17Lands fields or inferred archetype relationships enter predictive input.
