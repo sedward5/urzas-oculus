@@ -5,14 +5,15 @@ import XCTest
 final class PredictiveArtifactGeneratorTests: XCTestCase {
     private let sourceHash = String(repeating: "a", count: 64)
 
-    private func sourceManifest(set: String, generatedAt: String = "2026-11-24T12:00:00Z") -> Data {
-        Data("""
+    private func sourceManifest(set: String, generatedAt: String = "2026-11-24T12:00:00Z", sourceSHA256: String? = nil) -> Data {
+        let sourceHashValue = sourceSHA256 ?? sourceHash
+        return Data("""
         {
           "schema_version": 1,
           "set_code": "\(set)",
           "generated_at": "\(generatedAt)",
           "files": [
-            {"path":"scryfall/test-cards.json","sha256":"\(sourceHash)","records":1}
+            {"path":"scryfall/test-cards.json","sha256":"\(sourceHashValue)","records":1}
           ]
         }
         """.utf8)
@@ -148,6 +149,16 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         let card = CardRecord(id: "wrong-set", name: "Wrong Set", setCode: "TRK")
         XCTAssertThrowsError(try generate(cards: [card])) { error in
             XCTAssertEqual(error as? PredictiveArtifactError, .mismatchedSet("wrong-set"))
+        }
+    }
+
+    func testRejectsSourceManifestWhoseScryfallHashDoesNotMatchAdapterInput() throws {
+        XCTAssertThrowsError(try generate(
+            source: sourceManifest(set: "HOB", sourceSHA256: String(repeating: "b", count: 64))
+        )) { error in
+            guard case .invalidSourceManifest = error as? PredictiveArtifactError else {
+                return XCTFail("Expected source manifest mismatch, got \(error)")
+            }
         }
     }
 }
