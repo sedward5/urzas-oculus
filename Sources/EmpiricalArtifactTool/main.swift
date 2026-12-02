@@ -129,7 +129,6 @@ do {
     let setCode = set.uppercased()
     let datasetKey = "\(setCode):\(event):\(userGroup):\(colorFilter ?? "all")"
     let storeURL = URL(fileURLWithPath: db)
-    guard FileManager.default.fileExists(atPath: storeURL.path) else { throw ExportError.invalid("Database does not exist: \(db)") }
     let store = try LocalDataStore(url: storeURL)
     defer { try? store.close() }
 
