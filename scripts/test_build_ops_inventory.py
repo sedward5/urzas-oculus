@@ -195,5 +195,15 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(status["observed_card_count"], 1)
             self.assertEqual(status["sample_coverage"]["metricsWithGIHSample"], 42)
 
+    def test_inventory_output_is_valid_json_with_real_trailing_newline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "inventory.json"
+            payload = {"schema_version": 3, "sets": []}
+            build_ops_inventory.write_inventory(output, payload)
+            raw = output.read_text(encoding="utf-8")
+            self.assertTrue(raw.endswith("\n"))
+            self.assertFalse(raw.endswith(chr(92) + "n"))
+            self.assertEqual(json.loads(raw), payload)
+
 if __name__ == "__main__":
     unittest.main()
