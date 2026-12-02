@@ -363,6 +363,13 @@ def build_inventory(root, discovered=None, runs=None):
     return report
 
 
+def write_inventory(report, output_path):
+    """Write valid JSON with a real trailing newline."""
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -372,7 +379,7 @@ def main():
     discovered = read_json(args.discovery) if args.discovery else None
     report = build_inventory(args.root, discovered=discovered)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_inventory(report, args.output)
     print(f"Published operations inventory for {len(report.get('sets', []))} Limited sets.")
 
 
