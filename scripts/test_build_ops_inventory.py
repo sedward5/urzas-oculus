@@ -165,8 +165,8 @@ class OpsInventoryTests(unittest.TestCase):
             (event / "manifest.json").write_text(json.dumps({
                 "generated_at": "2026-11-24T12:00:00Z",
                 "archives": {
-                    "game": {"sha256": "a" * 64, "gzip_valid": True},
-                    "draft": {"sha256": "b" * 64, "gzip_valid": True}
+                    "game": {"url": "https://example.test/game.csv.gz", "sha256": "a" * 64, "gzip_valid": True, "bytes": 10},
+                    "draft": {"url": "https://example.test/draft.csv.gz", "sha256": "b" * 64, "gzip_valid": True, "bytes": 20}
                 }
             }))
             unimported = build_ops_inventory.metrics_publication_status(root, "HOB")
