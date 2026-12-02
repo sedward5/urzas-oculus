@@ -1,7 +1,7 @@
 # Metrics generation and publication delivery plan
 
 **Delivery window:** PRs #103–#107  
-**Status:** In progress — PRs #103 and #104 are merged; PR #105 is in progress; #106–#107 remain planned. CI optimization is tracked separately as #108 after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Status:** PRs #103–#105 are merged; PR #106 is in progress; #107 remains planned. PR #105 implementation and CI are complete. Its manual HOB PremierDraft artifact generation and reconciliation remain a maintainer validation task, carried forward into #107's publication walkthrough. No fresh 17Lands acquisition is required to implement #106. CI optimization is tracked separately as #108 after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
 **Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
 
 ## Product and data contracts
@@ -114,8 +114,8 @@ swift run EmpiricalArtifactTool \\
 The exporter computes SHA-256 directly from both supplied archive files and reads import/source-update timestamps and record counts from the matching stored dataset components. The supplied archive files must be the exact files used to create that database snapshot; the current database schema does not independently persist archive hashes, so this relationship remains a maintainer verification step. Optional `--date-start`/`--date-end` values are descriptive scope labels and must only be supplied when supported by source metadata. The default display format is `Limited` and can be overridden with `--format`.
 
 **Maintainer test plan**
-- [ ] Generate an empirical artifact for a known imported set/event (HOB PremierDraft) using `EmpiricalArtifactTool`; record the exact database snapshot ID, both source archive filenames/hashes, source update times, import times, and prior weight.
-- [ ] Reconcile card counts, metric values, regularized GIH, and sample counts against the source store, baseline, and existing audit outputs.
+- [ ] **Deferred maintainer validation for #107:** Generate an empirical artifact for a known imported set/event (HOB PremierDraft) using `EmpiricalArtifactTool`; record the exact database snapshot ID, both source archive filenames/hashes, source update times, import times, and prior weight.
+- [ ] **Deferred maintainer validation for #107:** Reconcile card counts, metric values, regularized GIH, and sample counts against the source store, baseline, and existing audit outputs.
 - [ ] Confirm export rejects missing game baseline, missing game/draft components, mixed snapshot identity, and empty/incompatible scope.
 - [ ] Confirm repeated export from identical inputs is deterministic apart from `generatedAt`; compare canonical metric payloads and provenance.
 - [ ] Verify scope fields distinguish format, event type, population/rank, and date range when those fields exist.
@@ -134,33 +134,37 @@ The exporter computes SHA-256 directly from both supplied archive files and read
 
 ### PR #106 — Canonical combined schema and validation
 
-**Purpose:** Define one stable artifact contract for both app and website while preserving source separation.
+**Purpose:** Define one stable, versioned per-set artifact contract for both app and website while preserving predictive and observed evidence as independent sources.
 
 **Implementation scope**
-- Define a versioned per-set schema with independent `predictive` and `observed` sections.
-- Join by Scryfall printing ID; retain Oracle ID as secondary identity.
-- Include immutable run IDs, source manifests/hashes, model/engine versions, cutoffs, generation times, set metadata, and readiness/caveat information.
-- Define schema validation and compatibility checks in shared code or a single authoritative validator.
-- Provide migration/versioning rules; reject unsupported schema versions instead of guessing.
-- Generate canonical sorted JSON suitable for reproducible diffs.
+- Add a shared-core `CombinedMetricsValidator` and `CombinedMetricsTool` CLI. The tool accepts the #104 predictive manifest plus predictions and/or a #105 observed artifact; it emits one canonical sorted JSON document.
+- Use schema version 1 and an explicit artifact type. Reject unsupported versions and malformed required fields; do not guess or silently migrate.
+- Keep source-level provenance in separate `predictive` and `observed` sections. Retain predictive run ID, model version, cutoff and original manifest; retain observed snapshot ID, scope, generation time and original empirical artifact.
+- Join per-card records only by Scryfall printing ID. Preserve Oracle ID as secondary identity; never merge distinct reprints by Oracle ID. Cards present in only one source remain present with the other section absent.
+- Preserve all original predictive dimensions and observed metrics without calculating a combined grade. Missing values remain null/absent.
+- Validate set identity, duplicate printing IDs, prediction counts, score dimensions (integer 1–5), observed rates (fractions 0–1), non-negative counts, and required provenance.
+- Emit deterministic JSON using sorted keys and stable card ordering; provide a SHA-256 of the exact canonical bytes.
+- Keep app/Hugo consumption and publication workflows out of this PR; those remain #107.
 
 **Maintainer test plan**
-- [ ] Validate a predictive-only set artifact.
-- [ ] Validate an observed-only artifact.
-- [ ] Validate a combined artifact.
-- [ ] Validate partial/missing card metrics and confirm absence is preserved.
-- [ ] Reject duplicate printing IDs, mismatched set codes, invalid scales, malformed manifests, and unsupported schema versions.
-- [ ] Verify predictive and observed provenance cannot overwrite or masquerade as each other.
-- [ ] Verify deterministic canonical serialization and stable hashes.
-- [ ] Verify app and website fixtures parse the same schema contract.
+- [ ] Validate predictive-only, observed-only, and combined fixtures.
+- [ ] Verify cards unique to either source remain present and are not joined by Oracle ID.
+- [ ] Verify missing observed metrics remain absent/null and are never converted to zero.
+- [ ] Reject duplicate printing IDs in either source, set mismatches, invalid 1–5 predictive dimensions, observed rates outside 0–1, negative counts, prediction-count mismatch, and malformed manifests.
+- [ ] Reject unsupported combined schema versions explicitly.
+- [ ] Verify predictive run ID/cutoff and observed snapshot/scope remain distinct and traceable after serialization.
+- [ ] Run canonical serialization twice and compare bytes and SHA-256.
+- [ ] Run `swift test` and invoke `CombinedMetricsTool` without arguments to confirm its usage contract.
+- [ ] Confirm no app or website integration/publication is introduced before #107.
 
 **Review checklist**
-- [ ] Is the schema minimal but sufficient for provenance and audit?
-- [ ] Is identity unambiguous for reprints and multi-face cards?
-- [ ] Are source and model versions explicit?
-- [ ] Can a future schema version be introduced without mutating old artifacts?
+- [ ] Is printing identity the only join key?
+- [ ] Are predictive and observed provenance independently retained?
+- [ ] Are partial source availability and missing metrics represented honestly?
+- [ ] Are all score scales and rates validated without inventing defaults?
+- [ ] Is the versioning policy explicit and fail-closed?
 
-**Exit criteria:** one validated artifact contract, fixture coverage, and documented compatibility policy.
+**Exit criteria:** one validated, deterministic artifact contract with shared-core validator, CLI, fixtures and documented compatibility policy.
 
 ### PR #107 — Automated publication, app/web integration, and milestone documentation
 
