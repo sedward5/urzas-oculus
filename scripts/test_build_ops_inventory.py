@@ -8,6 +8,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_ops_inventory
 
 class OpsInventoryTests(unittest.TestCase):
+    def test_write_inventory_emits_parseable_json_with_real_newline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "limited-sets.json"
+            build_ops_inventory.write_inventory({"sets": []}, path)
+            raw = path.read_bytes()
+            self.assertTrue(raw.endswith(b"\\n"))
+            self.assertFalse(raw.endswith(b"\\\\n"))
+            self.assertEqual(json.loads(raw), {"sets": []})
+
     def test_enriches_set_status_from_local_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
