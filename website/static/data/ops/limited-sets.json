@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-02T17:29:31.208343+00:00",
+  "generated_at": "2026-12-02T17:32:47.673066+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -640,8 +640,23 @@
       "17lands": [
         {
           "event_type": "PremierDraft",
-          "archives": {},
-          "provenance_archive_count": 0,
+          "archives": {
+            "draft": {
+              "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.ECL.PremierDraft.csv.gz",
+              "bytes": 127844879,
+              "sha256": "77d14502147241bf5fff65abe7bdfdda5e18e90ece3f935316447386112bc876",
+              "physical_lines": 3773022,
+              "gzip_valid": true
+            },
+            "game": {
+              "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.ECL.PremierDraft.csv.gz",
+              "bytes": 42752573,
+              "sha256": "54b94edb0702dbcf20aa943d0e7da5a7987cf20232864083953e61b95b38ff48",
+              "physical_lines": 536567,
+              "gzip_valid": true
+            }
+          },
+          "provenance_archive_count": 2,
           "local_raw_archive_count": 0,
           "processed_data": {
             "status": "not_generated",
@@ -649,11 +664,11 @@
             "artifact_count": 0,
             "invalid_artifacts": []
           },
-          "local_acquired_at": "2026-11-24T17:43:33.899391+00:00",
+          "local_acquired_at": "2026-12-02T17:32:33.739301+00:00",
           "last_updated_date": null,
           "days_since_update": null,
           "refresh_recommended": false,
-          "refresh_reason": "source listing unavailable; retained provenance preserved"
+          "refresh_reason": "source listing unavailable"
         }
       ],
       "17lands_candidates": {
@@ -673,13 +688,13 @@
       "local_reviewed_cards": "present",
       "acquisition": {
         "status": "acquired",
-        "generated_at": "2026-11-24T17:43:33.899391+00:00",
+        "generated_at": "2026-12-02T17:32:33.739301+00:00",
         "manifest_present": true,
         "card_file_present": true,
         "card_record_count": 273,
         "manifest_status": {
           "scryfall": "acquired",
-          "17lands": "unavailable",
+          "17lands": "acquired",
           "wizards": "evidence_acquired_unreviewed"
         }
       },
@@ -706,16 +721,16 @@
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "not_yet_eligible",
+        "state": "missing",
         "artifact_status": "missing",
         "artifact_path": null,
         "predictive_status": "missing",
-        "observed_status": "not_yet_eligible",
-        "archive_count": 0,
+        "observed_status": "not_imported",
+        "archive_count": 2,
         "archive_manifest_dates": [
-          "2026-11-24T17:43:33.899391+00:00"
+          "2026-12-02T17:32:33.739301+00:00"
         ],
-        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "next_action": "Run the metrics publication workflow to import the retained public archives.",
         "sample_coverage": {}
       }
     },
@@ -12095,11 +12110,22 @@
     {
       "workflow": "acquire-set-data-bundle.yml",
       "name": "Acquire Set Data (Recommended)",
-      "run_number": 25,
+      "run_number": 26,
       "status": "in_progress",
       "conclusion": null,
+      "created_at": "2026-12-02T17:32:25Z",
+      "updated_at": "2026-12-02T17:32:31Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46933677538",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "acquire-set-data-bundle.yml",
+      "name": "Acquire Set Data (Recommended)",
+      "run_number": 25,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-02T17:29:07Z",
-      "updated_at": "2026-12-02T17:29:13Z",
+      "updated_at": "2026-12-02T17:29:48Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46933463825",
       "event": "workflow_dispatch"
     },
@@ -12178,17 +12204,6 @@
       "created_at": "2026-11-24T22:08:12Z",
       "updated_at": "2026-11-24T22:08:44Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45497996934",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "acquire-set-data-bundle.yml",
-      "name": "Acquire Set Data (Recommended)",
-      "run_number": 21,
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-24T18:53:10Z",
-      "updated_at": "2026-11-24T18:53:51Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45464306073",
       "event": "workflow_dispatch"
     },
     {

@@ -2,11 +2,33 @@
   "schema_version": 1,
   "set_code": "ECL",
   "event_type": "PremierDraft",
-  "generated_at": "2026-11-24T17:43:33.899391+00:00",
-  "archives": {},
+  "generated_at": "2026-12-02T17:32:33.739301+00:00",
+  "archives": {
+    "draft": {
+      "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.ECL.PremierDraft.csv.gz",
+      "bytes": 127844879,
+      "sha256": "77d14502147241bf5fff65abe7bdfdda5e18e90ece3f935316447386112bc876",
+      "physical_lines": 3773022,
+      "gzip_valid": true
+    },
+    "game": {
+      "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.ECL.PremierDraft.csv.gz",
+      "bytes": 42752573,
+      "sha256": "54b94edb0702dbcf20aa943d0e7da5a7987cf20232864083953e61b95b38ff48",
+      "physical_lines": 536567,
+      "gzip_valid": true
+    }
+  },
+  "archive_retention": "ci_ephemeral_not_committed_or_published",
   "probes": {
-    "draft": "catalog_unavailable",
-    "game": "catalog_unavailable",
-    "replay": "catalog_unavailable"
+    "draft": "acquired",
+    "game": "acquired",
+    "replay": "not_checked"
+  },
+  "catalog_status": "unavailable",
+  "catalog_last_updated": null,
+  "catalog_error": {
+    "type": "ValueError",
+    "message": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The response may be an access-denied page or changed markup. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/static/favicon-32x32.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/static/favicon-16x16.png\" /> <link rel=\"manifest\" href=\"/static/site.webmanifest\" /> <!-- style sheets --> <link'"
   }
 }

@@ -1,6 +1,6 @@
 {
   "set_code": "ECL",
-  "retrieved_at": "2026-11-24T17:43:33.899391+00:00",
+  "retrieved_at": "2026-12-02T17:32:33.739301+00:00",
   "source": "https://api.scryfall.com/cards/search",
   "cards": [
     {
@@ -114,14 +114,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4289,
-      "penny_rank": 4115,
+      "edhrec_rank": 4233,
+      "penny_rank": 4187,
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.35",
+        "usd": "0.26",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.18",
+        "eur": "0.13",
+        "eur_foil": "0.25",
         "tix": "0.03"
       },
       "related_uris": {
@@ -246,13 +246,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14040,
+      "edhrec_rank": 13980,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.29",
+        "usd": "0.19",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.14",
+        "eur": "0.14",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -380,14 +380,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6189,
-      "penny_rank": 7896,
+      "edhrec_rank": 6146,
+      "penny_rank": 8116,
       "prices": {
         "usd": "0.34",
-        "usd_foil": "0.45",
+        "usd_foil": "0.48",
         "usd_etched": null,
-        "eur": "0.40",
-        "eur_foil": "0.77",
+        "eur": "0.50",
+        "eur_foil": "0.83",
         "tix": "0.02"
       },
       "related_uris": {
@@ -531,14 +531,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10098,
-      "penny_rank": 372,
+      "edhrec_rank": 10040,
+      "penny_rank": 403,
       "prices": {
-        "usd": "2.15",
-        "usd_foil": "1.96",
+        "usd": "1.43",
+        "usd_foil": "1.91",
         "usd_etched": null,
-        "eur": "1.88",
-        "eur_foil": "1.68",
+        "eur": "1.61",
+        "eur_foil": "1.46",
         "tix": "0.68"
       },
       "related_uris": {
@@ -665,13 +665,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 23076,
+      "edhrec_rank": 23055,
       "prices": {
         "usd": "0.04",
-        "usd_foil": "0.18",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.10",
+        "eur": "0.02",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -798,13 +798,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14918,
+      "edhrec_rank": 14859,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.35",
+        "usd": "0.13",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.22",
+        "eur": "0.13",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -998,14 +998,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5287,
-      "penny_rank": 4428,
+      "edhrec_rank": 5229,
+      "penny_rank": 4578,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.75",
+        "usd": "0.29",
+        "usd_foil": "0.76",
         "usd_etched": null,
-        "eur": "0.56",
-        "eur_foil": "0.67",
+        "eur": "0.53",
+        "eur_foil": "0.94",
         "tix": "0.02"
       },
       "related_uris": {
@@ -1131,14 +1131,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20639,
-      "penny_rank": 3432,
+      "edhrec_rank": 20647,
+      "penny_rank": 3501,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.28",
+        "usd": "0.14",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.13",
+        "eur": "0.11",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -1268,14 +1268,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18571,
-      "penny_rank": 9565,
+      "edhrec_rank": 18600,
+      "penny_rank": 9780,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.14",
         "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.17",
+        "eur": "0.19",
+        "eur_foil": "0.13",
         "tix": "0.02"
       },
       "related_uris": {
@@ -1421,13 +1421,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16472,
+      "edhrec_rank": 16485,
       "prices": {
-        "usd": "0.16",
+        "usd": "0.14",
         "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.18",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -1572,14 +1572,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2480,
-      "penny_rank": 3562,
+      "edhrec_rank": 2486,
+      "penny_rank": 3616,
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.33",
+        "usd": "0.20",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.24",
+        "eur": "0.06",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -1707,13 +1707,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7702,
+      "edhrec_rank": 7615,
       "prices": {
-        "usd": "0.94",
-        "usd_foil": "0.76",
+        "usd": "0.91",
+        "usd_foil": "0.86",
         "usd_etched": null,
-        "eur": "1.33",
-        "eur_foil": "1.72",
+        "eur": "1.31",
+        "eur_foil": "1.70",
         "tix": "0.71"
       },
       "related_uris": {
@@ -1888,13 +1888,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5683,
+      "edhrec_rank": 5639,
       "prices": {
-        "usd": "2.41",
-        "usd_foil": "2.85",
+        "usd": "1.97",
+        "usd_foil": "2.83",
         "usd_etched": null,
-        "eur": "3.57",
-        "eur_foil": "4.64",
+        "eur": "3.69",
+        "eur_foil": "4.14",
         "tix": "0.73"
       },
       "related_uris": {
@@ -2021,14 +2021,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22534,
-      "penny_rank": 6204,
+      "edhrec_rank": 22549,
+      "penny_rank": 6289,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.14",
         "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.16",
+        "eur": "0.11",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2159,14 +2159,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17554,
-      "penny_rank": 8130,
+      "edhrec_rank": 17528,
+      "penny_rank": 8215,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.31",
+        "usd": "0.14",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.12",
+        "eur": "0.07",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2296,13 +2296,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10356,
+      "edhrec_rank": 10254,
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.33",
+        "usd": "0.21",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.21",
+        "eur": "0.22",
+        "eur_foil": "0.29",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2429,13 +2429,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20723,
+      "edhrec_rank": 20747,
       "prices": {
-        "usd": "0.06",
-        "usd_foil": "0.17",
+        "usd": "0.05",
+        "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.07",
+        "eur": "0.04",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2581,13 +2581,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 18715,
-      "penny_rank": 5389,
+      "penny_rank": 5631,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.20",
+        "usd": "0.15",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.11",
+        "eur": "0.10",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2712,9 +2712,9 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14855,
+      "edhrec_rank": 14833,
       "prices": {
-        "usd": "0.17",
+        "usd": "0.13",
         "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.07",
@@ -2865,14 +2865,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6395,
-      "penny_rank": 6821,
+      "edhrec_rank": 6357,
+      "penny_rank": 6987,
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.38",
+        "usd": "0.24",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.42",
+        "eur": "0.28",
+        "eur_foil": "0.45",
         "tix": "0.02"
       },
       "related_uris": {
@@ -3000,14 +3000,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19894,
-      "penny_rank": 4122,
+      "edhrec_rank": 19930,
+      "penny_rank": 4195,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.24",
+        "usd": "0.06",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.14",
+        "eur_foil": "0.16",
         "tix": "0.04"
       },
       "related_uris": {
@@ -3137,13 +3137,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7059,
-      "penny_rank": 2672,
+      "edhrec_rank": 6997,
+      "penny_rank": 2785,
       "prices": {
-        "usd": "0.29",
+        "usd": "0.31",
         "usd_foil": "0.42",
         "usd_etched": null,
-        "eur": "0.61",
+        "eur": "0.66",
         "eur_foil": "0.76",
         "tix": "0.02"
       },
@@ -3290,13 +3290,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 23741,
+      "edhrec_rank": 23759,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.24",
+        "usd": "0.10",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.08",
+        "eur": "0.06",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -3424,7 +3424,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18007,
+      "edhrec_rank": 18000,
       "prices": {
         "usd": "0.09",
         "usd_foil": "0.16",
@@ -3557,13 +3557,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18732,
+      "edhrec_rank": 18770,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.20",
         "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.17",
+        "eur": "0.07",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -3690,13 +3690,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16078,
+      "edhrec_rank": 16040,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.32",
+        "usd": "0.19",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.11",
+        "eur": "0.06",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -3821,14 +3821,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6149,
-      "penny_rank": 2818,
+      "edhrec_rank": 6081,
+      "penny_rank": 2796,
       "prices": {
-        "usd": "2.89",
-        "usd_foil": "2.53",
+        "usd": "1.97",
+        "usd_foil": "2.73",
         "usd_etched": null,
-        "eur": "2.44",
-        "eur_foil": "2.42",
+        "eur": "2.11",
+        "eur_foil": "2.26",
         "tix": "0.70"
       },
       "related_uris": {
@@ -3971,14 +3971,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4893,
-      "penny_rank": 3165,
+      "edhrec_rank": 4824,
+      "penny_rank": 3227,
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.40",
+        "usd": "0.25",
+        "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.30",
+        "eur": "0.20",
+        "eur_foil": "0.31",
         "tix": "0.03"
       },
       "related_uris": {
@@ -4105,12 +4105,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16700,
+      "edhrec_rank": 16651,
       "prices": {
-        "usd": "0.12",
+        "usd": "0.14",
         "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.13",
+        "eur": "0.08",
         "eur_foil": "0.20",
         "tix": "0.03"
       },
@@ -4237,15 +4237,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17080,
-      "penny_rank": 8157,
+      "edhrec_rank": 17075,
+      "penny_rank": 8248,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.28",
+        "usd": "0.20",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.14",
-        "eur_foil": "0.21",
-        "tix": "0.04"
+        "eur_foil": "0.27",
+        "tix": "0.03"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DPyrrhic%2BStrike",
@@ -4371,13 +4371,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22668,
+      "edhrec_rank": 22717,
       "prices": {
-        "usd": "0.06",
-        "usd_foil": "0.12",
+        "usd": "0.03",
+        "usd_foil": "0.11",
         "usd_etched": null,
         "eur": "0.03",
-        "eur_foil": "0.07",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -4509,14 +4509,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11000,
-      "penny_rank": 4957,
+      "edhrec_rank": 10968,
+      "penny_rank": 5151,
       "prices": {
         "usd": "0.25",
-        "usd_foil": "0.33",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.38",
-        "eur_foil": "0.46",
+        "eur": "0.23",
+        "eur_foil": "0.54",
         "tix": "0.02"
       },
       "related_uris": {
@@ -4641,13 +4641,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18864,
+      "edhrec_rank": 18837,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.22",
+        "usd": "0.11",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.02",
+        "eur": "0.06",
+        "eur_foil": "0.05",
         "tix": "0.03"
       },
       "related_uris": {
@@ -4777,13 +4777,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24444,
+      "edhrec_rank": 24459,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.14",
+        "usd": "0.06",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.04",
-        "eur_foil": "0.03",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -4910,13 +4910,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16372,
+      "edhrec_rank": 16348,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.27",
+        "usd": "0.36",
+        "usd_foil": "0.40",
         "usd_etched": null,
         "eur": "0.13",
-        "eur_foil": "0.17",
+        "eur_foil": "0.15",
         "tix": "0.02"
       },
       "related_uris": {
@@ -5047,14 +5047,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17068,
-      "penny_rank": 7719,
+      "edhrec_rank": 16987,
+      "penny_rank": 7803,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.17",
+        "usd": "0.11",
+        "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.11",
+        "eur": "0.07",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5184,13 +5184,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21542,
+      "edhrec_rank": 21491,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.18",
+        "usd": "0.07",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.07",
+        "eur": "0.09",
+        "eur_foil": "0.05",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5317,13 +5317,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19168,
+      "edhrec_rank": 19183,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.24",
+        "usd": "0.11",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.14",
+        "eur": "0.05",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5450,13 +5450,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21737,
+      "edhrec_rank": 21766,
       "prices": {
-        "usd": "0.06",
-        "usd_foil": "0.14",
+        "usd": "0.05",
+        "usd_foil": "0.12",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.11",
+        "eur": "0.04",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5585,13 +5585,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 23764,
+      "edhrec_rank": 23811,
       "prices": {
-        "usd": "0.13",
+        "usd": "0.11",
         "usd_foil": "0.17",
         "usd_etched": null,
         "eur": "0.04",
-        "eur_foil": "0.10",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5718,13 +5718,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17664,
+      "edhrec_rank": 17646,
       "prices": {
         "usd": "0.16",
-        "usd_foil": "0.26",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.07",
-        "eur_foil": "0.09",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5851,14 +5851,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20383,
-      "penny_rank": 1884,
+      "edhrec_rank": 20420,
+      "penny_rank": 1920,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.31",
+        "usd": "0.23",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.18",
+        "eur": "0.10",
+        "eur_foil": "0.23",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5985,13 +5985,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6240,
+      "edhrec_rank": 6192,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.33",
+        "usd": "0.36",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.27",
-        "eur_foil": "0.46",
+        "eur": "0.26",
+        "eur_foil": "0.76",
         "tix": "0.02"
       },
       "related_uris": {
@@ -6121,13 +6121,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13655,
+      "edhrec_rank": 13608,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.23",
+        "usd": "0.16",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.02",
-        "eur_foil": "0.06",
+        "eur": "0.06",
+        "eur_foil": "0.04",
         "tix": "0.03"
       },
       "related_uris": {
@@ -6257,14 +6257,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13981,
-      "penny_rank": 12759,
+      "edhrec_rank": 13915,
+      "penny_rank": 12854,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.24",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.04",
+        "eur_foil": "0.03",
         "tix": "0.03"
       },
       "related_uris": {
@@ -6393,13 +6393,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15695,
+      "edhrec_rank": 15691,
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.33",
+        "usd": "0.23",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.14",
+        "eur": "0.17",
+        "eur_foil": "0.19",
         "tix": "0.02"
       },
       "related_uris": {
@@ -6529,14 +6529,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13111,
-      "penny_rank": 4068,
+      "edhrec_rank": 13051,
+      "penny_rank": 4214,
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.32",
+        "usd": "0.30",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.29",
+        "eur": "0.22",
+        "eur_foil": "0.42",
         "tix": "0.02"
       },
       "related_uris": {
@@ -6665,14 +6665,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8153,
-      "penny_rank": 2485,
+      "edhrec_rank": 8109,
+      "penny_rank": 2510,
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.28",
+        "usd": "0.27",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.34",
-        "eur_foil": "0.39",
+        "eur": "0.61",
+        "eur_foil": "0.51",
         "tix": "0.02"
       },
       "related_uris": {
@@ -6802,14 +6802,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12399,
-      "penny_rank": 3772,
+      "edhrec_rank": 12360,
+      "penny_rank": 3830,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.31",
+        "usd": "0.16",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.23",
+        "eur": "0.17",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -6939,14 +6939,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12868,
-      "penny_rank": 453,
+      "edhrec_rank": 12808,
+      "penny_rank": 464,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.24",
+        "usd": "0.11",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.10",
+        "eur": "0.05",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7077,14 +7077,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5488,
-      "penny_rank": 2014,
+      "edhrec_rank": 5462,
+      "penny_rank": 2038,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.51",
+        "usd": "0.35",
+        "usd_foil": "0.54",
         "usd_etched": null,
-        "eur": "0.67",
-        "eur_foil": "0.64",
+        "eur": "0.73",
+        "eur_foil": "0.75",
         "tix": "0.02"
       },
       "related_uris": {
@@ -7228,14 +7228,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6799,
-      "penny_rank": 6053,
+      "edhrec_rank": 6751,
+      "penny_rank": 6098,
       "prices": {
-        "usd": "0.94",
+        "usd": "0.65",
         "usd_foil": "1.11",
         "usd_etched": null,
-        "eur": "1.17",
-        "eur_foil": "2.02",
+        "eur": "1.43",
+        "eur_foil": "1.67",
         "tix": "0.64"
       },
       "related_uris": {
@@ -7364,13 +7364,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19949,
+      "edhrec_rank": 19951,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.25",
+        "usd": "0.14",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.07",
+        "eur": "0.04",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7498,14 +7498,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2397,
-      "penny_rank": 10941,
+      "edhrec_rank": 2368,
+      "penny_rank": 11238,
       "prices": {
-        "usd": "0.91",
-        "usd_foil": "1.35",
+        "usd": "1.00",
+        "usd_foil": "1.23",
         "usd_etched": null,
-        "eur": "0.70",
-        "eur_foil": "0.67",
+        "eur": "0.77",
+        "eur_foil": "0.90",
         "tix": "0.02"
       },
       "related_uris": {
@@ -7634,13 +7634,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19916,
+      "edhrec_rank": 19932,
       "prices": {
-        "usd": "0.15",
+        "usd": "0.13",
         "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.10",
+        "eur": "0.07",
+        "eur_foil": "0.15",
         "tix": "0.01"
       },
       "related_uris": {
@@ -7767,12 +7767,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 25402,
+      "edhrec_rank": 25449,
       "prices": {
         "usd": "0.04",
-        "usd_foil": "0.10",
+        "usd_foil": "0.09",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.07",
         "eur_foil": "0.04",
         "tix": "0.03"
       },
@@ -7900,13 +7900,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14461,
+      "edhrec_rank": 14447,
       "prices": {
-        "usd": "0.44",
-        "usd_foil": "0.81",
+        "usd": "0.40",
+        "usd_foil": "0.80",
         "usd_etched": null,
-        "eur": "0.81",
-        "eur_foil": "1.53",
+        "eur": "0.88",
+        "eur_foil": "1.56",
         "tix": "0.84"
       },
       "related_uris": {
@@ -8036,12 +8036,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19323,
+      "edhrec_rank": 19285,
       "prices": {
-        "usd": "0.14",
+        "usd": "0.13",
         "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.13",
+        "eur": "0.10",
         "eur_foil": "0.15",
         "tix": "0.03"
       },
@@ -8168,12 +8168,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6092,
+      "edhrec_rank": 6051,
       "prices": {
-        "usd": "1.96",
-        "usd_foil": "2.15",
+        "usd": "1.73",
+        "usd_foil": "2.05",
         "usd_etched": null,
-        "eur": "2.38",
+        "eur": "2.62",
         "eur_foil": "3.61",
         "tix": "0.81"
       },
@@ -8304,14 +8304,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10503,
-      "penny_rank": 8153,
+      "edhrec_rank": 10434,
+      "penny_rank": 8243,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.31",
+        "usd": "0.25",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.18",
+        "eur": "0.14",
+        "eur_foil": "0.30",
         "tix": "0.03"
       },
       "related_uris": {
@@ -8506,13 +8506,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12741,
+      "edhrec_rank": 12662,
       "prices": {
-        "usd": "0.73",
-        "usd_foil": "0.97",
+        "usd": "0.62",
+        "usd_foil": "0.86",
         "usd_etched": null,
-        "eur": "1.04",
-        "eur_foil": "1.39",
+        "eur": "1.11",
+        "eur_foil": "1.34",
         "tix": "0.94"
       },
       "related_uris": {
@@ -8641,14 +8641,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4804,
-      "penny_rank": 3439,
+      "edhrec_rank": 4741,
+      "penny_rank": 3506,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.44",
+        "usd": "0.34",
+        "usd_foil": "0.47",
         "usd_etched": null,
-        "eur": "0.24",
-        "eur_foil": "0.46",
+        "eur": "0.27",
+        "eur_foil": "0.49",
         "tix": "0.03"
       },
       "related_uris": {
@@ -8793,13 +8793,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16374,
+      "edhrec_rank": 16347,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.32",
+        "usd": "0.17",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.24",
+        "eur_foil": "0.32",
         "tix": "0.03"
       },
       "related_uris": {
@@ -8925,13 +8925,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21415,
+      "edhrec_rank": 21376,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.22",
+        "usd": "0.10",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.11",
+        "eur": "0.07",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9056,13 +9056,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10398,
+      "edhrec_rank": 10342,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.36",
+        "usd": "0.23",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.23",
+        "eur": "0.12",
+        "eur_foil": "0.28",
         "tix": "0.02"
       },
       "related_uris": {
@@ -9189,14 +9189,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18886,
-      "penny_rank": 3012,
+      "edhrec_rank": 18861,
+      "penny_rank": 3068,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.31",
+        "usd": "0.16",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.16",
+        "eur": "0.07",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9321,14 +9321,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1678,
-      "penny_rank": 15308,
+      "edhrec_rank": 1676,
+      "penny_rank": 15405,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.30",
+        "usd": "0.22",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.17",
+        "eur": "0.07",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9458,13 +9458,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10425,
+      "edhrec_rank": 10391,
       "prices": {
         "usd": "0.27",
-        "usd_foil": "0.35",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.25",
+        "eur": "0.13",
+        "eur_foil": "0.28",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9611,13 +9611,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 15992,
-      "penny_rank": 1957,
+      "penny_rank": 2004,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.33",
+        "usd": "0.18",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.18",
+        "eur": "0.12",
+        "eur_foil": "0.24",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9744,13 +9744,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18283,
+      "edhrec_rank": 18276,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.24",
+        "usd": "0.14",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.03",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9875,14 +9875,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8296,
+      "edhrec_rank": 8269,
       "prices": {
-        "usd": "0.52",
-        "usd_foil": "0.65",
+        "usd": "0.51",
+        "usd_foil": "0.69",
         "usd_etched": null,
-        "eur": "0.66",
-        "eur_foil": "0.93",
-        "tix": "0.59"
+        "eur": "0.58",
+        "eur_foil": "0.77",
+        "tix": "0.60"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSpell%2BSnare",
@@ -10014,13 +10014,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22662,
+      "edhrec_rank": 22687,
       "prices": {
         "usd": "0.08",
         "usd_foil": "0.10",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.04",
+        "eur": "0.04",
+        "eur_foil": "0.02",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10147,12 +10147,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21578,
+      "edhrec_rank": 21581,
       "prices": {
-        "usd": "0.07",
+        "usd": "0.06",
         "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.07",
         "eur_foil": "0.11",
         "tix": "0.03"
       },
@@ -10282,14 +10282,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5800,
-      "penny_rank": 3758,
+      "edhrec_rank": 5775,
+      "penny_rank": 3950,
       "prices": {
-        "usd": "1.56",
-        "usd_foil": "1.96",
+        "usd": "1.16",
+        "usd_foil": "1.48",
         "usd_etched": null,
-        "eur": "2.25",
-        "eur_foil": "2.44",
+        "eur": "1.70",
+        "eur_foil": "3.04",
         "tix": "0.06"
       },
       "related_uris": {
@@ -10414,14 +10414,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17731,
-      "penny_rank": 7611,
+      "edhrec_rank": 17685,
+      "penny_rank": 7692,
       "prices": {
-        "usd": "0.15",
+        "usd": "0.10",
         "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.12",
+        "eur": "0.12",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10594,14 +10594,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11223,
-      "penny_rank": 1494,
+      "edhrec_rank": 11161,
+      "penny_rank": 1588,
       "prices": {
         "usd": "0.29",
-        "usd_foil": "0.33",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.28",
-        "eur_foil": "0.39",
+        "eur": "0.34",
+        "eur_foil": "0.61",
         "tix": "0.02"
       },
       "related_uris": {
@@ -10728,14 +10728,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11337,
-      "penny_rank": 8173,
+      "edhrec_rank": 11282,
+      "penny_rank": 8267,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.30",
+        "usd": "0.18",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.23",
+        "eur": "0.12",
+        "eur_foil": "0.24",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10862,13 +10862,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12833,
+      "edhrec_rank": 12836,
       "prices": {
-        "usd": "0.15",
+        "usd": "0.11",
         "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.05",
+        "eur": "0.07",
+        "eur_foil": "0.04",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10993,14 +10993,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9653,
-      "penny_rank": 1467,
+      "edhrec_rank": 9582,
+      "penny_rank": 1504,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.34",
+        "usd": "0.21",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.22",
+        "eur": "0.13",
+        "eur_foil": "0.21",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11127,18 +11127,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 10433,
-      "penny_rank": 8179,
+      "edhrec_rank": 10373,
+      "penny_rank": 8273,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/lorwyn-eclipsed-episode-4-fetch-me-that-flower",
         "previewed_at": "2025-12-11"
       },
       "prices": {
-        "usd": "0.22",
+        "usd": "0.23",
         "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.07",
         "eur_foil": "0.15",
         "tix": "0.03"
       },
@@ -11268,14 +11268,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12519,
-      "penny_rank": 8180,
+      "edhrec_rank": 12457,
+      "penny_rank": 8274,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.36",
+        "usd": "0.20",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.12",
-        "eur_foil": "0.24",
+        "eur_foil": "0.28",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11402,13 +11402,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 23164,
+      "edhrec_rank": 23178,
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.14",
+        "usd": "0.10",
+        "usd_foil": "0.13",
         "usd_etched": null,
-        "eur": "0.02",
-        "eur_foil": "0.05",
+        "eur": "0.04",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11552,13 +11552,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18524,
+      "edhrec_rank": 18499,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.30",
+        "usd": "0.13",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.13",
+        "eur": "0.07",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11685,14 +11685,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11836,
-      "penny_rank": 3128,
+      "edhrec_rank": 11760,
+      "penny_rank": 3241,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.26",
+        "usd": "0.16",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.11",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11817,14 +11817,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15139,
-      "penny_rank": 1975,
+      "edhrec_rank": 15096,
+      "penny_rank": 1995,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.24",
+        "usd": "0.12",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.06",
+        "eur": "0.05",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11951,12 +11951,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16381,
+      "edhrec_rank": 16367,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.23",
+        "usd": "0.08",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.08",
         "eur_foil": "0.09",
         "tix": "0.03"
       },
@@ -12084,14 +12084,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12696,
-      "penny_rank": 5044,
+      "edhrec_rank": 12622,
+      "penny_rank": 5120,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.26",
+        "usd": "0.18",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.12",
+        "eur": "0.07",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -12240,18 +12240,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1717,
+      "edhrec_rank": 1694,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-09-26"
       },
       "prices": {
-        "usd": "13.32",
-        "usd_foil": "14.23",
+        "usd": "14.47",
+        "usd_foil": "15.03",
         "usd_etched": null,
-        "eur": "17.14",
-        "eur_foil": "18.94",
+        "eur": "17.86",
+        "eur_foil": "19.22",
         "tix": "0.83"
       },
       "related_uris": {
@@ -12376,12 +12376,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8697,
+      "edhrec_rank": 8651,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.17",
         "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.05",
         "eur_foil": "0.17",
         "tix": "0.03"
       },
@@ -12511,13 +12511,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16045,
+      "edhrec_rank": 15979,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.28",
+        "usd": "0.11",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.02",
-        "eur_foil": "0.09",
+        "eur": "0.05",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {
@@ -12644,14 +12644,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2283,
-      "penny_rank": 8708,
+      "edhrec_rank": 2260,
+      "penny_rank": 8839,
       "prices": {
-        "usd": "2.59",
-        "usd_foil": "2.73",
+        "usd": "1.71",
+        "usd_foil": "2.76",
         "usd_etched": null,
-        "eur": "2.08",
-        "eur_foil": "2.44",
+        "eur": "2.21",
+        "eur_foil": "2.46",
         "tix": "0.02"
       },
       "related_uris": {
@@ -12798,14 +12798,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8534,
-      "penny_rank": 294,
+      "edhrec_rank": 8491,
+      "penny_rank": 300,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.37",
+        "usd": "0.24",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.25",
+        "eur": "0.21",
+        "eur_foil": "0.24",
         "tix": "0.03"
       },
       "related_uris": {
@@ -12932,13 +12932,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22353,
+      "edhrec_rank": 22389,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.17",
+        "usd": "0.07",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.07",
+        "eur": "0.06",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -13065,14 +13065,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9876,
-      "penny_rank": 7668,
+      "edhrec_rank": 9803,
+      "penny_rank": 7756,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.29",
+        "usd": "0.14",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.11",
+        "eur": "0.07",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -13202,13 +13202,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13427,
+      "edhrec_rank": 13394,
       "prices": {
-        "usd": "0.25",
+        "usd": "0.21",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.42",
+        "eur": "0.12",
+        "eur_foil": "0.43",
         "tix": "0.02"
       },
       "related_uris": {
@@ -13335,12 +13335,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15844,
+      "edhrec_rank": 15861,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.24",
+        "usd": "0.11",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.19",
+        "eur": "0.11",
         "eur_foil": "0.11",
         "tix": "0.03"
       },
@@ -13466,13 +13466,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 9870,
+      "edhrec_rank": 9806,
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.37",
+        "usd": "0.15",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.26",
+        "eur": "0.18",
+        "eur_foil": "0.23",
         "tix": "0.03"
       },
       "related_uris": {
@@ -13602,14 +13602,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6525,
-      "penny_rank": 1892,
+      "edhrec_rank": 6494,
+      "penny_rank": 1936,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.41",
+        "usd": "0.26",
+        "usd_foil": "0.40",
         "usd_etched": null,
-        "eur": "0.52",
-        "eur_foil": "0.61",
+        "eur": "0.45",
+        "eur_foil": "0.58",
         "tix": "0.02"
       },
       "related_uris": {
@@ -13738,13 +13738,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13659,
+      "edhrec_rank": 13635,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.27",
+        "usd": "0.11",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.09",
+        "eur": "0.05",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {
@@ -13871,7 +13871,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 16717,
+      "edhrec_rank": 16726,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/lorwyn-eclipsed-episode-7-the-charm-dissolves-apace",
@@ -13881,8 +13881,8 @@
         "usd": "0.16",
         "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.08",
+        "eur": "0.07",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14012,13 +14012,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17590,
+      "edhrec_rank": 17573,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.22",
+        "usd": "0.08",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.04",
+        "eur": "0.07",
+        "eur_foil": "0.03",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14146,13 +14146,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11656,
+      "edhrec_rank": 11629,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.26",
+        "usd": "0.21",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.34",
+        "eur": "0.23",
+        "eur_foil": "0.35",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14279,13 +14279,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21688,
+      "edhrec_rank": 21662,
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.25",
+        "usd": "0.07",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.02",
-        "eur_foil": "0.10",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14414,14 +14414,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2824,
-      "penny_rank": 8138,
+      "edhrec_rank": 2820,
+      "penny_rank": 8222,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.42",
+        "usd": "0.30",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.22",
+        "eur": "0.06",
+        "eur_foil": "0.31",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14614,14 +14614,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8422,
-      "penny_rank": 819,
+      "edhrec_rank": 8390,
+      "penny_rank": 866,
       "prices": {
-        "usd": "0.32",
+        "usd": "0.27",
         "usd_foil": "0.41",
         "usd_etched": null,
-        "eur": "0.48",
-        "eur_foil": "0.39",
+        "eur": "0.50",
+        "eur_foil": "0.37",
         "tix": "0.02"
       },
       "related_uris": {
@@ -14750,13 +14750,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18975,
+      "edhrec_rank": 18972,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.30",
+        "usd": "0.13",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.09",
+        "eur": "0.05",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14884,13 +14884,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15183,
+      "edhrec_rank": 15171,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.24",
+        "usd": "0.11",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.13",
+        "eur": "0.05",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -15017,14 +15017,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11828,
-      "penny_rank": 854,
+      "edhrec_rank": 11741,
+      "penny_rank": 872,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.36",
+        "usd": "0.31",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.29",
+        "eur": "0.22",
+        "eur_foil": "0.24",
         "tix": "0.03"
       },
       "related_uris": {
@@ -15151,13 +15151,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14204,
+      "edhrec_rank": 14168,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.17",
+        "usd": "0.09",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.06",
+        "eur": "0.08",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -15286,14 +15286,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7978,
+      "edhrec_rank": 7930,
       "prices": {
-        "usd": "23.81",
-        "usd_foil": "26.41",
+        "usd": "24.33",
+        "usd_foil": "27.30",
         "usd_etched": null,
-        "eur": "26.18",
-        "eur_foil": "31.34",
-        "tix": "63.10"
+        "eur": "26.68",
+        "eur_foil": "32.68",
+        "tix": "54.33"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DMoonshadow",
@@ -15422,14 +15422,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10486,
-      "penny_rank": 7288,
+      "edhrec_rank": 10437,
+      "penny_rank": 7485,
       "prices": {
         "usd": "0.32",
-        "usd_foil": "0.40",
+        "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.23",
-        "eur_foil": "0.29",
+        "eur": "0.17",
+        "eur_foil": "0.23",
         "tix": "0.02"
       },
       "related_uris": {
@@ -15557,15 +15557,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18308,
-      "penny_rank": 148,
+      "edhrec_rank": 18318,
+      "penny_rank": 150,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.33",
+        "usd": "0.16",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.22",
-        "tix": "0.03"
+        "eur": "0.14",
+        "eur_foil": "0.24",
+        "tix": "0.04"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DMudbutton%2BCursetosser",
@@ -15691,14 +15691,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8326,
-      "penny_rank": 1671,
+      "edhrec_rank": 8346,
+      "penny_rank": 1707,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.28",
+        "usd": "0.22",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.22",
+        "eur": "0.08",
+        "eur_foil": "0.40",
         "tix": "0.04"
       },
       "related_uris": {
@@ -15828,13 +15828,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12971,
+      "edhrec_rank": 12904,
       "prices": {
-        "usd": "0.24",
+        "usd": "0.20",
         "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.16",
+        "eur": "0.08",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -15959,17 +15959,17 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 18201,
+      "edhrec_rank": 18203,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/lorwyn-eclipsed-episode-4-fetch-me-that-flower",
         "previewed_at": "2025-12-11"
       },
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.27",
+        "usd": "0.15",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.06",
         "eur_foil": "0.14",
         "tix": "0.03"
       },
@@ -16096,13 +16096,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15999,
+      "edhrec_rank": 15970,
       "prices": {
-        "usd": "0.67",
-        "usd_foil": "1.00",
+        "usd": "0.50",
+        "usd_foil": "0.93",
         "usd_etched": null,
-        "eur": "0.76",
-        "eur_foil": "1.32",
+        "eur": "0.77",
+        "eur_foil": "1.00",
         "tix": "0.17"
       },
       "related_uris": {
@@ -16229,13 +16229,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21492,
+      "edhrec_rank": 21497,
       "prices": {
         "usd": "0.08",
         "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.13",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -16365,12 +16365,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13515,
+      "edhrec_rank": 13481,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.26",
+        "usd": "0.10",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.13",
+        "eur": "0.08",
         "eur_foil": "0.09",
         "tix": "0.03"
       },
@@ -16514,13 +16514,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10941,
+      "edhrec_rank": 10903,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.26",
+        "usd": "0.08",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.09",
+        "eur": "0.11",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -16650,13 +16650,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9592,
+      "edhrec_rank": 9553,
       "prices": {
-        "usd": "0.13",
+        "usd": "0.15",
         "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.12",
+        "eur": "0.11",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -16783,14 +16783,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16504,
-      "penny_rank": 2544,
+      "edhrec_rank": 16529,
+      "penny_rank": 2677,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.31",
+        "usd": "0.25",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.32",
+        "eur": "0.15",
+        "eur_foil": "0.28",
         "tix": "0.02"
       },
       "related_uris": {
@@ -16937,14 +16937,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2638,
-      "penny_rank": 2420,
+      "edhrec_rank": 2602,
+      "penny_rank": 2490,
       "prices": {
-        "usd": "2.81",
-        "usd_foil": "3.47",
+        "usd": "2.34",
+        "usd_foil": "3.54",
         "usd_etched": null,
-        "eur": "3.21",
-        "eur_foil": "4.02",
+        "eur": "3.38",
+        "eur_foil": "3.99",
         "tix": "0.02"
       },
       "related_uris": {
@@ -17069,13 +17069,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8071,
+      "edhrec_rank": 8028,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.36",
+        "usd": "0.19",
+        "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.19",
-        "eur_foil": "0.17",
+        "eur_foil": "0.27",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17255,14 +17255,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4978,
-      "penny_rank": 906,
+      "edhrec_rank": 4948,
+      "penny_rank": 967,
       "prices": {
-        "usd": "0.73",
-        "usd_foil": "0.95",
+        "usd": "0.68",
+        "usd_foil": "0.89",
         "usd_etched": null,
-        "eur": "1.15",
-        "eur_foil": "1.33",
+        "eur": "0.98",
+        "eur_foil": "1.62",
         "tix": "0.02"
       },
       "related_uris": {
@@ -17391,14 +17391,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16346,
-      "penny_rank": 3431,
+      "edhrec_rank": 16334,
+      "penny_rank": 3500,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.32",
+        "usd": "0.10",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.13",
+        "eur": "0.08",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17525,13 +17525,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12299,
+      "edhrec_rank": 12241,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.32",
+        "usd": "0.13",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.09",
+        "eur": "0.07",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17656,14 +17656,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20508,
-      "penny_rank": 12764,
+      "edhrec_rank": 20431,
+      "penny_rank": 12859,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.23",
+        "usd": "0.13",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.12",
+        "eur": "0.05",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17790,14 +17790,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21036,
-      "penny_rank": 8710,
+      "edhrec_rank": 21067,
+      "penny_rank": 8842,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.19",
+        "usd": "0.12",
+        "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.06",
+        "eur_foil": "0.02",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17924,14 +17924,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8656,
-      "penny_rank": 8120,
+      "edhrec_rank": 8621,
+      "penny_rank": 8202,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.34",
+        "usd": "0.14",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.11",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -18060,14 +18060,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6666,
-      "penny_rank": 8984,
+      "edhrec_rank": 6618,
+      "penny_rank": 9186,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.50",
+        "usd": "0.36",
+        "usd_foil": "0.48",
         "usd_etched": null,
-        "eur": "0.36",
-        "eur_foil": "0.62",
+        "eur": "0.44",
+        "eur_foil": "0.60",
         "tix": "0.02"
       },
       "related_uris": {
@@ -18194,13 +18194,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16905,
+      "edhrec_rank": 16869,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.30",
+        "usd": "0.10",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.13",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -18331,13 +18331,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2864,
+      "edhrec_rank": 2835,
       "prices": {
-        "usd": "1.29",
-        "usd_foil": "2.16",
+        "usd": "1.46",
+        "usd_foil": "2.07",
         "usd_etched": null,
-        "eur": "1.13",
-        "eur_foil": "1.23",
+        "eur": "1.22",
+        "eur_foil": "1.48",
         "tix": "0.02"
       },
       "related_uris": {
@@ -18482,13 +18482,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14449,
+      "edhrec_rank": 14416,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.28",
+        "usd": "0.13",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.07",
+        "eur": "0.05",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -18613,13 +18613,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14667,
+      "edhrec_rank": 14631,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.25",
+        "usd": "0.19",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.26",
+        "eur": "0.12",
+        "eur_foil": "0.28",
         "tix": "0.02"
       },
       "related_uris": {
@@ -18748,13 +18748,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14276,
+      "edhrec_rank": 14208,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.23",
+        "usd": "0.09",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.08",
+        "eur": "0.04",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -18883,14 +18883,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21369,
-      "penny_rank": 8131,
+      "edhrec_rank": 21361,
+      "penny_rank": 8216,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.31",
+        "usd": "0.10",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.12",
+        "eur": "0.08",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19015,13 +19015,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18149,
+      "edhrec_rank": 18112,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.13",
+        "usd": "0.07",
+        "usd_foil": "0.14",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.04",
+        "eur": "0.04",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19148,10 +19148,10 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 25623,
+      "edhrec_rank": 25656,
       "prices": {
         "usd": "0.05",
-        "usd_foil": "0.14",
+        "usd_foil": "0.16",
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.06",
@@ -19306,14 +19306,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5220,
-      "penny_rank": 3771,
+      "edhrec_rank": 5183,
+      "penny_rank": 3829,
       "prices": {
-        "usd": "0.22",
+        "usd": "0.20",
         "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.38",
+        "eur": "0.15",
+        "eur_foil": "0.45",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19468,13 +19468,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19117,
+      "edhrec_rank": 19098,
       "prices": {
         "usd": "0.15",
-        "usd_foil": "0.25",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.07",
+        "eur": "0.07",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19599,14 +19599,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12170,
-      "penny_rank": 12859,
+      "edhrec_rank": 12113,
+      "penny_rank": 12949,
       "prices": {
-        "usd": "0.16",
+        "usd": "0.10",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.21",
+        "eur": "0.09",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19749,14 +19749,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14924,
-      "penny_rank": 15911,
+      "edhrec_rank": 14964,
+      "penny_rank": 16008,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.20",
+        "usd": "0.13",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.13",
+        "eur": "0.04",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19883,13 +19883,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9472,
+      "edhrec_rank": 9456,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.32",
+        "usd": "0.23",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.20",
+        "eur": "0.21",
+        "eur_foil": "0.15",
         "tix": "0.02"
       },
       "related_uris": {
@@ -20018,13 +20018,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11826,
+      "edhrec_rank": 11776,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.33",
+        "usd": "0.17",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.15",
+        "eur": "0.08",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20154,14 +20154,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 527,
+      "edhrec_rank": 506,
       "prices": {
-        "usd": "21.94",
-        "usd_foil": "23.05",
+        "usd": "22.65",
+        "usd_foil": "23.71",
         "usd_etched": null,
-        "eur": "22.25",
-        "eur_foil": "27.22",
-        "tix": "4.75"
+        "eur": "21.76",
+        "eur_foil": "25.53",
+        "tix": "4.65"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DHexing%2BSquelcher",
@@ -20285,14 +20285,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5443,
-      "penny_rank": 6212,
+      "edhrec_rank": 5392,
+      "penny_rank": 6297,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.38",
+        "usd": "0.25",
+        "usd_foil": "0.40",
         "usd_etched": null,
         "eur": "0.17",
-        "eur_foil": "0.52",
+        "eur_foil": "0.50",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20437,14 +20437,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12813,
-      "penny_rank": 8145,
+      "edhrec_rank": 12763,
+      "penny_rank": 8231,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.43",
+        "usd": "0.17",
+        "usd_foil": "0.41",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.27",
+        "eur": "0.06",
+        "eur_foil": "0.26",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20576,13 +20576,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19017,
+      "edhrec_rank": 19026,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.24",
+        "usd": "0.11",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.03",
+        "eur": "0.02",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20710,12 +20710,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6004,
+      "edhrec_rank": 5963,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.38",
+        "usd": "0.20",
+        "usd_foil": "0.66",
         "usd_etched": null,
-        "eur": "0.11",
+        "eur": "0.12",
         "eur_foil": "0.20",
         "tix": "0.03"
       },
@@ -20851,14 +20851,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6888,
-      "penny_rank": 9907,
+      "edhrec_rank": 6829,
+      "penny_rank": 10146,
       "prices": {
-        "usd": "0.33",
+        "usd": "0.30",
         "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.20",
+        "eur": "0.16",
+        "eur_foil": "0.16",
         "tix": "0.02"
       },
       "related_uris": {
@@ -20987,14 +20987,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19142,
-      "penny_rank": 2377,
+      "edhrec_rank": 19107,
+      "penny_rank": 2513,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.44",
+        "usd": "0.48",
+        "usd_foil": "0.48",
         "usd_etched": null,
-        "eur": "0.76",
-        "eur_foil": "0.81",
+        "eur": "0.65",
+        "eur_foil": "0.89",
         "tix": "0.59"
       },
       "related_uris": {
@@ -21146,12 +21146,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6180,
+      "edhrec_rank": 6112,
       "prices": {
-        "usd": "0.31",
+        "usd": "0.20",
         "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.09",
         "eur_foil": "0.17",
         "tix": "0.03"
       },
@@ -21308,13 +21308,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4919,
-      "penny_rank": 2169,
+      "edhrec_rank": 4889,
+      "penny_rank": 2279,
       "prices": {
-        "usd": "0.75",
-        "usd_foil": "0.89",
+        "usd": "0.68",
+        "usd_foil": "0.86",
         "usd_etched": null,
-        "eur": "0.78",
+        "eur": "0.82",
         "eur_foil": "0.91",
         "tix": "0.02"
       },
@@ -21440,14 +21440,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14260,
-      "penny_rank": 674,
+      "edhrec_rank": 14154,
+      "penny_rank": 682,
       "prices": {
-        "usd": "0.39",
+        "usd": "0.26",
         "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.37",
-        "eur_foil": "0.36",
+        "eur": "0.25",
+        "eur_foil": "0.55",
         "tix": "0.03"
       },
       "related_uris": {
@@ -21576,13 +21576,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15904,
+      "edhrec_rank": 15874,
       "prices": {
         "usd": "0.22",
-        "usd_foil": "0.34",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.08",
+        "eur": "0.11",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -21707,13 +21707,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5612,
+      "edhrec_rank": 5547,
       "prices": {
-        "usd": "2.43",
-        "usd_foil": "3.30",
+        "usd": "2.33",
+        "usd_foil": "3.34",
         "usd_etched": null,
-        "eur": "3.03",
-        "eur_foil": "3.46",
+        "eur": "3.09",
+        "eur_foil": "3.33",
         "tix": "0.81"
       },
       "related_uris": {
@@ -21844,14 +21844,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16854,
-      "penny_rank": 4898,
+      "edhrec_rank": 16818,
+      "penny_rank": 4974,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.32",
+        "usd": "0.17",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.15",
+        "eur": "0.11",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -21998,13 +21998,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13479,
+      "edhrec_rank": 13434,
       "prices": {
-        "usd": "0.26",
+        "usd": "0.19",
         "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.19",
+        "eur": "0.12",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22134,14 +22134,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9244,
-      "penny_rank": 7878,
+      "edhrec_rank": 9216,
+      "penny_rank": 8109,
       "prices": {
-        "usd": "0.93",
-        "usd_foil": "1.51",
+        "usd": "0.92",
+        "usd_foil": "1.50",
         "usd_etched": null,
-        "eur": "1.45",
-        "eur_foil": "2.09",
+        "eur": "1.30",
+        "eur_foil": "1.95",
         "tix": "0.89"
       },
       "related_uris": {
@@ -22271,13 +22271,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 26019,
+      "edhrec_rank": 26062,
       "prices": {
         "usd": "0.04",
-        "usd_foil": "0.11",
+        "usd_foil": "0.12",
         "usd_etched": null,
-        "eur": "0.22",
-        "eur_foil": "0.10",
+        "eur": "0.15",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22406,10 +22406,10 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17770,
+      "edhrec_rank": 17758,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.26",
+        "usd": "0.12",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.11",
@@ -22537,13 +22537,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17328,
+      "edhrec_rank": 17251,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.13",
+        "usd": "0.08",
+        "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.10",
+        "eur": "0.07",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22672,13 +22672,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13766,
+      "edhrec_rank": 13728,
       "prices": {
         "usd": "0.23",
-        "usd_foil": "0.34",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.17",
+        "eur": "0.19",
+        "eur_foil": "0.29",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22803,13 +22803,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17011,
+      "edhrec_rank": 17016,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.23",
+        "usd": "0.08",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.03",
-        "eur_foil": "0.08",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22939,14 +22939,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8950,
-      "penny_rank": 1396,
+      "edhrec_rank": 8881,
+      "penny_rank": 1500,
       "prices": {
-        "usd": "0.60",
-        "usd_foil": "1.16",
+        "usd": "0.58",
+        "usd_foil": "0.99",
         "usd_etched": null,
-        "eur": "1.43",
-        "eur_foil": "2.34",
+        "eur": "1.44",
+        "eur_foil": "2.17",
         "tix": "0.50"
       },
       "related_uris": {
@@ -23084,13 +23084,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 247,
-      "penny_rank": 4178,
+      "penny_rank": 4284,
       "prices": {
-        "usd": "13.53",
-        "usd_foil": "13.92",
+        "usd": "14.70",
+        "usd_foil": "13.77",
         "usd_etched": null,
-        "eur": "13.42",
-        "eur_foil": "15.00",
+        "eur": "13.71",
+        "eur_foil": "14.62",
         "tix": "0.81"
       },
       "related_uris": {
@@ -23215,14 +23215,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2515,
-      "penny_rank": 2638,
+      "edhrec_rank": 2514,
+      "penny_rank": 2697,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.32",
+        "usd": "0.32",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.33",
+        "eur": "0.18",
+        "eur_foil": "0.34",
         "tix": "0.03"
       },
       "related_uris": {
@@ -23352,14 +23352,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10466,
-      "penny_rank": 4429,
+      "edhrec_rank": 10411,
+      "penny_rank": 4579,
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.35",
+        "usd": "0.30",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.32",
-        "eur_foil": "0.59",
+        "eur": "0.35",
+        "eur_foil": "0.61",
         "tix": "0.02"
       },
       "related_uris": {
@@ -23486,12 +23486,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20746,
+      "edhrec_rank": 20769,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.17",
+        "usd": "0.11",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.04",
         "eur_foil": "0.17",
         "tix": "0.03"
       },
@@ -23619,14 +23619,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 8670,
-      "penny_rank": 710,
+      "edhrec_rank": 8634,
+      "penny_rank": 701,
       "prices": {
-        "usd": "1.18",
-        "usd_foil": "1.63",
+        "usd": "0.95",
+        "usd_foil": "1.46",
         "usd_etched": null,
-        "eur": "1.30",
-        "eur_foil": "1.37",
+        "eur": "1.27",
+        "eur_foil": "1.68",
         "tix": "0.91"
       },
       "related_uris": {
@@ -23755,14 +23755,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3857,
-      "penny_rank": 6582,
+      "edhrec_rank": 3828,
+      "penny_rank": 6591,
       "prices": {
-        "usd": "0.54",
+        "usd": "0.60",
         "usd_foil": "1.38",
         "usd_etched": null,
-        "eur": "1.42",
-        "eur_foil": "1.76",
+        "eur": "1.57",
+        "eur_foil": "1.84",
         "tix": "0.02"
       },
       "related_uris": {
@@ -23891,14 +23891,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2230,
-      "penny_rank": 602,
+      "edhrec_rank": 2205,
+      "penny_rank": 613,
       "prices": {
-        "usd": "0.69",
-        "usd_foil": "1.39",
+        "usd": "0.73",
+        "usd_foil": "1.36",
         "usd_etched": null,
-        "eur": "0.59",
-        "eur_foil": "1.03",
+        "eur": "0.67",
+        "eur_foil": "1.00",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24027,13 +24027,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19516,
+      "edhrec_rank": 19530,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.20",
+        "usd": "0.03",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.10",
+        "eur": "0.04",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24163,13 +24163,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13253,
+      "edhrec_rank": 13207,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.26",
+        "usd": "0.15",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.07",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24296,14 +24296,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14427,
-      "penny_rank": 8126,
+      "edhrec_rank": 14435,
+      "penny_rank": 8210,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.37",
+        "usd": "0.15",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.18",
+        "eur": "0.07",
+        "eur_foil": "0.21",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24431,19 +24431,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1196,
+      "edhrec_rank": 1177,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.twitch.tv/videos/2577991748?t=03h20m06s",
         "previewed_at": "2025-09-29"
       },
       "prices": {
-        "usd": "6.58",
-        "usd_foil": "9.17",
+        "usd": "8.86",
+        "usd_foil": "9.72",
         "usd_etched": null,
-        "eur": "10.97",
-        "eur_foil": "13.99",
-        "tix": "2.23"
+        "eur": "10.75",
+        "eur_foil": "12.76",
+        "tix": "1.75"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DFormidable%2BSpeaker",
@@ -24572,13 +24572,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13200,
+      "edhrec_rank": 13140,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.26",
+        "usd": "0.10",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.11",
+        "eur": "0.05",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24712,14 +24712,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5027,
-      "penny_rank": 8140,
+      "edhrec_rank": 4973,
+      "penny_rank": 8224,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.34",
+        "usd": "0.31",
+        "usd_foil": "0.37",
         "usd_etched": null,
         "eur": "0.13",
-        "eur_foil": "0.18",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24849,13 +24849,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22478,
+      "edhrec_rank": 22487,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.21",
+        "usd": "0.15",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.10",
+        "eur": "0.07",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24986,13 +24986,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12286,
+      "edhrec_rank": 12270,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.29",
+        "usd": "0.11",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.27",
+        "eur": "0.12",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -25121,13 +25121,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14902,
+      "edhrec_rank": 14904,
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.17",
+        "usd": "0.08",
+        "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.07",
+        "eur": "0.04",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -25254,13 +25254,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8191,
-      "penny_rank": 673,
+      "edhrec_rank": 8121,
+      "penny_rank": 681,
       "prices": {
-        "usd": "0.33",
+        "usd": "0.28",
         "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.13",
+        "eur": "0.11",
         "eur_foil": "0.22",
         "tix": "0.03"
       },
@@ -25388,12 +25388,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21677,
+      "edhrec_rank": 21715,
       "prices": {
         "usd": "0.04",
         "usd_foil": "0.11",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.05",
         "eur_foil": "0.07",
         "tix": "0.03"
       },
@@ -25523,13 +25523,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10315,
+      "edhrec_rank": 10276,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.30",
+        "usd": "0.16",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.11",
+        "eur": "0.18",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -25676,13 +25676,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9702,
+      "edhrec_rank": 9652,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.35",
+        "usd": "0.22",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.24",
-        "eur_foil": "0.26",
+        "eur": "0.27",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -25832,14 +25832,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3450,
-      "penny_rank": 3945,
+      "edhrec_rank": 3398,
+      "penny_rank": 4127,
       "prices": {
-        "usd": "2.10",
-        "usd_foil": "1.85",
+        "usd": "1.86",
+        "usd_foil": "2.10",
         "usd_etched": null,
-        "eur": "1.38",
-        "eur_foil": "1.80",
+        "eur": "1.51",
+        "eur_foil": "2.24",
         "tix": "0.02"
       },
       "related_uris": {
@@ -25969,13 +25969,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18659,
+      "edhrec_rank": 18676,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.22",
+        "usd": "0.09",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.12",
+        "eur": "0.05",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -26105,13 +26105,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18424,
+      "edhrec_rank": 18402,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.15",
         "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.09",
+        "eur": "0.10",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -26240,13 +26240,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6383,
+      "edhrec_rank": 6331,
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.37",
+        "usd": "0.26",
+        "usd_foil": "0.41",
         "usd_etched": null,
         "eur": "0.20",
-        "eur_foil": "0.35",
+        "eur_foil": "0.36",
         "tix": "0.03"
       },
       "related_uris": {
@@ -26376,13 +26376,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 25860,
+      "edhrec_rank": 25885,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.19",
+        "usd": "0.11",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.11",
+        "eur": "0.04",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -26509,12 +26509,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17213,
+      "edhrec_rank": 17204,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.27",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.06",
         "eur_foil": "0.05",
         "tix": "0.03"
       },
@@ -26664,15 +26664,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3957,
-      "penny_rank": 3018,
+      "edhrec_rank": 3905,
+      "penny_rank": 3056,
       "prices": {
-        "usd": "2.53",
-        "usd_foil": "2.82",
+        "usd": "2.21",
+        "usd_foil": "2.87",
         "usd_etched": null,
-        "eur": "1.45",
-        "eur_foil": "1.94",
-        "tix": "0.14"
+        "eur": "1.43",
+        "eur_foil": "1.81",
+        "tix": "0.17"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSapling%2BNursery",
@@ -26801,14 +26801,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3741,
-      "penny_rank": 7546,
+      "edhrec_rank": 3708,
+      "penny_rank": 7734,
       "prices": {
-        "usd": "0.70",
-        "usd_foil": "1.01",
+        "usd": "0.66",
+        "usd_foil": "0.92",
         "usd_etched": null,
-        "eur": "1.09",
-        "eur_foil": "1.37",
+        "eur": "1.10",
+        "eur_foil": "1.73",
         "tix": "0.02"
       },
       "related_uris": {
@@ -26944,14 +26944,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7542,
-      "penny_rank": 2808,
+      "edhrec_rank": 7481,
+      "penny_rank": 2871,
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.35",
+        "usd": "0.28",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.43",
+        "eur": "0.13",
+        "eur_foil": "0.40",
         "tix": "0.03"
       },
       "related_uris": {
@@ -27077,13 +27077,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8467,
+      "edhrec_rank": 8407,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.33",
+        "usd": "0.27",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.32",
+        "eur": "0.10",
+        "eur_foil": "0.27",
         "tix": "0.02"
       },
       "related_uris": {
@@ -27210,10 +27210,10 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20665,
+      "edhrec_rank": 20692,
       "prices": {
         "usd": "0.04",
-        "usd_foil": "0.11",
+        "usd_foil": "0.10",
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.04",
@@ -27359,14 +27359,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10853,
-      "penny_rank": 11048,
+      "edhrec_rank": 10802,
+      "penny_rank": 11132,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.29",
+        "usd": "0.13",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.08",
+        "eur": "0.04",
+        "eur_foil": "0.07",
         "tix": "0.04"
       },
       "related_uris": {
@@ -27491,13 +27491,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18411,
+      "edhrec_rank": 18404,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.23",
+        "usd": "0.12",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.10",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -27672,13 +27672,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11670,
+      "edhrec_rank": 11637,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.36",
+        "usd": "0.20",
+        "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.27",
-        "eur_foil": "0.39",
+        "eur": "0.28",
+        "eur_foil": "0.38",
         "tix": "0.02"
       },
       "related_uris": {
@@ -27821,13 +27821,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11299,
+      "edhrec_rank": 11249,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.31",
+        "usd": "0.13",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.02",
-        "eur_foil": "0.08",
+        "eur": "0.04",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -27954,12 +27954,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16681,
+      "edhrec_rank": 16670,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.23",
+        "usd": "0.11",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.05",
         "eur_foil": "0.12",
         "tix": "0.03"
       },
@@ -28089,14 +28089,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2935,
-      "penny_rank": 922,
+      "edhrec_rank": 2898,
+      "penny_rank": 935,
       "prices": {
-        "usd": "0.57",
-        "usd_foil": "0.80",
+        "usd": "0.49",
+        "usd_foil": "0.76",
         "usd_etched": null,
-        "eur": "0.59",
-        "eur_foil": "0.86",
+        "eur": "0.66",
+        "eur_foil": "0.82",
         "tix": "0.03"
       },
       "related_uris": {
@@ -28227,13 +28227,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20633,
+      "edhrec_rank": 20602,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.16",
+        "usd": "0.09",
+        "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.03",
+        "eur": "0.07",
+        "eur_foil": "0.05",
         "tix": "0.03"
       },
       "related_uris": {
@@ -28370,14 +28370,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8015,
-      "penny_rank": 1998,
+      "edhrec_rank": 7963,
+      "penny_rank": 1219,
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.57",
+        "usd": "0.36",
+        "usd_foil": "0.53",
         "usd_etched": null,
-        "eur": "0.51",
-        "eur_foil": "0.81",
+        "eur": "0.52",
+        "eur_foil": "0.61",
         "tix": "0.02"
       },
       "related_uris": {
@@ -28532,14 +28532,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5770,
-      "penny_rank": 4501,
+      "edhrec_rank": 5727,
+      "penny_rank": 4645,
       "prices": {
-        "usd": "0.42",
-        "usd_foil": "0.51",
+        "usd": "0.47",
+        "usd_foil": "0.53",
         "usd_etched": null,
-        "eur": "0.57",
-        "eur_foil": "0.77",
+        "eur": "0.60",
+        "eur_foil": "0.63",
         "tix": "0.02"
       },
       "related_uris": {
@@ -28670,14 +28670,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8413,
-      "penny_rank": 156,
+      "edhrec_rank": 8365,
+      "penny_rank": 159,
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.35",
+        "usd": "0.27",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.28",
-        "eur_foil": "0.33",
+        "eur": "0.21",
+        "eur_foil": "0.30",
         "tix": "0.04"
       },
       "related_uris": {
@@ -28809,14 +28809,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7668,
-      "penny_rank": 5740,
+      "edhrec_rank": 7630,
+      "penny_rank": 5895,
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.34",
+        "usd": "0.20",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.36",
+        "eur": "0.19",
+        "eur_foil": "0.33",
         "tix": "0.02"
       },
       "related_uris": {
@@ -28971,13 +28971,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16648,
-      "penny_rank": 8711,
+      "edhrec_rank": 16638,
+      "penny_rank": 8843,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.29",
+        "usd": "0.16",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.16",
+        "eur": "0.13",
         "eur_foil": "0.24",
         "tix": "0.02"
       },
@@ -29127,14 +29127,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16688,
-      "penny_rank": 1340,
+      "edhrec_rank": 16652,
+      "penny_rank": 1422,
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.62",
+        "usd": "0.32",
+        "usd_foil": "0.47",
         "usd_etched": null,
-        "eur": "0.82",
-        "eur_foil": "1.04",
+        "eur": "0.91",
+        "eur_foil": "1.35",
         "tix": "0.91"
       },
       "related_uris": {
@@ -29265,13 +29265,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18136,
+      "edhrec_rank": 18135,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.21",
+        "usd": "0.15",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.11",
+        "eur": "0.05",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29403,13 +29403,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20140,
+      "edhrec_rank": 20126,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.30",
+        "usd": "0.07",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.04",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29540,14 +29540,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14370,
+      "edhrec_rank": 14322,
       "prices": {
-        "usd": "3.60",
-        "usd_foil": "3.92",
+        "usd": "3.35",
+        "usd_foil": "3.57",
         "usd_etched": null,
-        "eur": "4.59",
-        "eur_foil": "5.78",
-        "tix": "3.95"
+        "eur": "4.66",
+        "eur_foil": "5.43",
+        "tix": "3.57"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDeceit",
@@ -29675,14 +29675,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16881,
-      "penny_rank": 1806,
+      "edhrec_rank": 16903,
+      "penny_rank": 1842,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.31",
+        "usd": "0.19",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.19",
+        "eur": "0.05",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29813,14 +29813,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18012,
-      "penny_rank": 5946,
+      "edhrec_rank": 18037,
+      "penny_rank": 6170,
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.32",
+        "usd": "0.27",
+        "usd_foil": "0.39",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.28",
+        "eur": "0.19",
+        "eur_foil": "0.32",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29955,14 +29955,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5378,
-      "penny_rank": 8729,
+      "edhrec_rank": 5331,
+      "penny_rank": 8860,
       "prices": {
-        "usd": "0.48",
-        "usd_foil": "0.63",
+        "usd": "0.57",
+        "usd_foil": "0.72",
         "usd_etched": null,
-        "eur": "0.47",
-        "eur_foil": "0.65",
+        "eur": "0.58",
+        "eur_foil": "0.79",
         "tix": "0.02"
       },
       "related_uris": {
@@ -30090,13 +30090,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5766,
+      "edhrec_rank": 5708,
       "prices": {
-        "usd": "0.39",
-        "usd_foil": "0.44",
+        "usd": "0.32",
+        "usd_foil": "0.43",
         "usd_etched": null,
-        "eur": "0.39",
-        "eur_foil": "0.35",
+        "eur": "0.36",
+        "eur_foil": "0.65",
         "tix": "0.02"
       },
       "related_uris": {
@@ -30224,14 +30224,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11120,
-      "penny_rank": 8128,
+      "edhrec_rank": 11089,
+      "penny_rank": 8212,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.36",
+        "usd": "0.21",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.20",
+        "eur": "0.08",
+        "eur_foil": "0.21",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30359,13 +30359,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7818,
+      "edhrec_rank": 7801,
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.38",
+        "usd": "0.22",
+        "usd_foil": "0.39",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.16",
+        "eur": "0.14",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30493,14 +30493,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8566,
-      "penny_rank": 4558,
+      "edhrec_rank": 8544,
+      "penny_rank": 4637,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.26",
+        "usd": "0.16",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.13",
+        "eur": "0.06",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30628,14 +30628,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17263,
-      "penny_rank": 3770,
+      "edhrec_rank": 17276,
+      "penny_rank": 3827,
       "prices": {
         "usd": "0.11",
-        "usd_foil": "0.19",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.17",
+        "eur": "0.09",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30763,14 +30763,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18628,
-      "penny_rank": 2670,
+      "edhrec_rank": 18646,
+      "penny_rank": 2732,
       "prices": {
-        "usd": "0.20",
+        "usd": "0.18",
         "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.15",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30901,13 +30901,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13180,
+      "edhrec_rank": 13173,
       "prices": {
-        "usd": "1.08",
-        "usd_foil": "1.37",
+        "usd": "0.92",
+        "usd_foil": "1.38",
         "usd_etched": null,
-        "eur": "1.41",
-        "eur_foil": "1.89",
+        "eur": "1.61",
+        "eur_foil": "2.03",
         "tix": "0.76"
       },
       "related_uris": {
@@ -31038,13 +31038,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15603,
+      "edhrec_rank": 15545,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.34",
+        "usd": "0.15",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.07",
-        "eur_foil": "0.21",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -31173,14 +31173,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15623,
-      "penny_rank": 4859,
+      "edhrec_rank": 15629,
+      "penny_rank": 5209,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.49",
+        "usd": "0.22",
+        "usd_foil": "0.48",
         "usd_etched": null,
-        "eur": "0.27",
-        "eur_foil": "0.47",
+        "eur": "0.26",
+        "eur_foil": "0.50",
         "tix": "0.02"
       },
       "related_uris": {
@@ -31309,13 +31309,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18748,
-      "penny_rank": 11850,
+      "edhrec_rank": 18750,
+      "penny_rank": 11940,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.20",
+        "usd": "0.05",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.02",
         "eur_foil": "0.09",
         "tix": "0.03"
       },
@@ -31448,13 +31448,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15006,
+      "edhrec_rank": 14996,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.30",
+        "usd": "0.16",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.11",
+        "eur": "0.02",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -31585,12 +31585,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22646,
+      "edhrec_rank": 22673,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.17",
+        "usd": "0.10",
+        "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.06",
         "eur_foil": "0.09",
         "tix": "0.03"
       },
@@ -31738,14 +31738,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12008,
-      "penny_rank": 3262,
+      "edhrec_rank": 11975,
+      "penny_rank": 3379,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.34",
+        "usd": "0.22",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.34",
+        "eur": "0.23",
+        "eur_foil": "0.31",
         "tix": "0.03"
       },
       "related_uris": {
@@ -31880,19 +31880,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3463,
-      "penny_rank": 8442,
+      "edhrec_rank": 3451,
+      "penny_rank": 8890,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/lorwyn-eclipsed-episode-4-fetch-me-that-flower",
         "previewed_at": "2025-12-11"
       },
       "prices": {
-        "usd": "1.10",
-        "usd_foil": "1.74",
+        "usd": "1.01",
+        "usd_foil": "1.79",
         "usd_etched": null,
-        "eur": "1.40",
-        "eur_foil": "1.75",
+        "eur": "1.43",
+        "eur_foil": "1.69",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32021,13 +32021,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22369,
+      "edhrec_rank": 22413,
       "prices": {
         "usd": "0.08",
-        "usd_foil": "0.20",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.11",
+        "eur": "0.05",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -32160,18 +32160,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 7138,
+      "edhrec_rank": 7115,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/lorwyn-eclipsed-episode-5-if-we-shadows",
         "previewed_at": "2025-12-12"
       },
       "prices": {
-        "usd": "0.28",
+        "usd": "0.27",
         "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.24",
+        "eur": "0.28",
+        "eur_foil": "0.25",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32324,14 +32324,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8757,
-      "penny_rank": 2624,
+      "edhrec_rank": 8718,
+      "penny_rank": 2407,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.41",
+        "usd": "0.29",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.44",
+        "eur": "0.33",
+        "eur_foil": "0.42",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32467,13 +32467,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5454,
+      "edhrec_rank": 5423,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.57",
+        "usd": "0.35",
+        "usd_foil": "0.44",
         "usd_etched": null,
-        "eur": "0.37",
-        "eur_foil": "0.56",
+        "eur": "0.34",
+        "eur_foil": "0.64",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32624,14 +32624,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20905,
-      "penny_rank": 8844,
+      "edhrec_rank": 20953,
+      "penny_rank": 9132,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.27",
+        "usd": "0.18",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.12",
+        "eur": "0.03",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -32763,14 +32763,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13208,
-      "penny_rank": 8150,
+      "edhrec_rank": 13160,
+      "penny_rank": 8237,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.26",
+        "usd": "0.17",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.15",
+        "eur": "0.07",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -32899,14 +32899,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5233,
+      "edhrec_rank": 5202,
       "prices": {
-        "usd": "0.32",
+        "usd": "0.27",
         "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.22",
-        "eur_foil": "0.46",
-        "tix": "0.04"
+        "eur": "0.19",
+        "eur_foil": "0.38",
+        "tix": "0.03"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DMorcant%2527s%2BLoyalist",
@@ -33061,13 +33061,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21818,
+      "edhrec_rank": 21820,
       "prices": {
         "usd": "0.10",
-        "usd_foil": "0.23",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.13",
+        "eur": "0.04",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -33199,13 +33199,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16814,
+      "edhrec_rank": 16787,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.22",
+        "usd": "0.09",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.08",
+        "eur": "0.05",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -33336,13 +33336,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13003,
+      "edhrec_rank": 12917,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.36",
+        "usd": "0.18",
+        "usd_foil": "0.67",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.26",
+        "eur": "0.22",
+        "eur_foil": "0.23",
         "tix": "0.02"
       },
       "related_uris": {
@@ -33472,12 +33472,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14335,
+      "edhrec_rank": 14295,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.29",
+        "usd": "0.15",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.14",
+        "eur": "0.10",
         "eur_foil": "0.19",
         "tix": "0.03"
       },
@@ -33612,13 +33612,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17718,
+      "edhrec_rank": 17712,
       "prices": {
-        "usd": "0.23",
+        "usd": "0.24",
         "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.22",
+        "eur": "0.14",
+        "eur_foil": "0.17",
         "tix": "0.02"
       },
       "related_uris": {
@@ -33749,13 +33749,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14397,
+      "edhrec_rank": 14387,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.28",
+        "usd": "0.18",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.25",
+        "eur": "0.13",
+        "eur_foil": "0.22",
         "tix": "0.02"
       },
       "related_uris": {
@@ -33902,12 +33902,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16855,
+      "edhrec_rank": 16874,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.17",
+        "usd": "0.09",
+        "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.06",
         "eur_foil": "0.12",
         "tix": "0.03"
       },
@@ -34053,13 +34053,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16206,
-      "penny_rank": 3320,
+      "edhrec_rank": 16213,
+      "penny_rank": 3447,
       "prices": {
-        "usd": "0.26",
+        "usd": "0.24",
         "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.21",
+        "eur": "0.18",
         "eur_foil": "0.25",
         "tix": "0.02"
       },
@@ -34193,11 +34193,11 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5728,
-      "penny_rank": 3690,
+      "edhrec_rank": 5685,
+      "penny_rank": 3838,
       "prices": {
-        "usd": "0.40",
-        "usd_foil": "0.52",
+        "usd": "0.35",
+        "usd_foil": "0.51",
         "usd_etched": null,
         "eur": "0.44",
         "eur_foil": "0.91",
@@ -34329,13 +34329,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17726,
+      "edhrec_rank": 17756,
       "prices": {
-        "usd": "0.15",
+        "usd": "0.13",
         "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.07",
+        "eur": "0.09",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -34480,13 +34480,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7294,
+      "edhrec_rank": 7262,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.34",
+        "usd": "0.32",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.47",
+        "eur": "0.28",
+        "eur_foil": "0.55",
         "tix": "0.02"
       },
       "related_uris": {
@@ -34617,14 +34617,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5004,
-      "penny_rank": 4126,
+      "edhrec_rank": 4972,
+      "penny_rank": 4199,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.32",
+        "usd": "0.25",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.24",
+        "eur": "0.22",
+        "eur_foil": "0.27",
         "tix": "0.03"
       },
       "related_uris": {
@@ -34755,14 +34755,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7950,
+      "edhrec_rank": 7894,
       "prices": {
-        "usd": "1.95",
-        "usd_foil": "3.03",
+        "usd": "2.19",
+        "usd_foil": "2.82",
         "usd_etched": null,
-        "eur": "4.17",
-        "eur_foil": "5.89",
-        "tix": "1.59"
+        "eur": "4.22",
+        "eur_foil": "6.45",
+        "tix": "1.30"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DVibrance",
@@ -34892,13 +34892,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7223,
+      "edhrec_rank": 7189,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.31",
+        "usd": "0.25",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.26",
+        "eur": "0.24",
+        "eur_foil": "0.37",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35029,12 +35029,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19498,
+      "edhrec_rank": 19512,
       "prices": {
-        "usd": "0.07",
+        "usd": "0.04",
         "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.07",
         "eur_foil": "0.10",
         "tix": "0.03"
       },
@@ -35166,14 +35166,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7880,
+      "edhrec_rank": 7840,
       "prices": {
-        "usd": "2.76",
-        "usd_foil": "3.30",
+        "usd": "3.19",
+        "usd_foil": "3.21",
         "usd_etched": null,
-        "eur": "7.35",
-        "eur_foil": "7.47",
-        "tix": "5.33"
+        "eur": "7.05",
+        "eur_foil": "7.79",
+        "tix": "4.42"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DWistfulness",
@@ -35297,13 +35297,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1380,
+      "edhrec_rank": 1363,
       "prices": {
-        "usd": "22.75",
-        "usd_foil": "23.73",
+        "usd": "22.41",
+        "usd_foil": "22.75",
         "usd_etched": null,
-        "eur": "21.10",
-        "eur_foil": "20.60",
+        "eur": "21.08",
+        "eur_foil": "21.72",
         "tix": "0.75"
       },
       "related_uris": {
@@ -35423,14 +35423,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6276,
-      "penny_rank": 2805,
+      "edhrec_rank": 6226,
+      "penny_rank": 2866,
       "prices": {
-        "usd": "0.37",
+        "usd": "0.27",
         "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.28",
+        "eur": "0.21",
+        "eur_foil": "0.42",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35560,13 +35560,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2854,
-      "penny_rank": 4118,
+      "edhrec_rank": 2816,
+      "penny_rank": 4190,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.59",
+        "usd": "0.28",
+        "usd_foil": "0.45",
         "usd_etched": null,
-        "eur": "0.23",
+        "eur": "0.18",
         "eur_foil": "0.41",
         "tix": "0.03"
       },
@@ -35699,13 +35699,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17312,
+      "edhrec_rank": 17279,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.31",
+        "usd": "0.13",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.05",
+        "eur": "0.09",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35825,13 +35825,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2987,
+      "edhrec_rank": 2956,
       "prices": {
-        "usd": "0.66",
-        "usd_foil": "0.62",
+        "usd": "0.50",
+        "usd_foil": "0.64",
         "usd_etched": null,
-        "eur": "0.40",
-        "eur_foil": "0.72",
+        "eur": "0.48",
+        "eur_foil": "0.77",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35973,13 +35973,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4326,
+      "edhrec_rank": 4302,
       "prices": {
-        "usd": "0.54",
-        "usd_foil": "0.89",
+        "usd": "0.45",
+        "usd_foil": "0.78",
         "usd_etched": null,
-        "eur": "0.47",
-        "eur_foil": "0.71",
+        "eur": "0.52",
+        "eur_foil": "0.85",
         "tix": "0.02"
       },
       "related_uris": {
@@ -36100,9 +36100,9 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22228,
+      "edhrec_rank": 22242,
       "prices": {
-        "usd": "0.17",
+        "usd": "0.15",
         "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.07",
@@ -36234,14 +36234,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 558,
-      "penny_rank": 403,
+      "edhrec_rank": 556,
+      "penny_rank": 412,
       "prices": {
-        "usd": "0.37",
-        "usd_foil": "0.45",
+        "usd": "0.25",
+        "usd_foil": "0.53",
         "usd_etched": null,
-        "eur": "0.37",
-        "eur_foil": "0.58",
+        "eur": "0.41",
+        "eur_foil": "0.64",
         "tix": "0.03"
       },
       "related_uris": {
@@ -36381,13 +36381,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8909,
+      "edhrec_rank": 8817,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.33",
+        "usd": "0.16",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.25",
+        "eur": "0.04",
+        "eur_foil": "0.27",
         "tix": "0.03"
       },
       "related_uris": {
@@ -36517,14 +36517,14 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 67,
-      "penny_rank": 50,
+      "penny_rank": 46,
       "prices": {
-        "usd": "7.85",
-        "usd_foil": "10.26",
+        "usd": "8.73",
+        "usd_foil": "9.62",
         "usd_etched": null,
-        "eur": "9.33",
-        "eur_foil": "9.93",
-        "tix": "0.07"
+        "eur": "9.55",
+        "eur_foil": "10.52",
+        "tix": "0.06"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DBlood%2BCrypt",
@@ -36651,14 +36651,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2991,
-      "penny_rank": 1807,
+      "edhrec_rank": 2975,
+      "penny_rank": 1843,
       "prices": {
-        "usd": "0.38",
-        "usd_foil": "0.70",
+        "usd": "0.33",
+        "usd_foil": "0.67",
         "usd_etched": null,
-        "eur": "0.92",
-        "eur_foil": "1.18",
+        "eur": "0.89",
+        "eur_foil": "1.03",
         "tix": "0.03"
       },
       "related_uris": {
@@ -36780,13 +36780,13 @@
       "booster": true,
       "story_spotlight": true,
       "edhrec_rank": 19,
-      "penny_rank": 91,
+      "penny_rank": 93,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.36",
+        "usd": "0.25",
+        "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.14",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -36916,14 +36916,14 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 59,
-      "penny_rank": 17,
+      "penny_rank": 19,
       "prices": {
-        "usd": "7.25",
-        "usd_foil": "7.99",
+        "usd": "7.57",
+        "usd_foil": "8.38",
         "usd_etched": null,
-        "eur": "8.34",
-        "eur_foil": "9.62",
-        "tix": "0.03"
+        "eur": "7.81",
+        "eur_foil": "9.58",
+        "tix": "0.02"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DHallowed%2BFountain",
@@ -37052,14 +37052,14 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 71,
-      "penny_rank": 67,
+      "penny_rank": 70,
       "prices": {
-        "usd": "6.23",
-        "usd_foil": "7.75",
+        "usd": "7.23",
+        "usd_foil": "7.61",
         "usd_etched": null,
-        "eur": "8.74",
-        "eur_foil": "9.09",
-        "tix": "0.02"
+        "eur": "8.55",
+        "eur_foil": "9.20",
+        "tix": "0.03"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DOvergrown%2BTomb",
@@ -37189,12 +37189,12 @@
       "story_spotlight": false,
       "edhrec_rank": 62,
       "prices": {
-        "usd": "7.92",
-        "usd_foil": "10.75",
+        "usd": "9.35",
+        "usd_foil": "9.42",
         "usd_etched": null,
-        "eur": "9.61",
-        "eur_foil": "11.54",
-        "tix": "0.19"
+        "eur": "9.41",
+        "eur_foil": "11.51",
+        "tix": "0.12"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSteam%2BVents",
@@ -37322,14 +37322,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 81,
-      "penny_rank": 54,
+      "edhrec_rank": 80,
+      "penny_rank": 57,
       "prices": {
-        "usd": "5.58",
-        "usd_foil": "6.34",
+        "usd": "6.38",
+        "usd_foil": "6.50",
         "usd_etched": null,
-        "eur": "6.91",
-        "eur_foil": "8.44",
+        "eur": "6.87",
+        "eur_foil": "8.07",
         "tix": "0.02"
       },
       "related_uris": {
@@ -37455,11 +37455,11 @@
       "booster": true,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.25",
+        "usd": "0.23",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.22",
+        "eur": "0.12",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37585,11 +37585,11 @@
       "booster": true,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.17",
+        "usd": "0.13",
         "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.16",
+        "eur": "0.13",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37715,11 +37715,11 @@
       "booster": true,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.21",
+        "usd": "0.13",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.12",
+        "eur": "0.15",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37845,11 +37845,11 @@
       "booster": true,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.20",
+        "usd": "0.16",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.13",
+        "eur": "0.11",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37993,11 +37993,11 @@
       "booster": true,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.21",
+        "usd": "0.17",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.16",
-        "eur_foil": "0.11",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {

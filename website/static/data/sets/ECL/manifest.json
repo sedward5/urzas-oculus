@@ -2,35 +2,23 @@
   "schema_version": 1,
   "set_code": "ECL",
   "event_type": "PremierDraft",
-  "generated_at": "2026-11-24T17:43:33.899391+00:00",
+  "generated_at": "2026-12-02T17:32:33.739301+00:00",
   "files": [
     {
-      "path": "set-acquisition-output/scryfall/ecl-cards.json",
+      "path": "scryfall/ecl-cards.json",
       "bytes": 1761399,
-      "sha256": "f8aceb1c116d3487d806e9ee2582a4f6672553d267e583a6bbddc71f108f264f",
+      "sha256": "0fb5f23ce21a10a2a1b1507f52feefd45496eaa3a7277eb999f7c22c5f38d5dc",
       "records": 273
     },
     {
-      "url": "https://media.wizards.com/2025/images/daily/A76WcOQnJa.jpg",
-      "path": "set-acquisition-output/wizards/overview-12.jpg",
-      "bytes": 691938,
-      "sha256": "16db7d965f36119af666a418f71fd04d37c47e9eee561102ca65932ba473aab4",
-      "alt": "Draft Archetypes"
-    },
-    {
-      "path": "set-acquisition-output/wizards/guide.html",
-      "bytes": 220734,
-      "sha256": "d7bb5047224a48717eed5fb40ac373a9664f0d6dcdc87f11f17f08a3b8385827"
-    },
-    {
-      "path": "set-acquisition-output/wizards/guide-evidence.json",
+      "path": "wizards/guide-evidence.json",
       "bytes": 12000,
-      "sha256": "fa61bc6ac3918647c754157a49526080fbcb6f88774b5dbfaba655f2f12b609f"
+      "sha256": "76520717273b5d05435e0804b218c4a1a8de35164160ce200e39aefa1a46f2eb"
     }
   ],
   "status": {
     "scryfall": "acquired",
-    "17lands": "unavailable",
+    "17lands": "acquired",
     "wizards": "evidence_acquired_unreviewed"
   },
   "set_name": "Lorwyn Eclipsed",
@@ -41,24 +29,44 @@
   "17lands": {
     "event_type": "PremierDraft",
     "catalog_url": "https://www.17lands.com/public_datasets",
+    "candidate_urls": {
+      "draft": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.ECL.PremierDraft.csv.gz",
+      "game": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.ECL.PremierDraft.csv.gz"
+    },
     "catalog_status": "unavailable",
     "catalog_last_updated": null,
     "catalog_error": {
       "type": "ValueError",
-      "message": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The page markup may have changed or returned a challenge page. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"ico'"
+      "message": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The response may be an access-denied page or changed markup. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/static/favicon-32x32.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/static/favicon-16x16.png\" /> <link rel=\"manifest\" href=\"/static/site.webmanifest\" /> <!-- style sheets --> <link'"
     },
-    "archives": {},
+    "archives": {
+      "draft": {
+        "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.ECL.PremierDraft.csv.gz",
+        "bytes": 127844879,
+        "sha256": "77d14502147241bf5fff65abe7bdfdda5e18e90ece3f935316447386112bc876",
+        "physical_lines": 3773022,
+        "gzip_valid": true
+      },
+      "game": {
+        "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.ECL.PremierDraft.csv.gz",
+        "bytes": 42752573,
+        "sha256": "54b94edb0702dbcf20aa943d0e7da5a7987cf20232864083953e61b95b38ff48",
+        "physical_lines": 536567,
+        "gzip_valid": true
+      }
+    },
     "probes": {
-      "draft": "catalog_unavailable",
-      "game": "catalog_unavailable",
-      "replay": "catalog_unavailable"
+      "draft": "acquired",
+      "game": "acquired",
+      "replay": "not_checked"
     },
     "source_selection": {
-      "bulk_available": [],
-      "bulk_missing": [
+      "bulk_available": [
         "draft",
         "game"
-      ]
-    }
+      ],
+      "bulk_missing": []
+    },
+    "archive_retention": "ci_ephemeral_not_committed_or_published"
   }
 }
