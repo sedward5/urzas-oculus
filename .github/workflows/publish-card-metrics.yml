@@ -59,7 +59,7 @@ jobs:
           esac
 
       - name: Generate immutable predictive runs
-        run: scripts/generate_predictive_artifacts.sh dist/predictive-artifacts "${{ steps.sets.outputs.codes }}"
+        run: bash scripts/generate_predictive_artifacts.sh dist/predictive-artifacts "${{ steps.sets.outputs.codes }}"
 
       - name: Build and validate canonical per-set artifacts
         env:
