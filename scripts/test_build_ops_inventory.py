@@ -202,7 +202,7 @@ class OpsInventoryTests(unittest.TestCase):
             build_ops_inventory.write_inventory(output, payload)
             raw = output.read_text(encoding="utf-8")
             self.assertTrue(raw.endswith("\n"))
-            self.assertFalse(raw.endswith("\\\\n"))
+            self.assertFalse(raw.endswith("\\n"))
             self.assertEqual(json.loads(raw), payload)
 
 if __name__ == "__main__":
