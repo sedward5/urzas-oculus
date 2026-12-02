@@ -1,7 +1,7 @@
 # Metrics generation and publication delivery plan
 
 **Delivery window:** PRs #103–#107  
-**Status:** PRs #103–#106 are merged; PR #107 is in progress. PR #105 implementation and CI are complete. Its manual HOB PremierDraft export/reconciliation remains a maintainer validation task in #107's publication walkthrough. PR #108 CI optimization remains sequenced after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Status:** PRs #103–#107 are merged. PR #105 implementation and CI are complete; its manual HOB PremierDraft export/reconciliation remains a maintainer validation task in the #107 publication walkthrough. PR #108 CI optimization is now in progress. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
 **Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
 
 ## Product and data contracts
@@ -166,7 +166,7 @@ The exporter computes SHA-256 directly from both supplied archive files and read
 
 **Exit criteria:** one validated, deterministic artifact contract with shared-core validator, CLI, fixtures and documented compatibility policy.
 
-### PR #107 — Automated publication, app/web integration, and milestone documentation (in progress)
+### PR #107 — Automated publication, app/web integration, and milestone documentation (merged)
 
 **Purpose:** Complete the end-to-end metrics milestone. Generate, validate, publish, consume, and explain the artifacts.
 
@@ -206,9 +206,9 @@ The exporter computes SHA-256 directly from both supplied archive files and read
 
 **Exit criteria:** end-to-end automated publication works; native app and website consume the same versioned artifacts; public docs and website content explain the completed milestone and its limitations.
 
-## Post-epic CI follow-up — PR #108
+## Post-epic CI follow-up — PR #108 (in progress)
 
-The CI optimization is deliberately sequenced after #107 so the metrics pipeline ships first. The target is to reduce the number of redundant workflow runs created by rapid AI-assisted commit sequences, not merely to make one run faster. See [the roadmap](ROADMAP.md) for the detailed implementation and acceptance checklist. Preserve required tests and security scanning; optimize scheduling, selection, caching, and workflow boundaries rather than weakening validation.
+The metrics milestone (#103–#107) is merged. PR #108 reduces redundant workflow runs created by rapid AI-assisted commit sequences, not merely the duration of one run. It adds concurrency cancellation, path-aware checks, Swift build caching, main-only packaging/release, and main/weekly CodeQL. See [CI efficiency policy and maintainer validation plan](CI_EFFICIENCY.md). Preserve relevant tests and security coverage; optimize scheduling, selection, caching, and workflow boundaries rather than weakening validation.
 
 ## How to work through this plan in short sessions
 

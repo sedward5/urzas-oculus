@@ -1,6 +1,6 @@
 # Project state and accumulated decisions
 
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 This is the durable project handoff, consolidating decisions and findings previously spread across PRs, workflow artifacts, and planning discussions. It complements [steering](PROJECT_STEERING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [decision records](DECISIONS.md), and the [Draft Cockpit UX specification](DRAFT_COCKPIT_UX.md).
 
@@ -23,9 +23,10 @@ Independent foundations already exist:
 
 Do not describe independent foundations as a complete connected workflow.
 
-## Recent implementation updates (November 25–December 1)
+## Recent implementation updates (November 25–December 2)
 
-- **PRs #103–106 — canonical metrics pipeline foundations:** the repository now has normalized Scryfall input, immutable predictive runs, an empirical 17Lands exporter, and a versioned combined schema/validator. PR #107 connects generation/publication, website and offline app reference views, provenance, and maintainer operations. This does not change the Phase 0 capture-validation gate or make live draft recommendations available.
+- **PRs #103–107 — canonical metrics publication milestone:** normalized Scryfall input, immutable predictive runs, empirical 17Lands exports, a versioned combined schema, automated publication, and shared offline app/Hugo consumers are merged. The first publication run and HOB PremierDraft source/coverage reconciliation remain maintainer tasks. This does not change the Phase 0 capture-validation gate or make live draft recommendations available.
+- **PR #108 — CI/CD efficiency (in progress):** concurrency cancellation, path-aware validation, SwiftPM build caching, main-only packaging/release, and main/weekly CodeQL scans. See [CI efficiency policy](CI_EFFICIENCY.md) for the measured baseline, trade-offs, and maintainer test plan.
 
 ## Recent implementation updates (November 25–27)
 
@@ -35,7 +36,7 @@ The latest merged work changes the operational and review workflow without chang
 - **PR #94 — packaged resources:** the app bundle now includes the SwiftPM resource bundle required by the reviewed archetype catalog. Packaging fails if it is missing, and the app uses a non-trapping resource lookup for packaged and `swift run` layouts.
 - **PR #95 — cockpit review UX:** the static mockup keeps recognized cards in a dedicated scroll region, shows partial-scan progress, distinguishes data readiness from capture activity, leaves unresolved cards unscored, and labels illustrative deck/strategy values as mock data.
 - **PR #96 — visual review and workflow cleanup:** macOS CI can launch the cockpit in a deterministic review mode and upload a 14-day screenshot artifact. Screenshot capture is non-blocking. The exploratory replay-schema audit workflow was retired, and Scryfall enrichment promotion now requires an explicit source run ID and manual dispatch.
-- **PR #97 — CodeQL:** repository default setup was disabled and the advanced workflow now runs automatically on relevant PRs and pushes. Swift, Python, and GitHub Actions analysis use separate runners and path filters; manual full scans remain available. The PR and subsequent main-branch CodeQL/macOS CI runs passed.
+- **PR #97 — CodeQL:** repository default setup was disabled and the advanced workflow now runs Swift, Python, and GitHub Actions analysis on relevant main-branch pushes and scheduled/manual scans. PR #108 further reduces repeated analysis by removing per-commit PR scans while retaining post-merge and weekly coverage.
 
 Set acquisition now includes the HOB source bundle and retained archive provenance. Verified URL-convention fallback is used only when the official 17Lands catalog omits an archive or is unavailable; candidates are not treated as acquired until the full gzip archive validates. No 17Lands analytics API snapshots are requested or retained.
 
@@ -121,4 +122,4 @@ The repository now has a weekly read-only discovery workflow comparing Scryfall 
 
 ## Releases and repository workflow
 
-The macOS app is distributed as a DMG and ZIP through GitHub Releases after successful macOS CI on main. Stable DMG: `https://github.com/sedward5/urzas-oculus/releases/latest/download/UrzasOculus.dmg`. Website-only and Python-only changes do not publish app releases. Current builds are ad-hoc signed, not Developer ID signed or notarized; macOS may warn on first launch. Hugo deploys through Cloudflare Pages; GitHub Actions validates builds. Keep PRs bounded; the maintainer reviews and merges. Never merge without explicit approval.
+The macOS app is distributed as a DMG and ZIP through GitHub Releases after successful macOS CI on main. Stable DMG: `https://github.com/sedward5/urzas-oculus/releases/latest/download/UrzasOculus.dmg`. Website-only and Python-only changes do not publish app releases. Current builds are ad-hoc signed, not Developer ID signed or notarized; macOS may warn on first launch. Hugo deploys through Cloudflare Pages; GitHub Actions validates relevant PR changes. CI uses path-aware checks and concurrency cancellation; app packaging/release work is restricted to main, and CodeQL scans main plus a weekly schedule. See [CI efficiency policy](CI_EFFICIENCY.md) for the validation matrix and review plan. Keep PRs bounded; the maintainer reviews and merges. Never merge without explicit approval.

@@ -2,15 +2,15 @@
 
 ## Follow-up after metrics pipeline epic (#103–#107)
 
-- [ ] **PR #108 — CI efficiency for AI-assisted development** — after completing #107, reduce workflow-run amplification and wall-clock time without weakening regression coverage.
-  - **Run cancellation and deduplication:** add concurrency groups keyed by workflow and PR/ref; cancel queued and in-progress runs for superseded commits where safe; ensure the newest commit always receives required validation; avoid duplicate push/PR triggers for the same change.
-  - **Batching-aware workflow design:** assume one assistant prompt may produce several rapid commits. Prefer one coherent push after a related batch, and use concurrency cancellation as the safety net rather than treating every intermediate SHA as a required release candidate.
-  - **Change-aware checks:** use path filters or a lightweight change-detection job to select docs/Hugo, Python, Swift core, data/artifact, app UI, and release checks. Documentation-only changes should not start macOS build/test or predictive generation. Shared contracts and workflow changes must trigger the broader relevant suite.
-  - **CodeQL separation:** stop running CodeQL on every intermediate PR commit. Keep security analysis active through main-branch and/or scheduled scans, and decide whether a final PR scan is required based on branch-protection/security needs. Do not silently remove security coverage.
-  - **Caching and job cost:** cache SwiftPM dependencies/build artifacts with safe keys and restore fallbacks; remove repeated setup/dependency work; parallelize independent lightweight checks; keep expensive packaging, DMG verification, signing, and UI screenshots on main/release or dedicated workflows unless a PR specifically changes those paths.
-  - **Required validation remains:** preserve Swift tests, Python tests, data/schema validation, deterministic predictive/empirical artifact checks, and Hugo validation when relevant. Path filtering must never turn a required check into a skipped/green bypass.
-  - **Measurement:** capture baseline and post-change workflow runs per PR, jobs per commit/prompt session, canceled/superseded run counts, queue time, runner minutes, and time-to-green. Compare equivalent changes and document trade-offs.
-  - **Maintainer review:** test rapid consecutive commits to one PR, a docs-only change, a Swift change, a data-pipeline change, and a workflow/security change. Confirm old runs cancel, newest required checks complete, and no relevant check is skipped.
+- [ ] **PR #108 — CI efficiency for AI-assisted development (in progress)** — reduce workflow-run amplification and wall-clock time without weakening regression coverage. See [CI efficiency policy and maintainer plan](CI_EFFICIENCY.md).
+  - [x] **Run cancellation and deduplication:** add concurrency groups keyed by workflow and PR/ref; cancel queued and in-progress runs for superseded commits where safe; ensure the newest commit always receives required validation; avoid duplicate push/PR triggers for the same change.
+  - [x] **Batching-aware workflow design:** document one coherent push after a related batch, with concurrency cancellation as the safety net rather than treating every intermediate SHA as a required release candidate.
+  - [x] **Change-aware checks:** use path filters and lightweight change detection to select Python, Swift, predictive data/artifact, app packaging, and Hugo checks. Documentation-only changes do not start macOS build/test or predictive generation. Workflow changes trigger broad validation.
+  - [x] **CodeQL separation:** run security-extended Swift, Python, and Actions scans on relevant main-branch pushes, weekly, and manually. full Swift/Python PR scans are removed; workflow-definition PRs retain an Actions-only scan. The current branch configuration has no required status-check contexts; revisit if CodeQL becomes a required PR gate.
+  - [x] **Caching and job cost:** cache SwiftPM build output with package, Swift-version, and source-aware keys plus restore fallbacks. Keep packaging, DMG verification, and UI screenshots on the main-branch app release path.
+  - [x] **Required validation remains:** preserve Swift tests/build, Python tests, deterministic predictive artifact generation, and Hugo validation when relevant. Path filters select applicable checks; the detector always runs and skipped scopes are documented.
+  - [ ] **Measurement:** capture post-change workflow runs per PR, jobs per commit/prompt session, canceled/superseded run counts, queue time, runner minutes, cache hits, and time-to-green. Compare equivalent changes and document trade-offs.
+  - [ ] **Maintainer review:** test rapid consecutive commits to one PR, a docs-only change, a Python-only change, a Swift-only change, a predictive-data change, a website-only change, and a workflow/security change. Confirm old runs cancel, newest applicable checks complete, and no relevant check is skipped.
 
 ## Card Explorer and scoring presentation (merged; follow-up fix PR #102)
 - [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
@@ -20,13 +20,13 @@
 - [ ] Publish real predictive and empirical score artifacts; current repository score artifact is empty, so score columns correctly show unavailable until datasets are generated and published.
 - [ ] Validate full Hugo build and rendered explorer pages in CI.
 
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 This page distinguishes implemented foundations from an integrated, user-ready feature. Code and tests existing does not mean a feature is connected to the macOS workflow or validated with real users.
 
 ## Next delivery milestone: metrics generation and publication (PRs #103–#107)
 
-PRs #103–#106 are merged. #105's code and CI are complete; its HOB PremierDraft export and source-archive reconciliation remain an explicit maintainer validation task in #107. PR #107 is now implementing automated publication, shared app/website consumption, and the public methodology/operations views. The five-PR sequence is specified in [Metrics Pipeline Delivery Plan](METRICS_PIPELINE_DELIVERY_PLAN.md). Each PR includes implementation scope, a maintainer test plan, review checklist, and explicit exit criteria. This is designed for short, resumable work sessions: CI completion does not replace the maintainer's hands-on review.
+PRs #103–#107 are merged. The #105 HOB PremierDraft export/reconciliation remains an explicit maintainer validation task carried into the #107 publication walkthrough. The metrics pipeline implementation and app/website integration are merged; actual publication still requires the documented manual workflow run and artifact review. PR #108 is now optimizing CI/CD scheduling, path selection, caching, and validation boundaries. See [Metrics Pipeline Delivery Plan](METRICS_PIPELINE_DELIVERY_PLAN.md) and [CI efficiency policy](CI_EFFICIENCY.md). Each milestone retains a resumable maintainer test plan; CI completion does not replace hands-on review.
 
 | PR | Scope | Maintainer review focus |
 |---|---|---|
@@ -34,9 +34,9 @@ PRs #103–#106 are merged. #105's code and CI are complete; its HOB PremierDraf
 | #104 | Immutable predictive runs for TRK, HOB, ECL, and TDM | Cutoffs, reviewed relationships only, independent dimensions, deterministic payload hashes |
 | #105 | Empirical 17Lands artifact export — merged | Source scope, sample counts, missingness, copy-weighting, eligibility caveats |
 | #106 | Canonical combined schema and validator — merged | Printing identity, source separation, deterministic serialization, invalid-artifact rejection |
-| #107 | Automated publication, native app/Hugo integration, complete docs and website content — in progress | Publication gating/recovery, same artifact in both clients, public explanation and usability |
+| #107 | Automated publication, native app/Hugo integration, complete docs and website content — merged | Run publication; reconcile HOB PremierDraft archives/coverage; verify app/site byte identity and rendering |
 
-**Important:** PR #107 is not complete when the workflow merely publishes JSON. It must also update project documentation and public website content to explain the milestone, predictive versus observed metrics, provenance/cutoffs, confidence and sample counts, availability states, and known limitations. The complete content checklist is in the delivery plan.
+**Post-merge validation for #107:** run the publication workflow, review predictive-only TRK and observed historical sets, complete the HOB PremierDraft source/archive/coverage reconciliation, and verify the app resource bytes match the website artifact. The implementation, documentation, and public content changes are merged; successful automation alone does not establish adequate samples or complete the maintainer review.
 
 ## Current milestone: Phase 0 real-world capture validation
 
