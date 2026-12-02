@@ -1,0 +1,197 @@
+name: Publish Canonical Card Metrics
+
+on:
+  workflow_dispatch:
+    inputs:
+      set_code:
+        description: Set to publish (all includes every currently supported set)
+        required: true
+        type: choice
+        default: all
+        options: [all, TRK, HOB, ECL, TDM]
+      event_type:
+        description: 17Lands event scope for observed metrics
+        required: true
+        type: choice
+        default: PremierDraft
+        options: [PremierDraft, TradDraft, PickTwoDraft]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - name: Check out selected ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate publication helpers
+        run: |
+          python3 -m unittest \
+            scripts.test_build_card_scores_index \
+            scripts.test_download_17lands_archives \
+            scripts.test_build_ops_inventory
+
+      - name: Run shared Swift test suite
+        run: swift test
+
+      - name: Resolve requested set list
+        id: sets
+        env:
+          REQUESTED_SET: ${{ inputs.set_code }}
+        run: |
+          case "$REQUESTED_SET" in
+            all) echo "codes=TRK HOB ECL TDM" >> "$GITHUB_OUTPUT" ;;
+            TRK|HOB|ECL|TDM) echo "codes=$REQUESTED_SET" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unsupported set: $REQUESTED_SET" >&2; exit 1 ;;
+          esac
+
+      - name: Generate immutable predictive runs
+        run: scripts/generate_predictive_artifacts.sh dist/predictive-artifacts "${{ steps.sets.outputs.codes }}"
+
+      - name: Build and validate canonical per-set artifacts
+        env:
+          SET_CODES: ${{ steps.sets.outputs.codes }}
+          EVENT_TYPE: ${{ inputs.event_type }}
+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/oculus-metrics
+          for SET_CODE in $SET_CODES; do
+            WORK="/tmp/oculus-metrics/$SET_CODE"
+            mkdir -p "$WORK"
+            PREDICTIVE_DIR="$(find "dist/predictive-artifacts/runs/$SET_CODE" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
+            test -n "$PREDICTIVE_DIR"
+            CARD_SOURCE="website/static/data/sets/$SET_CODE/scryfall/$(echo "$SET_CODE" | tr '[:upper:]' '[:lower:]')-cards.json"
+            SOURCE_MANIFEST="website/static/data/sets/$SET_CODE/manifest.json"
+            test -s "$CARD_SOURCE"
+            test -s "$SOURCE_MANIFEST"
+
+            OBSERVED_ARGS=()
+            ARCHIVE_MANIFEST="website/static/data/17lands/$SET_CODE/$EVENT_TYPE/manifest.json"
+            if [ -s "$ARCHIVE_MANIFEST" ]; then
+              python3 scripts/download_17lands_archives.py --manifest "$ARCHIVE_MANIFEST" --output-dir "$WORK/archives"
+              GAME_ARCHIVE="$WORK/archives/game.csv.gz"
+              DRAFT_ARCHIVE="$WORK/archives/draft.csv.gz"
+              gzip -t "$GAME_ARCHIVE"
+              gzip -t "$DRAFT_ARCHIVE"
+              GAME_HASH="$(shasum -a 256 "$GAME_ARCHIVE" | awk '{print $1}')"
+              DRAFT_HASH="$(shasum -a 256 "$DRAFT_ARCHIVE" | awk '{print $1}')"
+              SNAPSHOT_HASH="$(printf '%s|%s|%s|%s|%s' "$SET_CODE" "$EVENT_TYPE" all "$GAME_HASH" "$DRAFT_HASH" | shasum -a 256 | awk '{print $1}')"
+              SNAPSHOT_ID="17lands-$SET_CODE-$EVENT_TYPE-${SNAPSHOT_HASH:0:20}"
+
+              swift run ScryfallCardAdapter \
+                --input "$CARD_SOURCE" --set "$SET_CODE" \
+                --output "$WORK/cards.json" --manifest "$WORK/adapter-manifest.json"
+              swift run EmpiricalArtifactTool \
+                --database "$WORK/metrics.sqlite" --set "$SET_CODE" \
+                --event "$EVENT_TYPE" --snapshot "$SNAPSHOT_ID" \
+                --game-archive "$GAME_ARCHIVE" --draft-archive "$DRAFT_ARCHIVE" \
+                --prior-weight 40 --cards "$WORK/cards.json" --import-archives \
+                --output "$WORK/observed.json"
+              OBSERVED_ARGS+=(--observed "$WORK/observed.json")
+            fi
+
+            SET_NAME="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("set_name",sys.argv[2]))' "$SOURCE_MANIFEST" "$SET_CODE")"
+            GENERATED_AT="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            swift run CombinedMetricsTool \
+              --set "$SET_CODE" --set-name "$SET_NAME" \
+              --generated-at "$GENERATED_AT" \
+              --predictive-manifest "$PREDICTIVE_DIR/manifest.json" \
+              --predictions "$PREDICTIVE_DIR/predictions.json" \
+              "${OBSERVED_ARGS[@]}" \
+              --output "$WORK/combined.json"
+
+            DEST="website/static/data/metrics/$SET_CODE"
+            mkdir -p "$DEST/runs" "Sources/UrzasOculusApp/Resources/Metrics"
+            cp "$WORK/combined.json" "$DEST/runs/$RUN_ID.json"
+            cp "$WORK/combined.json" "$DEST/current.json"
+            cp "$WORK/combined.json" "Sources/UrzasOculusApp/Resources/Metrics/$SET_CODE.json"
+            echo "Published candidate $SET_CODE: $DEST/current.json"
+          done
+
+      - name: Build Hugo lookup index and operations coverage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 scripts/build_card_scores_index.py
+          python3 scripts/build_ops_inventory.py \
+            --discovery website/static/data/ops/limited-sets.json \
+            --output website/static/data/ops/limited-sets.json
+
+      - name: Validate generated site
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.147.9"
+          extended: true
+      - name: Build website
+        working-directory: website
+        run: hugo --minify --destination /tmp/oculus-hugo-public
+
+      - name: Upload canonical artifacts and site preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-card-metrics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            website/static/data/metrics/
+            website/data/card_scores.json
+            Sources/UrzasOculusApp/Resources/Metrics/
+            /tmp/oculus-hugo-public/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit generated artifacts to the selected feature branch
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/static/data/metrics website/data/card_scores.json \
+            website/static/data/ops/limited-sets.json Sources/UrzasOculusApp/Resources/Metrics
+          if git diff --cached --quiet; then
+            echo "No generated artifact changes."
+            exit 0
+          fi
+          git commit -m "Publish canonical card metrics artifacts"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Open publication PR from main
+        if: github.ref_name == 'main'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: |
+            website/static/data/metrics/
+            website/data/card_scores.json
+            website/static/data/ops/limited-sets.json
+            Sources/UrzasOculusApp/Resources/Metrics/
+          branch: data/published-card-metrics
+          base: main
+          delete-branch: false
+          commit-message: "Publish canonical card metrics artifacts"
+          title: "Publish canonical card metrics artifacts"
+          body: |
+            Generated by the canonical metrics publication workflow.
+
+            - Per-set artifacts passed the shared Swift schema validator.
+            - Source archives were downloaded only from retained manifests and checked against their committed SHA-256 and byte counts.
+            - Predictive and observed evidence remain separate.
+            - Immutable run files are retained; current.json advances in the same commit.
+            - The Hugo lookup index is derived from canonical artifacts without recalculating metrics.
+            - The same canonical bytes are bundled for offline macOS reference.
+
+            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            Review sample coverage and provenance before merging. Workflow success is not evidence that samples are adequate.

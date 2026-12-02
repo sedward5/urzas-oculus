@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 import set_catalog
 
-WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml")
+WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml", "publish-card-metrics.yml")
 REPOSITORY = "sedward5/urzas-oculus"
 UA = "UrzasOculus-OpsInventory/1.0"
 
@@ -140,6 +140,101 @@ def event_manifests(root, code):
     return found
 
 
+def metrics_publication_status(root, code):
+    """Describe canonical artifact publication separately from archive acquisition."""
+    root = Path(root)
+    artifact_path = root / "website/static/data/metrics" / code / "current.json"
+    events = event_manifests(root, code)
+    archive_count = sum(validated_archive_count(manifest) for _, manifest in events.values())
+    archive_dates = [manifest.get("generated_at") for _, manifest in events.values()
+                     if manifest.get("generated_at")]
+    if not artifact_path.is_file():
+        observed_status = "not_imported" if archive_count else "not_yet_eligible"
+        return {
+            "state": "missing" if archive_count else "not_yet_eligible",
+            "artifact_status": "missing", "artifact_path": None,
+            "predictive_status": "missing", "observed_status": observed_status,
+            "archive_count": archive_count, "archive_manifest_dates": archive_dates,
+            "next_action": ("Run the metrics publication workflow to import the retained public archives."
+                            if archive_count else
+                            "No compatible retained public archive is recorded; check the public catalog during the next data review."),
+            "sample_coverage": {}
+        }
+    artifact = read_json(artifact_path)
+    if artifact.get("schemaVersion") != 1 or artifact.get("artifactType") != "urzas-oculus-card-metrics":
+        return {
+            "state": "invalid", "artifact_status": "invalid",
+            "artifact_path": str(artifact_path.relative_to(root)),
+            "predictive_status": "unknown", "observed_status": "unknown",
+            "archive_count": archive_count, "archive_manifest_dates": archive_dates,
+            "next_action": "Investigate the canonical artifact schema validation failure.",
+            "sample_coverage": {}
+        }
+    predictive = artifact.get("predictive") or {}
+    observed = artifact.get("observed") or {}
+    cards = artifact.get("cards") or []
+    observed_cards = sum(1 for card in cards if card.get("observed") is not None)
+    coverage = ((observed.get("manifest") or {}).get("coverage") or {}) if observed else {}
+    generated = artifact.get("generatedAt")
+    age_days = None
+    try:
+        generated_date = datetime.fromisoformat(generated.replace("Z", "+00:00"))
+        age_days = (datetime.now(timezone.utc) - generated_date.astimezone(timezone.utc)).days
+    except (AttributeError, TypeError, ValueError):
+        pass
+    observed_status = "available" if observed else ("not_imported" if archive_count else "not_yet_eligible")
+    expected_cards = (artifact.get("set") or {}).get("cardCount") or len(cards)
+    coverage_incomplete = bool(
+        observed and (
+            observed_cards < expected_cards or
+            (coverage.get("metricsWithoutGIHSample") or 0) > 0 or
+            (coverage.get("metricsWithoutDraftSample") or 0) > 0
+        )
+    )
+    archive_age_days = []
+    for value in archive_dates:
+        try:
+            source_date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            archive_age_days.append((datetime.now(timezone.utc) - source_date.astimezone(timezone.utc)).days)
+        except (AttributeError, TypeError, ValueError):
+            archive_age_days.append(None)
+    if age_days is not None and age_days > 30:
+        state = "stale"
+        next_action = "Review source archive freshness and rerun publication if the source snapshot should be refreshed."
+    elif predictive and observed and coverage_incomplete:
+        state = "partial"
+        next_action = "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
+    elif predictive and observed:
+        state = "current"
+        next_action = "Predictive and observed artifacts are present. Review sample counts before relying on any individual metric."
+    elif predictive and archive_count:
+        state = "partial"
+        next_action = "Import the recorded public archives and publish the observed section."
+    elif predictive:
+        state = "not_yet_eligible"
+        next_action = "Predictive data is available; no compatible observed public archive is currently recorded."
+    else:
+        state = "missing"
+        next_action = "Generate and validate the missing predictive artifact."
+    return {
+        "state": state, "artifact_status": "available",
+        "artifact_path": str(artifact_path.relative_to(root)),
+        "generated_at": generated, "artifact_age_days": age_days,
+        "predictive_status": "available" if predictive else "missing",
+        "predictive_run_id": predictive.get("runID"),
+        "predictive_model_version": predictive.get("modelVersion"),
+        "predictive_cutoff": predictive.get("cutoff"),
+        "observed_status": observed_status,
+        "observed_snapshot_id": observed.get("snapshotID"),
+        "observed_scope": observed.get("scope"),
+        "observed_card_count": observed_cards, "expected_card_count": expected_cards,
+        "archive_count": archive_count, "archive_manifest_dates": archive_dates,
+        "archive_manifest_age_days": archive_age_days,
+        "sample_coverage": coverage,
+        "next_action": next_action
+    }
+
+
 def build_inventory(root, discovered=None, runs=None):
     root = Path(root)
     report = discovered if discovered is not None else set_catalog.discover(root)
@@ -193,6 +288,7 @@ def build_inventory(root, discovered=None, runs=None):
         prediction_files = sorted(str(path.relative_to(root)) for path in prediction_dir.glob("*.json")) if prediction_dir.is_dir() else []
         item["prediction"] = {"status": "available" if prediction_files else "not_generated",
             "artifacts": prediction_files}
+        item["metrics_publication"] = metrics_publication_status(root, code)
 
         # Merge public discovery with retained event manifests. The public
         # listing is optional and may be unavailable long after acquisition.
@@ -259,7 +355,8 @@ def build_inventory(root, discovered=None, runs=None):
     report["workflow_runs"] = runs if runs is not None else workflow_history()
     report["workflow_urls"] = {
         "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
-        "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml"
+        "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml",
+        "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
     }
     return report
 

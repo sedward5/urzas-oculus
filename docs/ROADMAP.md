@@ -26,15 +26,15 @@ This page distinguishes implemented foundations from an integrated, user-ready f
 
 ## Next delivery milestone: metrics generation and publication (PRs #103–#107)
 
-PRs #103–#105 are merged. #105's code and CI are complete; the manual HOB PremierDraft export and source-archive reconciliation remain a maintainer validation task for #107's publication walkthrough. No new acquisition is required for #106. The five-PR sequence is specified in [Metrics Pipeline Delivery Plan](METRICS_PIPELINE_DELIVERY_PLAN.md). Each PR includes implementation scope, a maintainer test plan, review checklist, and explicit exit criteria. This is designed for short, resumable work sessions: CI completion does not replace the maintainer's hands-on review.
+PRs #103–#106 are merged. #105's code and CI are complete; its HOB PremierDraft export and source-archive reconciliation remain an explicit maintainer validation task in #107. PR #107 is now implementing automated publication, shared app/website consumption, and the public methodology/operations views. The five-PR sequence is specified in [Metrics Pipeline Delivery Plan](METRICS_PIPELINE_DELIVERY_PLAN.md). Each PR includes implementation scope, a maintainer test plan, review checklist, and explicit exit criteria. This is designed for short, resumable work sessions: CI completion does not replace the maintainer's hands-on review.
 
 | PR | Scope | Maintainer review focus |
 |---|---|---|
 | #103 | Scryfall-to-CardRecord adapter, deterministic normalized inputs, and this roadmap | Multi-face identity, optional fields, duplicate rejection, stable output hash, CLI acceptance |
 | #104 | Immutable predictive runs for TRK, HOB, ECL, and TDM | Cutoffs, reviewed relationships only, independent dimensions, deterministic payload hashes |
 | #105 | Empirical 17Lands artifact export — merged | Source scope, sample counts, missingness, copy-weighting, eligibility caveats |
-| #106 | Canonical combined schema and validator — in progress | Printing identity, source separation, deterministic serialization, invalid-artifact rejection |
-| #107 | Automated publication, native app/Hugo integration, complete docs and website content | Publication gating/recovery, same artifact in both clients, public explanation and usability |
+| #106 | Canonical combined schema and validator — merged | Printing identity, source separation, deterministic serialization, invalid-artifact rejection |
+| #107 | Automated publication, native app/Hugo integration, complete docs and website content — in progress | Publication gating/recovery, same artifact in both clients, public explanation and usability |
 
 **Important:** PR #107 is not complete when the workflow merely publishes JSON. It must also update project documentation and public website content to explain the milestone, predictive versus observed metrics, provenance/cutoffs, confidence and sample counts, availability states, and known limitations. The complete content checklist is in the delivery plan.
 

@@ -155,5 +155,45 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["processed_data"]["status"], "not_checked")
             self.assertNotEqual(item["processed_data"]["status"], "not_applicable")
 
+    def test_metrics_publication_states_distinguish_unavailable_and_unimported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            not_eligible = build_ops_inventory.metrics_publication_status(root, "TRK")
+            self.assertEqual(not_eligible["state"], "not_yet_eligible")
+            event = root / "website/static/data/17lands/HOB/PremierDraft"
+            event.mkdir(parents=True)
+            (event / "manifest.json").write_text(json.dumps({
+                "generated_at": "2026-11-24T12:00:00Z",
+                "archives": {
+                    "game": {"sha256": "a" * 64, "gzip_valid": True},
+                    "draft": {"sha256": "b" * 64, "gzip_valid": True}
+                }
+            }))
+            unimported = build_ops_inventory.metrics_publication_status(root, "HOB")
+            self.assertEqual(unimported["state"], "missing")
+            self.assertEqual(unimported["observed_status"], "not_imported")
+            self.assertEqual(unimported["archive_count"], 2)
+
+    def test_metrics_publication_reports_current_provenance_and_coverage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "website/static/data/metrics/ECL/current.json"
+            path.parent.mkdir(parents=True)
+            artifact = {
+                "schemaVersion": 1, "artifactType": "urzas-oculus-card-metrics",
+                "generatedAt": "2026-12-01T12:00:00Z", "set": {"code": "ECL", "cardCount": 1},
+                "predictive": {"runID": "run-1", "modelVersion": "rules-1", "cutoff": "2026-11-01T00:00:00Z"},
+                "observed": {"snapshotID": "snapshot-1", "scope": {"eventType": "PremierDraft", "userGroup": "all"},
+                             "manifest": {"coverage": {"metricsWithGIHSample": 42, "metricsWithDraftSample": 39, "metricsWithoutGIHSample": 0, "metricsWithoutDraftSample": 0}}},
+                "cards": [{"printingID": "p1", "observed": {}}, {"printingID": "p2", "observed": None}]
+            }
+            path.write_text(json.dumps(artifact))
+            status = build_ops_inventory.metrics_publication_status(root, "ECL")
+            self.assertEqual(status["state"], "current")
+            self.assertEqual(status["predictive_run_id"], "run-1")
+            self.assertEqual(status["observed_snapshot_id"], "snapshot-1")
+            self.assertEqual(status["observed_card_count"], 1)
+            self.assertEqual(status["sample_coverage"]["metricsWithGIHSample"], 42)
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,12 +6,18 @@ on:
     paths:
       - 'website/**'
       - 'scripts/generate_website_archetype_pages.py'
+      - 'scripts/build_card_scores_index.py'
+      - 'scripts/build_ops_inventory.py'
+      - 'scripts/download_17lands_archives.py'
       - '.github/workflows/website-ci.yml'
   push:
     branches: [main]
     paths:
       - 'website/**'
       - 'scripts/generate_website_archetype_pages.py'
+      - 'scripts/build_card_scores_index.py'
+      - 'scripts/build_ops_inventory.py'
+      - 'scripts/download_17lands_archives.py'
       - '.github/workflows/website-ci.yml'
 
 permissions:
@@ -42,6 +48,12 @@ jobs:
 
       - name: Generate reviewed set pages
         run: python3 scripts/generate_website_archetype_pages.py
+
+      - name: Validate canonical metrics lookup and operations inventory
+        run: python3 -m unittest scripts.test_build_card_scores_index scripts.test_download_17lands_archives scripts.test_build_ops_inventory
+
+      - name: Build canonical metrics lookup index
+        run: python3 scripts/build_card_scores_index.py
 
       - name: Build site
         working-directory: website

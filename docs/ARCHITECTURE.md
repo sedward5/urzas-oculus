@@ -195,3 +195,14 @@ The predictive model is a separate ScoringEngine mode from the live-draft GIH ba
 Prediction artifacts are immutable and identify model/configuration/engine/schema versions, set, evaluation timestamp, source cutoff, source snapshot IDs/hashes, and per-card explanations. Observed performance is stored separately and joined only by stable card identity and explicit set/event/user-group/color scope. Calibration reports compare distinct outcome families, including coverage, sample sizes, missingness, limitations, residuals, and outliers. Historical replay uses only inputs available by the declared cutoff. Model changes require a version bump and regression replay across historical sets.
 
 The static website's archetype pages may display a published card-score artifact with the predictive dimensions and the separately scoped 17Lands regularized GIH score/raw rate/sample count. Missing sources are omitted, not set to zero. The macOS cockpit uses the same distinction. Neither presentation surface computes scores or combines them. The `/ops` surface remains an operations view over published inventory and prediction artifacts; it is not authenticated, contains no secrets, and delegates workflow execution to GitHub Actions.
+
+
+## Canonical metrics publication and clients
+
+The metrics publication boundary is a versioned per-set `CombinedMetricsArtifact`. The shared Swift core's `CombinedMetricsValidator` is authoritative; the publication CLI and GitHub Actions workflow are adapters around it. Predictive and observed sections retain independent manifests, immutable run/snapshot identities, cutoffs, and limitations. Card records join only on Scryfall printing ID. Oracle ID is secondary metadata and never merges reprints.
+
+The publication workflow downloads only archives declared in retained source manifests and verifies SHA-256 and byte counts before import. It uses the existing Scryfall adapter, 17Lands importers, empirical exporter, and combined validator. The SQLite database and raw CSV archives are temporary CI inputs. The workflow writes immutable per-set run files and advances a stable `current.json` only after the site build and validation pass.
+
+The native macOS **Card Metrics** tab reads the exact canonical JSON bundled in SwiftPM resources. This is an offline reference view; it does not fetch data during an active draft and is not connected to live pack recommendations. The Hugo site uses a generated lookup index over the same canonical files. Its templates and JavaScript only render and sort source values; they do not reproduce scoring calculations.
+
+The public `/ops` inventory distinguishes published predictive/observed availability from source archive acquisition and import state. It reports visible sample/coverage counts and a fact-based next action. It does not assign an invented sample-quality score. Workflow success is never presented as proof that a dataset is statistically adequate.

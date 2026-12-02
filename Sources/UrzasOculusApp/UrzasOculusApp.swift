@@ -22,6 +22,9 @@ struct UrzasOculusApp: App {
 
                     ArchetypeReferenceView()
                         .tabItem { Label("Archetypes", systemImage: "books.vertical") }
+
+                    MetricsReferenceView()
+                        .tabItem { Label("Card Metrics", systemImage: "chart.bar.doc.horizontal") }
                 }
                 .frame(minWidth: 1040, minHeight: 720)
             }

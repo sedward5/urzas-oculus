@@ -1,7 +1,7 @@
 # Metrics generation and publication delivery plan
 
 **Delivery window:** PRs #103–#107  
-**Status:** PRs #103–#105 are merged; PR #106 is in progress; #107 remains planned. PR #105 implementation and CI are complete. Its manual HOB PremierDraft artifact generation and reconciliation remain a maintainer validation task, carried forward into #107's publication walkthrough. No fresh 17Lands acquisition is required to implement #106. CI optimization is tracked separately as #108 after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Status:** PRs #103–#106 are merged; PR #107 is in progress. PR #105 implementation and CI are complete. Its manual HOB PremierDraft export/reconciliation remains a maintainer validation task in #107's publication walkthrough. PR #108 CI optimization remains sequenced after #107. CI optimization is tracked separately as #108 after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
 **Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
 
 ## Product and data contracts
@@ -132,7 +132,7 @@ The exporter computes SHA-256 directly from both supplied archive files and read
 
 **Exit criteria:** at least one empirical artifact can be reproduced and audited; unsupported sets remain explicitly unavailable.
 
-### PR #106 — Canonical combined schema and validation
+### PR #106 — Canonical combined schema and validation (merged)
 
 **Purpose:** Define one stable, versioned per-set artifact contract for both app and website while preserving predictive and observed evidence as independent sources.
 
@@ -166,15 +166,15 @@ The exporter computes SHA-256 directly from both supplied archive files and read
 
 **Exit criteria:** one validated, deterministic artifact contract with shared-core validator, CLI, fixtures and documented compatibility policy.
 
-### PR #107 — Automated publication, app/web integration, and milestone documentation
+### PR #107 — Automated publication, app/web integration, and milestone documentation (in progress)
 
 **Purpose:** Complete the end-to-end metrics milestone. Generate, validate, publish, consume, and explain the artifacts.
 
 **Implementation scope**
-- Add a reproducible GitHub Actions workflow that builds artifacts from pinned inputs and the shared Swift core.
+- Add a manually dispatched, reproducible GitHub Actions workflow that builds artifacts from pinned inputs and the shared Swift core. The workflow supports one set or all supported sets; it downloads only archives declared in retained manifests and verifies hashes and byte counts before importing.
 - Separate generation from publication. Publish only after schema validation and deterministic checks pass.
-- Preserve immutable historical runs and update a stable per-set current pointer only after validation.
-- Integrate the same artifact into the macOS app and Hugo Card Explorer; presentation code must not calculate scores.
+- Preserve immutable historical runs and update a stable per-set `current.json` only after validation; commit the current pointer, immutable run, Hugo lookup index, operations inventory, and app resource copy together.
+- Integrate the same canonical JSON bytes into the macOS app's offline Card Metrics tab and Hugo Card Explorer; presentation code must not calculate scores. A new app build is required to distribute a later refreshed bundle.
 - Display predictive and observed metrics separately, with confidence, sample counts, scope, provenance, and caveats.
 - Handle predictive-only, observed-only, combined, stale, and unavailable states.
 - Add complete documentation updates: architecture, artifact schema, source provenance, cutoff semantics, generation/re-run instructions, publication/recovery procedure, known limitations, and maintainer checklist.
@@ -183,14 +183,16 @@ The exporter computes SHA-256 directly from both supplied archive files and read
 - Make `/ops` a maintainer-facing, per-set coverage dashboard that answers whether each set needs a 17Lands public-data collection visit. Show predictive artifact status/version/cutoff; observed 17Lands availability and scope (format, event/population, date range); sample/coverage counts; last successful import and artifact generation; source freshness; and explicit readiness states such as missing, partial, stale, current, or not yet eligible. Distinguish 'no compatible public data exists' from 'data exists but has not been imported' and from 'data is imported but coverage/sample size is weak.' Include a clear next-action/collection-priority signal based on actual coverage gaps and set lifecycle—not an invented quality score. Link each status to the relevant run, source manifest, and import/audit details. A successful workflow must never be presented as proof that a set has adequate public data.
 
 **Maintainer test plan**
-- [ ] Run the workflow manually for TRK and a historical set; inspect all generated artifacts.
+- [ ] Run the workflow manually for all supported sets (or one set at a time); inspect all generated artifacts.
+- [ ] Complete the carried-forward HOB PremierDraft manual validation: verify archive hashes, snapshot identity, both imported facets, baseline, card/sample coverage, linked/unlinked printing IDs, and spot-check regularized GIH against an independent calculation.
 - [ ] Confirm failed validation prevents publication and leaves the current pointer unchanged.
 - [ ] Confirm a successful run preserves the previous immutable artifact and advances only the intended current pointer.
 - [ ] Download published artifacts and verify hashes against workflow outputs.
 - [ ] Test predictive-only, observed-only, combined, stale, and unavailable states in both app and website.
+- [ ] Confirm the app's bundled artifact is byte-identical to the website's immutable/current artifact; confirm the app view remains offline.
 - [ ] Verify Card Explorer search/filter/sort still works when score data is absent or partial.
 - [ ] Review all public copy for accurate distinction, scope, confidence, sample size, cutoff, and caveats.
-- [ ] Verify the website does not duplicate scoring calculations.
+- [ ] Verify the website does not duplicate scoring calculations and the Hugo lookup index preserves canonical values unchanged.
 - [ ] Complete a maintainer walkthrough from source selection through publication and rollback/recovery.
 - [ ] Review `/ops` across sets representing no public 17Lands data, data available but not imported, partial/low-coverage data, stale imports, and healthy current coverage; confirm each state gives the maintainer an accurate next action.
 - [ ] Verify collection priority is traceable to visible coverage/freshness facts and never treats workflow success as evidence of adequate public data.
