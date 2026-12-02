@@ -191,14 +191,24 @@
       },
       "metrics_publication": {
         "state": "not_yet_eligible",
-        "artifact_status": "missing",
-        "artifact_path": null,
-        "predictive_status": "missing",
+        "artifact_status": "available",
+        "artifact_path": "website/static/data/metrics/TRK/current.json",
+        "generated_at": "2026-12-02T20:32:20Z",
+        "artifact_age_days": 0,
+        "predictive_status": "available",
+        "predictive_run_id": "e7af08bcdac08a7e3d545e9bb5123995483fe86e998b6e027eb8db64b820321d",
+        "predictive_model_version": "predictive-rules-0.1.0",
+        "predictive_cutoff": "2026-11-23T22:42:37.611041+00:00",
         "observed_status": "not_yet_eligible",
+        "observed_snapshot_id": null,
+        "observed_scope": null,
+        "observed_card_count": 0,
+        "expected_card_count": 311,
         "archive_count": 0,
         "archive_manifest_dates": [],
-        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
-        "sample_coverage": {}
+        "archive_manifest_age_days": [],
+        "sample_coverage": {},
+        "next_action": "Predictive data is available; no compatible observed public archive is currently recorded."
       }
     },
     {
@@ -422,17 +432,42 @@
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "missing",
-        "artifact_status": "missing",
-        "artifact_path": null,
-        "predictive_status": "missing",
-        "observed_status": "not_imported",
+        "state": "partial",
+        "artifact_status": "available",
+        "artifact_path": "website/static/data/metrics/HOB/current.json",
+        "generated_at": "2026-12-02T20:51:02Z",
+        "artifact_age_days": 0,
+        "predictive_status": "available",
+        "predictive_run_id": "909c73b63216274e8b44015a3872546175097e46b21ae4521b322de3fd256ba5",
+        "predictive_model_version": "predictive-rules-0.1.0",
+        "predictive_cutoff": "2026-11-24T22:08:22.622314+00:00",
+        "observed_status": "available",
+        "observed_snapshot_id": "17lands-HOB-PremierDraft-4408f9008b7d5f4bbe99",
+        "observed_scope": {
+          "eventType": "PremierDraft",
+          "format": "Limited",
+          "setCode": "HOB",
+          "userGroup": "all"
+        },
+        "observed_card_count": 176,
+        "expected_card_count": 193,
         "archive_count": 2,
         "archive_manifest_dates": [
           "2026-11-24T22:08:22.622314+00:00"
         ],
-        "next_action": "Run the metrics publication workflow to import the retained public archives.",
-        "sample_coverage": {}
+        "archive_manifest_age_days": [
+          8
+        ],
+        "sample_coverage": {
+          "cardMetricCount": 193,
+          "metricsWithDraftSample": 193,
+          "metricsWithGIHSample": 193,
+          "metricsWithoutDraftSample": 0,
+          "metricsWithoutGIHSample": 0,
+          "printingIDsLinked": 176,
+          "printingIDsUnlinked": 17
+        },
+        "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       }
     },
     {
@@ -721,17 +756,42 @@
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "missing",
-        "artifact_status": "missing",
-        "artifact_path": null,
-        "predictive_status": "missing",
-        "observed_status": "not_imported",
+        "state": "partial",
+        "artifact_status": "available",
+        "artifact_path": "website/static/data/metrics/ECL/current.json",
+        "generated_at": "2026-12-02T21:31:53Z",
+        "artifact_age_days": 0,
+        "predictive_status": "available",
+        "predictive_run_id": "2e8f7329af10f2cef3732e41cd66755a9e903a0d264b1721e8647d2296c382fd",
+        "predictive_model_version": "predictive-rules-0.1.0",
+        "predictive_cutoff": "2026-12-02T17:32:33.739301+00:00",
+        "observed_status": "available",
+        "observed_snapshot_id": "17lands-ECL-PremierDraft-6188dc902ced4a64b35a",
+        "observed_scope": {
+          "eventType": "PremierDraft",
+          "format": "Limited",
+          "setCode": "ECL",
+          "userGroup": "all"
+        },
+        "observed_card_count": 266,
+        "expected_card_count": 273,
         "archive_count": 2,
         "archive_manifest_dates": [
           "2026-12-02T17:32:33.739301+00:00"
         ],
-        "next_action": "Run the metrics publication workflow to import the retained public archives.",
-        "sample_coverage": {}
+        "archive_manifest_age_days": [
+          0
+        ],
+        "sample_coverage": {
+          "cardMetricCount": 293,
+          "metricsWithDraftSample": 288,
+          "metricsWithGIHSample": 293,
+          "metricsWithoutDraftSample": 5,
+          "metricsWithoutGIHSample": 0,
+          "printingIDsLinked": 266,
+          "printingIDsUnlinked": 27
+        },
+        "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       }
     },
     {
@@ -1085,17 +1145,42 @@
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "missing",
-        "artifact_status": "missing",
-        "artifact_path": null,
-        "predictive_status": "missing",
-        "observed_status": "not_imported",
+        "state": "partial",
+        "artifact_status": "available",
+        "artifact_path": "website/static/data/metrics/TDM/current.json",
+        "generated_at": "2026-12-02T22:15:47Z",
+        "artifact_age_days": 0,
+        "predictive_status": "available",
+        "predictive_run_id": "fc79f7d308c17bc9035591076e33575c4e7c01206359c5b66daf76f6842d8709",
+        "predictive_model_version": "predictive-rules-0.1.0",
+        "predictive_cutoff": "2026-12-02T17:29:17.447927+00:00",
+        "observed_status": "available",
+        "observed_snapshot_id": "17lands-TDM-PremierDraft-3bf479343f5526fab54c",
+        "observed_scope": {
+          "eventType": "PremierDraft",
+          "format": "Limited",
+          "setCode": "TDM",
+          "userGroup": "all"
+        },
+        "observed_card_count": 263,
+        "expected_card_count": 276,
         "archive_count": 2,
         "archive_manifest_dates": [
           "2026-12-02T17:29:17.447927+00:00"
         ],
-        "next_action": "Run the metrics publication workflow to import the retained public archives.",
-        "sample_coverage": {}
+        "archive_manifest_age_days": [
+          0
+        ],
+        "sample_coverage": {
+          "cardMetricCount": 286,
+          "metricsWithDraftSample": 286,
+          "metricsWithGIHSample": 286,
+          "metricsWithoutDraftSample": 0,
+          "metricsWithoutGIHSample": 0,
+          "printingIDsLinked": 263,
+          "printingIDsUnlinked": 23
+        },
+        "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       }
     },
     {
@@ -12108,13 +12193,68 @@
   },
   "workflow_runs": [
     {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 7,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-02T20:26:10Z",
+      "updated_at": "2026-12-02T20:31:16Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46963272686",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 6,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T18:38:57Z",
+      "updated_at": "2026-12-02T19:38:59Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46942614458",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 5,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T18:26:59Z",
+      "updated_at": "2026-12-02T18:28:24Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46940213582",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 4,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T17:40:18Z",
+      "updated_at": "2026-12-02T17:41:33Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46934166151",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 3,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T17:35:50Z",
+      "updated_at": "2026-12-02T17:36:38Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46933910793",
+      "event": "workflow_dispatch"
+    },
+    {
       "workflow": "acquire-set-data-bundle.yml",
       "name": "Acquire Set Data (Recommended)",
       "run_number": 26,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-02T17:32:25Z",
-      "updated_at": "2026-12-02T17:32:31Z",
+      "updated_at": "2026-12-02T17:33:02Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46933677538",
       "event": "workflow_dispatch"
     },
@@ -12138,28 +12278,6 @@
       "created_at": "2026-12-02T17:05:37Z",
       "updated_at": "2026-12-02T17:06:08Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46931397769",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "publish-card-metrics.yml",
-      "name": ".github/workflows/publish-card-metrics.yml",
-      "run_number": 2,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-02T16:44:04Z",
-      "updated_at": "2026-12-02T16:44:04Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46928206711",
-      "event": "push"
-    },
-    {
-      "workflow": "publish-card-metrics.yml",
-      "name": "Publish Canonical Card Metrics",
-      "run_number": 1,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-02T03:53:02Z",
-      "updated_at": "2026-12-02T03:53:13Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46805813680",
       "event": "workflow_dispatch"
     },
     {
