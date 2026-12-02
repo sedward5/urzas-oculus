@@ -8,7 +8,7 @@ private enum ExportError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case .usage:
-            return "Usage: EmpiricalArtifactTool --database DB --set SET --event EVENT --snapshot ID --game-archive FILE --draft-archive FILE --prior-weight N --output FILE [--user-group all] [--color-filter WU] [--date-start YYYY-MM-DD] [--date-end YYYY-MM-DD]"
+            return "Usage: EmpiricalArtifactTool --database DB --set SET --event EVENT --snapshot ID --game-archive FILE --draft-archive FILE --prior-weight N --output FILE [--cards normalized-cards.json --import-archives] [--source-updated-at ISO8601] [--user-group all] [--color-filter WU] [--date-start YYYY-MM-DD] [--date-end YYYY-MM-DD]"
         case .invalid(let message): return message
         }
     }
@@ -132,6 +132,30 @@ do {
     guard FileManager.default.fileExists(atPath: storeURL.path) else { throw ExportError.invalid("Database does not exist: \(db)") }
     let store = try LocalDataStore(url: storeURL)
     defer { try? store.close() }
+
+    // Publication CI can build the exact same local store from pinned source
+    // archives. The database and raw archives remain ephemeral CI inputs.
+    if args.contains("--import-archives") {
+        guard let cardsPath = value("--cards", args) else {
+            throw ExportError.invalid("--import-archives requires --cards normalized-cards.json.")
+        }
+        let cards = try JSONDecoder().decode([CardRecord].self, from: Data(contentsOf: URL(fileURLWithPath: cardsPath)))
+        guard !cards.isEmpty, cards.allSatisfy({ $0.setCode.uppercased() == setCode }) else {
+            throw ExportError.invalid("Normalized card input is empty or contains a different set.")
+        }
+        for card in cards { try store.upsert(card: card) }
+        let request = SeventeenLandsImportRequest(setCode: setCode, eventType: event, userGroup: userGroup, colorFilter: colorFilter)
+        let sourceUpdatedAt = try parseDate(value("--source-updated-at", args))
+        _ = try SeventeenLandsGameMetricsImporter.importCSV(
+            from: gameArchiveURL, request: request, snapshotID: snapshot,
+            sourceUpdatedAt: sourceUpdatedAt, into: store
+        )
+        _ = try SeventeenLandsDraftMetricsImporter.importCSV(
+            from: draftArchiveURL, request: request, snapshotID: snapshot,
+            sourceUpdatedAt: sourceUpdatedAt, into: store
+        )
+    }
+
     guard let baselineRecord = try store.baseline(datasetKey: datasetKey, snapshotID: snapshot),
           baselineRecord.gameCount > 0, let baselineRate = baselineRecord.winRate else {
         throw ExportError.invalid("No valid game baseline found for \(datasetKey), snapshot \(snapshot).")

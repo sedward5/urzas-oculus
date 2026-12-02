@@ -1,38 +1,37 @@
 {{- $card := .card -}}
-{{- with site.Data.card_scores -}}
-  {{- $set := index .sets $.setCode -}}
-  {{- with $set -}}
-    {{- $matches := where .cards "scryfall_id" $card.scryfall_id -}}
-    {{- with $matches -}}
-      {{- $entry := index . 0 -}}
-      {{- if or $entry.predictive $entry.observed -}}
-      <section class="card-score-sources" aria-label="Card score sources">
-        {{- with $entry.predictive }}
-        <div class="card-score-source">
-          <h5>Oculus predictive <span>{{ $set.model_version }}</span></h5>
-          <dl>
-            {{- with .baseline_power }}<div><dt>Baseline power</dt><dd>{{ .value }}/5</dd></div>{{ end -}}
-            {{- with .role_value }}<div><dt>Role value</dt><dd>{{ .value }}/5</dd></div>{{ end -}}
-            {{- with .synergy_potential }}<div><dt>Synergy</dt><dd>{{ .value }}/5</dd></div>{{ end -}}
-            {{- with .context_sensitivity }}<div><dt>Context sensitivity</dt><dd>{{ .value }}/5</dd></div>{{ end -}}
-          </dl>
-          {{- with .archetype_fits }}
-          <ul class="card-archetype-fits">{{ range . }}<li>{{ .archetype_id }}: {{ .value }}/5</li>{{ end }}</ul>
-          {{- end }}
-        </div>
+{{- $artifact := index site.Data.card_scores.sets $.setCode -}}
+{{- with $artifact -}}
+  {{- $matches := where .cards "printingID" $card.scryfall_id -}}
+  {{- with $matches -}}
+    {{- $entry := index . 0 -}}
+    {{- if or $entry.predictive $entry.observed -}}
+    <section class="card-score-sources" aria-label="Card score sources">
+      {{- with $entry.predictive }}
+      <div class="card-score-source">
+        <h5>Oculus predictive <span>{{ $artifact.predictive.modelVersion }}</span></h5>
+        <dl>
+          {{- with .baselinePower }}<div><dt>Baseline power</dt><dd>{{ .value }}/5 <small>{{ .confidence }}</small></dd></div>{{ end -}}
+          {{- with .roleValue }}<div><dt>Role value</dt><dd>{{ .value }}/5 <small>{{ .confidence }}</small></dd></div>{{ end -}}
+          {{- with .synergyPotential }}<div><dt>Synergy</dt><dd>{{ .value }}/5 <small>{{ .confidence }}</small></dd></div>{{ end -}}
+          {{- with .contextSensitivity }}<div><dt>Context sensitivity</dt><dd>{{ .value }}/5 <small>{{ .confidence }}</small></dd></div>{{ end -}}
+        </dl>
+        {{- with .archetypeFits }}
+        <ul class="card-archetype-fits">{{ range . }}<li>{{ .archetypeID }}: {{ .value }}/5 · {{ .confidence }}</li>{{ end }}</ul>
         {{- end }}
-        {{- with $entry.observed }}
-        <div class="card-score-source observed">
-          <h5>17Lands observed <span>{{ .event_type }}</span></h5>
-          {{- with .regularized_gih_score }}<p class="observed-gih">{{ printf "%.1f%%" (mul . 100) }} regularized GIH score</p>{{ end }}
-          {{- with .observed_gih_win_rate }}<p class="score-sample">Raw GIH WR: {{ printf "%.1f%%" (mul . 100) }}</p>{{ end }}
-          {{- with .games_in_hand_count }}<p class="score-sample">{{ . }} copy-weighted observations</p>{{ end }}
-          {{- with .snapshot_id }}<p class="score-sample">Snapshot: {{ . }}</p>{{ end }}
-        </div>
-        {{- end }}
-        <p class="score-separation-note">Independent evidence sources; no combined grade.</p>
-      </section>
-      {{- end -}}
+      </div>
+      {{- end }}
+      {{- with $entry.observed }}
+      <div class="card-score-source observed">
+        <h5>17Lands observed <span>{{ $artifact.observed.scope.eventType }}</span></h5>
+        {{- with .regularizedGIHWinRate }}<p class="observed-gih">{{ printf "%.1f%%" (mul . 100) }} regularized GIH</p>{{ end }}
+        {{- with .rawGIHWinRate }}<p class="score-sample">Raw GIH WR: {{ printf "%.1f%%" (mul . 100) }}</p>{{ end }}
+        {{- with .gamesInHandCount }}<p class="score-sample">{{ lang.NumFmt 0 . }} copy-weighted GIH observations</p>{{ end }}
+        {{- with .pickCount }}<p class="score-sample">{{ lang.NumFmt 0 . }} draft picks</p>{{ end }}
+        {{- with .averageTakenAt }}<p class="score-sample">Average taken: {{ printf "%.2f" . }}</p>{{ end }}
+      </div>
+      {{- end }}
+      <p class="score-separation-note">Independent evidence sources; no combined grade. Predictive cutoff: {{ with $artifact.predictive }}{{ .cutoff }}{{ else }}unavailable{{ end }}. 17Lands snapshot: {{ with $artifact.observed }}{{ .snapshotID }}{{ else }}unavailable{{ end }}.</p>
+    </section>
     {{- end -}}
   {{- end -}}
 {{- end -}}

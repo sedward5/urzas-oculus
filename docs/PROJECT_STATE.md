@@ -1,6 +1,6 @@
 # Project state and accumulated decisions
 
-Last reviewed: 2026-11-27
+Last reviewed: 2026-12-01
 
 This is the durable project handoff, consolidating decisions and findings previously spread across PRs, workflow artifacts, and planning discussions. It complements [steering](PROJECT_STEERING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [decision records](DECISIONS.md), and the [Draft Cockpit UX specification](DRAFT_COCKPIT_UX.md).
 
@@ -22,6 +22,10 @@ Independent foundations already exist:
 - Hugo website and automated macOS DMG/ZIP releases.
 
 Do not describe independent foundations as a complete connected workflow.
+
+## Recent implementation updates (November 25–December 1)
+
+- **PRs #103–106 — canonical metrics pipeline foundations:** the repository now has normalized Scryfall input, immutable predictive runs, an empirical 17Lands exporter, and a versioned combined schema/validator. PR #107 connects generation/publication, website and offline app reference views, provenance, and maintainer operations. This does not change the Phase 0 capture-validation gate or make live draft recommendations available.
 
 ## Recent implementation updates (November 25–27)
 

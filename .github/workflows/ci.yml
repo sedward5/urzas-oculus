@@ -71,8 +71,10 @@ jobs:
       - name: Run tests
         run: swift test
 
-      - name: Build empirical artifact exporter
-        run: swift build --product EmpiricalArtifactTool
+      - name: Build metrics publication executables
+        run: |
+          swift build --product EmpiricalArtifactTool
+          swift build --product CombinedMetricsTool
 
       - name: Generate predictive artifacts for TRK, HOB, ECL, and TDM
         run: bash scripts/generate_predictive_artifacts.sh "$RUNNER_TEMP/predictive-artifacts"

@@ -1,13 +1,51 @@
 ---
 title: "About the project"
-description: "How Urza's Oculus is being built, what it values, and where the project is headed."
+description: "How Urza's Oculus is built, how to read its card metrics, and what the data can and cannot tell you."
 ---
 
-Urza's Oculus is an independent native macOS project for Magic: The Gathering Arena drafting. It is being built around a simple idea: useful recommendations should be explainable, grounded in evidence, and honest about what the data can and cannot say.
+Urza's Oculus is an independent native macOS project for Magic: The Gathering Arena drafting. It is built around a simple idea: useful recommendations should be explainable, grounded in evidence, and honest about what the data can and cannot say.
 
-The current downloadable app is an early **Phase 0 ScreenCaptureKit prototype**. It can discover visible windows, let the player select a target, capture a still frame, and collect a bounded three-second frame sequence. Real-world capture validation is the next milestone.
+The current downloadable app remains an early **Phase 0 ScreenCaptureKit prototype**. It can discover visible windows, let the player select a target, capture a still frame, and collect a bounded three-second frame sequence. OCR, card recognition, automatic pack tracking, persistent user-facing draft sessions, and live pick recommendations are not yet connected.
 
-OCR, card recognition, automatic pack tracking, persistent draft sessions, and live recommendations are not yet implemented. The project has independent foundations for card data, 17Lands metrics, draft events, reviewed archetype relationships, and a baseline evaluator, but these are not yet connected into a complete drafting workflow.
+## Understanding the card metrics
+
+The Card Explorer can display two separate evidence sources. They answer different questions and are never collapsed into one grade.
+
+### Oculus predictive dimensions
+
+The predictive model is a deterministic, experimental feature-rule system. It reads normalized Scryfall card facts and explicitly reviewed card-to-archetype relationships. It does not train on 17Lands outcomes, pick behavior, or game results.
+
+Each card can show four independent ordinal dimensions:
+
+- **Baseline power:** a coarse assessment of a card's standalone Limited contribution.
+- **Role value:** the value of the functional roles the card can fill.
+- **Synergy potential:** whether the card has meaningful interactions with other cards or archetype plans.
+- **Context sensitivity:** how strongly its value may depend on deck, archetype, or game context.
+
+Each dimension is rated from 1 to 5 and includes a confidence label. Confidence describes how well supported that particular assessment is; it is not a strength multiplier. The dimensions are not probabilities, calibrated pick grades, or a combined score. The current rules model is versioned as `predictive-rules-0.1.0` and has not been validated as an outcome-prediction model. A declared source cutoff and immutable run manifest make each prediction reproducible.
+
+### 17Lands observed metrics
+
+Observed metrics summarize public 17Lands game and draft archives for a specific set, event, population, and snapshot. They describe what happened in the source population; they do not predict what will happen in a particular deck.
+
+- **Raw GIH win rate** is the observed win rate for card-copy observations where the card was in hand.
+- **Regularized GIH** moves the raw rate toward the overall win-rate baseline from the same dataset scope, using a documented prior weight. It is an empirical rate adjustment, not a confidence interval.
+- **GIH count** is copy-weighted. Multiple copies in a game can contribute multiple observations, so this count is not an independent-game sample size.
+- **Games played, opening hand, drawn, not-seen, play rate, ALSA, and ATA** retain their source meanings and available sample counts. ALSA and ATA are draft observations, not game win rates.
+
+The observed artifact records its source archive hashes, imported snapshot identity, event scope, baseline, coverage, and known limitations. Oculus currently aggregates game rows with valid win outcomes but does not establish exact parity with 17Lands' whole-game eligibility exclusions. Do not interpret the observed values as an exact reproduction of every 17Lands interface metric.
+
+### Availability and missing values
+
+Predictive values can exist before a set has compatible 17Lands data. Observed values appear only when the required public archives have been acquired, imported, and validated for a compatible scope. A missing metric is unavailable—not zero and not evidence of poor performance. Some cards may have no observed sample or may not link unambiguously to a Scryfall printing.
+
+A successful publication workflow proves that an artifact passed schema and provenance checks. It does not prove that every card has a large sample or that the data is complete enough for every decision. The operations page reports acquisition, import, coverage, and publication separately.
+
+## Reproducibility and architecture
+
+Both the macOS app and Hugo website consume the same versioned per-set JSON artifact generated by the shared Swift core. Presentation layers display values; they do not recalculate scores. Immutable run files are retained, while a stable `current.json` identifies the latest published artifact for each set.
+
+See the [canonical schema](https://github.com/sedward5/urzas-oculus/blob/main/docs/CANONICAL_METRICS_SCHEMA.md), [prediction methodology](https://github.com/sedward5/urzas-oculus/blob/main/docs/PREDICTION_SCORING_MODEL.md), [17Lands metric semantics](https://github.com/sedward5/urzas-oculus/blob/main/docs/17lands-metric-semantics.md), and [publication runbook](https://github.com/sedward5/urzas-oculus/blob/main/docs/METRICS_PUBLICATION.md).
 
 ## The principles
 
@@ -19,17 +57,13 @@ The record of cards observed and choices made should drive the draft state. The 
 
 A score without context is not enough. Oculus aims to show the evidence behind a recommendation, including relevant card performance, format context, data coverage, and uncertainty.
 
-### Data should be reproducible
-
-Results should identify their engine version, scoring configuration, schema, set, event, and dataset provenance. The same Swift recommendation core is intended to power the macOS app and generate public data artifacts.
-
 ### Local first, player controlled
 
-The application is designed for local processing. It will not automate Arena interactions or make picks on the player's behalf. Captured screen contents are intended to remain on the device.
+The application does not automate Arena interactions or make picks on the player's behalf. Published metrics are bundled with the app build for offline reference; active-draft processing remains local.
 
 ## Development roadmap
 
-- **Phase 0 — Real-world capture validation:** test window capture and frame collection during a representative Arena draft, including scrolling and pack transitions.
+- **Phase 0 — Real-world capture validation:** test window capture and frame collection during a representative Arena draft.
 - **Phase 1 — Recognition:** investigate local OCR and card identification against reviewed real captures.
 - **Phase 2 — Draft tracking:** persist packs, observations, selections, corrections, and confidence.
 - **Phase 3 — Recommendations:** connect the draft state to versioned data and explainable local scoring.
@@ -40,9 +74,7 @@ These are development goals, not claims that the features are already available.
 
 ## Data and attribution
 
-17Lands public datasets are an important source for draft and game statistics. Dataset availability, coverage, and metric definitions can change. Oculus preserves provenance and communicates known limitations rather than implying perfect parity or certainty. The current GIH baseline is copy-weighted and does not treat card copies as independent games.
-
-Card metadata and imagery may use Scryfall services and data. Published Wizards archetype guides provide reviewed design-intent context; they do not establish draft pick order or card strength. Magic: The Gathering and Arena are trademarks of Wizards of the Coast. Urza's Oculus is an independent, unofficial project and is not affiliated with or endorsed by Wizards of the Coast.
+17Lands public datasets are an important source for draft and game statistics. Dataset availability, coverage, and metric definitions can change. Oculus preserves provenance and communicates known limitations rather than implying perfect parity or certainty. Card metadata and imagery may use Scryfall services and data. Published Wizards archetype guides provide reviewed design-intent context; they do not establish draft pick order or card strength. Magic: The Gathering and Arena are trademarks of Wizards of the Coast. Urza's Oculus is an independent, unofficial project and is not affiliated with or endorsed by Wizards of the Coast.
 
 ## Download and follow development
 

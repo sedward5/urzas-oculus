@@ -4,6 +4,7 @@ set -euo pipefail
 # Generate deterministic, source-pinned predictive runs for all supported sets.
 # Outputs are run-scoped; this script never updates a mutable "current" pointer.
 OUTPUT_ROOT="${1:-dist/predictive-artifacts}"
+SET_CODES="${2:-TRK HOB ECL TDM}"
 RELATIONSHIPS="scripts/data/reviewed_cards.json"
 
 card_source_fallback_for_set() {
@@ -16,7 +17,7 @@ card_source_fallback_for_set() {
   esac
 }
 
-for set_code in TRK HOB ECL TDM; do
+for set_code in $SET_CODES; do
   card_source="$(python3 scripts/resolve_predictive_card_source.py "$set_code" "website/static/data/sets/$set_code/manifest.json" "$(card_source_fallback_for_set "$set_code")")"
   source_manifest="website/static/data/sets/$set_code/manifest.json"
   work_dir="$(mktemp -d)"
