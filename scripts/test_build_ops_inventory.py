@@ -13,7 +13,7 @@ class OpsInventoryTests(unittest.TestCase):
             path = Path(directory) / "limited-sets.json"
             build_ops_inventory.write_inventory({"sets": []}, path)
             raw = path.read_bytes()
-            self.assertTrue(raw.endswith(b"\\n"))
+            self.assertTrue(raw.endswith(b"\n"))
             self.assertFalse(raw.endswith(b"\\\\n"))
             self.assertEqual(json.loads(raw), {"sets": []})
 
