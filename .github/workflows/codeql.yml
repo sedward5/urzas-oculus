@@ -1,23 +1,30 @@
 name: CodeQL
 
+# Source-code analysis runs on main and weekly. Workflow changes receive an
+# Actions-only PR scan so CI/security edits are checked before they are merged.
 on:
   pull_request:
     branches: [main]
     paths:
-      - 'Package.swift'
-      - 'Sources/**'
-      - 'Tests/**'
-      - 'scripts/*.py'
       - '.github/workflows/**'
   push:
     branches: [main]
     paths:
       - 'Package.swift'
+      - 'Package.resolved'
       - 'Sources/**'
       - 'Tests/**'
       - 'scripts/*.py'
+      - 'scripts/**/*.py'
       - '.github/workflows/**'
+  schedule:
+    - cron: '23 8 * * 1'
   workflow_dispatch:
+
+# Cancel superseded PR workflow scans; never cancel main/weekly language scans.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -27,22 +34,24 @@ jobs:
     name: Detect CodeQL languages
     runs-on: ubuntu-latest
     outputs:
-      swift: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.swift }}
-      python: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.python }}
-      actions: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.actions }}
+      swift: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || steps.filter.outputs.swift == 'true' }}
+      python: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || steps.filter.outputs.python == 'true' }}
+      actions: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'pull_request' || steps.filter.outputs.actions == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - id: filter
-        if: github.event_name != 'workflow_dispatch'
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
         uses: dorny/paths-filter@v3
         with:
           filters: |
             swift:
               - 'Package.swift'
+              - 'Package.resolved'
               - 'Sources/**'
               - 'Tests/**'
             python:
               - 'scripts/*.py'
+              - 'scripts/**/*.py'
             actions:
               - '.github/workflows/**'
 

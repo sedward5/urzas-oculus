@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
 
+# A newer commit supersedes validation of an older commit on the same PR/ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -14,8 +19,10 @@ jobs:
     name: Detect relevant changes
     runs-on: ubuntu-latest
     outputs:
-      swift: ${{ steps.filter.outputs.swift }}
-      python: ${{ steps.filter.outputs.python }}
+      swift: ${{ steps.filter.outputs.swift == 'true' || steps.filter.outputs.all == 'true' }}
+      python: ${{ steps.filter.outputs.python == 'true' || steps.filter.outputs.all == 'true' }}
+      predictive: ${{ steps.filter.outputs.predictive == 'true' || steps.filter.outputs.all == 'true' }}
+      package: ${{ steps.filter.outputs.package == 'true' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,23 +34,49 @@ jobs:
         uses: dorny/paths-filter@v3
         with:
           filters: |
+            all:
+              - '.github/workflows/**'
             swift:
               - 'Package.swift'
+              - 'Package.resolved'
               - 'Sources/**'
               - 'Tests/**'
               - 'Resources/**'
               - 'scripts/package-app.sh'
               - 'scripts/capture-ui-review.sh'
-              - 'scripts/generate_predictive_artifacts.sh'
+              - 'scripts/sync_reviewed_card_catalog.py'
+            package:
+              - 'Package.swift'
+              - 'Package.resolved'
+              - 'Sources/UrzasOculusApp/**'
+              - 'Sources/UrzasOculusCore/**'
+              - 'Sources/CSQLite/**'
+              - 'Sources/CZlib/**'
+              - 'Resources/**'
+              - 'scripts/package-app.sh'
+              - 'scripts/capture-ui-review.sh'
+              - 'scripts/sync_reviewed_card_catalog.py'
               - 'scripts/data/reviewed_cards.json'
-              - 'website/static/data/sets/**'
             python:
               - 'scripts/*.py'
+              - 'scripts/**/*.py'
+              - 'scripts/data/**'
+            predictive:
+              - 'Sources/UrzasOculusCore/DataEngine/ScryfallCardAdapter.swift'
+              - 'Sources/UrzasOculusCore/ScoringEngine/**'
+              - 'Sources/UrzasOculusCore/DataEngine/DataModels.swift'
+              - 'Sources/UrzasOculusCore/ProjectMetadata.swift'
+              - 'Sources/PredictiveArtifactTool/**'
+              - 'Sources/ScryfallCardAdapter/**'
+              - 'scripts/generate_predictive_artifacts.sh'
+              - 'scripts/resolve_predictive_card_source.py'
+              - 'scripts/data/reviewed_cards.json'
+              - 'website/static/data/sets/**'
 
   python-tests:
     name: Python script tests
     needs: detect-changes
-    if: needs.detect-changes.outputs.python == 'true'
+    if: github.event_name == 'pull_request' && needs.detect-changes.outputs.python == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -55,31 +88,44 @@ jobs:
   build-and-test:
     name: Build and test (macOS)
     needs: detect-changes
-    if: needs.detect-changes.outputs.swift == 'true'
+    if: needs.detect-changes.outputs.swift == 'true' || needs.detect-changes.outputs.predictive == 'true'
     runs-on: macos-15
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Show Swift version
-        run: swift --version
+        id: swift-version
+        run: |
+          swift --version
+          echo "version=$(swift --version | awk 'NR == 1 { print $4 }')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Swift build cache
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: macos-15-swift-${{ hashFiles('Package.swift', 'Package.resolved') }}-${{ steps.swift-version.outputs.version }}-${{ hashFiles('Sources/**/*', 'Tests/**/*', 'Resources/**/*') }}
+          restore-keys: |
+            macos-15-swift-${{ hashFiles('Package.swift', 'Package.resolved') }}-
 
       - name: Sync reviewed card catalog
+        if: needs.detect-changes.outputs.predictive == 'true'
         run: python3 scripts/sync_reviewed_card_catalog.py
 
       - name: Run tests
+        if: needs.detect-changes.outputs.swift == 'true'
         run: swift test
 
-      - name: Build metrics publication executables
-        run: |
-          swift build --product EmpiricalArtifactTool
-          swift build --product CombinedMetricsTool
+      - name: Build all Swift products
+        if: needs.detect-changes.outputs.swift == 'true'
+        run: swift build
 
       - name: Generate predictive artifacts for TRK, HOB, ECL, and TDM
+        if: needs.detect-changes.outputs.predictive == 'true'
         run: bash scripts/generate_predictive_artifacts.sh "$RUNNER_TEMP/predictive-artifacts"
 
       - name: Upload immutable predictive run bundle
+        if: needs.detect-changes.outputs.predictive == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: UrzasOculus-predictive-runs-${{ github.run_number }}
@@ -88,10 +134,32 @@ jobs:
           retention-days: 90
 
       - name: Summarize predictive runs
+        if: needs.detect-changes.outputs.predictive == 'true'
         run: |
           echo "## Predictive artifacts" >> "$GITHUB_STEP_SUMMARY"
           echo "Generated deterministic, run-scoped predictions for TRK, HOB, ECL, and TDM." >> "$GITHUB_STEP_SUMMARY"
           echo "Download **UrzasOculus-predictive-runs-${{ github.run_number }}** from this workflow run to inspect the per-set manifests and prediction payloads." >> "$GITHUB_STEP_SUMMARY"
+
+  package-app:
+    name: Package and verify macOS app
+    needs: [detect-changes, build-and-test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.detect-changes.outputs.package == 'true' && needs.build-and-test.result == 'success'
+    runs-on: macos-15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        id: swift-version
+        run: echo "version=$(swift --version | awk 'NR == 1 { print $4 }')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Swift build cache
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: macos-15-swift-${{ hashFiles('Package.swift', 'Package.resolved') }}-${{ steps.swift-version.outputs.version }}-${{ hashFiles('Sources/**/*.swift', 'Tests/**/*.swift') }}
+          restore-keys: |
+            macos-15-swift-${{ hashFiles('Package.swift', 'Package.resolved') }}-
 
       - name: Package application
         run: bash ./scripts/package-app.sh
@@ -113,9 +181,9 @@ jobs:
 
       - name: Capture UI review screenshots
         id: capture-ui-review
-        if: success()
         continue-on-error: true
         run: bash scripts/capture-ui-review.sh dist/UrzasOculus.app screenshots/ui-review
+
       - name: Upload UI review screenshots
         if: always() && steps.capture-ui-review.outcome != 'skipped'
         uses: actions/upload-artifact@v4
@@ -124,12 +192,14 @@ jobs:
           path: screenshots/ui-review/
           if-no-files-found: warn
           retention-days: 14
+
       - name: Add screenshot links to job summary
         if: always()
         run: |
           echo "## macOS UI Review Screenshots" >> "$GITHUB_STEP_SUMMARY"
           echo "Screenshot capture status: **${{ steps.capture-ui-review.outcome }}**." >> "$GITHUB_STEP_SUMMARY"
           echo "When successful, find the **UrzasOculus-UI-review-${{ github.run_number }}** artifact below the run (14-day retention)." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload macOS application
         uses: actions/upload-artifact@v4
         with:
@@ -142,8 +212,8 @@ jobs:
 
   publish-release:
     name: Publish GitHub release
-    needs: build-and-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build-and-test.result == 'success'
+    needs: [detect-changes, package-app]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.detect-changes.outputs.package == 'true' && needs.package-app.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

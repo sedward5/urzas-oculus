@@ -7,18 +7,15 @@ on:
       - 'website/**'
       - 'scripts/generate_website_archetype_pages.py'
       - 'scripts/build_card_scores_index.py'
-      - 'scripts/build_ops_inventory.py'
-      - 'scripts/download_17lands_archives.py'
+      - 'scripts/sync_reviewed_card_catalog.py'
+      - 'scripts/data/reviewed_cards.json'
+      - 'scripts/data/reviewed_archetypes.json'
       - '.github/workflows/website-ci.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'website/**'
-      - 'scripts/generate_website_archetype_pages.py'
-      - 'scripts/build_card_scores_index.py'
-      - 'scripts/build_ops_inventory.py'
-      - 'scripts/download_17lands_archives.py'
-      - '.github/workflows/website-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -32,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Hugo Extended
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf
         with:
           hugo-version: '0.147.9'
           extended: true
@@ -43,14 +40,8 @@ jobs:
       - name: Sync reviewed card catalog
         run: python3 scripts/sync_reviewed_card_catalog.py
 
-      - name: Test set page generation
-        run: python3 -m unittest scripts.test_generate_website_archetype_pages
-
       - name: Generate reviewed set pages
         run: python3 scripts/generate_website_archetype_pages.py
-
-      - name: Validate canonical metrics lookup and operations inventory
-        run: python3 -m unittest scripts.test_build_card_scores_index scripts.test_download_17lands_archives scripts.test_build_ops_inventory
 
       - name: Build canonical metrics lookup index
         run: python3 scripts/build_card_scores_index.py
