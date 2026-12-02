@@ -33,12 +33,12 @@ class DownloadArchivesTests(unittest.TestCase):
                               "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
                        for kind, data in payloads.items()}
             manifest = root / "manifest.json"
-            manifest.write_text(json.dumps({"archives": records}))
+            manifest.write_text(json.dumps({"set_code": "HOB", "17lands": {"event_type": "PremierDraft", "archives": records}}))
             def open_url(request, timeout):
                 kind = "game" if "/game." in request.full_url else "draft"
                 return _Response(payloads[kind])
             with patch.object(download_17lands_archives, "urlopen", side_effect=open_url):
-                result = download_17lands_archives.download_manifest_archives(manifest, root / "out")
+                result = download_17lands_archives.download_manifest_archives(manifest, root / "out", "PremierDraft")
             self.assertEqual(Path(result["game"]["path"]).read_bytes(), payloads["game"])
             self.assertEqual(Path(result["draft"]["path"]).read_bytes(), payloads["draft"])
 
@@ -46,10 +46,10 @@ class DownloadArchivesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             manifest = root / "manifest.json"
-            manifest.write_text(json.dumps({"archives": {
+            manifest.write_text(json.dumps({"17lands": {"event_type": "PremierDraft", "archives": {
                 "game": {"url": "https://example.com/game.csv.gz", "sha256": "a" * 64},
                 "draft": {"url": "https://data.17landscapes.com/draft.csv.gz", "sha256": "b" * 64}
-            }}))
+            }}}))
             with self.assertRaises(ValueError):
                 download_17lands_archives.download_manifest_archives(manifest, root / "out")
             manifest.write_text(json.dumps({"archives": {

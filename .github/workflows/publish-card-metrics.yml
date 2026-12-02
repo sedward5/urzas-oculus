@@ -82,7 +82,7 @@ jobs:
             OBSERVED_ARGS=()
             ARCHIVE_MANIFEST="website/static/data/17lands/$SET_CODE/$EVENT_TYPE/manifest.json"
             if [ -s "$ARCHIVE_MANIFEST" ]; then
-              python3 scripts/download_17lands_archives.py --manifest "$ARCHIVE_MANIFEST" --output-dir "$WORK/archives"
+              python3 scripts/download_17lands_archives.py --manifest "$ARCHIVE_MANIFEST" --event-type "$EVENT_TYPE" --output-dir "$WORK/archives"
               GAME_ARCHIVE="$WORK/archives/game.csv.gz"
               DRAFT_ARCHIVE="$WORK/archives/draft.csv.gz"
               gzip -t "$GAME_ARCHIVE"

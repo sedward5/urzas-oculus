@@ -10,12 +10,15 @@ from urllib.request import Request, urlopen
 TRUSTED_HOSTS = {"data.17landscapes.com", "17lands-public.s3.amazonaws.com"}
 
 
-def download_manifest_archives(manifest_path: Path, output_dir: Path) -> dict:
+def download_manifest_archives(manifest_path: Path, output_dir: Path, event_type: str | None = None) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    source = manifest.get("17lands", manifest)
+    if event_type and source.get("event_type") != event_type:
+        raise ValueError(f"Manifest event scope mismatch: expected {event_type}, got {source.get('event_type')}.")
     output_dir.mkdir(parents=True, exist_ok=True)
     result = {}
     for kind in ("game", "draft"):
-        record = manifest.get("archives", {}).get(kind)
+        record = source.get("archives", {}).get(kind)
         if not isinstance(record, dict):
             raise ValueError(f"Manifest is missing the {kind} archive record.")
         url = record.get("url", "")
@@ -52,8 +55,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--event-type")
     args = parser.parse_args()
-    print(json.dumps(download_manifest_archives(args.manifest, args.output_dir), indent=2))
+    print(json.dumps(download_manifest_archives(args.manifest, args.output_dir, args.event_type), indent=2))
 
 
 if __name__ == "__main__":
