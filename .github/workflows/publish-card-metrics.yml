@@ -82,6 +82,28 @@ jobs:
             OBSERVED_ARGS=()
             ARCHIVE_MANIFEST="website/static/data/17lands/$SET_CODE/$EVENT_TYPE/manifest.json"
             if [ -s "$ARCHIVE_MANIFEST" ]; then
+              ARCHIVE_STATUS="$(python3 - "$ARCHIVE_MANIFEST" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+manifest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+archives = manifest.get("17lands", manifest).get("archives", {})
+required = ("game", "draft")
+available = all(
+    isinstance(archives.get(kind), dict)
+    and archives[kind].get("url")
+    and archives[kind].get("sha256")
+    for kind in required
+)
+print("available" if available else "unavailable")
+PY
+)"
+            else
+              ARCHIVE_STATUS="unavailable"
+            fi
+
+            if [ "$ARCHIVE_STATUS" = "available" ]; then
               python3 scripts/download_17lands_archives.py --manifest "$ARCHIVE_MANIFEST" --event-type "$EVENT_TYPE" --output-dir "$WORK/archives"
               GAME_ARCHIVE="$WORK/archives/game.csv.gz"
               DRAFT_ARCHIVE="$WORK/archives/draft.csv.gz"
@@ -102,6 +124,8 @@ jobs:
                 --prior-weight 40 --cards "$WORK/cards.json" --import-archives \
                 --output "$WORK/observed.json"
               OBSERVED_ARGS+=(--observed "$WORK/observed.json")
+            else
+              echo "No complete $EVENT_TYPE game+draft archive pair for $SET_CODE; publishing predictive metrics only."
             fi
 
             SET_NAME="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("set_name",sys.argv[2]))' "$SOURCE_MANIFEST" "$SET_CODE")"
