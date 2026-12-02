@@ -144,7 +144,11 @@ jobs:
           from pathlib import Path
 
           source = Path("website/static/data/ops/limited-sets.json")
-          report = json.loads(source.read_text(encoding="utf-8"))
+          raw = source.read_text(encoding="utf-8").rstrip()
+          # Repair legacy inventory files that ended with the literal two-character \\n suffix.
+          if raw.endswith("\\\\n"):
+              raw = raw[:-2]
+          report = json.loads(raw)
           report["generated_at"] = datetime.now(timezone.utc).isoformat()
           Path("/tmp/ops-inventory-input.json").write_text(
               json.dumps(report, indent=2, ensure_ascii=False) + "\n",
