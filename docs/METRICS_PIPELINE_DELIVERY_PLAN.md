@@ -1,7 +1,7 @@
 # Metrics generation and publication delivery plan
 
 **Delivery window:** PRs #103–#107  
-**Status:** PRs #103–#106 are merged; PR #107 is in progress. PR #105 implementation and CI are complete. Its manual HOB PremierDraft export/reconciliation remains a maintainer validation task in #107's publication walkthrough. PR #108 CI optimization remains sequenced after #107. CI optimization is tracked separately as #108 after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
+**Status:** PRs #103–#106 are merged; PR #107 is in progress. PR #105 implementation and CI are complete. Its manual HOB PremierDraft export/reconciliation remains a maintainer validation task in #107's publication walkthrough. PR #108 CI optimization remains sequenced after #107. Each PR is independently reviewable and should remain small enough to complete in a short work session.  
 **Product goal:** Publish explainable, versioned card metrics from shared Oculus data and scoring logic. The native app and Hugo site consume the same artifacts; neither presentation layer reimplements scoring.
 
 ## Product and data contracts
