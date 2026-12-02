@@ -120,7 +120,9 @@ def processed_data_status(event_root):
         except (OSError, ValueError):
             invalid.append(entry["path"] + ": invalid JSON")
             continue
-        # Resolve both sides before computing the relative path. On macOS,\n        # tempfile paths commonly enter through /var but resolve under /private/var.\n        artifacts.append(str(path.relative_to(base)))
+        # Resolve both sides before computing the relative path. On macOS,
+        # tempfile paths commonly enter through /var but resolve under /private/var.
+        artifacts.append(str(path.relative_to(base)))
     return {"status": "available" if not invalid else "invalid",
             "artifacts": artifacts, "artifact_count": len(artifacts),
             "invalid_artifacts": invalid}
