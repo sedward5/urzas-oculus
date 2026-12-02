@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-30T23:28:32.909682+00:00",
+  "generated_at": "2026-12-02T17:29:31.208343+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -54,6 +54,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -108,6 +119,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -166,6 +188,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -220,6 +253,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -274,6 +318,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -365,6 +420,19 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "missing",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_imported",
+        "archive_count": 2,
+        "archive_manifest_dates": [
+          "2026-11-24T22:08:22.622314+00:00"
+        ],
+        "next_action": "Run the metrics publication workflow to import the retained public archives.",
+        "sample_coverage": {}
       }
     },
     {
@@ -419,6 +487,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -473,6 +552,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -527,6 +617,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -603,6 +704,19 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [
+          "2026-11-24T17:43:33.899391+00:00"
+        ],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -657,6 +771,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -711,6 +836,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -765,6 +901,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -819,6 +966,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -831,8 +989,23 @@
       "17lands": [
         {
           "event_type": "PremierDraft",
-          "archives": {},
-          "provenance_archive_count": 0,
+          "archives": {
+            "draft": {
+              "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TDM.PremierDraft.csv.gz",
+              "bytes": 148246714,
+              "sha256": "831ba8bc4be5eabe140fac00a8e6eaded3f3f931685be8f91403ad9cfde5cbf5",
+              "physical_lines": 4255567,
+              "gzip_valid": true
+            },
+            "game": {
+              "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.TDM.PremierDraft.csv.gz",
+              "bytes": 45818734,
+              "sha256": "e2e679168818d67d812972343ba541d626d0f57140bc22955e09dd07bc2086e4",
+              "physical_lines": 552429,
+              "gzip_valid": true
+            }
+          },
+          "provenance_archive_count": 2,
           "local_raw_archive_count": 0,
           "processed_data": {
             "status": "not_generated",
@@ -840,11 +1013,11 @@
             "artifact_count": 0,
             "invalid_artifacts": []
           },
-          "local_acquired_at": "2026-11-24T17:46:33.495978+00:00",
+          "local_acquired_at": "2026-12-02T17:29:17.447927+00:00",
           "last_updated_date": null,
           "days_since_update": null,
           "refresh_recommended": false,
-          "refresh_reason": "source listing unavailable; retained provenance preserved"
+          "refresh_reason": "source listing unavailable"
         }
       ],
       "17lands_candidates": {
@@ -864,13 +1037,13 @@
       "local_reviewed_cards": "present",
       "acquisition": {
         "status": "acquired",
-        "generated_at": "2026-11-24T17:46:33.495978+00:00",
+        "generated_at": "2026-12-02T17:29:17.447927+00:00",
         "manifest_present": true,
         "card_file_present": true,
         "card_record_count": 276,
         "manifest_status": {
           "scryfall": "acquired",
-          "17lands": "unavailable",
+          "17lands": "acquired",
           "wizards": "evidence_acquired_unreviewed"
         }
       },
@@ -895,6 +1068,19 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "missing",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_imported",
+        "archive_count": 2,
+        "archive_manifest_dates": [
+          "2026-12-02T17:29:17.447927+00:00"
+        ],
+        "next_action": "Run the metrics publication workflow to import the retained public archives.",
+        "sample_coverage": {}
       }
     },
     {
@@ -949,6 +1135,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1003,6 +1200,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1057,6 +1265,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1111,6 +1330,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1165,6 +1395,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1219,6 +1460,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1273,6 +1525,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1327,6 +1590,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1381,6 +1655,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1435,6 +1720,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1489,6 +1785,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1543,6 +1850,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1597,6 +1915,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1651,6 +1980,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1705,6 +2045,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1759,6 +2110,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1813,6 +2175,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1867,6 +2240,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1921,6 +2305,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -1975,6 +2370,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2029,6 +2435,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2083,6 +2500,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2137,6 +2565,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2191,6 +2630,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2245,6 +2695,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2299,6 +2760,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2353,6 +2825,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2407,6 +2890,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2461,6 +2955,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2515,6 +3020,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2569,6 +3085,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2623,6 +3150,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2677,6 +3215,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2731,6 +3280,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2785,6 +3345,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2839,6 +3410,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2893,6 +3475,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -2947,6 +3540,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3001,6 +3605,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3055,6 +3670,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3109,6 +3735,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3163,6 +3800,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3217,6 +3865,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3271,6 +3930,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3325,6 +3995,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3379,6 +4060,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3433,6 +4125,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3487,6 +4190,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3541,6 +4255,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3595,6 +4320,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3649,6 +4385,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3703,6 +4450,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3757,6 +4515,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3811,6 +4580,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3865,6 +4645,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3919,6 +4710,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -3973,6 +4775,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4027,6 +4840,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4081,6 +4905,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4135,6 +4970,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4189,6 +5035,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4243,6 +5100,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4297,6 +5165,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4351,6 +5230,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4405,6 +5295,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4459,6 +5360,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4513,6 +5425,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4567,6 +5490,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4621,6 +5555,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4675,6 +5620,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4729,6 +5685,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4783,6 +5750,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4837,6 +5815,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4891,6 +5880,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4945,6 +5945,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -4999,6 +6010,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5053,6 +6075,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5107,6 +6140,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5161,6 +6205,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5215,6 +6270,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5269,6 +6335,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5323,6 +6400,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5377,6 +6465,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5431,6 +6530,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5485,6 +6595,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5539,6 +6660,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5593,6 +6725,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5647,6 +6790,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5701,6 +6855,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5755,6 +6920,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5809,6 +6985,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5863,6 +7050,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5917,6 +7115,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -5971,6 +7180,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6025,6 +7245,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6079,6 +7310,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6133,6 +7375,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6187,6 +7440,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6241,6 +7505,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6295,6 +7570,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6349,6 +7635,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6403,6 +7700,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6457,6 +7765,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6511,6 +7830,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6565,6 +7895,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6619,6 +7960,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6673,6 +8025,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6727,6 +8090,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6781,6 +8155,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6835,6 +8220,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6889,6 +8285,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6943,6 +8350,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -6997,6 +8415,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7051,6 +8480,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7105,6 +8545,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7159,6 +8610,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7213,6 +8675,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7267,6 +8740,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7321,6 +8805,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7375,6 +8870,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7429,6 +8935,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7483,6 +9000,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7537,6 +9065,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7591,6 +9130,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7645,6 +9195,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7699,6 +9260,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7753,6 +9325,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7807,6 +9390,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7861,6 +9455,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7915,6 +9520,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -7969,6 +9585,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8023,6 +9650,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8077,6 +9715,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8131,6 +9780,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8185,6 +9845,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8239,6 +9910,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8293,6 +9975,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8347,6 +10040,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8401,6 +10105,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8455,6 +10170,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8509,6 +10235,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8563,6 +10300,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8617,6 +10365,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8671,6 +10430,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8725,6 +10495,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8779,6 +10560,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8833,6 +10625,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8887,6 +10690,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8941,6 +10755,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -8995,6 +10820,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9049,6 +10885,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9103,6 +10950,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9157,6 +11015,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9211,6 +11080,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9265,6 +11145,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9319,6 +11210,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9373,6 +11275,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9427,6 +11340,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9481,6 +11405,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9535,6 +11470,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9589,6 +11535,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9643,6 +11600,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9697,6 +11665,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9751,6 +11730,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9805,6 +11795,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9859,6 +11860,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9913,6 +11925,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -9967,6 +11990,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     },
     {
@@ -10021,6 +12055,17 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "metrics_publication": {
+        "state": "not_yet_eligible",
+        "artifact_status": "missing",
+        "artifact_path": null,
+        "predictive_status": "missing",
+        "observed_status": "not_yet_eligible",
+        "archive_count": 0,
+        "archive_manifest_dates": [],
+        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "sample_coverage": {}
       }
     }
   ],
@@ -10048,13 +12093,68 @@
   },
   "workflow_runs": [
     {
+      "workflow": "acquire-set-data-bundle.yml",
+      "name": "Acquire Set Data (Recommended)",
+      "run_number": 25,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-02T17:29:07Z",
+      "updated_at": "2026-12-02T17:29:13Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46933463825",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "acquire-set-data-bundle.yml",
+      "name": "Acquire Set Data (Recommended)",
+      "run_number": 24,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T17:05:37Z",
+      "updated_at": "2026-12-02T17:06:08Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46931397769",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": ".github/workflows/publish-card-metrics.yml",
+      "run_number": 2,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T16:44:04Z",
+      "updated_at": "2026-12-02T16:44:04Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46928206711",
+      "event": "push"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T03:53:02Z",
+      "updated_at": "2026-12-02T03:53:13Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46805813680",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "acquire-set-data-bundle.yml",
+      "name": "Acquire Set Data (Recommended)",
+      "run_number": 23,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-01T00:07:56Z",
+      "updated_at": "2026-12-01T00:08:17Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46542616297",
+      "event": "schedule"
+    },
+    {
       "workflow": "discover-limited-sets.yml",
       "name": "Discover Limited Sets and Refresh Ops Inventory",
       "run_number": 8,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-11-30T23:28:26Z",
-      "updated_at": "2026-11-30T23:28:30Z",
+      "updated_at": "2026-11-30T23:29:47Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46536917701",
       "event": "schedule"
     },
@@ -10089,39 +12189,6 @@
       "created_at": "2026-11-24T18:53:10Z",
       "updated_at": "2026-11-24T18:53:51Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45464306073",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "acquire-set-data-bundle.yml",
-      "name": "Acquire Set Data (Recommended)",
-      "run_number": 20,
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-24T18:33:23Z",
-      "updated_at": "2026-11-24T18:33:47Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45460789213",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "acquire-set-data-bundle.yml",
-      "name": "Acquire Set Data (Recommended)",
-      "run_number": 19,
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-24T17:46:24Z",
-      "updated_at": "2026-11-24T17:46:48Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45452248060",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "acquire-set-data-bundle.yml",
-      "name": "Acquire Set Data (Recommended)",
-      "run_number": 18,
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-24T17:43:26Z",
-      "updated_at": "2026-11-24T17:43:48Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45451697064",
       "event": "workflow_dispatch"
     },
     {
@@ -10160,6 +12227,7 @@
   ],
   "workflow_urls": {
     "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
-    "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml"
+    "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml",
+    "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
   }
 }

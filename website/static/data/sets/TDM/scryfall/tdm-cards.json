@@ -1,6 +1,6 @@
 {
   "set_code": "TDM",
-  "retrieved_at": "2026-11-24T17:46:33.495978+00:00",
+  "retrieved_at": "2026-12-02T17:29:17.447927+00:00",
   "source": "https://api.scryfall.com/cards/search",
   "cards": [
     {
@@ -116,14 +116,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1634,
+      "edhrec_rank": 1623,
       "prices": {
-        "usd": "39.80",
-        "usd_foil": "45.75",
+        "usd": "41.69",
+        "usd_foil": "46.19",
         "usd_etched": null,
-        "eur": "42.74",
-        "eur_foil": "50.23",
-        "tix": "9.16"
+        "eur": "41.20",
+        "eur_foil": "50.45",
+        "tix": "8.32"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693481&printed=false",
@@ -279,14 +279,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7608,
-      "penny_rank": 16671,
+      "edhrec_rank": 7597,
+      "penny_rank": 16765,
       "prices": {
         "usd": "0.28",
-        "usd_foil": "0.32",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.33",
+        "eur": "0.23",
+        "eur_foil": "0.31",
         "tix": "0.02"
       },
       "related_uris": {
@@ -416,7 +416,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21713,
+      "edhrec_rank": 21728,
       "prices": {
         "usd": "0.11",
         "usd_foil": "0.14",
@@ -552,12 +552,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 23139,
+      "edhrec_rank": 23217,
       "prices": {
         "usd": "0.07",
-        "usd_foil": "0.14",
+        "usd_foil": "0.11",
         "usd_etched": null,
-        "eur": "0.03",
+        "eur": "0.02",
         "eur_foil": "0.11",
         "tix": "0.03"
       },
@@ -691,14 +691,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6202,
+      "edhrec_rank": 6186,
       "prices": {
-        "usd": "4.09",
-        "usd_foil": "4.29",
+        "usd": "3.12",
+        "usd_foil": "4.41",
         "usd_etched": null,
-        "eur": "3.01",
-        "eur_foil": "3.43",
-        "tix": "0.39"
+        "eur": "3.02",
+        "eur_foil": "3.32",
+        "tix": "0.60"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693485&printed=false",
@@ -825,18 +825,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11327,
-      "penny_rank": 12114,
+      "edhrec_rank": 11321,
+      "penny_rank": 12513,
       "preview": {
         "source": "Geekculture",
         "source_uri": "https://geekculture.co/magic-the-gathering-tarkir-dragonstorm-coordinated-maneuver/",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.24",
+        "usd": "0.20",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.08",
         "eur_foil": "0.18",
         "tix": "0.03"
       },
@@ -989,18 +989,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5849,
+      "edhrec_rank": 5828,
       "preview": {
         "source": "Good Games Morley",
         "source_uri": "https://www.tiktok.com/@goodgamesmorley/video/7483837653415251207",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.36",
+        "usd": "0.26",
+        "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.18",
-        "eur_foil": "0.21",
+        "eur_foil": "0.44",
         "tix": "0.03"
       },
       "related_uris": {
@@ -1151,8 +1151,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18092,
-      "penny_rank": 722,
+      "edhrec_rank": 18116,
+      "penny_rank": 736,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/mtgjp/status/1902684206318407989",
@@ -1160,9 +1160,9 @@
       },
       "prices": {
         "usd": "0.24",
-        "usd_foil": "0.25",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.11",
         "eur_foil": "0.21",
         "tix": "0.03"
       },
@@ -1315,12 +1315,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12815,
+      "edhrec_rank": 12797,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.34",
+        "usd": "0.12",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.08",
         "eur_foil": "0.02",
         "tix": "0.03"
       },
@@ -1448,14 +1448,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2168,
-      "penny_rank": 15800,
+      "edhrec_rank": 2138,
+      "penny_rank": 15898,
       "prices": {
         "usd": "0.30",
-        "usd_foil": "0.35",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.22",
+        "eur": "0.22",
+        "eur_foil": "0.28",
         "tix": "0.03"
       },
       "related_uris": {
@@ -1602,13 +1602,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 625,
+      "edhrec_rank": 621,
       "prices": {
-        "usd": "52.83",
-        "usd_foil": "56.20",
+        "usd": "53.74",
+        "usd_foil": "58.38",
         "usd_etched": null,
-        "eur": "41.66",
-        "eur_foil": "39.29",
+        "eur": "38.42",
+        "eur_foil": "34.60",
         "tix": "0.65"
       },
       "related_uris": {
@@ -1759,19 +1759,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16447,
-      "penny_rank": 13241,
+      "edhrec_rank": 16467,
+      "penny_rank": 13336,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/mtg-magic-the-gathering/542602/tarkir-dragonstorm-previews-tempest-hawk-fortress-kin-guard-winternight-stories",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.15",
+        "usd": "0.19",
         "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.09",
+        "eur": "0.06",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -1901,12 +1901,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22968,
+      "edhrec_rank": 23014,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.25",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.09",
         "eur_foil": "0.10",
         "tix": "0.03"
       },
@@ -2035,19 +2035,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10036,
-      "penny_rank": 11914,
+      "edhrec_rank": 10029,
+      "penny_rank": 12002,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.17",
+        "usd": "0.18",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.20",
+        "eur": "0.11",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2177,18 +2177,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18616,
+      "edhrec_rank": 18650,
       "preview": {
         "source": "Gamerbraves",
         "source_uri": "https://www.gamerbraves.com/counter-by-counter-loxodon-battle-priest-joins-mtg-tarkir-dragonstorm/",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.26",
+        "usd": "0.20",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.14",
+        "eur": "0.11",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2328,18 +2328,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14053,
+      "edhrec_rank": 14040,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/magic-the-gathering-tarkir-dragonstorm-spoilers-reveal",
         "previewed_at": "2025-03-18"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.21",
+        "usd": "0.23",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.27",
+        "eur": "0.08",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -2468,13 +2468,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17224,
-      "penny_rank": 10992,
+      "edhrec_rank": 17249,
+      "penny_rank": 11075,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.22",
+        "usd": "0.15",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.06",
         "eur_foil": "0.11",
         "tix": "0.03"
       },
@@ -2609,12 +2609,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18935,
+      "edhrec_rank": 18929,
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.18",
+        "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.03",
+        "eur": "0.02",
         "eur_foil": "0.10",
         "tix": "0.03"
       },
@@ -2760,8 +2760,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 12354,
-      "penny_rank": 2084,
+      "edhrec_rank": 12327,
+      "penny_rank": 2125,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/tarkir-dragonstorm-episode-2-omens",
@@ -2769,9 +2769,9 @@
       },
       "prices": {
         "usd": "0.25",
-        "usd_foil": "0.25",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.11",
         "eur_foil": "0.17",
         "tix": "0.03"
       },
@@ -2900,18 +2900,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9289,
+      "edhrec_rank": 9282,
       "preview": {
         "source": "yystv",
         "source_uri": "https://www.yystv.cn/n/1007855",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.29",
+        "usd": "0.30",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.20",
+        "eur": "0.09",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -3083,18 +3083,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14603,
-      "penny_rank": 14488,
+      "edhrec_rank": 14625,
+      "penny_rank": 14586,
       "preview": {
         "source": "Jack Torrance",
         "source_uri": "https://www.instagram.com/p/DHa7h3miK5f/?img_index=2",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.20",
+        "usd": "0.15",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.04",
         "eur_foil": "0.16",
         "tix": "0.03"
       },
@@ -3247,19 +3247,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12600,
-      "penny_rank": 5251,
+      "edhrec_rank": 12574,
+      "penny_rank": 5285,
       "preview": {
         "source": "TCGplayer",
         "source_uri": "https://infinite.tcgplayer.com/article/Check-Out-ChannelFireball-s-EXCLUSIVE-Tarkir-Dragonstorm-Preview-Card-Sage-of-the-Skies/ead6b323-7317-4f9c-8fc6-3e9a73d24781/",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.74",
-        "usd_foil": "0.79",
+        "usd": "0.65",
+        "usd_foil": "0.64",
         "usd_etched": null,
-        "eur": "0.51",
-        "eur_foil": "0.58",
+        "eur": "0.49",
+        "eur_foil": "0.63",
         "tix": "0.02"
       },
       "related_uris": {
@@ -3391,14 +3391,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16766,
-      "penny_rank": 9786,
+      "edhrec_rank": 16783,
+      "penny_rank": 9871,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.22",
+        "usd": "0.17",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.17",
+        "eur": "0.09",
+        "eur_foil": "0.21",
         "tix": "0.03"
       },
       "related_uris": {
@@ -3531,18 +3531,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3525,
-      "penny_rank": 12004,
+      "edhrec_rank": 3510,
+      "penny_rank": 12090,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/feature/collecting-tarkir-dragonstorm",
         "previewed_at": "2025-02-21"
       },
       "prices": {
-        "usd": "3.70",
-        "usd_foil": "3.82",
+        "usd": "2.97",
+        "usd_foil": "3.80",
         "usd_etched": null,
-        "eur": "2.71",
+        "eur": "2.50",
         "eur_foil": "3.28",
         "tix": "0.25"
       },
@@ -3675,12 +3675,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8208,
+      "edhrec_rank": 8206,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.31",
+        "usd": "0.29",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.15",
+        "eur": "0.12",
         "eur_foil": "0.26",
         "tix": "0.03"
       },
@@ -3813,18 +3813,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16300,
-      "penny_rank": 9523,
+      "edhrec_rank": 16314,
+      "penny_rank": 9604,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/Wizards_MagicEU/status/1903091668204540127",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.15",
+        "usd": "0.13",
         "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.05",
         "eur_foil": "0.04",
         "tix": "0.03"
       },
@@ -3955,12 +3955,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12299,
+      "edhrec_rank": 12295,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.30",
+        "usd": "0.27",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.09",
         "eur_foil": "0.12",
         "tix": "0.03"
       },
@@ -4092,19 +4092,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 14638,
-      "penny_rank": 13034,
+      "edhrec_rank": 14654,
+      "penny_rank": 13125,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/tarkir-dragonstorm-episode-4-heart-of-fire",
         "previewed_at": "2025-03-10"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.17",
+        "usd": "0.22",
+        "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.13",
+        "eur": "0.02",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -4236,18 +4236,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12683,
-      "penny_rank": 4382,
+      "edhrec_rank": 12627,
+      "penny_rank": 4463,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/mtgjp/status/1904131179827347695",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.36",
+        "usd": "0.32",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.36",
+        "eur": "0.23",
         "eur_foil": "0.49",
         "tix": "0.03"
       },
@@ -4397,18 +4397,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17061,
-      "penny_rank": 9805,
+      "edhrec_rank": 17078,
+      "penny_rank": 9888,
       "preview": {
         "source": "iYingdi",
         "source_uri": "https://www.iyingdi.com/tz/post/5586650",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.19",
+        "usd": "0.22",
         "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.08",
         "eur_foil": "0.12",
         "tix": "0.03"
       },
@@ -4541,18 +4541,18 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 11480,
-      "penny_rank": 12029,
+      "penny_rank": 12117,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/mtg-magic-the-gathering/542602/tarkir-dragonstorm-previews-tempest-hawk-fortress-kin-guard-winternight-stories",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.48",
-        "usd_foil": "1.31",
+        "usd": "0.85",
+        "usd_foil": "1.25",
         "usd_etched": null,
-        "eur": "0.29",
-        "eur_foil": "0.32",
+        "eur": "0.51",
+        "eur_foil": "0.56",
         "tix": "0.03"
       },
       "related_uris": {
@@ -4681,8 +4681,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 14198,
-      "penny_rank": 834,
+      "edhrec_rank": 14228,
+      "penny_rank": 904,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/magic-story/tarkir-dragonstorm-episode-7-return",
@@ -4692,7 +4692,7 @@
         "usd": "0.31",
         "usd_foil": "0.40",
         "usd_etched": null,
-        "eur": "0.22",
+        "eur": "0.19",
         "eur_foil": "0.48",
         "tix": "0.02"
       },
@@ -4845,14 +4845,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 481,
+      "edhrec_rank": 480,
       "prices": {
-        "usd": "18.31",
-        "usd_foil": "18.69",
+        "usd": "19.37",
+        "usd_foil": "20.19",
         "usd_etched": null,
-        "eur": "19.73",
-        "eur_foil": "23.78",
-        "tix": "7.59"
+        "eur": "18.75",
+        "eur_foil": "23.46",
+        "tix": "6.24"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693513&printed=false",
@@ -4983,12 +4983,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21952,
+      "edhrec_rank": 22010,
       "prices": {
-        "usd": "0.13",
+        "usd": "0.15",
         "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.02",
+        "eur": "0.05",
         "eur_foil": "0.10",
         "tix": "0.03"
       },
@@ -5121,12 +5121,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21937,
+      "edhrec_rank": 21983,
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.17",
+        "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.03",
         "eur_foil": "0.10",
         "tix": "0.03"
       },
@@ -5260,13 +5260,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21911,
+      "edhrec_rank": 21947,
       "prices": {
-        "usd": "0.07",
+        "usd": "0.06",
         "usd_foil": "0.14",
         "usd_etched": null,
         "eur": "0.02",
-        "eur_foil": "0.03",
+        "eur_foil": "0.02",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5398,19 +5398,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14238,
-      "penny_rank": 12371,
+      "edhrec_rank": 14244,
+      "penny_rank": 12461,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.instagram.com/wizards_magic/p/DHrkRc1zFuu/",
         "previewed_at": "2025-03-26"
       },
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.29",
+        "usd": "0.22",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.19",
+        "eur": "0.14",
+        "eur_foil": "0.21",
         "tix": "0.02"
       },
       "related_uris": {
@@ -5538,18 +5538,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17864,
+      "edhrec_rank": 17880,
       "preview": {
         "source": "ThingsInTheIce",
         "source_uri": "https://www.youtube.com/shorts/nu3p-JBWHSg",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.19",
+        "usd": "0.17",
         "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.08",
+        "eur": "0.05",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5681,13 +5681,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21616,
+      "edhrec_rank": 21651,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.20",
+        "usd": "0.09",
+        "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.04",
-        "eur_foil": "0.10",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5841,14 +5841,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9494,
-      "penny_rank": 4217,
+      "edhrec_rank": 9476,
+      "penny_rank": 4287,
       "prices": {
-        "usd": "0.19",
+        "usd": "0.23",
         "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.11",
+        "eur": "0.08",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -5977,14 +5977,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8839,
-      "penny_rank": 2076,
+      "edhrec_rank": 8823,
+      "penny_rank": 2121,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.25",
+        "usd": "0.24",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.20",
+        "eur": "0.08",
+        "eur_foil": "0.18",
         "tix": "0.04"
       },
       "related_uris": {
@@ -6114,18 +6114,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6181,
-      "penny_rank": 6009,
+      "edhrec_rank": 6165,
+      "penny_rank": 6129,
       "preview": {
         "source": "HamHocks42",
         "source_uri": "https://bsky.app/profile/hamhocks42.bsky.social/post/3lkv5rzzco32h",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.53",
-        "usd_foil": "5.76",
+        "usd": "0.43",
+        "usd_foil": "5.72",
         "usd_etched": null,
-        "eur": "0.26",
+        "eur": "0.23",
         "eur_foil": "0.54",
         "tix": "0.02"
       },
@@ -6282,19 +6282,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20308,
-      "penny_rank": 9710,
+      "edhrec_rank": 20347,
+      "penny_rank": 9793,
       "preview": {
         "source": "mxdwn",
         "source_uri": "https://games.mxdwn.com/news/mxdwn-exclusive-first-look-at-new-magic-the-gathering-cards-dragonstorm-forecaster-and-dragonstorm-globe-from-upcoming-tarkir-dragonstorm-set/",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.19",
+        "usd": "0.20",
         "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.14",
+        "eur": "0.06",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -6441,12 +6441,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8548,
+      "edhrec_rank": 8530,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.31",
+        "usd": "0.21",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.06",
         "eur_foil": "0.14",
         "tix": "0.03"
       },
@@ -6575,14 +6575,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9551,
-      "penny_rank": 12487,
+      "edhrec_rank": 9537,
+      "penny_rank": 12582,
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.28",
+        "usd": "0.26",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.11",
+        "eur": "0.13",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -6716,19 +6716,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12678,
-      "penny_rank": 1490,
+      "edhrec_rank": 12657,
+      "penny_rank": 1529,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://bsky.app/profile/mtgarena.com/post/3lkvscro32t2x",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.32",
+        "usd": "0.28",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.19",
+        "eur": "0.18",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -6860,13 +6860,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10900,
+      "edhrec_rank": 10884,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.29",
+        "usd": "0.19",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.09",
+        "eur": "0.05",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -6998,7 +6998,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22419,
+      "edhrec_rank": 22448,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.facebook.com/photo/?fbid=1107237784749124",
@@ -7008,8 +7008,8 @@
         "usd": "0.17",
         "usd_foil": "0.14",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.21",
+        "eur": "0.06",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7139,13 +7139,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19814,
+      "edhrec_rank": 19838,
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.24",
+        "usd": "0.13",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.13",
+        "eur": "0.06",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7275,19 +7275,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20766,
-      "penny_rank": 7192,
+      "edhrec_rank": 20808,
+      "penny_rank": 7277,
       "preview": {
         "source": "Star City Games",
         "source_uri": "https://articles.starcitygames.com/magic-the-gathering/get-graveyard-value-with-our-tarkir-dragonstorm-previews/",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.20",
+        "usd": "0.10",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.20",
+        "eur": "0.11",
+        "eur_foil": "0.21",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7441,14 +7441,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3086,
-      "penny_rank": 1429,
+      "edhrec_rank": 3074,
+      "penny_rank": 1393,
       "prices": {
-        "usd": "1.44",
-        "usd_foil": "2.54",
+        "usd": "1.28",
+        "usd_foil": "2.38",
         "usd_etched": null,
-        "eur": "1.87",
-        "eur_foil": "1.93",
+        "eur": "1.59",
+        "eur_foil": "1.62",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7581,19 +7581,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4768,
-      "penny_rank": 8081,
+      "edhrec_rank": 4760,
+      "penny_rank": 8242,
       "preview": {
         "source": "Press Start",
         "source_uri": "https://press-start.com.au/news/2025/03/23/exclusive-card-reveal-naga-fleshcrafter-from-tarkir-dragonstorm-magic-the-gatherings-next-set/",
         "previewed_at": "2025-03-22"
       },
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.37",
+        "usd": "0.28",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.22",
-        "eur_foil": "0.40",
+        "eur": "0.30",
+        "eur_foil": "0.59",
         "tix": "0.02"
       },
       "related_uris": {
@@ -7725,14 +7725,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14367,
-      "penny_rank": 985,
+      "edhrec_rank": 14366,
+      "penny_rank": 1008,
       "prices": {
         "usd": "0.13",
         "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.08",
+        "eur": "0.12",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7860,13 +7860,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18026,
+      "edhrec_rank": 18001,
       "prices": {
         "usd": "0.21",
         "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.08",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -7997,13 +7997,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5315,
-      "penny_rank": 1206,
+      "edhrec_rank": 5293,
+      "penny_rank": 1232,
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.33",
+        "usd": "0.33",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.16",
+        "eur": "0.11",
         "eur_foil": "0.26",
         "tix": "0.03"
       },
@@ -8134,13 +8134,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18803,
+      "edhrec_rank": 18826,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.18",
+        "usd": "0.10",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.02",
-        "eur_foil": "0.06",
+        "eur": "0.03",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -8272,13 +8272,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24492,
+      "edhrec_rank": 24539,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.14",
+        "usd": "0.08",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.10",
-        "eur_foil": "0.10",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -8406,19 +8406,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7863,
-      "penny_rank": 7038,
+      "edhrec_rank": 7836,
+      "penny_rank": 7129,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://bsky.app/profile/magic.wizards.com/post/3lktienrrzb2t",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.39",
+        "usd": "0.34",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.25",
-        "eur_foil": "0.37",
+        "eur": "0.15",
+        "eur_foil": "0.33",
         "tix": "0.03"
       },
       "related_uris": {
@@ -8552,19 +8552,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 10592,
-      "penny_rank": 11246,
+      "edhrec_rank": 10561,
+      "penny_rank": 11558,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/MTGArenaJP/status/1904840626795143583",
         "previewed_at": "2025-03-26"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.31",
+        "usd": "0.23",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.12",
-        "eur_foil": "0.18",
+        "eur_foil": "0.15",
         "tix": "0.02"
       },
       "related_uris": {
@@ -8718,12 +8718,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4724,
+      "edhrec_rank": 4708,
       "prices": {
-        "usd": "0.96",
-        "usd_foil": "1.50",
+        "usd": "1.08",
+        "usd_foil": "1.53",
         "usd_etched": null,
-        "eur": "1.13",
+        "eur": "1.07",
         "eur_foil": "1.08",
         "tix": "0.56"
       },
@@ -8864,18 +8864,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20899,
+      "edhrec_rank": 20930,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/magic-the-gathering-tarkir-dragonstorm-spoilers-reveal",
         "previewed_at": "2025-03-18"
       },
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.12",
+        "usd": "0.10",
+        "usd_foil": "0.13",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.08",
+        "eur": "0.05",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9006,19 +9006,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9895,
-      "penny_rank": 2520,
+      "edhrec_rank": 9888,
+      "penny_rank": 2565,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.31",
+        "usd": "0.17",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.15",
+        "eur": "0.10",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9149,13 +9149,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17327,
+      "edhrec_rank": 17333,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.27",
+        "usd": "0.16",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.25",
+        "eur": "0.06",
+        "eur_foil": "0.23",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9287,14 +9287,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14190,
-      "penny_rank": 9828,
+      "edhrec_rank": 14180,
+      "penny_rank": 9909,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.25",
+        "usd": "0.26",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.23",
+        "eur": "0.30",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9446,12 +9446,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12939,
+      "edhrec_rank": 12921,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.25",
+        "usd": "0.27",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.15",
+        "eur": "0.09",
         "eur_foil": "0.20",
         "tix": "0.03"
       },
@@ -9585,13 +9585,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11445,
+      "edhrec_rank": 11452,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.30",
+        "usd": "0.26",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.11",
+        "eur": "0.05",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -9722,18 +9722,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5708,
+      "edhrec_rank": 5684,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/mtg-magic-the-gathering/542602/tarkir-dragonstorm-previews-tempest-hawk-fortress-kin-guard-winternight-stories",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.93",
-        "usd_foil": "1.52",
+        "usd": "0.69",
+        "usd_foil": "1.46",
         "usd_etched": null,
-        "eur": "1.77",
-        "eur_foil": "2.03",
+        "eur": "1.59",
+        "eur_foil": "1.72",
         "tix": "0.09"
       },
       "related_uris": {
@@ -9871,19 +9871,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20148,
-      "penny_rank": 13107,
+      "edhrec_rank": 20181,
+      "penny_rank": 13197,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/magic-the-gathering-tarkir-dragonstorm-spoilers-reveal",
         "previewed_at": "2025-03-18"
       },
       "prices": {
-        "usd": "0.13",
+        "usd": "0.14",
         "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.12",
+        "eur": "0.04",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10034,13 +10034,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20242,
+      "edhrec_rank": 20255,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.18",
+        "usd": "0.15",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.08",
+        "eur": "0.05",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10168,13 +10168,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15341,
+      "edhrec_rank": 15354,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.16",
+        "usd": "0.18",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.07",
+        "eur": "0.12",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10308,14 +10308,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14437,
-      "penny_rank": 14075,
+      "edhrec_rank": 14448,
+      "penny_rank": 14168,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.24",
+        "usd": "0.20",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.04",
-        "eur_foil": "0.23",
+        "eur": "0.06",
+        "eur_foil": "0.21",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10443,19 +10443,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6724,
-      "penny_rank": 11765,
+      "edhrec_rank": 6689,
+      "penny_rank": 11853,
       "preview": {
         "source": "The Commander Tavern",
         "source_uri": "https://www.youtube.com/shorts/Az-DsmTd-Lc",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.27",
+        "usd": "0.29",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.17",
+        "eur": "0.05",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -10607,19 +10607,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3858,
-      "penny_rank": 11295,
+      "edhrec_rank": 3834,
+      "penny_rank": 11386,
       "preview": {
         "source": "The Commander Tavern",
         "source_uri": "https://www.youtube.com/shorts/DGkyXDvqn4o",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.59",
-        "usd_foil": "0.89",
+        "usd": "0.52",
+        "usd_foil": "0.79",
         "usd_etched": null,
-        "eur": "0.43",
-        "eur_foil": "0.38",
+        "eur": "0.40",
+        "eur_foil": "0.48",
         "tix": "0.02"
       },
       "related_uris": {
@@ -10748,10 +10748,10 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16724,
-      "penny_rank": 2594,
+      "edhrec_rank": 16756,
+      "penny_rank": 2640,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.17",
         "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.08",
@@ -10887,13 +10887,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10621,
-      "penny_rank": 4951,
+      "edhrec_rank": 10594,
+      "penny_rank": 5032,
       "prices": {
-        "usd": "0.24",
+        "usd": "0.22",
         "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.11",
+        "eur": "0.04",
         "eur_foil": "0.19",
         "tix": "0.03"
       },
@@ -11024,13 +11024,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11997,
+      "edhrec_rank": 11972,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.25",
+        "usd": "0.17",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.07",
+        "eur": "0.06",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11162,13 +11162,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16168,
+      "edhrec_rank": 16195,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.26",
+        "usd": "0.17",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.09",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11296,14 +11296,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11576,
-      "penny_rank": 2602,
+      "edhrec_rank": 11556,
+      "penny_rank": 2649,
       "prices": {
         "usd": "0.22",
-        "usd_foil": "0.30",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.23",
+        "eur": "0.12",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11431,18 +11431,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16659,
+      "edhrec_rank": 16648,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.11",
+        "usd": "0.12",
         "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.14",
+        "eur": "0.05",
+        "eur_foil": "0.15",
         "tix": "0.04"
       },
       "related_uris": {
@@ -11596,19 +11596,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9809,
-      "penny_rank": 14255,
+      "edhrec_rank": 9799,
+      "penny_rank": 14348,
       "preview": {
         "source": "mtgso",
         "source_uri": "",
         "previewed_at": "2025-03-22"
       },
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.25",
+        "usd": "0.14",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.02",
-        "eur_foil": "0.10",
+        "eur": "0.03",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11740,13 +11740,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21841,
+      "edhrec_rank": 21856,
       "prices": {
         "usd": "0.11",
-        "usd_foil": "0.22",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.07",
-        "eur_foil": "0.17",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -11876,7 +11876,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 25760,
+      "edhrec_rank": 25840,
       "preview": {
         "source": "MTG Collectors Corner",
         "source_uri": "https://www.youtube.com/shorts/uPL6NzeI_uI",
@@ -11886,7 +11886,7 @@
         "usd": "0.09",
         "usd_foil": "0.08",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.04",
         "eur_foil": "0.10",
         "tix": "0.03"
       },
@@ -12039,13 +12039,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20937,
+      "edhrec_rank": 20969,
       "prices": {
-        "usd": "0.05",
-        "usd_foil": "0.07",
+        "usd": "0.06",
+        "usd_foil": "0.09",
         "usd_etched": null,
         "eur": "0.02",
-        "eur_foil": "0.03",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -12196,13 +12196,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19686,
+      "edhrec_rank": 19740,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.21",
+        "usd": "0.13",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.09",
+        "eur": "0.06",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -12354,14 +12354,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10075,
-      "penny_rank": 12586,
+      "edhrec_rank": 10060,
+      "penny_rank": 12682,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.27",
+        "usd": "0.18",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.07",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -12498,15 +12498,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2279,
-      "penny_rank": 761,
+      "edhrec_rank": 2264,
+      "penny_rank": 759,
       "prices": {
-        "usd": "2.25",
-        "usd_foil": "3.01",
+        "usd": "2.11",
+        "usd_foil": "2.60",
         "usd_etched": null,
-        "eur": "1.46",
-        "eur_foil": "1.89",
-        "tix": "0.02"
+        "eur": "1.36",
+        "eur_foil": "1.88",
+        "tix": "0.03"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693566&printed=false",
@@ -12640,20 +12640,20 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6114,
-      "penny_rank": 8583,
+      "edhrec_rank": 6101,
+      "penny_rank": 4153,
       "preview": {
         "source": "Gameshub",
         "source_uri": "https://www.gameshub.com/news/features/tarkir-dragonstorm-card-preview-2690247/",
         "previewed_at": "2025-03-23"
       },
       "prices": {
-        "usd": "2.54",
+        "usd": "1.68",
         "usd_foil": "2.13",
         "usd_etched": null,
-        "eur": "2.02",
-        "eur_foil": "3.01",
-        "tix": "0.03"
+        "eur": "1.96",
+        "eur_foil": "2.59",
+        "tix": "0.02"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693567&printed=false",
@@ -12798,13 +12798,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15971,
+      "edhrec_rank": 16002,
       "prices": {
         "usd": "0.15",
-        "usd_foil": "0.26",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.10",
+        "eur": "0.11",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -12956,9 +12956,9 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20765,
+      "edhrec_rank": 20838,
       "prices": {
-        "usd": "0.13",
+        "usd": "0.14",
         "usd_foil": "0.09",
         "usd_etched": null,
         "eur": "0.03",
@@ -13117,19 +13117,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5991,
-      "penny_rank": 3531,
+      "edhrec_rank": 5984,
+      "penny_rank": 3475,
       "preview": {
         "source": "Numot The Nummy",
         "source_uri": "https://x.com/NumotTheNummy/status/1904202239729922499",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.50",
+        "usd": "0.46",
         "usd_foil": "0.55",
         "usd_etched": null,
-        "eur": "0.48",
-        "eur_foil": "0.77",
+        "eur": "0.43",
+        "eur_foil": "0.66",
         "tix": "0.02"
       },
       "related_uris": {
@@ -13281,19 +13281,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8448,
-      "penny_rank": 3376,
+      "edhrec_rank": 8368,
+      "penny_rank": 3465,
       "preview": {
         "source": "Caschys Blog",
         "source_uri": "https://stadt-bremerhaven.de/magic-the-gathering-exklusive-karten-preview-zu-tarkir-drachensturm/",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.53",
+        "usd": "0.34",
+        "usd_foil": "0.54",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.34",
+        "eur": "0.31",
+        "eur_foil": "0.38",
         "tix": "0.02"
       },
       "related_uris": {
@@ -13427,14 +13427,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6142,
-      "penny_rank": 6224,
+      "edhrec_rank": 6127,
+      "penny_rank": 6347,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.40",
+        "usd": "0.34",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.32",
-        "eur_foil": "0.65",
+        "eur": "0.33",
+        "eur_foil": "0.56",
         "tix": "0.02"
       },
       "related_uris": {
@@ -13587,19 +13587,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9063,
-      "penny_rank": 4283,
+      "edhrec_rank": 9010,
+      "penny_rank": 4412,
       "preview": {
         "source": "Callie Shae",
         "source_uri": "https://bsky.app/profile/calliemtg.bsky.social/post/3llbsqeiakk23",
         "previewed_at": "2025-03-26"
       },
       "prices": {
-        "usd": "0.29",
+        "usd": "0.30",
         "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.27",
-        "eur_foil": "0.62",
+        "eur": "0.21",
+        "eur_foil": "0.49",
         "tix": "0.02"
       },
       "related_uris": {
@@ -13727,15 +13727,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10936,
-      "penny_rank": 1661,
+      "edhrec_rank": 10922,
+      "penny_rank": 1701,
       "prices": {
-        "usd": "1.02",
-        "usd_foil": "1.32",
+        "usd": "0.67",
+        "usd_foil": "1.13",
         "usd_etched": null,
-        "eur": "0.64",
-        "eur_foil": "0.82",
-        "tix": "0.20"
+        "eur": "0.55",
+        "eur_foil": "0.90",
+        "tix": "0.23"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693574&printed=false",
@@ -13864,13 +13864,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22365,
+      "edhrec_rank": 22396,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.06",
+        "usd": "0.10",
+        "usd_foil": "0.05",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.09",
+        "eur": "0.02",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14002,13 +14002,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24445,
+      "edhrec_rank": 24490,
       "prices": {
         "usd": "0.09",
-        "usd_foil": "0.25",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.09",
+        "eur": "0.04",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14158,14 +14158,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5349,
-      "penny_rank": 9827,
+      "edhrec_rank": 5343,
+      "penny_rank": 9908,
       "prices": {
         "usd": "0.30",
-        "usd_foil": "0.35",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.23",
-        "eur_foil": "0.13",
+        "eur": "0.19",
+        "eur_foil": "0.24",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14293,13 +14293,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14366,
-      "penny_rank": 12049,
+      "edhrec_rank": 14375,
+      "penny_rank": 12135,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.24",
+        "usd": "0.16",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.07",
         "eur_foil": "0.12",
         "tix": "0.03"
       },
@@ -14428,14 +14428,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5529,
-      "penny_rank": 8698,
+      "edhrec_rank": 5507,
+      "penny_rank": 7390,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.32",
+        "usd": "0.25",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.17",
+        "eur": "0.06",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14567,13 +14567,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10103,
+      "edhrec_rank": 10102,
       "prices": {
-        "usd": "0.28",
+        "usd": "0.26",
         "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.20",
+        "eur": "0.11",
+        "eur_foil": "0.23",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14703,8 +14703,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3676,
-      "penny_rank": 4113,
+      "edhrec_rank": 3638,
+      "penny_rank": 4186,
       "preview": {
         "source": "MTG Salvation",
         "source_uri": "https://www.mtgsalvation.com/articles/features/49822-exclusive-check-out-these-two-red-spells-from",
@@ -14712,10 +14712,10 @@
       },
       "prices": {
         "usd": "0.26",
-        "usd_foil": "0.28",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.17",
+        "eur": "0.08",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -14845,18 +14845,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16000,
+      "edhrec_rank": 16014,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.26",
+        "usd": "0.23",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.19",
+        "eur": "0.13",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -15006,18 +15006,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4120,
+      "edhrec_rank": 4101,
       "preview": {
         "source": "SAYS",
         "source_uri": "https://says.com/my/entertainment/exclusive-preview-magic-the-gathering-tarkir-dragonstorm",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "3.97",
-        "usd_foil": "5.85",
+        "usd": "5.11",
+        "usd_foil": "5.46",
         "usd_etched": null,
-        "eur": "7.38",
-        "eur_foil": "8.45",
+        "eur": "6.59",
+        "eur_foil": "8.97",
         "tix": "6.94"
       },
       "related_uris": {
@@ -15151,12 +15151,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12027,
+      "edhrec_rank": 12013,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.30",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.11",
         "eur_foil": "0.16",
         "tix": "0.03"
       },
@@ -15289,19 +15289,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2184,
-      "penny_rank": 10345,
+      "edhrec_rank": 2180,
+      "penny_rank": 10427,
       "preview": {
         "source": "LoadingReadyRun",
         "source_uri": "https://www.youtube.com/watch?v=EUU0fmqIviQ",
         "previewed_at": "2025-03-17"
       },
       "prices": {
-        "usd": "12.69",
-        "usd_foil": "14.11",
+        "usd": "12.84",
+        "usd_foil": "14.37",
         "usd_etched": null,
-        "eur": "6.32",
-        "eur_foil": "6.50",
+        "eur": "6.19",
+        "eur_foil": "7.61",
         "tix": "0.09"
       },
       "related_uris": {
@@ -15434,7 +15434,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21169,
+      "edhrec_rank": 21198,
       "prices": {
         "usd": "0.08",
         "usd_foil": "0.29",
@@ -15573,12 +15573,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17919,
+      "edhrec_rank": 17972,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.13",
+        "usd": "0.11",
+        "usd_foil": "0.12",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.05",
         "eur_foil": "0.08",
         "tix": "0.03"
       },
@@ -15711,14 +15711,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14761,
-      "penny_rank": 8640,
+      "edhrec_rank": 14788,
+      "penny_rank": 8687,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.24",
         "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.24",
+        "eur": "0.07",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -15859,13 +15859,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21342,
+      "edhrec_rank": 21338,
       "prices": {
-        "usd": "0.15",
+        "usd": "0.14",
         "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.22",
+        "eur": "0.07",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -16005,8 +16005,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22885,
-      "penny_rank": 9746,
+      "edhrec_rank": 22939,
+      "penny_rank": 9831,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/magic-the-gathering-tarkir-dragonstorm-spoilers-reveal",
@@ -16014,7 +16014,7 @@
       },
       "prices": {
         "usd": "0.11",
-        "usd_foil": "0.12",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.04",
@@ -16149,19 +16149,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7172,
-      "penny_rank": 1048,
+      "edhrec_rank": 7180,
+      "penny_rank": 1102,
       "preview": {
         "source": "CoolStuffInc",
         "source_uri": "https://www.coolstuffinc.com/a/paigesmith-03192025-burninating-the-countryside-with-our-tarkir-dragonstorm-preview",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.78",
-        "usd_foil": "0.74",
+        "usd": "0.56",
+        "usd_foil": "0.78",
         "usd_etched": null,
-        "eur": "0.63",
-        "eur_foil": "0.84",
+        "eur": "0.67",
+        "eur_foil": "0.76",
         "tix": "0.02"
       },
       "related_uris": {
@@ -16319,13 +16319,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20539,
+      "edhrec_rank": 20575,
       "prices": {
         "usd": "0.11",
-        "usd_foil": "0.13",
+        "usd_foil": "0.14",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.05",
+        "eur": "0.02",
+        "eur_foil": "0.03",
         "tix": "0.03"
       },
       "related_uris": {
@@ -16454,14 +16454,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13401,
-      "penny_rank": 4235,
+      "edhrec_rank": 13412,
+      "penny_rank": 4311,
       "prices": {
-        "usd": "0.17",
+        "usd": "0.15",
         "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.06",
+        "eur": "0.09",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -16597,17 +16597,17 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 19818,
+      "edhrec_rank": 19861,
       "preview": {
         "source": "MTG Salvation",
         "source_uri": "https://www.mtgsalvation.com/articles/features/49822-exclusive-check-out-these-two-red-spells-from",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.10",
+        "usd": "0.11",
         "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.09",
         "eur_foil": "0.11",
         "tix": "0.03"
       },
@@ -16736,13 +16736,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13747,
+      "edhrec_rank": 13752,
       "prices": {
-        "usd": "0.24",
+        "usd": "0.20",
         "usd_foil": "0.38",
         "usd_etched": null,
         "eur": "0.03",
-        "eur_foil": "0.08",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -16872,13 +16872,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18557,
+      "edhrec_rank": 18587,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.20",
+        "usd": "0.12",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.10",
+        "eur": "0.09",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17008,7 +17008,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24424,
+      "edhrec_rank": 24489,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
@@ -17016,7 +17016,7 @@
       },
       "prices": {
         "usd": "0.09",
-        "usd_foil": "0.13",
+        "usd_foil": "0.12",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.10",
@@ -17173,19 +17173,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6778,
-      "penny_rank": 3326,
+      "edhrec_rank": 6718,
+      "penny_rank": 3413,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/feature/collecting-tarkir-dragonstorm",
         "previewed_at": "2025-02-21"
       },
       "prices": {
-        "usd": "0.38",
+        "usd": "0.36",
         "usd_foil": "0.45",
         "usd_etched": null,
-        "eur": "0.49",
-        "eur_foil": "0.71",
+        "eur": "0.33",
+        "eur_foil": "0.69",
         "tix": "0.02"
       },
       "related_uris": {
@@ -17313,13 +17313,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11440,
+      "edhrec_rank": 11443,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.27",
+        "usd": "0.17",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.11",
+        "eur_foil": "0.08",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17471,19 +17471,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7882,
-      "penny_rank": 9266,
+      "edhrec_rank": 7867,
+      "penny_rank": 9467,
       "preview": {
         "source": "Goblin Lore Podcast",
         "source_uri": "https://bsky.app/profile/goblinlore.bsky.social/post/3lksx4nljde2b",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.27",
+        "usd": "0.22",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.11",
+        "eur": "0.05",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -17615,13 +17615,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6847,
-      "penny_rank": 8674,
+      "edhrec_rank": 6815,
+      "penny_rank": 8726,
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.35",
+        "usd": "0.29",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.19",
+        "eur": "0.18",
         "eur_foil": "0.28",
         "tix": "0.03"
       },
@@ -17773,19 +17773,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4868,
-      "penny_rank": 222,
+      "edhrec_rank": 4852,
+      "penny_rank": 224,
       "preview": {
         "source": "BIG MAGIC",
         "source_uri": "https://www.youtube.com/watch?v=Td9mdw9XjTg",
         "previewed_at": "2025-03-27"
       },
       "prices": {
-        "usd": "0.69",
-        "usd_foil": "0.74",
+        "usd": "0.52",
+        "usd_foil": "0.62",
         "usd_etched": null,
-        "eur": "0.55",
-        "eur_foil": "0.69",
+        "eur": "0.73",
+        "eur_foil": "0.84",
         "tix": "0.02"
       },
       "related_uris": {
@@ -17919,19 +17919,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4705,
+      "edhrec_rank": 4688,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/products/tarkir-dragonstorm/card-image-gallery",
         "previewed_at": "2025-02-21"
       },
       "prices": {
-        "usd": "3.25",
-        "usd_foil": "3.78",
+        "usd": "2.85",
+        "usd_foil": "3.61",
         "usd_etched": null,
-        "eur": "2.89",
-        "eur_foil": "3.21",
-        "tix": "0.35"
+        "eur": "3.15",
+        "eur_foil": "2.88",
+        "tix": "0.28"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693603&printed=false",
@@ -18084,8 +18084,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6492,
-      "penny_rank": 2347,
+      "edhrec_rank": 6498,
+      "penny_rank": 2386,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://shopee.sg/wizardsofthecoast?shopCollection=257167886",
@@ -18093,10 +18093,10 @@
       },
       "prices": {
         "usd": "0.27",
-        "usd_foil": "0.24",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.09",
+        "eur": "0.07",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -18228,13 +18228,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 25237,
+      "edhrec_rank": 25325,
       "prices": {
         "usd": "0.06",
-        "usd_foil": "0.13",
+        "usd_foil": "0.11",
         "usd_etched": null,
-        "eur": "0.02",
-        "eur_foil": "0.03",
+        "eur": "0.03",
+        "eur_foil": "0.04",
         "tix": "0.03"
       },
       "related_uris": {
@@ -18367,12 +18367,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4759,
+      "edhrec_rank": 4756,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.38",
+        "usd": "0.40",
+        "usd_foil": "0.39",
         "usd_etched": null,
-        "eur": "0.17",
+        "eur": "0.22",
         "eur_foil": "0.26",
         "tix": "0.03"
       },
@@ -18509,19 +18509,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6054,
-      "penny_rank": 2343,
+      "edhrec_rank": 6023,
+      "penny_rank": 2456,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.youtube.com/watch?v=sv_UrAb59Q0",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.71",
-        "usd_foil": "1.20",
+        "usd": "0.55",
+        "usd_foil": "1.07",
         "usd_etched": null,
-        "eur": "0.88",
-        "eur_foil": "1.09",
+        "eur": "0.81",
+        "eur_foil": "1.26",
         "tix": "0.02"
       },
       "related_uris": {
@@ -18649,13 +18649,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12745,
-      "penny_rank": 12687,
+      "edhrec_rank": 12731,
+      "penny_rank": 12783,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.19",
+        "usd": "0.07",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.06",
         "eur_foil": "0.04",
         "tix": "0.03"
       },
@@ -18804,18 +18804,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12397,
+      "edhrec_rank": 12391,
       "preview": {
         "source": "Goblin Lore Podcast",
         "source_uri": "https://bsky.app/profile/goblinlore.bsky.social/post/3lksx4mffps2d",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.25",
+        "usd": "0.22",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.03",
-        "eur_foil": "0.09",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -18945,13 +18945,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24404,
+      "edhrec_rank": 24435,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.24",
+        "usd": "0.14",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.06",
+        "eur": "0.06",
+        "eur_foil": "0.05",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19100,12 +19100,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10607,
+      "edhrec_rank": 10582,
       "prices": {
         "usd": "0.24",
-        "usd_foil": "0.28",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.21",
+        "eur": "0.15",
         "eur_foil": "0.19",
         "tix": "0.03"
       },
@@ -19236,13 +19236,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5741,
-      "penny_rank": 5403,
+      "edhrec_rank": 5718,
+      "penny_rank": 5488,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.36",
+        "usd": "0.31",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.15",
         "eur_foil": "0.24",
         "tix": "0.03"
       },
@@ -19393,13 +19393,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10040,
+      "edhrec_rank": 10025,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.35",
+        "usd": "0.25",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.12",
+        "eur": "0.12",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19531,14 +19531,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11827,
-      "penny_rank": 2032,
+      "edhrec_rank": 11817,
+      "penny_rank": 2080,
       "prices": {
         "usd": "0.21",
-        "usd_foil": "0.33",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.19",
+        "eur": "0.14",
+        "eur_foil": "0.24",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19670,13 +19670,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20214,
+      "edhrec_rank": 20220,
       "prices": {
         "usd": "0.15",
         "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.14",
+        "eur": "0.10",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -19830,14 +19830,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3424,
-      "penny_rank": 5086,
+      "edhrec_rank": 3414,
+      "penny_rank": 5228,
       "prices": {
-        "usd": "0.97",
-        "usd_foil": "1.17",
+        "usd": "0.65",
+        "usd_foil": "1.11",
         "usd_etched": null,
-        "eur": "0.62",
-        "eur_foil": "1.03",
+        "eur": "0.65",
+        "eur_foil": "1.00",
         "tix": "0.02"
       },
       "related_uris": {
@@ -19971,13 +19971,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14659,
+      "edhrec_rank": 14675,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.34",
+        "usd": "0.13",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.19",
+        "eur": "0.07",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20110,13 +20110,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 295,
+      "edhrec_rank": 294,
       "prices": {
-        "usd": "25.58",
-        "usd_foil": "26.03",
+        "usd": "23.98",
+        "usd_foil": "26.65",
         "usd_etched": null,
-        "eur": "23.49",
-        "eur_foil": "28.53",
+        "eur": "23.43",
+        "eur_foil": "28.73",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20250,14 +20250,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3831,
-      "penny_rank": 9209,
+      "edhrec_rank": 3815,
+      "penny_rank": 9299,
       "prices": {
-        "usd": "1.14",
-        "usd_foil": "1.67",
+        "usd": "1.39",
+        "usd_foil": "1.46",
         "usd_etched": null,
-        "eur": "0.60",
-        "eur_foil": "0.74",
+        "eur": "0.56",
+        "eur_foil": "0.56",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20413,19 +20413,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20603,
-      "penny_rank": 11830,
+      "edhrec_rank": 20616,
+      "penny_rank": 11919,
       "preview": {
         "source": "ThrabenU",
         "source_uri": "https://bsky.app/profile/thrabenu.bsky.social/post/3lktke66ewc2p",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.20",
+        "usd": "0.21",
+        "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.11",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20577,10 +20577,10 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20604,
+      "edhrec_rank": 20648,
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.13",
+        "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.07",
@@ -20713,8 +20713,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2362,
-      "penny_rank": 7511,
+      "edhrec_rank": 2350,
+      "penny_rank": 7598,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
@@ -20722,10 +20722,10 @@
       },
       "prices": {
         "usd": "0.29",
-        "usd_foil": "0.37",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.22",
+        "eur": "0.14",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -20855,13 +20855,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21409,
-      "penny_rank": 6274,
+      "edhrec_rank": 21421,
+      "penny_rank": 6363,
       "prices": {
         "usd": "0.16",
         "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.07",
         "eur_foil": "0.10",
         "tix": "0.03"
       },
@@ -20997,19 +20997,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1050,
-      "penny_rank": 11592,
+      "edhrec_rank": 1041,
+      "penny_rank": 11682,
       "preview": {
         "source": "ModernSpike",
         "source_uri": "",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "5.09",
-        "usd_foil": "5.55",
+        "usd": "5.33",
+        "usd_foil": "5.68",
         "usd_etched": null,
-        "eur": "4.07",
-        "eur_foil": "4.76",
+        "eur": "4.14",
+        "eur_foil": "4.64",
         "tix": "0.02"
       },
       "related_uris": {
@@ -21137,14 +21137,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2552,
-      "penny_rank": 904,
+      "edhrec_rank": 2546,
+      "penny_rank": 921,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.40",
+        "usd": "0.26",
+        "usd_foil": "0.41",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.45",
+        "eur": "0.33",
+        "eur_foil": "0.42",
         "tix": "0.03"
       },
       "related_uris": {
@@ -21295,13 +21295,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20964,
+      "edhrec_rank": 21018,
       "prices": {
         "usd": "0.04",
-        "usd_foil": "0.09",
+        "usd_foil": "0.11",
         "usd_etched": null,
         "eur": "0.04",
-        "eur_foil": "0.13",
+        "eur_foil": "0.15",
         "tix": "0.04"
       },
       "related_uris": {
@@ -21429,10 +21429,10 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10905,
+      "edhrec_rank": 10843,
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.24",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.11",
@@ -21567,12 +21567,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24262,
+      "edhrec_rank": 24295,
       "prices": {
         "usd": "0.04",
-        "usd_foil": "0.17",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.07",
         "eur_foil": "0.05",
         "tix": "0.03"
       },
@@ -21707,8 +21707,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11241,
-      "penny_rank": 5392,
+      "edhrec_rank": 11237,
+      "penny_rank": 5527,
       "preview": {
         "source": "PC Gamer",
         "source_uri": "https://www.pcgamer.com/games/card-games/magic-the-gatherings-tarkir-dragonstorm-set-isnt-just-about-dragons/",
@@ -21718,8 +21718,8 @@
         "usd": "0.28",
         "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.12",
+        "eur": "0.21",
+        "eur_foil": "0.10",
         "tix": "0.02"
       },
       "related_uris": {
@@ -21850,20 +21850,20 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 827,
-      "penny_rank": 20,
+      "edhrec_rank": 816,
+      "penny_rank": 22,
       "preview": {
         "source": "MTGGoldfish",
         "source_uri": "https://www.mtggoldfish.com/articles/what-s-better-than-a-tutor-two-tutors-on-one-card-exclusive-tarkir-dragonstorm-previews",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "4.85",
-        "usd_foil": "6.26",
+        "usd": "5.34",
+        "usd_foil": "5.50",
         "usd_etched": null,
-        "eur": "5.16",
-        "eur_foil": "7.11",
-        "tix": "0.26"
+        "eur": "5.56",
+        "eur_foil": "7.42",
+        "tix": "0.02"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693630&printed=false",
@@ -21993,10 +21993,10 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 13964,
-      "penny_rank": 11407,
+      "penny_rank": 11499,
       "prices": {
         "usd": "0.29",
-        "usd_foil": "0.24",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.13",
@@ -22134,13 +22134,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13110,
+      "edhrec_rank": 13074,
       "prices": {
-        "usd": "0.23",
+        "usd": "0.19",
         "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.16",
+        "eur": "0.08",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22268,13 +22268,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13965,
+      "edhrec_rank": 13966,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.23",
+        "usd": "0.13",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.15",
+        "eur": "0.08",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22404,14 +22404,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7119,
-      "penny_rank": 9641,
+      "edhrec_rank": 7120,
+      "penny_rank": 9718,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.28",
+        "usd": "0.15",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.13",
+        "eur": "0.17",
+        "eur_foil": "0.14",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22544,13 +22544,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14614,
+      "edhrec_rank": 14637,
       "prices": {
-        "usd": "0.19",
+        "usd": "0.21",
         "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.13",
+        "eur": "0.06",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22684,13 +22684,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20726,
+      "edhrec_rank": 20785,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.15",
+        "usd": "0.07",
+        "usd_foil": "0.14",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.07",
+        "eur": "0.11",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22843,14 +22843,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6551,
-      "penny_rank": 2956,
+      "edhrec_rank": 6550,
+      "penny_rank": 3016,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.27",
+        "usd": "0.26",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.23",
-        "eur_foil": "0.43",
+        "eur": "0.17",
+        "eur_foil": "0.49",
         "tix": "0.03"
       },
       "related_uris": {
@@ -22978,19 +22978,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 15031,
-      "penny_rank": 12640,
+      "edhrec_rank": 15065,
+      "penny_rank": 12736,
       "preview": {
         "source": "The Vorthos Cast",
         "source_uri": "https://bsky.app/profile/thevorthoscast.bsky.social/post/3lkqdsjk4y22k",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.19",
+        "usd": "0.18",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.14",
+        "eur": "0.03",
+        "eur_foil": "0.13",
         "tix": "0.03"
       },
       "related_uris": {
@@ -23118,19 +23118,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 425,
-      "penny_rank": 2920,
+      "edhrec_rank": 427,
+      "penny_rank": 2986,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.33",
+        "usd": "0.30",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.26",
+        "eur": "0.08",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -23270,18 +23270,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18235,
+      "edhrec_rank": 18274,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/magic-the-gathering-tarkir-dragonstorm-spoilers-reveal",
         "previewed_at": "2025-03-18"
       },
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.15",
+        "usd": "0.17",
+        "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.04",
+        "eur": "0.04",
+        "eur_foil": "0.02",
         "tix": "0.03"
       },
       "related_uris": {
@@ -23418,15 +23418,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7129,
-      "penny_rank": 2080,
+      "edhrec_rank": 7125,
+      "penny_rank": 2123,
       "prices": {
-        "usd": "1.29",
-        "usd_foil": "1.52",
+        "usd": "0.93",
+        "usd_foil": "1.25",
         "usd_etched": null,
-        "eur": "0.62",
-        "eur_foil": "1.09",
-        "tix": "0.14"
+        "eur": "0.78",
+        "eur_foil": "1.06",
+        "tix": "0.06"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693641&printed=false",
@@ -23555,8 +23555,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11289,
-      "penny_rank": 2369,
+      "edhrec_rank": 11294,
+      "penny_rank": 2409,
       "preview": {
         "source": "Duniaku",
         "source_uri": "https://duniaku.idntimes.com/geek/mainan/preview-kartu-mtg-tarkir-dragonstorm-synchronized-charge-00-t44m3-yjvh53",
@@ -23566,8 +23566,8 @@
         "usd": "0.27",
         "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.16",
+        "eur": "0.05",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -23697,13 +23697,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17628,
+      "edhrec_rank": 17640,
       "prices": {
         "usd": "0.17",
-        "usd_foil": "0.18",
+        "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.06",
+        "eur": "0.08",
+        "eur_foil": "0.05",
         "tix": "0.03"
       },
       "related_uris": {
@@ -23833,12 +23833,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14606,
+      "edhrec_rank": 14612,
       "prices": {
-        "usd": "0.23",
+        "usd": "0.22",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.08",
         "eur_foil": "0.25",
         "tix": "0.03"
       },
@@ -23971,14 +23971,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10716,
-      "penny_rank": 3818,
+      "edhrec_rank": 10694,
+      "penny_rank": 3880,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.33",
+        "usd": "0.21",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.19",
+        "eur": "0.13",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24129,14 +24129,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2163,
-      "penny_rank": 6719,
+      "edhrec_rank": 2156,
+      "penny_rank": 6828,
       "prices": {
-        "usd": "2.21",
+        "usd": "1.49",
         "usd_foil": "2.70",
         "usd_etched": null,
-        "eur": "1.33",
-        "eur_foil": "1.22",
+        "eur": "1.28",
+        "eur_foil": "1.90",
         "tix": "0.02"
       },
       "related_uris": {
@@ -24272,13 +24272,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3465,
+      "edhrec_rank": 3455,
       "prices": {
-        "usd": "3.58",
-        "usd_foil": "4.30",
+        "usd": "3.78",
+        "usd_foil": "4.71",
         "usd_etched": null,
-        "eur": "2.20",
-        "eur_foil": "2.86",
+        "eur": "2.35",
+        "eur_foil": "2.76",
         "tix": "0.30"
       },
       "related_uris": {
@@ -24415,18 +24415,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16976,
+      "edhrec_rank": 17003,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.30",
+        "usd": "0.17",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.10",
-        "eur_foil": "0.21",
+        "eur_foil": "0.23",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24556,8 +24556,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3432,
-      "penny_rank": 4525,
+      "edhrec_rank": 3410,
+      "penny_rank": 4600,
       "preview": {
         "source": "SpielRaumWien",
         "source_uri": "https://www.youtube.com/watch?v=t5xZWVtXc7k",
@@ -24565,10 +24565,10 @@
       },
       "prices": {
         "usd": "0.35",
-        "usd_foil": "0.69",
+        "usd_foil": "0.67",
         "usd_etched": null,
         "eur": "0.33",
-        "eur_foil": "0.51",
+        "eur_foil": "0.68",
         "tix": "0.03"
       },
       "related_uris": {
@@ -24705,19 +24705,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5045,
-      "penny_rank": 1410,
+      "edhrec_rank": 5041,
+      "penny_rank": 1475,
       "preview": {
         "source": "ThingsInTheIce",
         "source_uri": "https://www.youtube.com/shorts/HyUf987gJhI",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.58",
+        "usd": "0.37",
+        "usd_foil": "0.55",
         "usd_etched": null,
-        "eur": "0.40",
-        "eur_foil": "0.50",
+        "eur": "0.35",
+        "eur_foil": "0.62",
         "tix": "0.02"
       },
       "related_uris": {
@@ -24850,19 +24850,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4823,
-      "penny_rank": 7747,
+      "edhrec_rank": 4814,
+      "penny_rank": 7890,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/feature/collecting-tarkir-dragonstorm",
         "previewed_at": "2025-02-21"
       },
       "prices": {
-        "usd": "0.43",
-        "usd_foil": "0.40",
+        "usd": "0.44",
+        "usd_foil": "0.41",
         "usd_etched": null,
-        "eur": "0.37",
-        "eur_foil": "0.44",
+        "eur": "0.31",
+        "eur_foil": "0.43",
         "tix": "0.03"
       },
       "related_uris": {
@@ -25002,13 +25002,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3096,
+      "edhrec_rank": 3084,
       "prices": {
-        "usd": "7.40",
-        "usd_foil": "7.16",
+        "usd": "5.78",
+        "usd_foil": "7.19",
         "usd_etched": null,
-        "eur": "6.30",
-        "eur_foil": "6.84",
+        "eur": "5.98",
+        "eur_foil": "6.86",
         "tix": "0.09"
       },
       "related_uris": {
@@ -25163,13 +25163,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4404,
+      "edhrec_rank": 4395,
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.35",
+        "usd": "0.34",
+        "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.38",
+        "eur": "0.14",
+        "eur_foil": "0.42",
         "tix": "0.03"
       },
       "related_uris": {
@@ -25309,18 +25309,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": true,
-      "edhrec_rank": 4488,
+      "edhrec_rank": 4469,
       "preview": {
         "source": "TCGplayer",
         "source_uri": "https://infinite.tcgplayer.com/article/Call-the-Spirit-Dragons-is-Your-Next-MTG-Dragon-Deck-Win-Condition-and-is-Our-EXCLUSIVE-Tarkir-Dragonstorm-Preview-Card/e4d3d682-3d32-4c54-8508-2b2193c7d273/",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "2.81",
+        "usd": "2.40",
         "usd_foil": "3.46",
         "usd_etched": null,
-        "eur": "1.62",
-        "eur_foil": "2.30",
+        "eur": "1.33",
+        "eur_foil": "2.50",
         "tix": "0.21"
       },
       "related_uris": {
@@ -25455,18 +25455,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15494,
+      "edhrec_rank": 15509,
       "preview": {
         "source": "YuchenLiu",
         "source_uri": "https://www.bilibili.com/opus/1046834889022767126",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.28",
+        "usd": "0.17",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.14",
-        "eur_foil": "0.18",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -25601,18 +25601,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7744,
+      "edhrec_rank": 7748,
       "preview": {
         "source": "Good Luck High Five",
         "source_uri": "https://bsky.app/profile/glhfmagic.bsky.social/post/3lkvicucy3k2j",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.45",
+        "usd": "0.43",
         "usd_foil": "0.76",
         "usd_etched": null,
-        "eur": "0.46",
-        "eur_foil": "0.70",
+        "eur": "0.56",
+        "eur_foil": "0.98",
         "tix": "0.41"
       },
       "related_uris": {
@@ -25745,7 +25745,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21066,
+      "edhrec_rank": 21117,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
@@ -25753,7 +25753,7 @@
       },
       "prices": {
         "usd": "0.16",
-        "usd_foil": "0.22",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.17",
@@ -25910,19 +25910,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11811,
-      "penny_rank": 2336,
+      "edhrec_rank": 11814,
+      "penny_rank": 2374,
       "preview": {
         "source": "GameSpot",
         "source_uri": "https://www.gamespot.com/articles/magic-the-gathering-card-creators-reveal-two-new-tarkir-dragonstorm-cards/1100-6530230/",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.32",
+        "usd": "0.28",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.19",
+        "eur": "0.08",
+        "eur_foil": "0.18",
         "tix": "0.03"
       },
       "related_uris": {
@@ -26078,19 +26078,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5613,
-      "penny_rank": 6459,
+      "edhrec_rank": 5580,
+      "penny_rank": 6681,
       "preview": {
         "source": "Sol4r1s",
         "source_uri": "https://www.youtube.com/watch?v=1mhpvqhzH5Q",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "1.79",
-        "usd_foil": "3.16",
+        "usd": "1.86",
+        "usd_foil": "3.05",
         "usd_etched": null,
-        "eur": "1.76",
-        "eur_foil": "2.26",
+        "eur": "1.71",
+        "eur_foil": "2.52",
         "tix": "0.19"
       },
       "related_uris": {
@@ -26226,13 +26226,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11943,
+      "edhrec_rank": 11933,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.30",
+        "usd": "0.23",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.13",
+        "eur": "0.11",
+        "eur_foil": "0.12",
         "tix": "0.04"
       },
       "related_uris": {
@@ -26366,7 +26366,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 22674,
+      "edhrec_rank": 22737,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/wizards_magicIT/status/1903086878628212815",
@@ -26374,7 +26374,7 @@
       },
       "prices": {
         "usd": "0.11",
-        "usd_foil": "0.22",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.13",
@@ -26520,8 +26520,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10602,
-      "penny_rank": 6502,
+      "edhrec_rank": 10578,
+      "penny_rank": 6642,
       "preview": {
         "source": "Rebell Lily",
         "source_uri": "https://www.youtube.com/watch?v=hz8E9z-o39U",
@@ -26529,10 +26529,10 @@
       },
       "prices": {
         "usd": "0.21",
-        "usd_foil": "0.36",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.32",
+        "eur": "0.22",
+        "eur_foil": "0.33",
         "tix": "0.02"
       },
       "related_uris": {
@@ -26670,19 +26670,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11052,
-      "penny_rank": 6650,
+      "edhrec_rank": 11061,
+      "penny_rank": 6760,
       "preview": {
         "source": "gamesradar",
         "source_uri": "https://www.gamesradar.com/tabletop-gaming/this-mtg-tarkir-dragonstorm-card-might-be-the-prettiest-ive-seen/",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.38",
+        "usd": "0.23",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.48",
+        "eur": "0.22",
+        "eur_foil": "0.60",
         "tix": "0.03"
       },
       "related_uris": {
@@ -26823,19 +26823,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8930,
-      "penny_rank": 6853,
+      "edhrec_rank": 8910,
+      "penny_rank": 6969,
       "preview": {
         "source": "Benjithebrewer",
         "source_uri": "https://bsky.app/profile/benjithebrewer.bsky.social/post/3ll7njbetrk2u",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.30",
+        "usd": "0.23",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.27",
+        "eur": "0.14",
+        "eur_foil": "0.24",
         "tix": "0.02"
       },
       "related_uris": {
@@ -26991,18 +26991,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12140,
-      "penny_rank": 6205,
+      "edhrec_rank": 12147,
+      "penny_rank": 6328,
       "preview": {
         "source": "Brandon Sanderson",
         "source_uri": "https://www.youtube.com/watch?v=hXM8vLIKqjA",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.30",
+        "usd": "0.23",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.24",
+        "eur": "0.20",
         "eur_foil": "0.27",
         "tix": "0.02"
       },
@@ -27150,19 +27150,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7515,
-      "penny_rank": 5935,
+      "edhrec_rank": 7483,
+      "penny_rank": 6024,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.27",
+        "usd": "0.28",
         "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.14",
-        "eur_foil": "0.35",
+        "eur_foil": "0.30",
         "tix": "0.03"
       },
       "related_uris": {
@@ -27296,14 +27296,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1550,
-      "penny_rank": 5602,
+      "edhrec_rank": 1541,
+      "penny_rank": 5711,
       "prices": {
-        "usd": "2.55",
-        "usd_foil": "2.40",
+        "usd": "2.29",
+        "usd_foil": "2.50",
         "usd_etched": null,
-        "eur": "2.37",
-        "eur_foil": "3.44",
+        "eur": "2.35",
+        "eur_foil": "3.06",
         "tix": "0.02"
       },
       "related_uris": {
@@ -27435,19 +27435,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13312,
-      "penny_rank": 2937,
+      "edhrec_rank": 13326,
+      "penny_rank": 3005,
       "preview": {
         "source": "Star City Games",
         "source_uri": "https://articles.starcitygames.com/magic-the-gathering/get-graveyard-value-with-our-tarkir-dragonstorm-previews/",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.35",
+        "usd": "0.21",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.21",
+        "eur": "0.11",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -27583,19 +27583,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4937,
-      "penny_rank": 6854,
+      "edhrec_rank": 4908,
+      "penny_rank": 6972,
       "preview": {
         "source": "PleasantKenobi",
         "source_uri": "https://www.youtube.com/watch?v=E0sDP7VBbek",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.35",
+        "usd": "0.35",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.32",
-        "eur_foil": "0.60",
+        "eur": "0.33",
+        "eur_foil": "0.52",
         "tix": "0.02"
       },
       "related_uris": {
@@ -27730,11 +27730,11 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21980,
-      "penny_rank": 11871,
+      "edhrec_rank": 22020,
+      "penny_rank": 11961,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.13",
+        "usd": "0.09",
+        "usd_foil": "0.15",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.03",
@@ -27869,13 +27869,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6418,
+      "edhrec_rank": 6414,
       "prices": {
         "usd": "0.26",
-        "usd_foil": "0.36",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.37",
+        "eur": "0.13",
+        "eur_foil": "0.41",
         "tix": "0.03"
       },
       "related_uris": {
@@ -28008,19 +28008,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3029,
-      "penny_rank": 8741,
+      "edhrec_rank": 3021,
+      "penny_rank": 8891,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.bilibili.com/opus/1047001359764684800",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.81",
+        "usd": "0.78",
         "usd_foil": "1.19",
         "usd_etched": null,
-        "eur": "0.81",
-        "eur_foil": "0.77",
+        "eur": "0.89",
+        "eur_foil": "0.90",
         "tix": "0.02"
       },
       "related_uris": {
@@ -28152,18 +28152,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 7564,
+      "edhrec_rank": 7555,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/wizards_magicES/status/1903090391387345126",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.37",
+        "usd": "0.23",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.27",
+        "eur": "0.10",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -28297,19 +28297,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6480,
-      "penny_rank": 4598,
+      "edhrec_rank": 6478,
+      "penny_rank": 4711,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/feature/collecting-tarkir-dragonstorm",
         "previewed_at": "2025-02-21"
       },
       "prices": {
-        "usd": "0.57",
-        "usd_foil": "0.72",
+        "usd": "0.48",
+        "usd_foil": "0.75",
         "usd_etched": null,
-        "eur": "0.41",
-        "eur_foil": "0.56",
+        "eur": "0.44",
+        "eur_foil": "0.59",
         "tix": "0.02"
       },
       "related_uris": {
@@ -28447,7 +28447,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19564,
+      "edhrec_rank": 19601,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
@@ -28457,8 +28457,8 @@
         "usd": "0.17",
         "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.13",
+        "eur": "0.06",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -28610,19 +28610,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12334,
+      "edhrec_rank": 12286,
       "preview": {
         "source": "Callie Shae",
         "source_uri": "https://bsky.app/profile/calliemtg.bsky.social/post/3ll7iwpmt3k2h",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "3.99",
-        "usd_foil": "7.74",
+        "usd": "3.27",
+        "usd_foil": "7.67",
         "usd_etched": null,
-        "eur": "4.58",
-        "eur_foil": "4.44",
-        "tix": "0.85"
+        "eur": "4.96",
+        "eur_foil": "4.42",
+        "tix": "0.70"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693676&printed=false",
@@ -28759,18 +28759,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13642,
+      "edhrec_rank": 13631,
       "preview": {
         "source": "Rubee",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.30",
+        "usd": "0.24",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.15",
+        "eur": "0.09",
+        "eur_foil": "0.20",
         "tix": "0.03"
       },
       "related_uris": {
@@ -28909,18 +28909,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13511,
+      "edhrec_rank": 13513,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.30",
+        "usd": "0.23",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.10",
-        "eur_foil": "0.13",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29083,19 +29083,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4193,
-      "penny_rank": 6281,
+      "edhrec_rank": 4175,
+      "penny_rank": 6371,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "",
         "previewed_at": "2025-03-26"
       },
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.34",
+        "usd": "0.33",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.22",
-        "eur_foil": "0.35",
+        "eur": "0.30",
+        "eur_foil": "0.32",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29228,7 +29228,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14262,
+      "edhrec_rank": 14253,
       "preview": {
         "source": "Benjithebrewer",
         "source_uri": "https://bsky.app/profile/benjithebrewer.bsky.social/post/3ll7njbetrk2u",
@@ -29236,10 +29236,10 @@
       },
       "prices": {
         "usd": "0.24",
-        "usd_foil": "0.21",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.16",
+        "eur": "0.04",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29373,14 +29373,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4960,
-      "penny_rank": 3422,
+      "edhrec_rank": 4952,
+      "penny_rank": 3489,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.35",
+        "usd": "0.25",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.28",
+        "eur": "0.15",
+        "eur_foil": "0.32",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29520,13 +29520,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5261,
+      "edhrec_rank": 5241,
       "prices": {
-        "usd": "0.39",
+        "usd": "0.33",
         "usd_foil": "0.52",
         "usd_etched": null,
-        "eur": "0.28",
-        "eur_foil": "0.44",
+        "eur": "0.32",
+        "eur_foil": "0.42",
         "tix": "0.02"
       },
       "related_uris": {
@@ -29659,14 +29659,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13100,
-      "penny_rank": 7772,
+      "edhrec_rank": 13098,
+      "penny_rank": 7854,
       "prices": {
         "usd": "0.23",
-        "usd_foil": "0.34",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.19",
+        "eur": "0.13",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -29804,18 +29804,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 8705,
-      "penny_rank": 8453,
+      "edhrec_rank": 8707,
+      "penny_rank": 8530,
       "preview": {
         "source": "The Faerie Conclave",
         "source_uri": "https://bsky.app/profile/thefaerieconclave.bsky.social/post/3llefatadj22n",
         "previewed_at": "2025-03-27"
       },
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.31",
+        "usd": "0.28",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.15",
+        "eur": "0.17",
         "eur_foil": "0.15",
         "tix": "0.02"
       },
@@ -29968,13 +29968,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 23418,
+      "edhrec_rank": 23475,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.24",
+        "usd": "0.19",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.14",
+        "eur": "0.04",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30130,19 +30130,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3629,
-      "penny_rank": 11630,
+      "edhrec_rank": 3611,
+      "penny_rank": 11719,
       "preview": {
         "source": "Zullie the Witch",
         "source_uri": "https://bsky.app/profile/zulliethewitch.bsky.social/post/3llfckl445k26",
         "previewed_at": "2025-03-27"
       },
       "prices": {
-        "usd": "0.43",
-        "usd_foil": "0.52",
+        "usd": "0.46",
+        "usd_foil": "0.51",
         "usd_etched": null,
-        "eur": "0.50",
-        "eur_foil": "0.67",
+        "eur": "0.51",
+        "eur_foil": "0.57",
         "tix": "0.02"
       },
       "related_uris": {
@@ -30276,13 +30276,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12488,
+      "edhrec_rank": 12492,
       "prices": {
-        "usd": "0.19",
+        "usd": "0.16",
         "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.05",
+        "eur": "0.04",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30420,19 +30420,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 21133,
-      "penny_rank": 10398,
+      "edhrec_rank": 21155,
+      "penny_rank": 10476,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/wizards_magicDE/status/1903091176909181437",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.19",
+        "usd": "0.10",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.05",
+        "eur": "0.04",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -30571,7 +30571,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12077,
+      "edhrec_rank": 12090,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/feature/collecting-tarkir-dragonstorm",
@@ -30581,8 +30581,8 @@
         "usd": "0.23",
         "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.27",
-        "eur_foil": "0.45",
+        "eur": "0.20",
+        "eur_foil": "0.58",
         "tix": "0.49"
       },
       "related_uris": {
@@ -30723,13 +30723,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4721,
+      "edhrec_rank": 4714,
       "prices": {
-        "usd": "2.74",
-        "usd_foil": "3.10",
+        "usd": "2.16",
+        "usd_foil": "3.42",
         "usd_etched": null,
-        "eur": "1.64",
-        "eur_foil": "2.42",
+        "eur": "1.83",
+        "eur_foil": "1.91",
         "tix": "0.61"
       },
       "related_uris": {
@@ -30862,18 +30862,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11212,
+      "edhrec_rank": 11213,
       "preview": {
         "source": "Jack Torrance",
         "source_uri": "https://www.instagram.com/p/DHa7h3miK5f/",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.25",
+        "usd": "0.22",
         "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.29",
+        "eur": "0.14",
+        "eur_foil": "0.25",
         "tix": "0.02"
       },
       "related_uris": {
@@ -31007,18 +31007,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11000,
+      "edhrec_rank": 10994,
       "preview": {
         "source": "Bobbie-Christine",
         "source_uri": "https://bsky.app/profile/bobbiechristine.bsky.social/post/3lks4ycrmp22m",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.45",
+        "usd": "0.43",
         "usd_foil": "0.67",
         "usd_etched": null,
-        "eur": "0.38",
-        "eur_foil": "0.70",
+        "eur": "0.48",
+        "eur_foil": "0.62",
         "tix": "0.28"
       },
       "related_uris": {
@@ -31173,12 +31173,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12934,
+      "edhrec_rank": 12923,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.20",
         "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.09",
         "eur_foil": "0.12",
         "tix": "0.03"
       },
@@ -31312,13 +31312,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11751,
+      "edhrec_rank": 11755,
       "prices": {
-        "usd": "0.31",
+        "usd": "0.29",
         "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.29",
-        "eur_foil": "0.78",
+        "eur": "0.20",
+        "eur_foil": "0.71",
         "tix": "0.03"
       },
       "related_uris": {
@@ -31453,13 +31453,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12473,
-      "penny_rank": 5906,
+      "edhrec_rank": 12471,
+      "penny_rank": 6029,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.28",
+        "usd": "0.31",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.14",
+        "eur": "0.17",
         "eur_foil": "0.30",
         "tix": "0.02"
       },
@@ -31614,14 +31614,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13552,
-      "penny_rank": 11966,
+      "edhrec_rank": 13544,
+      "penny_rank": 12053,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.26",
+        "usd": "0.19",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.10",
+        "eur": "0.04",
+        "eur_foil": "0.05",
         "tix": "0.03"
       },
       "related_uris": {
@@ -31756,12 +31756,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24648,
+      "edhrec_rank": 24712,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.09",
+        "usd": "0.08",
+        "usd_foil": "0.08",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.03",
         "eur_foil": "0.02",
         "tix": "0.03"
       },
@@ -31915,18 +31915,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11632,
+      "edhrec_rank": 11620,
       "preview": {
         "source": "jellboi",
         "source_uri": "https://bsky.app/profile/jellboi.bsky.social/post/3ll54cor2oc2o",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.33",
+        "usd": "0.24",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.31",
+        "eur": "0.09",
+        "eur_foil": "0.26",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32058,18 +32058,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20773,
+      "edhrec_rank": 20804,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/wizards_magicFR/status/1903090796414505104",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.23",
+        "usd": "0.19",
         "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.02",
-        "eur_foil": "0.14",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -32224,18 +32224,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13119,
+      "edhrec_rank": 13069,
       "preview": {
         "source": "Dueller's Point",
         "source_uri": "https://www.facebook.com/photo/?fbid=1473143574076682&set=a.752092429515137",
         "previewed_at": "2025-03-26"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.33",
+        "usd": "0.22",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.10",
-        "eur_foil": "0.14",
+        "eur_foil": "0.12",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32389,19 +32389,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10187,
-      "penny_rank": 1720,
+      "edhrec_rank": 10207,
+      "penny_rank": 1756,
       "preview": {
         "source": "Sol4r1s",
         "source_uri": "https://www.youtube.com/watch?v=1mhpvqhzH5Q",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.32",
+        "usd": "0.29",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.22",
+        "eur": "0.09",
+        "eur_foil": "0.34",
         "tix": "0.03"
       },
       "related_uris": {
@@ -32556,19 +32556,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 24582,
-      "penny_rank": 2556,
+      "edhrec_rank": 24618,
+      "penny_rank": 2633,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://bsky.app/profile/magic.wizards.com/post/3lkqxvr552d2m",
         "previewed_at": "2025-03-19"
       },
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.18",
+        "usd": "0.14",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.22",
+        "eur": "0.07",
+        "eur_foil": "0.16",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32727,19 +32727,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 11273,
-      "penny_rank": 3405,
+      "edhrec_rank": 11276,
+      "penny_rank": 3701,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/feature/collecting-tarkir-dragonstorm",
         "previewed_at": "2025-02-21"
       },
       "prices": {
-        "usd": "0.64",
-        "usd_foil": "1.32",
+        "usd": "0.56",
+        "usd_foil": "1.27",
         "usd_etched": null,
-        "eur": "1.24",
-        "eur_foil": "1.30",
+        "eur": "1.28",
+        "eur_foil": "1.28",
         "tix": "0.02"
       },
       "related_uris": {
@@ -32876,8 +32876,8 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 17313,
-      "penny_rank": 4204,
+      "edhrec_rank": 17334,
+      "penny_rank": 4278,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/products/tarkir-dragonstorm/card-image-gallery",
@@ -32885,10 +32885,10 @@
       },
       "prices": {
         "usd": "0.23",
-        "usd_foil": "0.28",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.09",
-        "eur_foil": "0.14",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -33025,19 +33025,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12945,
-      "penny_rank": 5197,
+      "edhrec_rank": 12949,
+      "penny_rank": 5339,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/news/making-magic/a-dragonstorm-is-brewing-part-2",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.31",
+        "usd": "0.22",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.21",
+        "eur": "0.15",
+        "eur_foil": "0.16",
         "tix": "0.02"
       },
       "related_uris": {
@@ -33174,17 +33174,17 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15390,
+      "edhrec_rank": 15431,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.youtube.com/watch?v=sv_UrAb59Q0",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.22",
+        "usd": "0.23",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.11",
+        "eur": "0.08",
         "eur_foil": "0.15",
         "tix": "0.03"
       },
@@ -33318,12 +33318,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13670,
+      "edhrec_rank": 13683,
       "prices": {
         "usd": "0.20",
         "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.07",
         "eur_foil": "0.18",
         "tix": "0.03"
       },
@@ -33460,14 +33460,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2183,
-      "penny_rank": 2193,
+      "edhrec_rank": 2176,
+      "penny_rank": 2223,
       "prices": {
-        "usd": "0.80",
-        "usd_foil": "1.12",
+        "usd": "0.90",
+        "usd_foil": "1.01",
         "usd_etched": null,
-        "eur": "0.60",
-        "eur_foil": "1.11",
+        "eur": "0.69",
+        "eur_foil": "0.86",
         "tix": "0.02"
       },
       "related_uris": {
@@ -33602,18 +33602,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 23051,
+      "edhrec_rank": 23122,
       "preview": {
         "source": "jellboi",
         "source_uri": "https://bsky.app/profile/jellboi.bsky.social/post/3ll53j7ruik2o",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.16",
+        "usd": "0.09",
+        "usd_foil": "0.14",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.02",
+        "eur": "0.17",
+        "eur_foil": "0.04",
         "tix": "0.03"
       },
       "related_uris": {
@@ -33755,13 +33755,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 10970,
+      "edhrec_rank": 10979,
       "prices": {
-        "usd": "0.32",
+        "usd": "0.36",
         "usd_foil": "0.57",
         "usd_etched": null,
-        "eur": "0.47",
-        "eur_foil": "1.13",
+        "eur": "0.46",
+        "eur_foil": "1.21",
         "tix": "0.19"
       },
       "related_uris": {
@@ -33896,18 +33896,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 9755,
+      "edhrec_rank": 9766,
       "preview": {
         "source": "Journal du Geek",
         "source_uri": "https://www.journaldugeek.com/2025/03/25/magic-the-gathering-voici-en-exclusivite-une-nouvelle-carte-de-lextension-tarkir-la-tempete-des-dragons/",
         "previewed_at": "2025-03-25"
       },
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.30",
+        "usd": "0.26",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.35",
+        "eur": "0.15",
+        "eur_foil": "0.33",
         "tix": "0.02"
       },
       "related_uris": {
@@ -34061,19 +34061,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14356,
-      "penny_rank": 2026,
+      "edhrec_rank": 14378,
+      "penny_rank": 2073,
       "preview": {
         "source": "Quest for the Janklord",
         "source_uri": "https://www.youtube.com/watch?v=h6kGJLYbIA4",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.31",
+        "usd": "0.32",
         "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.44",
+        "eur": "0.13",
+        "eur_foil": "0.35",
         "tix": "0.03"
       },
       "related_uris": {
@@ -34214,13 +34214,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 5157,
+      "edhrec_rank": 5141,
       "prices": {
-        "usd": "2.73",
-        "usd_foil": "2.85",
+        "usd": "2.01",
+        "usd_foil": "2.75",
         "usd_etched": null,
-        "eur": "2.36",
-        "eur_foil": "3.06",
+        "eur": "2.30",
+        "eur_foil": "3.00",
         "tix": "0.02"
       },
       "related_uris": {
@@ -34375,18 +34375,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6582,
-      "penny_rank": 8695,
+      "edhrec_rank": 6590,
+      "penny_rank": 8748,
       "preview": {
         "source": "GameSpot",
         "source_uri": "https://www.gamespot.com/articles/magic-the-gathering-card-creators-reveal-two-new-tarkir-dragonstorm-cards/1100-6530230/",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.24",
+        "usd": "0.26",
         "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.06",
         "eur_foil": "0.14",
         "tix": "0.03"
       },
@@ -34538,19 +34538,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1146,
-      "penny_rank": 9287,
+      "edhrec_rank": 1133,
+      "penny_rank": 9375,
       "preview": {
         "source": "Bandit",
         "source_uri": "https://x.com/BanditMTG1/status/1904262098814931309",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "2.68",
-        "usd_foil": "4.08",
+        "usd": "2.22",
+        "usd_foil": "3.69",
         "usd_etched": null,
-        "eur": "1.08",
-        "eur_foil": "2.63",
+        "eur": "1.46",
+        "eur_foil": "2.24",
         "tix": "0.02"
       },
       "related_uris": {
@@ -34688,19 +34688,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19402,
-      "penny_rank": 8883,
+      "edhrec_rank": 19429,
+      "penny_rank": 8968,
       "preview": {
         "source": "Quest for the Janklord",
         "source_uri": "https://www.youtube.com/watch?v=-qOoNPUsGQ4",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.16",
+        "usd": "0.17",
         "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.18",
+        "eur": "0.17",
+        "eur_foil": "0.16",
         "tix": "0.02"
       },
       "related_uris": {
@@ -34859,18 +34859,18 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4928,
+      "edhrec_rank": 4917,
       "preview": {
         "source": "The Spike Feeders",
         "source_uri": "https://bsky.app/profile/spikefeeders.com/post/3lksvxaevhc2h",
         "previewed_at": "2025-03-20"
       },
       "prices": {
-        "usd": "0.38",
-        "usd_foil": "0.38",
+        "usd": "0.47",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.27",
-        "eur_foil": "0.67",
+        "eur_foil": "0.54",
         "tix": "0.02"
       },
       "related_uris": {
@@ -35016,7 +35016,7 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 15176,
+      "edhrec_rank": 15191,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/products/tarkir-dragonstorm/card-image-gallery",
@@ -35024,10 +35024,10 @@
       },
       "prices": {
         "usd": "0.30",
-        "usd_foil": "0.31",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.10",
+        "eur": "0.05",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35175,14 +35175,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 12593,
-      "penny_rank": 12403,
+      "edhrec_rank": 12564,
+      "penny_rank": 12492,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.20",
         "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.15",
+        "eur": "0.02",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35309,19 +35309,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2088,
-      "penny_rank": 425,
+      "edhrec_rank": 2073,
+      "penny_rank": 442,
       "preview": {
         "source": "Air Bubbles Cosplay",
         "source_uri": "https://bsky.app/profile/airbubbles.bsky.social/post/3ll5vyipp322l",
         "previewed_at": "2025-03-24"
       },
       "prices": {
-        "usd": "2.81",
-        "usd_foil": "2.82",
+        "usd": "1.80",
+        "usd_foil": "2.55",
         "usd_etched": null,
-        "eur": "0.95",
-        "eur_foil": "0.97",
+        "eur": "0.93",
+        "eur_foil": "1.29",
         "tix": "0.02"
       },
       "related_uris": {
@@ -35470,19 +35470,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2739,
-      "penny_rank": 6268,
+      "edhrec_rank": 2724,
+      "penny_rank": 6357,
       "preview": {
         "source": "mxdwn",
         "source_uri": "https://games.mxdwn.com/news/mxdwn-exclusive-first-look-at-new-magic-the-gathering-cards-dragonstorm-forecaster-and-dragonstorm-globe-from-upcoming-tarkir-dragonstorm-set/",
         "previewed_at": "2025-03-21"
       },
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.33",
+        "usd": "0.30",
+        "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.09",
-        "eur_foil": "0.12",
+        "eur_foil": "0.16",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35608,13 +35608,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 13082,
+      "edhrec_rank": 13070,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.28",
+        "usd": "0.18",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.06",
+        "eur": "0.05",
+        "eur_foil": "0.12",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35742,13 +35742,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18131,
+      "edhrec_rank": 18122,
       "prices": {
-        "usd": "0.14",
+        "usd": "0.16",
         "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.05",
+        "eur": "0.11",
+        "eur_foil": "0.04",
         "tix": "0.03"
       },
       "related_uris": {
@@ -35894,13 +35894,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 18833,
+      "edhrec_rank": 18860,
       "prices": {
         "usd": "0.20",
         "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.17",
+        "eur_foil": "0.15",
         "tix": "0.03"
       },
       "related_uris": {
@@ -36046,12 +36046,12 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 14303,
+      "edhrec_rank": 14324,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.23",
+        "usd": "0.19",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.07",
         "eur_foil": "0.16",
         "tix": "0.03"
       },
@@ -36187,19 +36187,19 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 2431,
+      "edhrec_rank": 2412,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://magic.wizards.com/en/products/tarkir-dragonstorm/card-image-gallery",
         "previewed_at": "2025-02-21"
       },
       "prices": {
-        "usd": "12.68",
-        "usd_foil": "14.00",
+        "usd": "12.26",
+        "usd_foil": "14.18",
         "usd_etched": null,
-        "eur": "9.21",
-        "eur_foil": "11.42",
-        "tix": "0.35"
+        "eur": "9.19",
+        "eur_foil": "11.22",
+        "tix": "0.21"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693726&printed=false",
@@ -36344,13 +36344,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 20375,
+      "edhrec_rank": 20397,
       "prices": {
         "usd": "0.22",
         "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.05",
+        "eur": "0.05",
+        "eur_foil": "0.04",
         "tix": "0.03"
       },
       "related_uris": {
@@ -36496,10 +36496,10 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 19669,
+      "edhrec_rank": 19707,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.22",
+        "usd": "0.18",
+        "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.17",
@@ -36630,13 +36630,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 16023,
+      "edhrec_rank": 16029,
       "prices": {
-        "usd": "0.19",
+        "usd": "0.17",
         "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.06",
+        "eur": "0.05",
+        "eur_foil": "0.10",
         "tix": "0.03"
       },
       "related_uris": {
@@ -36767,13 +36767,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 969,
-      "penny_rank": 1254,
+      "edhrec_rank": 971,
+      "penny_rank": 1282,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.24",
+        "usd": "0.17",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.02",
         "eur_foil": "0.11",
         "tix": "0.03"
       },
@@ -36905,14 +36905,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1075,
-      "penny_rank": 1406,
+      "edhrec_rank": 1071,
+      "penny_rank": 1443,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.30",
+        "usd": "0.20",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.13",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37043,15 +37043,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3442,
-      "penny_rank": 1611,
+      "edhrec_rank": 3434,
+      "penny_rank": 1650,
       "prices": {
-        "usd": "0.99",
-        "usd_foil": "0.89",
+        "usd": "0.56",
+        "usd_foil": "0.82",
         "usd_etched": null,
-        "eur": "0.80",
-        "eur_foil": "1.51",
-        "tix": "0.06"
+        "eur": "0.79",
+        "eur_foil": "1.50",
+        "tix": "0.02"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693732&printed=false",
@@ -37198,15 +37198,15 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 3357,
-      "penny_rank": 5258,
+      "edhrec_rank": 3345,
+      "penny_rank": 5345,
       "prices": {
-        "usd": "0.46",
-        "usd_foil": "0.61",
+        "usd": "0.49",
+        "usd_foil": "0.59",
         "usd_etched": null,
-        "eur": "0.55",
-        "eur_foil": "0.51",
-        "tix": "0.03"
+        "eur": "0.57",
+        "eur_foil": "0.81",
+        "tix": "0.02"
       },
       "related_uris": {
         "gatherer": "https://gatherer.wizards.com/Pages/Card/Details.aspx?multiverseid=693733&printed=false",
@@ -37336,14 +37336,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1043,
-      "penny_rank": 713,
+      "edhrec_rank": 1047,
+      "penny_rank": 726,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.21",
+        "usd": "0.21",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.11",
+        "eur": "0.05",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37468,13 +37468,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 19,
-      "penny_rank": 91,
+      "penny_rank": 93,
       "prices": {
-        "usd": "0.29",
+        "usd": "0.27",
         "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.16",
+        "eur_foil": "0.17",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37608,14 +37608,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 405,
-      "penny_rank": 571,
+      "edhrec_rank": 407,
+      "penny_rank": 580,
       "prices": {
-        "usd": "0.37",
-        "usd_foil": "0.32",
+        "usd": "0.32",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.30",
+        "eur": "0.19",
+        "eur_foil": "0.23",
         "tix": "0.03"
       },
       "related_uris": {
@@ -37763,13 +37763,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 6950,
-      "penny_rank": 5604,
+      "edhrec_rank": 6941,
+      "penny_rank": 5714,
       "prices": {
-        "usd": "0.27",
+        "usd": "0.28",
         "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.29",
+        "eur": "0.40",
         "eur_foil": "0.37",
         "tix": "0.02"
       },
@@ -37901,14 +37901,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 816,
-      "penny_rank": 1064,
+      "edhrec_rank": 820,
+      "penny_rank": 1090,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.24",
+        "usd": "0.22",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.05",
-        "eur_foil": "0.10",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -38040,14 +38040,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 4801,
-      "penny_rank": 3106,
+      "edhrec_rank": 4800,
+      "penny_rank": 3195,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.37",
+        "usd": "0.29",
+        "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.24",
-        "eur_foil": "0.39",
+        "eur": "0.26",
+        "eur_foil": "0.29",
         "tix": "0.02"
       },
       "related_uris": {
@@ -38179,14 +38179,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1948,
-      "penny_rank": 3395,
+      "edhrec_rank": 1941,
+      "penny_rank": 3399,
       "prices": {
-        "usd": "2.72",
-        "usd_foil": "2.81",
+        "usd": "2.48",
+        "usd_foil": "2.44",
         "usd_etched": null,
-        "eur": "1.53",
-        "eur_foil": "1.61",
+        "eur": "1.18",
+        "eur_foil": "1.68",
         "tix": "0.02"
       },
       "related_uris": {
@@ -38317,13 +38317,13 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 358,
+      "edhrec_rank": 357,
       "prices": {
-        "usd": "6.11",
-        "usd_foil": "7.81",
+        "usd": "6.03",
+        "usd_foil": "6.80",
         "usd_etched": null,
-        "eur": "7.34",
-        "eur_foil": "7.90",
+        "eur": "7.58",
+        "eur_foil": "8.07",
         "tix": "0.09"
       },
       "related_uris": {
@@ -38457,14 +38457,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 371,
-      "penny_rank": 554,
+      "edhrec_rank": 369,
+      "penny_rank": 560,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.32",
+        "usd": "0.30",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.16",
-        "eur_foil": "0.23",
+        "eur_foil": "0.22",
         "tix": "0.03"
       },
       "related_uris": {
@@ -38599,13 +38599,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 382,
-      "penny_rank": 821,
+      "penny_rank": 837,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.37",
+        "usd": "0.34",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.58",
+        "eur": "0.17",
+        "eur_foil": "0.54",
         "tix": "0.03"
       },
       "related_uris": {
@@ -38740,13 +38740,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 383,
-      "penny_rank": 558,
+      "penny_rank": 568,
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.48",
+        "usd": "0.34",
+        "usd_foil": "0.42",
         "usd_etched": null,
         "eur": "0.21",
-        "eur_foil": "0.44",
+        "eur_foil": "0.34",
         "tix": "0.03"
       },
       "related_uris": {
@@ -38877,14 +38877,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1470,
-      "penny_rank": 1863,
+      "edhrec_rank": 1473,
+      "penny_rank": 1899,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.25",
+        "usd": "0.20",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.10",
+        "eur": "0.03",
+        "eur_foil": "0.07",
         "tix": "0.03"
       },
       "related_uris": {
@@ -39019,13 +39019,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 514,
-      "penny_rank": 564,
+      "penny_rank": 576,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.33",
+        "usd": "0.36",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.32",
+        "eur": "0.15",
+        "eur_foil": "0.26",
         "tix": "0.04"
       },
       "related_uris": {
@@ -39156,14 +39156,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 761,
-      "penny_rank": 968,
+      "edhrec_rank": 764,
+      "penny_rank": 989,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.19",
         "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.08",
+        "eur": "0.07",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -39294,14 +39294,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1089,
-      "penny_rank": 715,
+      "edhrec_rank": 1091,
+      "penny_rank": 729,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.25",
+        "usd": "0.17",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.10",
+        "eur": "0.04",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -39432,14 +39432,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1126,
-      "penny_rank": 1029,
+      "edhrec_rank": 1132,
+      "penny_rank": 1057,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.22",
+        "usd": "0.23",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.03",
-        "eur_foil": "0.10",
+        "eur": "0.02",
+        "eur_foil": "0.09",
         "tix": "0.03"
       },
       "related_uris": {
@@ -39571,13 +39571,13 @@
       "booster": true,
       "story_spotlight": false,
       "edhrec_rank": 1112,
-      "penny_rank": 498,
+      "penny_rank": 511,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.20",
+        "usd": "0.10",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.09",
+        "eur": "0.09",
+        "eur_foil": "0.06",
         "tix": "0.03"
       },
       "related_uris": {
@@ -39708,14 +39708,14 @@
       "textless": false,
       "booster": true,
       "story_spotlight": false,
-      "edhrec_rank": 1056,
-      "penny_rank": 2472,
+      "edhrec_rank": 1060,
+      "penny_rank": 2517,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.23",
+        "usd": "0.17",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.10",
+        "eur": "0.05",
+        "eur_foil": "0.11",
         "tix": "0.03"
       },
       "related_uris": {
@@ -39844,10 +39844,10 @@
       "booster": false,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.23",
+        "usd": "0.18",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.19",
+        "eur": "0.20",
         "eur_foil": "0.16",
         "tix": "0.03"
       },
@@ -39978,9 +39978,9 @@
       "story_spotlight": false,
       "prices": {
         "usd": "0.18",
-        "usd_foil": "0.27",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.19",
+        "eur": "0.13",
         "eur_foil": "0.24",
         "tix": "0.03"
       },
@@ -40110,11 +40110,11 @@
       "booster": false,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.29",
+        "usd": "0.19",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.20",
+        "eur": "0.17",
+        "eur_foil": "0.19",
         "tix": "0.03"
       },
       "related_uris": {
@@ -40243,10 +40243,10 @@
       "booster": false,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.22",
+        "usd": "0.25",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.10",
         "eur_foil": "0.22",
         "tix": "0.03"
       },
@@ -40394,11 +40394,11 @@
       "booster": false,
       "story_spotlight": false,
       "prices": {
-        "usd": "0.22",
+        "usd": "0.23",
         "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.24",
+        "eur": "0.14",
+        "eur_foil": "0.21",
         "tix": "0.03"
       },
       "related_uris": {
