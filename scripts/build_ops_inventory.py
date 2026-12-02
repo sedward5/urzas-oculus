@@ -372,7 +372,7 @@ def main():
     discovered = read_json(args.discovery) if args.discovery else None
     report = build_inventory(args.root, discovered=discovered)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Published operations inventory for {len(report.get('sets', []))} Limited sets.")
 
 
