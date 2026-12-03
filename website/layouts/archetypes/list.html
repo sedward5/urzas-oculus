@@ -27,4 +27,26 @@
     {{ end }}
   </div>
 </section>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll("[data-set-code]")];
+  if (!cards.length) return;
+  fetch("/data/ops/limited-sets.json", { cache: "no-store" })
+    .then(response => response.ok ? response.json() : Promise.reject())
+    .then(inventory => {
+      const icons = new Map((inventory.sets || []).map(set => [set.code, set.icon_svg_uri]));
+      cards.forEach(card => {
+        const url = icons.get(card.dataset.setCode);
+        if (!url) return;
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = "";
+        image.loading = "lazy";
+        image.className = "set-symbol";
+        image.addEventListener("error", () => image.remove(), { once: true });
+        card.querySelector(".set-symbol-slot")?.replaceChildren(image);
+      });
+    }).catch(() => {});
+})();
+</script>
 {{ end }}
