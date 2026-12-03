@@ -11,9 +11,9 @@ The long-term goal is to bring reliable draft history, card and format data, and
 
 ## Explore the evidence
 
-The [Card Explorer](/cards/) now presents the project's published card metrics. Oculus predictive dimensions are experimental rules-based assessments. 17Lands values are observed statistics from named public dataset scopes. They are intentionally separate: no aggregate grade is calculated, missing values are never treated as zero, and copy-weighted GIH counts are not independent game samples.
+The [Card Explorer](/cards/) now presents the project's published card metrics. Oculus predictive dimensions are experimental rules-based assessments. 17Lands values are observed statistics from named public dataset scopes. They are intentionally separate: each source has its own within-set comparative grade, no cross-source grade is calculated, missing values are never treated as zero, and copy-weighted GIH counts are not independent game samples.
 
-Read [how to interpret the metrics](/pages/about/) and explore the [set card catalogs](/cards/).
+Read [how to interpret the metrics](/pages/about/) and explore the [Sets](/archetypes/).
 
 ## An instrument for better-informed picks
 

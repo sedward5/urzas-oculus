@@ -12,15 +12,18 @@
   - [ ] **Measurement:** capture post-change workflow runs per PR, jobs per commit/prompt session, canceled/superseded run counts, queue time, runner minutes, cache hits, and time-to-green. Compare equivalent changes and document trade-offs.
   - [ ] **Maintainer review:** test rapid consecutive commits to one PR, a docs-only change, a Python-only change, a Swift-only change, a predictive-data change, a website-only change, and a workflow/security change. Confirm old runs cancel, newest applicable checks complete, and no relevant check is skipped.
 
-## Card Explorer and scoring presentation (merged; follow-up fix PR #102)
-- [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
-- [x] Add Card Explorer navigation and guide-to-explorer links.
-- [x] Extend shared card-preview and card-image shortcodes with optional score labels; preserve mobile-accessible click/expand preview.
-- [x] Build the score artifact read path into explorer and existing card scoring partials.
-- [ ] Publish real predictive and empirical score artifacts; current repository score artifact is empty, so score columns correctly show unavailable until datasets are generated and published.
-- [ ] Validate full Hugo build and rendered explorer pages in CI.
+## Set navigation and Card Explorer presentation (UX milestone)
+- [x] Consolidate the top navigation into one **Sets** entry; list supported formats by release date, newest first.
+- [x] Give every set a clear pair of destinations: **Archetype Notes** and **Card Explorer**.
+- [x] Keep card identity and rules text together, then place compact Oculus and 17Lands metric columns across the bottom of each card.
+- [x] Replace verbose source headings with accessible source icons and hover/focus tooltips; remove redundant per-card publication-status labels.
+- [x] Add independent, source-specific pick grades and sorting. The grades are relative within a set and do not combine Oculus with 17Lands.
+- [ ] Validate grade behavior and card readability at desktop and mobile widths; review the grade ordering against representative cards in all four sets.
+- [ ] Validate full Hugo build and rendered set pages in CI.
 
-Last reviewed: 2026-12-02
+The Card Explorer grades are presentation-layer indices, not changes to the canonical metrics artifact. Oculus Pick Index uses baseline power (50%), role value (30%), and synergy potential (20%); it deliberately excludes context sensitivity and archetype fit because those depend on the player's evolving draft. 17Lands Pick Index ranks regularized GIH win rate within the set's published scope. Both map within-set percentile ranks to A+ through D. They are independent, retrospective/predictive evidence views—not pack-context recommendations.
+
+Last reviewed: 2026-12-03
 
 This page distinguishes implemented foundations from an integrated, user-ready feature. Code and tests existing does not mean a feature is connected to the macOS workflow or validated with real users.
 
@@ -112,7 +115,7 @@ The macOS app is distributed through automated GitHub Releases as a DMG and ZIP.
 - [ ] Establish held-out model-version regression tests across historical sets; report gains and regressions.
 - [ ] Integrate pool synergy, set speed, curve, and deck-needs factors only after explicit input contracts and tests.
 
-The 17Lands evaluator remains a separate empirical baseline; its regularized GIH score requires compatible observed data and is unavailable pre-release. The predictive engine is an experimental deterministic rules model, not a trained statistical model and not yet validated against Limited outcomes. It emits independent ordinal dimensions, not a combined pick grade. See [PREDICTION_SCORING_MODEL.md](PREDICTION_SCORING_MODEL.md). GIH observations are copy-weighted, not independent game samples.
+The 17Lands evaluator remains a separate empirical baseline; its regularized GIH score requires compatible observed data and is unavailable pre-release. The predictive engine is an experimental deterministic rules model, not a trained statistical model and not yet validated against Limited outcomes. It emits independent ordinal dimensions; the Card Explorer now derives a clearly labeled, noncanonical Oculus Pick Index for comparative browsing. No cross-source aggregate is calculated. See [PREDICTION_SCORING_MODEL.md](PREDICTION_SCORING_MODEL.md). GIH observations are copy-weighted, not independent game samples.
 
 ## Product UX design
 
