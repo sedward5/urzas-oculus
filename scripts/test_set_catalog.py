@@ -147,7 +147,7 @@ class CatalogTests(unittest.TestCase):
         <td><a href="https://17lands-public.s3.amazonaws.com/analysis_data/draft_data/draft_data_public.HOB.PremierDraft.csv.gz">draft</a></td>
         <td><a href="https://17lands-public.s3.amazonaws.com/analysis_data/game_data/game_data_public.HOB.PremierDraft.csv.gz">game</a></td></tr></table>"""
         sets={"data":[{"code":"HOB","name":"The Hobbit","set_type":"expansion",
-            "released_at":"2026-08-30","digital":False,"card_count":300}]}
+            "released_at":"2026-08-30","digital":False,"card_count":300,"icon_svg_uri":"https://svgs.scryfall.io/sets/hob.svg"}]}
         def fake_fetch(url,timeout=90):
             if url==set_catalog.SETS_API: return json.dumps(sets).encode()
             if url==set_catalog.LANDS: return html.encode()
@@ -161,6 +161,7 @@ class CatalogTests(unittest.TestCase):
                 report=set_catalog.discover(root)
         self.assertEqual(report["source_status"]["17lands"]["status"],"available")
         self.assertEqual(report["sets"][0]["17lands_status"],"available")
+        self.assertEqual(report["sets"][0]["icon_svg_uri"],"https://svgs.scryfall.io/sets/hob.svg")
         self.assertEqual(set(report["sets"][0]["17lands"][0]["archives"]),{"draft","game"})
 
     def test_discovery_degrades_when_17lands_returns_challenge_page(self):
