@@ -36,15 +36,17 @@
     .then(inventory => {
       const icons = new Map((inventory.sets || []).map(set => [set.code, set.icon_svg_uri]));
       cards.forEach(card => {
-        const url = icons.get(card.dataset.setCode);
-        if (!url) return;
+        const code = card.dataset.setCode.toLowerCase();
+        const url = icons.get(card.dataset.setCode) || `https://svgs.scryfall.io/sets/${code}.svg`;
+        const slot = card.querySelector(".set-symbol-slot");
+        if (!slot) return;
         const image = document.createElement("img");
         image.src = url;
         image.alt = "";
         image.loading = "lazy";
         image.className = "set-symbol";
-        image.addEventListener("error", () => image.remove(), { once: true });
-        card.querySelector(".set-symbol-slot")?.replaceChildren(image);
+        image.addEventListener("load", () => slot.replaceChildren(image), { once: true });
+        image.addEventListener("error", () => {}, { once: true });
       });
     }).catch(() => {});
 })();
