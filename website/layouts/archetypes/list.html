@@ -46,7 +46,8 @@
         image.loading = "lazy";
         image.className = "set-symbol";
         image.addEventListener("load", () => slot.replaceChildren(image), { once: true });
-        image.addEventListener("error", () => {}, { once: true });
+        image.addEventListener("error", () => image.remove(), { once: true });
+        slot.append(image);
       });
     }).catch(() => {});
 })();
