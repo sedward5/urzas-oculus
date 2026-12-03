@@ -7,6 +7,7 @@ on:
       - 'website/**'
       - 'scripts/generate_website_archetype_pages.py'
       - 'scripts/build_card_scores_index.py'
+      - 'scripts/validate_card_explorer_output.py'
       - 'scripts/sync_reviewed_card_catalog.py'
       - 'scripts/data/reviewed_cards.json'
       - 'scripts/data/reviewed_archetypes.json'
@@ -49,3 +50,6 @@ jobs:
       - name: Build site
         working-directory: website
         run: hugo --minify --panicOnWarning --destination public
+
+      - name: Verify rendered Card Explorer metrics
+        run: python3 scripts/validate_card_explorer_output.py --public-dir website/public
