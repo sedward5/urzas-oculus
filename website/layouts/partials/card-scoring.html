@@ -25,8 +25,8 @@
         <h5>17Lands observed <span>{{ $artifact.observed.scope.eventType }}</span></h5>
         {{- with .regularizedGIHWinRate }}<p class="observed-gih">{{ printf "%.1f%%" (mul . 100) }} regularized GIH</p>{{ end }}
         {{- with .rawGIHWinRate }}<p class="score-sample">Raw GIH WR: {{ printf "%.1f%%" (mul . 100) }}</p>{{ end }}
-        {{- with .gamesInHandCount }}<p class="score-sample">{{ lang.NumFmt 0 . }} copy-weighted GIH observations</p>{{ end }}
-        {{- with .pickCount }}<p class="score-sample">{{ lang.NumFmt 0 . }} draft picks</p>{{ end }}
+        {{- with .gamesInHandCount }}<p class="score-sample">{{ printf "%d" (int .) }} copy-weighted GIH observations</p>{{ end }}
+        {{- with .pickCount }}<p class="score-sample">{{ printf "%d" (int .) }} draft picks</p>{{ end }}
         {{- with .averageTakenAt }}<p class="score-sample">Average taken: {{ printf "%.2f" . }}</p>{{ end }}
       </div>
       {{- end }}
