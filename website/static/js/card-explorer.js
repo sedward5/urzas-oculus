@@ -3,7 +3,7 @@
     const element = document.getElementById(id);
     if (!element?.textContent) return fallback;
     try { return JSON.parse(element.textContent); }
-    catch (error) { console.error(\`Card Explorer: invalid JSON in #\${id}\`, error); return fallback; }
+    catch (error) { console.error(`Card Explorer: invalid JSON in #${id}`, error); return fallback; }
   };
   const payload = readJSON("card-explorer-data", []);
   const cards = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.cards) ? payload.cards : [];
@@ -13,11 +13,11 @@
   const provenanceElement = document.getElementById("card-explorer-provenance");
   if (provenanceElement) {
     const details = [];
-    if (provenance.predictive) details.push(\`Oculus model \${provenance.predictive.modelVersion} · cutoff \${provenance.predictive.cutoff}\`);
+    if (provenance.predictive) details.push(`Oculus model ${provenance.predictive.modelVersion} · cutoff ${provenance.predictive.cutoff}`);
     else details.push("Oculus predictions unavailable");
     if (provenance.observed) {
       const scope = provenance.observed.scope || {};
-      details.push(\`17Lands \${scope.eventType || "event unknown"} · \${scope.userGroup || "population unknown"} · snapshot \${provenance.observed.snapshotID}\`);
+      details.push(`17Lands ${scope.eventType || "event unknown"} · ${scope.userGroup || "population unknown"} · snapshot ${provenance.observed.snapshotID}`);
     } else details.push("17Lands observations unavailable for this set/scope");
     provenanceElement.textContent = details.join(" · ");
   }
@@ -82,21 +82,21 @@
     const score = getScore(card), p = score.predictive || {}, o = score.observed || {};
     if (source === "oculus") {
       const value = predictiveIndex(score), grade = getGrade(card, source);
-      if (value == null) return \`<section class="score-column"><div class="score-column-heading"><span class="score-source-icon" aria-hidden="true">◈</span><strong class="score-grade">—</strong></div><p class="score-unavailable">No Oculus prediction</p></section>\`;
+      if (value == null) return `<section class="score-column"><div class="score-column-heading"><span class="score-source-icon" aria-hidden="true">◈</span><strong class="score-grade">—</strong></div><p class="score-unavailable">No Oculus prediction</p></section>`;
       const bestFit = Array.isArray(p.archetypeFits) && p.archetypeFits.length ? Math.max(...p.archetypeFits.map(item => Number(item.value || 0))) : null;
-      const metric = (label, item) => item ? \`<div><dt>\${label}</dt><dd>\${item.value}/5 <small>\${esc(item.confidence || "")}</small></dd></div>\` : "";
-      return \`<section class="score-column"><div class="score-column-heading"><button class="score-source-icon" type="button" aria-label="Oculus Pick Index: experimental intrinsic assessment from baseline power, role value, and synergy potential. Relative to cards in this set; does not account for your draft pool."><span aria-hidden="true">◈</span><span class="metric-tooltip" role="tooltip"><strong>Oculus Pick Index</strong>Experimental blend of baseline power (50%), role value (30%), and synergy potential (20%). Relative to this set; it does not account for your draft pool.</span></button><strong class="score-grade">\${grade}</strong><span class="score-index">\${value.toFixed(2)}/5</span></div><dl>\${metric("Baseline",p.baselinePower)}\${metric("Role",p.roleValue)}\${metric("Synergy",p.synergyPotential)}\${bestFit == null ? "" : \`<div><dt>Best archetype fit</dt><dd>\${bestFit}/5</dd></div>\`}</dl></section>\`;
+      const metric = (label, item) => item ? `<div><dt>${label}</dt><dd>${item.value}/5 <small>${esc(item.confidence || "")}</small></dd></div>` : "";
+      return `<section class="score-column"><div class="score-column-heading"><button class="score-source-icon" type="button" aria-label="Oculus Pick Index: experimental intrinsic assessment from baseline power, role value, and synergy potential. Relative to cards in this set; does not account for your draft pool."><span aria-hidden="true">◈</span><span class="metric-tooltip" role="tooltip"><strong>Oculus Pick Index</strong>Experimental blend of baseline power (50%), role value (30%), and synergy potential (20%). Relative to this set; it does not account for your draft pool.</span></button><strong class="score-grade">${grade}</strong><span class="score-index">${value.toFixed(2)}/5</span></div><dl>${metric("Baseline",p.baselinePower)}${metric("Role",p.roleValue)}${metric("Synergy",p.synergyPotential)}${bestFit == null ? "" : `<div><dt>Best archetype fit</dt><dd>${bestFit}/5</dd></div>`}</dl></section>`;
     }
     const value = observedIndex(score), grade = getGrade(card, source);
-    if (value == null) return \`<section class="score-column observed"><div class="score-column-heading"><span class="score-source-icon" aria-hidden="true">▥</span><strong class="score-grade">—</strong></div><p class="score-unavailable">No 17Lands observations</p></section>\`;
-    const count = o.gamesInHandCount == null ? "" : \`\${Number(o.gamesInHandCount).toLocaleString()} GIH copies\`;
-    return \`<section class="score-column observed"><div class="score-column-heading"><button class="score-source-icon" type="button" aria-label="17Lands Pick Index: relative rank by regularized games-in-hand win rate in this set's published dataset. Historical outcomes, not a draft-context recommendation."><span aria-hidden="true">▥</span><span class="metric-tooltip" role="tooltip"><strong>17Lands Pick Index</strong>Relative rank by regularized games-in-hand win rate for this set's published event and population. Historical outcomes, not a draft-context recommendation.</span></button><strong class="score-grade">\${grade}</strong><span class="score-index">\${percent(value)} GIH</span></div><dl><div><dt>Raw GIH</dt><dd>\${percent(o.rawGIHWinRate) || "—"}</dd></div><div><dt>Sample</dt><dd>\${count || "—"}</dd></div>\${o.pickCount == null ? "" : \`<div><dt>Draft picks</dt><dd>\${Number(o.pickCount).toLocaleString()}</dd></div>\`}</dl></section>\`;
+    if (value == null) return `<section class="score-column observed"><div class="score-column-heading"><span class="score-source-icon" aria-hidden="true">▥</span><strong class="score-grade">—</strong></div><p class="score-unavailable">No 17Lands observations</p></section>`;
+    const count = o.gamesInHandCount == null ? "" : `${Number(o.gamesInHandCount).toLocaleString()} GIH copies`;
+    return `<section class="score-column observed"><div class="score-column-heading"><button class="score-source-icon" type="button" aria-label="17Lands Pick Index: relative rank by regularized games-in-hand win rate in this set's published dataset. Historical outcomes, not a draft-context recommendation."><span aria-hidden="true">▥</span><span class="metric-tooltip" role="tooltip"><strong>17Lands Pick Index</strong>Relative rank by regularized games-in-hand win rate for this set's published event and population. Historical outcomes, not a draft-context recommendation.</span></button><strong class="score-grade">${grade}</strong><span class="score-index">${percent(value)} GIH</span></div><dl><div><dt>Raw GIH</dt><dd>${percent(o.rawGIHWinRate) || "—"}</dd></div><div><dt>Sample</dt><dd>${count || "—"}</dd></div>${o.pickCount == null ? "" : `<div><dt>Draft picks</dt><dd>${Number(o.pickCount).toLocaleString()}</dd></div>`}</dl></section>`;
   }
 
   const scoreKeys = { predictive: "baselinePower", role: "roleValue", synergy: "synergyPotential", archetype: "archetypeFits", context: "contextSensitivity", gih: "regularizedGIHWinRate", rawgih: "rawGIHWinRate", sample: "gamesInHandCount" };
   function render() {
     let filtered = cards.filter(card => {
-      const text = \`\${card.name || ""} \${card.oracle_text || ""} \${(card.card_faces || []).map(face => face.oracle_text || "").join(" ")}\`.toLowerCase();
+      const text = `${card.name || ""} ${card.oracle_text || ""} ${(card.card_faces || []).map(face => face.oracle_text || "").join(" ")}`.toLowerCase();
       const c = colors(card);
       if (query.value && !text.includes(query.value.toLowerCase())) return false;
       if (color.value === "C" && c.length) return false;
@@ -125,11 +125,11 @@
       };
       return value(b) - value(a) || a.name.localeCompare(b.name);
     });
-    status.textContent = cards.length ? \`\${filtered.length} cards shown · Grades are relative to this set and rank the two sources independently.\` : "Card data is unavailable for this set.";
+    status.textContent = cards.length ? `${filtered.length} cards shown · Grades are relative to this set and rank the two sources independently.` : "Card data is unavailable for this set.";
     grid.innerHTML = filtered.map(card => {
       const img = image(card), c = colors(card).join("") || "Colorless", faces = card.card_faces || [];
-      const oracle = (card.oracle_text || faces[0]?.oracle_text || "").replace(/\\n/g, " ").slice(0, 150);
-      return \`<article class="explorer-card"><div class="explorer-card-image">\${img ? \`<img loading="lazy" src="\${esc(img)}" alt="\${esc(card.name)} card">\` : ""}</div><div class="explorer-card-body"><h2>\${esc(card.name)}</h2><div class="explorer-card-meta">\${esc(card.mana_cost || faces[0]?.mana_cost || "")} · MV \${esc(card.mana_value ?? "—")} · \${esc(c)} · \${esc(card.rarity || "")}</div><p class="explorer-oracle">\${esc(oracle)}</p></div><div class="score-columns">\${sourcePanel(card,"oculus")}\${sourcePanel(card,"lands")}</div></article>\`;
+      const oracle = (card.oracle_text || faces[0]?.oracle_text || "").replace(/\n/g, " ").slice(0, 150);
+      return `<article class="explorer-card"><div class="explorer-card-image">${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(card.name)} card">` : ""}</div><div class="explorer-card-body"><h2>${esc(card.name)}</h2><div class="explorer-card-meta">${esc(card.mana_cost || faces[0]?.mana_cost || "")} · MV ${esc(card.mana_value ?? "—")} · ${esc(c)} · ${esc(card.rarity || "")}</div><p class="explorer-oracle">${esc(oracle)}</p></div><div class="score-columns">${sourcePanel(card,"oculus")}${sourcePanel(card,"lands")}</div></article>`;
     }).join("");
   }
   ids.forEach(element => { element.addEventListener("input", render); element.addEventListener("change", render); });
