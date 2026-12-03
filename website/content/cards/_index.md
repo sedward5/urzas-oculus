@@ -4,6 +4,6 @@ description: "Explore Magic cards with separate, explainable Oculus predictions 
 layout: "list"
 ---
 
-Browse supported Limited sets and inspect the evidence behind each card. Oculus predictive dimensions are experimental 1–5 assessments with confidence labels. 17Lands values are observed statistics for a specific event and population. They are separate sources, not a combined grade.
+Browse supported Limited sets from the [Sets index](/archetypes/). Each set's Card Explorer ranks Oculus predictions and 17Lands observations independently with within-set A+ to D grades. The grades summarize different evidence and are never combined.
 
 Missing values mean unavailable data, not zero. GIH counts are copy-weighted observations, not independent games. Read the [methodology and limitations](/pages/about/) before interpreting the numbers.
