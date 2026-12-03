@@ -16,8 +16,12 @@ disableKinds = ["taxonomy", "term"]
     [markup.goldmark.renderer]
       unsafe = true
 
+# Keep the website's own data files (including card_scores.json) mounted,
+# alongside the shared reviewed archetype catalog.
+[[module.mounts]]
+  source = "data"
+  target = "data"
 
-# Shared data source for the reviewed archetype catalog.
 [[module.mounts]]
   source = "../scripts/data"
   target = "data"
