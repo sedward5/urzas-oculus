@@ -135,7 +135,7 @@ jobs:
               --generated-at "$GENERATED_AT" \
               --predictive-manifest "$PREDICTIVE_DIR/manifest.json" \
               --predictions "$PREDICTIVE_DIR/predictions.json" \
-              ${OBSERVED_ARGS[@]+"${OBSERVED_ARGS[@]}"} \
+              ${OBSERVED_ARGS[@]+"\${OBSERVED_ARGS[@]}"} \
               --output "$WORK/combined.json"
 
             DEST="website/static/data/metrics/$SET_CODE"
@@ -164,6 +164,9 @@ jobs:
       - name: Build website
         working-directory: website
         run: hugo --minify --destination /tmp/oculus-hugo-public
+
+      - name: Verify rendered Card Explorer metrics
+        run: python3 scripts/validate_card_explorer_output.py --public-dir /tmp/oculus-hugo-public
 
       - name: Upload canonical artifacts and site preview
         uses: actions/upload-artifact@v4
