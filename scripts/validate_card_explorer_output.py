@@ -59,16 +59,19 @@ def validate_page(public_dir: Path, set_code: str) -> tuple[int, int]:
 
     card_ids = {card.get("id") for card in cards if isinstance(card, dict) and card.get("id")}
     matched = card_ids.intersection(scores)
-    if not matched:
-        raise ValueError(f"{set_code}: no Card Explorer printing IDs match canonical metrics")
+    missing = card_ids - matched
+    if missing:
+        raise ValueError(f"{set_code}: {len(missing)} Card Explorer printing IDs are missing canonical metrics")
 
     with_metrics = [
         printing_id for printing_id in matched
         if isinstance(scores[printing_id], dict)
         and (scores[printing_id].get("predictive") or scores[printing_id].get("observed"))
     ]
-    if not with_metrics:
-        raise ValueError(f"{set_code}: matched score entries contain no predictive or observed metrics")
+    if len(with_metrics) != len(card_ids):
+        raise ValueError(
+            f"{set_code}: only {len(with_metrics)}/{len(card_ids)} cards have predictive or observed metrics"
+        )
 
     if set_code == "ECL":
         html = page.read_text(encoding="utf-8")
