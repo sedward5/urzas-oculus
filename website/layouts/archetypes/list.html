@@ -7,7 +7,8 @@
     {{ range sort .Pages "Date" "desc" }}
       {{ $code := .Params.set_code }}
       {{ $reviewed := index site.Data.reviewed_archetypes.sets $code }}
-      <article class="set-link-card">
+      <article class="set-link-card" data-set-code="{{ $code }}">
+        <span class="set-symbol-slot" aria-hidden="true"><span class="set-symbol-fallback">✧</span></span>
         <div class="eyebrow">{{ $code }} <span class="set-release-date">{{ .Date.Format "Jan 2, 2006" }}</span></div>
         <h2>{{ .Title }}</h2>
         <p>{{ .Description }}</p>
