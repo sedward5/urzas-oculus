@@ -7,7 +7,8 @@
     {{ range sort .Pages "Date" "desc" }}
       {{ $code := .Params.set_code }}
       {{ $reviewed := index site.Data.reviewed_archetypes.sets $code }}
-      <article class="set-link-card">
+      <article class="set-link-card" data-set-code="{{ $code }}">
+        <span class="set-symbol-slot" aria-hidden="true"><span class="set-symbol-fallback">✧</span></span>
         <div class="eyebrow">{{ $code }} <span class="set-release-date">{{ .Date.Format "Jan 2, 2006" }}</span></div>
         <h2>{{ .Title }}</h2>
         <p>{{ .Description }}</p>
@@ -26,4 +27,29 @@
     {{ end }}
   </div>
 </section>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll("[data-set-code]")];
+  if (!cards.length) return;
+  fetch("/data/ops/limited-sets.json", { cache: "no-store" })
+    .then(response => response.ok ? response.json() : Promise.reject())
+    .then(inventory => {
+      const icons = new Map((inventory.sets || []).map(set => [set.code, set.icon_svg_uri]));
+      cards.forEach(card => {
+        const code = card.dataset.setCode.toLowerCase();
+        const url = icons.get(card.dataset.setCode) || `https://svgs.scryfall.io/sets/${code}.svg`;
+        const slot = card.querySelector(".set-symbol-slot");
+        if (!slot) return;
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = "";
+        image.loading = "lazy";
+        image.className = "set-symbol";
+        image.addEventListener("load", () => slot.replaceChildren(image), { once: true });
+        image.addEventListener("error", () => image.remove(), { once: true });
+        slot.append(image);
+      });
+    }).catch(() => {});
+})();
+</script>
 {{ end }}

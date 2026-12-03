@@ -12,6 +12,12 @@
   - [ ] **Measurement:** capture post-change workflow runs per PR, jobs per commit/prompt session, canceled/superseded run counts, queue time, runner minutes, cache hits, and time-to-green. Compare equivalent changes and document trade-offs.
   - [ ] **Maintainer review:** test rapid consecutive commits to one PR, a docs-only change, a Python-only change, a Swift-only change, a predictive-data change, a website-only change, and a workflow/security change. Confirm old runs cancel, newest applicable checks complete, and no relevant check is skipped.
 
+## Set identity and visual polish
+- [x] Add restrained gold set-symbol accents to set cards without background artwork or card-art overlays.
+- [x] Source each symbol URL from Scryfall's discovered set metadata and carry it into the public operations inventory; newly discovered sets do not require a hand-maintained icon map.
+- [x] Reuse the same symbol data subtly in the private-by-link `/ops` inventory, with a neutral fallback when metadata is absent.
+- [ ] Verify current set symbols load and render in gold on desktop/mobile; confirm missing or unavailable symbols leave the card layout intact.
+
 ## Set navigation and Card Explorer presentation (UX milestone)
 - [x] Consolidate the top navigation into one **Sets** entry; list supported formats by release date, newest first.
 - [x] Give every set a clear pair of destinations: **Archetype Notes** and **Card Explorer**.

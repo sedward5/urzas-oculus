@@ -24,10 +24,11 @@ class OpsInventoryTests(unittest.TestCase):
                 "sets": {"TRK": {"source_url": "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide",
                     "overview_image": {"source_url": "https://media.wizards.com/example.jpg"}}}
             }))
-            report = {"sets": [{"code": "TRK", "name": "Star Trek", "17lands": []}]}
+            report = {"sets": [{"code": "TRK", "name": "Star Trek", "icon_svg_uri": "https://svgs.scryfall.io/sets/trk.svg", "17lands": []}]}
             result = build_ops_inventory.build_inventory(root, report, runs=[])
             item = result["sets"][0]
             self.assertEqual(item["acquisition"]["status"], "acquired")
+            self.assertEqual(item["icon_svg_uri"], "https://svgs.scryfall.io/sets/trk.svg")
             self.assertTrue(item["acquisition"]["card_file_present"])
             self.assertEqual(item["archetype_image"]["status"], "present")
             self.assertEqual(item["wizards_guide"]["status"], "found_in_reviewed_catalog")

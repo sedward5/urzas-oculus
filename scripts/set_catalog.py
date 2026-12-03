@@ -177,7 +177,7 @@ def discover(root):
                 url=candidate_archive_url(kind,code,"PremierDraft")
                 candidates[kind]={"url":url,**probe_candidate_url(url)}
         records.append({"code":code,"name":s["name"],"released_at":s["released_at"],"set_type":s["set_type"],
-          "card_count":s.get("card_count"),"age_days":age,"17lands":events,
+          "card_count":s.get("card_count"),"icon_svg_uri":s.get("icon_svg_uri"),"age_days":age,"17lands":events,
           "17lands_candidates":candidates,
           "17lands_status":("available" if events else ("candidate_url_available" if any(v.get("status")=="available" for v in candidates.values()) else
               ("url_not_available" if candidates and all(v.get("status")=="url_not_available" for v in candidates.values()) else

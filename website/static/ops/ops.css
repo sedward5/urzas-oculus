@@ -12,3 +12,6 @@
 footer{display:flex;justify-content:space-between;gap:1rem;padding:2rem 0;color:var(--muted);font-size:.72rem;border-top:1px solid rgba(216,226,239,.12)}
 @media(max-width:900px){.summary{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.eyebrow{font-size:.55rem;text-align:right}.toolbar,.section-head,footer{align-items:flex-start;flex-direction:column}.table-tools{width:100%}.table-tools input{flex:1;min-width:0;width:100%}.summary{grid-template-columns:repeat(2,1fr)}.panel{padding:.9rem}.run-row{grid-template-columns:1fr auto}.run-row>a{grid-column:1/-1}.detail-content{padding:.8rem}.detail-grid{grid-template-columns:1fr}.expand-set{max-width:220px}}
+
+/* Quiet set identity marker shared with the public Sets index. */
+.ops-set-identity{display:inline-flex;align-items:center;gap:.55rem}.ops-set-symbol,.ops-set-symbol-fallback{width:1.25rem;height:1.25rem;flex:0 0 1.25rem;object-fit:contain;filter:brightness(0) saturate(100%) invert(82%) sepia(30%) saturate(590%) hue-rotate(2deg) brightness(95%) contrast(88%)}.ops-set-symbol-fallback{display:inline-grid;place-items:center;color:var(--amber);font-size:1.1rem;filter:none}
