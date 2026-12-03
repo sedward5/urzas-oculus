@@ -1,8 +1,8 @@
 ---
-title: "Draft Archetypes"
-description: "Explore the published Limited archetypes for supported Magic: The Gathering sets."
+title: "Sets"
+description: "Browse supported Limited sets by release date, with archetype notes and card metrics for each format."
 ---
-Browse set-specific draft guides. Each page starts with the official archetype overview and will grow to include card roles, strategy notes, and measured format data.
+Choose a set to explore its archetype notes or open its Card Explorer. Sets are ordered by release date, newest first.
 
 {{< set-link code="HOB" title="The Hobbit" description="Humans, Goblins, Wolves, Dwarves, and Elves." >}}
 
