@@ -23,7 +23,7 @@
 
 The Card Explorer grades are presentation-layer indices, not changes to the canonical metrics artifact. Oculus Pick Index uses baseline power (50%), role value (30%), and synergy potential (20%); it deliberately excludes context sensitivity and archetype fit because those depend on the player's evolving draft. 17Lands Pick Index ranks regularized GIH win rate within the set's published scope. Both map within-set percentile ranks to A+ through D. They are independent, retrospective/predictive evidence views—not pack-context recommendations.
 
-Last reviewed: 2026-12-02
+Last reviewed: 2026-12-03
 
 This page distinguishes implemented foundations from an integrated, user-ready feature. Code and tests existing does not mean a feature is connected to the macOS workflow or validated with real users.
 
