@@ -8,7 +8,7 @@ on:
         required: true
         type: choice
         default: all
-        options: [all, TRK, HOB, ECL, TDM, SOS]
+        options: [all, TRK, HOB, ECL, TDM, SOS, TLA]
       event_type:
         description: 17Lands event scope for observed metrics
         required: true
