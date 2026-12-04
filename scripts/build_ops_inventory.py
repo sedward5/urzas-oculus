@@ -269,10 +269,11 @@ def recommended_next_step(item):
     if metrics.get("state") == "missing" and archive_count:
         return {"label": "Publish canonical card metrics", "detail": "Import the retained public archives and publish observed metrics alongside the predictive baseline.",
                 "url": METRICS_WORKFLOW, "link_label": "Open metrics workflow"}
-    if not (item.get("prediction") or {}).get("artifacts"):
-        return {"label": "Generate predictive baseline", "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
+    prediction = item.get("prediction") or {}
+    if metrics.get("predictive_status") != "available" and not prediction.get("artifacts"):
+        return {"label": "Generate predictive baseline", "detail": "No canonical predictive baseline is published for this set. Add it to the supported predictive inputs and publish a validated artifact.",
                 "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh", "link_label": "Review predictive inputs"}
-    if metrics.get("state") in {"current", "partial", "stale"}:
+    if metrics.get("predictive_status") == "available" and metrics.get("state") in {"current", "partial", "stale", "not_yet_eligible"}:
         return {"label": "Review metric coverage", "detail": metrics.get("next_action") or "Check sample counts and source freshness before relying on individual ratings.",
                 "url": "/", "link_label": "Review published metrics"}
     return {"label": "Review set status", "detail": "Source acquisition is present. Check the expanded sections for any remaining evidence or publication gaps.",
@@ -333,10 +334,17 @@ def build_inventory(root, discovered=None, runs=None):
             "url": guide or f"https://www.google.com/search?q={search_query}"
         }
         prediction_dir = root / "website" / "static" / "data" / "predictions" / code
-        prediction_files = sorted(str(path.relative_to(root)) for path in prediction_dir.glob("*.json")) if prediction_dir.is_dir() else []
-        item["prediction"] = {"status": "available" if prediction_files else "not_generated",
-            "artifacts": prediction_files}
-        item["metrics_publication"] = metrics_publication_status(root, code)
+        legacy_prediction_files = sorted(str(path.relative_to(root)) for path in prediction_dir.glob("*.json")) if prediction_dir.is_dir() else []
+        metrics_status = metrics_publication_status(root, code)
+        canonical_prediction = (metrics_status.get("artifact_path")
+            if metrics_status.get("predictive_status") == "available" else None)
+        prediction_files = ([canonical_prediction] if canonical_prediction else []) + legacy_prediction_files
+        item["prediction"] = {
+            "status": "available" if prediction_files else "not_generated",
+            "artifacts": prediction_files,
+            "source": "canonical_metrics" if canonical_prediction else ("legacy_prediction" if legacy_prediction_files else None)
+        }
+        item["metrics_publication"] = metrics_status
 
         # Merge public discovery with retained event manifests. The public
         # listing is optional and may be unavailable long after acquisition.

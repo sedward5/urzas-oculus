@@ -94,3 +94,6 @@ python3 scripts/validate_card_explorer_output.py --public-dir website/public
 ```
 
 The Hugo commands require Hugo Extended 0.147.9. For the full path-aware validation matrix, cache policy, and outstanding maintainer checks, see [CI efficiency policy](CI_EFFICIENCY.md).
+
+
+Ops predictive-baseline status is derived from the `predictive` section of `website/static/data/metrics/<SET>/current.json`, the canonical artifact consumed by Card Explorer. The legacy `website/static/data/predictions/` directory is not authoritative for publication status. A predictive-only artifact (such as TRK) is still a valid baseline; missing 17Lands observations must not be reported as a missing predictive baseline.

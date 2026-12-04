@@ -193,8 +193,11 @@
         "url": "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide"
       },
       "prediction": {
-        "status": "not_generated",
-        "artifacts": []
+        "status": "available",
+        "artifacts": [
+          "website/static/data/metrics/TRK/current.json"
+        ],
+        "source": "canonical_metrics"
       },
       "processed_data": {
         "status": "not_checked",
@@ -223,10 +226,10 @@
         "next_action": "Predictive data is available; no compatible observed public archive is currently recorded."
       },
       "next_step": {
-        "label": "Generate predictive baseline",
-        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
-        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
-        "link_label": "Review predictive inputs"
+        "label": "Review metric coverage",
+        "detail": "Predictive data is available; no compatible observed public archive is currently recorded.",
+        "url": "/",
+        "link_label": "Review published metrics"
       }
     },
     {
@@ -453,8 +456,11 @@
         "url": "https://magic.wizards.com/en/news/feature/the-hobbit-prerelease-guide"
       },
       "prediction": {
-        "status": "not_generated",
-        "artifacts": []
+        "status": "available",
+        "artifacts": [
+          "website/static/data/metrics/HOB/current.json"
+        ],
+        "source": "canonical_metrics"
       },
       "processed_data": {
         "status": "not_generated",
@@ -500,10 +506,10 @@
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       },
       "next_step": {
-        "label": "Generate predictive baseline",
-        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
-        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
-        "link_label": "Review predictive inputs"
+        "label": "Review metric coverage",
+        "detail": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold.",
+        "url": "/",
+        "link_label": "Review published metrics"
       }
     },
     {
@@ -840,8 +846,11 @@
         "url": "https://magic.wizards.com/en/news/feature/lorwyn-eclipsed-prerelease-guide"
       },
       "prediction": {
-        "status": "not_generated",
-        "artifacts": []
+        "status": "available",
+        "artifacts": [
+          "website/static/data/metrics/ECL/current.json"
+        ],
+        "source": "canonical_metrics"
       },
       "processed_data": {
         "status": "not_generated",
@@ -887,10 +896,10 @@
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       },
       "next_step": {
-        "label": "Generate predictive baseline",
-        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
-        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
-        "link_label": "Review predictive inputs"
+        "label": "Review metric coverage",
+        "detail": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold.",
+        "url": "/",
+        "link_label": "Review published metrics"
       }
     },
     {
@@ -1259,8 +1268,11 @@
         "url": "https://magic.wizards.com/en/news/feature/tarkir-dragonstorm-prerelease-guide"
       },
       "prediction": {
-        "status": "not_generated",
-        "artifacts": []
+        "status": "available",
+        "artifacts": [
+          "website/static/data/metrics/TDM/current.json"
+        ],
+        "source": "canonical_metrics"
       },
       "processed_data": {
         "status": "not_generated",
@@ -1306,10 +1318,10 @@
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       },
       "next_step": {
-        "label": "Generate predictive baseline",
-        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
-        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
-        "link_label": "Review predictive inputs"
+        "label": "Review metric coverage",
+        "detail": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold.",
+        "url": "/",
+        "link_label": "Review published metrics"
       }
     },
     {
