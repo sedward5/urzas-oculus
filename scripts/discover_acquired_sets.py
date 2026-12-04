@@ -7,11 +7,15 @@ from pathlib import Path
 import re
 import sys
 
+
 def discover(root: Path) -> dict[str, Path]:
-    sets_root = root / "website/static/data/sets"
-    acquired = {}
+    """Return set codes backed by a valid, non-empty Scryfall manifest file."""
+    root = root.resolve()
+    sets_root = root / "website" / "static" / "data" / "sets"
+    acquired: dict[str, Path] = {}
     if not sets_root.is_dir():
         return acquired
+
     for directory in sorted(sets_root.iterdir()):
         if not directory.is_dir() or not re.fullmatch(r"[A-Za-z0-9]{2,8}", directory.name):
             continue
@@ -22,31 +26,44 @@ def discover(root: Path) -> dict[str, Path]:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
+        if not isinstance(manifest, dict):
+            continue
         if str(manifest.get("set_code", "")).upper() != directory.name.upper():
             continue
         if not manifest.get("generated_at"):
             continue
+
         for record in manifest.get("files", []):
-            relative = record.get("path", "")
+            if not isinstance(record, dict):
+                continue
+            relative = str(record.get("path", ""))
             if "scryfall" not in relative.lower():
                 continue
             candidate = (directory / relative).resolve()
-            if not candidate.is_relative_to(directory.resolve()) or not candidate.is_file() or not candidate.stat().st_size:
+            if not candidate.is_relative_to(directory.resolve()):
+                continue
+            if not candidate.is_file() or not candidate.stat().st_size:
                 continue
             try:
                 cards = json.loads(candidate.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
-            if isinstance(cards, list) and cards:
+
+            # Scryfall search responses wrap cards in {"data": [...]}; some
+            # acquisition paths store the card array directly.
+            card_records = cards if isinstance(cards, list) else cards.get("data", []) if isinstance(cards, dict) else []
+            if isinstance(card_records, list) and card_records:
                 acquired[directory.name.upper()] = candidate
                 break
     return acquired
+
 
 def resolve(root: Path, requested: str) -> list[str]:
     acquired = discover(root)
     if requested.strip().lower() == "all":
         if not acquired:
-            raise ValueError("No acquired sets found. Run Acquire Set Data first.")
+            sets_root = root.resolve() / "website" / "static" / "data" / "sets"
+            raise ValueError(f"No acquired sets found under {sets_root}. Expected each set manifest to reference a non-empty Scryfall card list.")
         return sorted(acquired)
     code = requested.strip().upper()
     if not re.fullmatch(r"[A-Z0-9]{2,8}", code):
@@ -56,9 +73,10 @@ def resolve(root: Path, requested: str) -> list[str]:
         raise ValueError(f"{code} has no committed Scryfall acquisition manifest/card file. Available acquired sets: {available}")
     return [code]
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path.cwd(), help="Repository root (defaults to the current working directory)")
     parser.add_argument("--resolve", required=True, help="Set code or all")
     parser.add_argument("--output", type=Path, help="GitHub Actions output file")
     args = parser.parse_args()
@@ -68,6 +86,7 @@ def main():
         with args.output.open("a", encoding="utf-8") as stream:
             stream.write(f"codes={value}\n")
     print(f"Resolved {len(codes)} acquired set(s): {value}")
+
 
 if __name__ == "__main__":
     try:
