@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "generated_at": "2026-12-04T00:35:16.155553+00:00",
   "sets": [
     {
@@ -65,6 +65,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -130,6 +136,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -209,6 +221,12 @@
         "archive_manifest_age_days": [],
         "sample_coverage": {},
         "next_action": "Predictive data is available; no compatible observed public archive is currently recorded."
+      },
+      "next_step": {
+        "label": "Generate predictive baseline",
+        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
+        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
+        "link_label": "Review predictive inputs"
       }
     },
     {
@@ -274,6 +292,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -339,6 +363,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -468,6 +498,12 @@
           "printingIDsUnlinked": 17
         },
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
+      },
+      "next_step": {
+        "label": "Generate predictive baseline",
+        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
+        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
+        "link_label": "Review predictive inputs"
       }
     },
     {
@@ -533,6 +569,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -613,8 +655,8 @@
         "review_status": null
       },
       "wizards_guide": {
-        "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Secrets%20of%20Strixhaven%20prerelease%20guide"
+        "status": "found_in_acquisition_evidence",
+        "url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"
       },
       "prediction": {
         "status": "not_generated",
@@ -637,6 +679,12 @@
         ],
         "next_action": "Run the metrics publication workflow to import the retained public archives.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Review archetypes and build set page",
+        "detail": "Promote guide-derived archetypes into the catalog, add card relationships, then generate and inspect the set overview. Correct source interpretations later if needed.",
+        "url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide",
+        "link_label": "Open source guide"
       }
     },
     {
@@ -702,6 +750,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -831,6 +885,12 @@
           "printingIDsUnlinked": 27
         },
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
+      },
+      "next_step": {
+        "label": "Generate predictive baseline",
+        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
+        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
+        "link_label": "Review predictive inputs"
       }
     },
     {
@@ -896,6 +956,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -961,6 +1027,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1026,6 +1098,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1091,6 +1169,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1220,6 +1304,12 @@
           "printingIDsUnlinked": 23
         },
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
+      },
+      "next_step": {
+        "label": "Generate predictive baseline",
+        "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
+        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
+        "link_label": "Review predictive inputs"
       }
     },
     {
@@ -1285,6 +1375,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1350,6 +1446,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1415,6 +1517,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1480,6 +1588,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1545,6 +1659,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1610,6 +1730,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1675,6 +1801,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1740,6 +1872,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1805,6 +1943,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1870,6 +2014,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -1935,6 +2085,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2000,6 +2156,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2065,6 +2227,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2130,6 +2298,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2195,6 +2369,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2260,6 +2440,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2325,6 +2511,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2390,6 +2582,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2455,6 +2653,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2520,6 +2724,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2585,6 +2795,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2650,6 +2866,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2715,6 +2937,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2780,6 +3008,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2845,6 +3079,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2910,6 +3150,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -2975,6 +3221,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3040,6 +3292,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3105,6 +3363,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3170,6 +3434,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3235,6 +3505,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3300,6 +3576,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3365,6 +3647,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3430,6 +3718,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3495,6 +3789,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3560,6 +3860,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3625,6 +3931,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3690,6 +4002,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3755,6 +4073,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3820,6 +4144,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3885,6 +4215,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -3950,6 +4286,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4015,6 +4357,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4080,6 +4428,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4145,6 +4499,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4210,6 +4570,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4275,6 +4641,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4340,6 +4712,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4405,6 +4783,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4470,6 +4854,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4535,6 +4925,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4600,6 +4996,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4665,6 +5067,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4730,6 +5138,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4795,6 +5209,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4860,6 +5280,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4925,6 +5351,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -4990,6 +5422,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5055,6 +5493,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5120,6 +5564,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5185,6 +5635,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5250,6 +5706,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5315,6 +5777,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5380,6 +5848,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5445,6 +5919,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5510,6 +5990,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5575,6 +6061,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5640,6 +6132,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5705,6 +6203,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5770,6 +6274,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5835,6 +6345,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5900,6 +6416,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -5965,6 +6487,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6030,6 +6558,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6095,6 +6629,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6160,6 +6700,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6225,6 +6771,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6290,6 +6842,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6355,6 +6913,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6420,6 +6984,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6485,6 +7055,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6550,6 +7126,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6615,6 +7197,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6680,6 +7268,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6745,6 +7339,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6810,6 +7410,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6875,6 +7481,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -6940,6 +7552,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7005,6 +7623,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7070,6 +7694,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7135,6 +7765,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7200,6 +7836,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7265,6 +7907,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7330,6 +7978,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7395,6 +8049,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7460,6 +8120,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7525,6 +8191,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7590,6 +8262,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7655,6 +8333,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7720,6 +8404,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7785,6 +8475,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7850,6 +8546,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7915,6 +8617,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -7980,6 +8688,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8045,6 +8759,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8110,6 +8830,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8175,6 +8901,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8240,6 +8972,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8305,6 +9043,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8370,6 +9114,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8435,6 +9185,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8500,6 +9256,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8565,6 +9327,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8630,6 +9398,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8695,6 +9469,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8760,6 +9540,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8825,6 +9611,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8890,6 +9682,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -8955,6 +9753,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9020,6 +9824,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9085,6 +9895,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9150,6 +9966,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9215,6 +10037,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9280,6 +10108,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9345,6 +10179,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9410,6 +10250,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9475,6 +10321,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9540,6 +10392,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9605,6 +10463,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9670,6 +10534,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9735,6 +10605,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9800,6 +10676,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9865,6 +10747,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9930,6 +10818,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -9995,6 +10889,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10060,6 +10960,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10125,6 +11031,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10190,6 +11102,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10255,6 +11173,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10320,6 +11244,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10385,6 +11315,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10450,6 +11386,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10515,6 +11457,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10580,6 +11528,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10645,6 +11599,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10710,6 +11670,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10775,6 +11741,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10840,6 +11812,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10905,6 +11883,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -10970,6 +11954,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11035,6 +12025,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11100,6 +12096,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11165,6 +12167,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11230,6 +12238,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11295,6 +12309,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11360,6 +12380,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11425,6 +12451,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11490,6 +12522,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11555,6 +12593,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11620,6 +12664,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11685,6 +12735,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11750,6 +12806,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11815,6 +12877,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11880,6 +12948,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -11945,6 +13019,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -12010,6 +13090,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -12075,6 +13161,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -12140,6 +13232,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     },
     {
@@ -12205,6 +13303,12 @@
         "archive_manifest_dates": [],
         "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
         "sample_coverage": {}
+      },
+      "next_step": {
+        "label": "Acquire source data",
+        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
+        "link_label": "Open acquisition workflow"
       }
     }
   ],

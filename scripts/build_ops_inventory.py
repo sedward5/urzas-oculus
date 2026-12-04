@@ -237,6 +237,48 @@ def metrics_publication_status(root, code):
     }
 
 
+
+
+METRICS_SUPPORTED_SETS = {"TRK", "HOB", "ECL", "TDM"}
+METRICS_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml?ref=main"
+ACQUISITION_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main"
+
+
+def recommended_next_step(item):
+    """Return one honest, prioritized maintainer action for the set."""
+    code = item.get("code", "").upper()
+    acquisition = item.get("acquisition") or {}
+    guide = item.get("wizards_guide") or {}
+    page = item.get("archetype_page") or {}
+    events = item.get("17lands") or []
+    archive_count = sum(int(event.get("provenance_archive_count", 0) or 0) for event in events)
+
+    if not acquisition.get("card_file_present"):
+        return {"label": "Acquire source data", "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
+                "url": ACQUISITION_WORKFLOW, "link_label": "Open acquisition workflow"}
+    if guide.get("status") == "search_available":
+        return {"label": "Find official prerelease guide", "detail": "Locate the Wizards article and rerun acquisition with its exact URL so Ops can retain source evidence.",
+                "url": guide.get("url"), "link_label": "Search Wizards articles"}
+    if page.get("status") == "missing":
+        return {"label": "Review archetypes and build set page", "detail": "Promote the verified archetypes into the reviewed catalog, then generate and inspect the set overview.",
+                "url": guide.get("url") or "/archetypes/", "link_label": "Open source guide" if guide.get("url") else "Open archetypes"}
+    if code not in METRICS_SUPPORTED_SETS and archive_count:
+        return {"label": "Add set to metrics pipeline", "detail": "This set has retained 17Lands archives, but canonical metrics publication currently supports TRK, HOB, ECL, and TDM only.",
+                "url": "https://github.com/sedward5/urzas-oculus/blob/main/.github/workflows/publish-card-metrics.yml", "link_label": "Review metrics workflow"}
+    metrics = item.get("metrics_publication") or {}
+    if metrics.get("state") == "missing" and archive_count:
+        return {"label": "Publish canonical card metrics", "detail": "Import the retained public archives and publish observed metrics alongside the predictive baseline.",
+                "url": METRICS_WORKFLOW, "link_label": "Open metrics workflow"}
+    if not (item.get("prediction") or {}).get("artifacts"):
+        return {"label": "Generate predictive baseline", "detail": "Add the set to the supported predictive inputs after its reviewed card relationships are ready.",
+                "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh", "link_label": "Review predictive inputs"}
+    if metrics.get("state") in {"current", "partial", "stale"}:
+        return {"label": "Review metric coverage", "detail": metrics.get("next_action") or "Check sample counts and source freshness before relying on individual ratings.",
+                "url": "/", "link_label": "Review published metrics"}
+    return {"label": "Review set status", "detail": "Source acquisition is present. Check the expanded sections for any remaining evidence or publication gaps.",
+            "url": "/ops/", "link_label": "Review set details"}
+
+
 def build_inventory(root, discovered=None, runs=None):
     root = Path(root)
     report = discovered if discovered is not None else set_catalog.discover(root)
@@ -253,11 +295,14 @@ def build_inventory(root, discovered=None, runs=None):
             page_meta.get("content_status", "preliminary") if page_path.is_file() else "missing")
         evidence_path = page_meta.get("evidence_path")
         evidence = read_json(root / "website" / evidence_path) if evidence_path else {}
+        if not evidence:
+            evidence = read_json(set_root / "wizards" / "guide-evidence.json")
         evidence_images = evidence.get("overview_images") or []
         evidence_image = next((entry for entry in evidence_images if entry.get("url")), {})
         image = archetype.get("overview_image") or {}
         image_url = image.get("source_url") or evidence_image.get("url")
-        guide = archetype.get("source_url") or evidence.get("source_url") or page_meta.get("source_url")
+        guide = (archetype.get("source_url") or evidence.get("source_url")
+                 or page_meta.get("source_url") or (manifest.get("wizards_guide") or {}).get("url"))
         scryfall_records = sum(
             int(entry.get("records", 0)) for entry in manifest.get("files", [])
             if "scryfall" in entry.get("path", "").lower() and entry.get("records") is not None
@@ -282,9 +327,10 @@ def build_inventory(root, discovered=None, runs=None):
         guide_status = ("found_in_reviewed_catalog" if archetype.get("source_url") else
             "found_in_acquisition_evidence" if evidence.get("source_url") else
             "found_on_archetype_page" if page_meta.get("source_url") else "search_available")
+        search_query = quote(f'site:magic.wizards.com/en/news/feature "{item["name"]}" "Prerelease Guide"')
         item["wizards_guide"] = {
             "status": guide_status,
-            "url": guide or f"https://magic.wizards.com/en/search?search={quote(item['name'] + ' prerelease guide')}"
+            "url": guide or f"https://www.google.com/search?q={search_query}"
         }
         prediction_dir = root / "website" / "static" / "data" / "predictions" / code
         prediction_files = sorted(str(path.relative_to(root)) for path in prediction_dir.glob("*.json")) if prediction_dir.is_dir() else []
@@ -336,6 +382,7 @@ def build_inventory(root, discovered=None, runs=None):
             )
             merged_events.append(event)
         item["17lands"] = merged_events
+        item["next_step"] = recommended_next_step(item)
         if merged_events:
             statuses = [event["processed_data"]["status"] for event in merged_events]
             processed_status = ("available" if "available" in statuses else
@@ -353,7 +400,7 @@ def build_inventory(root, discovered=None, runs=None):
         # Keep catalog health separate from retained acquisition evidence.
         if retained_events and not discovered_events:
             item["17lands_status"] = "catalog_unavailable_acquisition_retained" if report.get("source_status", {}).get("17lands", {}).get("status") == "unavailable" else "acquisition_manifest_present"
-    report["schema_version"] = 3
+    report["schema_version"] = 4
     report["workflow_runs"] = runs if runs is not None else workflow_history()
     report["workflow_urls"] = {
         "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
