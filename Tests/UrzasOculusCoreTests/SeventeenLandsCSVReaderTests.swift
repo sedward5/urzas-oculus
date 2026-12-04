@@ -14,14 +14,18 @@ final class SeventeenLandsCSVReaderTests: XCTestCase {
 
         var capturedHeader: SeventeenLandsCSVHeader?
         var rows: [[String]] = []
+        var progress: [Int] = []
         let count = try SeventeenLandsCSVReader.readTable(
             from: file,
             chunkSize: 7,
             onHeader: { capturedHeader = $0 },
-            onRow: { rows.append($0) }
+            onRow: { rows.append($0) },
+            progressInterval: 1,
+            onProgress: { progress.append($0) }
         )
 
         XCTAssertEqual(count, 2)
+        XCTAssertEqual(progress, [1, 2])
         XCTAssertEqual(capturedHeader?.columns, ["name", "opening_hand", "drawn"])
         XCTAssertEqual(capturedHeader?.value(for: "drawn", in: rows[0]), "1")
         XCTAssertEqual(rows[0], ["Card, Name", "2", "1"])

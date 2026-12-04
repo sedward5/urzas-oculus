@@ -1,6 +1,7 @@
 ---
 title: "Secrets of Strixhaven"
 description: "Official Wizards draft archetypes and strategy notes for Secrets of Strixhaven. Preliminary source-based content; card relationships await review."
+date: 2026-04-24T00:00:00Z
 set_code: "SOS"
 content_status: "preliminary"
 layout: "archetype-set-preliminary"
