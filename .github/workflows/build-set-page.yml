@@ -46,7 +46,7 @@ jobs:
           python3 scripts/sync_reviewed_card_catalog.py
           python3 scripts/generate_website_archetype_pages.py
           python3 scripts/build_card_scores_index.py
-      - name: Refresh Ops next action
+      - name: Refresh Ops inventory after page generation
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -63,7 +63,7 @@ jobs:
           from pathlib import Path
           code = os.environ["SET_CODE"].upper()
           page = Path(f"website/content/archetypes/{code.lower()}/_index.md").read_text(encoding="utf-8")
-          match = re.search(r"(?m)^date: (\\d{4}-\\d{2}-\\d{2})T00:00:00Z$", page)
+          match = re.search(r"(?m)^date: (\d{4}-\d{2}-\d{2})T00:00:00Z$", page)
           if not match:
               raise SystemExit(f"{code} page is missing its canonical release date")
           inventory = json.loads(Path("website/static/data/ops/limited-sets.json").read_text(encoding="utf-8"))
