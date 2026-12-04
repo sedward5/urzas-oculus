@@ -185,6 +185,7 @@ public final class SeventeenLandsGameMetricsAccumulator {
     }
 
     private static func parseCount(_ value: String, column: String) throws -> Int {
+        if value.isEmpty { return 0 }
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return 0 }
         guard let count = Int(trimmed), count >= 0 else {
@@ -213,7 +214,8 @@ public enum SeventeenLandsGameMetricsImporter {
         snapshotID: String,
         sourceUpdatedAt: Date? = nil,
         importedAt: Date = .now,
-        into store: LocalDataStore
+        into store: LocalDataStore,
+        progressHandler: ((Int) -> Void)? = nil
     ) throws -> DatasetSnapshot {
         guard request.userGroup == "all" else {
             throw SeventeenLandsMetricsError.unsupportedUserGroup(request.userGroup)
@@ -229,7 +231,9 @@ public enum SeventeenLandsGameMetricsImporter {
             },
             onRow: { row in
                 try accumulator?.consume(row)
-            }
+            },
+            progressInterval: progressHandler == nil ? nil : 100_000,
+            onProgress: progressHandler
         )
         guard rowCount > 0, let accumulator,
               accumulator.overallWinRate != nil else {
