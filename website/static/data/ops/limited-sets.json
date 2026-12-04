@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-04T17:22:07.589Z",
+  "generated_at": "2026-12-04T21:19:18.810014+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -35,6 +35,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -107,6 +108,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -182,7 +184,8 @@
         }
       },
       "archetype_page": {
-        "status": "preliminary",
+        "status": "published",
+        "content_status": "preliminary",
         "url": "/archetypes/trk/"
       },
       "archetype_image": {
@@ -211,7 +214,7 @@
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/TRK/current.json",
         "generated_at": "2026-12-02T20:32:20Z",
-        "artifact_age_days": 1,
+        "artifact_age_days": 2,
         "predictive_status": "available",
         "predictive_run_id": "e7af08bcdac08a7e3d545e9bb5123995483fe86e998b6e027eb8db64b820321d",
         "predictive_model_version": "predictive-rules-0.1.0",
@@ -267,6 +270,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -339,6 +343,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -447,7 +452,8 @@
         }
       },
       "archetype_page": {
-        "status": "reviewed",
+        "status": "published",
+        "content_status": "reviewed",
         "url": "/archetypes/hob/"
       },
       "archetype_image": {
@@ -476,7 +482,7 @@
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/HOB/current.json",
         "generated_at": "2026-12-02T20:51:02Z",
-        "artifact_age_days": 1,
+        "artifact_age_days": 2,
         "predictive_status": "available",
         "predictive_run_id": "909c73b63216274e8b44015a3872546175097e46b21ae4521b322de3fd256ba5",
         "predictive_model_version": "predictive-rules-0.1.0",
@@ -549,6 +555,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -657,7 +664,8 @@
         }
       },
       "archetype_page": {
-        "status": "preliminary",
+        "status": "published",
+        "content_status": "preliminary",
         "url": "/archetypes/sos/"
       },
       "archetype_image": {
@@ -759,6 +767,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -867,7 +876,8 @@
         }
       },
       "archetype_page": {
-        "status": "reviewed",
+        "status": "published",
+        "content_status": "reviewed",
         "url": "/archetypes/ecl/"
       },
       "archetype_image": {
@@ -916,7 +926,7 @@
           "2026-12-02T17:32:33.739301+00:00"
         ],
         "archive_manifest_age_days": [
-          1
+          2
         ],
         "sample_coverage": {
           "cardMetricCount": 293,
@@ -1019,9 +1029,11 @@
         "url": "https://magic.wizards.com/en/news/feature/avatar-the-last-airbender-prerelease-guide"
       },
       "prediction": {
-        "status": "not_generated",
-        "artifacts": [],
-        "source": null
+        "status": "available",
+        "artifacts": [
+          "website/static/data/metrics/TLA/current.json"
+        ],
+        "source": "canonical_metrics"
       },
       "processed_data": {
         "status": "not_generated",
@@ -1029,23 +1041,48 @@
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "missing",
-        "artifact_status": "missing",
-        "artifact_path": null,
-        "predictive_status": "missing",
-        "observed_status": "not_imported",
+        "state": "partial",
+        "artifact_status": "available",
+        "artifact_path": "website/static/data/metrics/TLA/current.json",
+        "generated_at": "2026-12-04T21:19:16Z",
+        "artifact_age_days": 0,
+        "predictive_status": "available",
+        "predictive_run_id": "0dc3d9596bcf70346526064e814f8c8c359f3b5c9694f1e54bf33ce95ea4f506",
+        "predictive_model_version": "predictive-rules-0.1.0",
+        "predictive_cutoff": "2026-12-04T16:49:37.621656+00:00",
+        "observed_status": "available",
+        "observed_snapshot_id": "17lands-TLA-PremierDraft-f264cd072a29d65eda7a",
+        "observed_scope": {
+          "eventType": "PremierDraft",
+          "format": "Limited",
+          "setCode": "TLA",
+          "userGroup": "all"
+        },
+        "observed_card_count": 278,
+        "expected_card_count": 286,
         "archive_count": 2,
         "archive_manifest_dates": [
           "2026-12-04T16:49:37.621656+00:00"
         ],
-        "next_action": "Run the metrics publication workflow to import the retained public archives.",
-        "sample_coverage": {}
+        "archive_manifest_age_days": [
+          0
+        ],
+        "sample_coverage": {
+          "cardMetricCount": 347,
+          "metricsWithDraftSample": 347,
+          "metricsWithGIHSample": 346,
+          "metricsWithoutDraftSample": 0,
+          "metricsWithoutGIHSample": 1,
+          "printingIDsLinked": 278,
+          "printingIDsUnlinked": 69
+        },
+        "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       },
       "next_step": {
-        "label": "Enable Card Explorer metrics (engineering work)",
-        "detail": "This set has retained 17Lands archives, but canonical metrics publication currently supports TRK, HOB, ECL, and TDM only. Add the set to predictive generation, observed publication, Card Explorer indexing, and CI validation before running the publication workflow.",
-        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
-        "link_label": "Review metrics integration code"
+        "label": "Review metric coverage",
+        "detail": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold.",
+        "url": "/",
+        "link_label": "Review published metrics"
       }
     },
     {
@@ -1081,6 +1118,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1153,6 +1191,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1225,6 +1264,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1333,7 +1373,8 @@
         }
       },
       "archetype_page": {
-        "status": "reviewed",
+        "status": "published",
+        "content_status": "reviewed",
         "url": "/archetypes/tdm/"
       },
       "archetype_image": {
@@ -1382,7 +1423,7 @@
           "2026-12-02T17:29:17.447927+00:00"
         ],
         "archive_manifest_age_days": [
-          1
+          2
         ],
         "sample_coverage": {
           "cardMetricCount": 286,
@@ -1435,6 +1476,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1507,6 +1549,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1579,6 +1622,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1651,6 +1695,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1723,6 +1768,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1795,6 +1841,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1867,6 +1914,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -1939,6 +1987,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2011,6 +2060,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2083,6 +2133,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2155,6 +2206,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2227,6 +2279,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2299,6 +2352,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2371,6 +2425,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2443,6 +2498,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2515,6 +2571,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2587,6 +2644,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2659,6 +2717,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2731,6 +2790,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2803,6 +2863,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2875,6 +2936,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -2947,6 +3009,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3019,6 +3082,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3091,6 +3155,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3163,6 +3228,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3235,6 +3301,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3307,6 +3374,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3379,6 +3447,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3451,6 +3520,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3523,6 +3593,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3595,6 +3666,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3667,6 +3739,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3739,6 +3812,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3811,6 +3885,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3883,6 +3958,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -3955,6 +4031,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4027,6 +4104,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4099,6 +4177,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4171,6 +4250,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4243,6 +4323,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4315,6 +4396,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4387,6 +4469,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4459,6 +4542,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4531,6 +4615,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4603,6 +4688,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4675,6 +4761,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4747,6 +4834,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4819,6 +4907,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4891,6 +4980,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -4963,6 +5053,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5035,6 +5126,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5107,6 +5199,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5179,6 +5272,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5251,6 +5345,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5323,6 +5418,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5395,6 +5491,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5467,6 +5564,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5539,6 +5637,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5611,6 +5710,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5683,6 +5783,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5755,6 +5856,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5827,6 +5929,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5899,6 +6002,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -5971,6 +6075,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6043,6 +6148,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6115,6 +6221,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6187,6 +6294,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6259,6 +6367,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6331,6 +6440,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6403,6 +6513,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6475,6 +6586,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6547,6 +6659,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6619,6 +6732,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6691,6 +6805,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6763,6 +6878,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6835,6 +6951,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6907,6 +7024,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -6979,6 +7097,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7051,6 +7170,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7123,6 +7243,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7195,6 +7316,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7267,6 +7389,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7339,6 +7462,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7411,6 +7535,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7483,6 +7608,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7555,6 +7681,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7627,6 +7754,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7699,6 +7827,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7771,6 +7900,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7843,6 +7973,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7915,6 +8046,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -7987,6 +8119,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8059,6 +8192,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8131,6 +8265,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8203,6 +8338,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8275,6 +8411,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8347,6 +8484,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8419,6 +8557,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8491,6 +8630,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8563,6 +8703,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8635,6 +8776,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8707,6 +8849,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8779,6 +8922,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8851,6 +8995,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8923,6 +9068,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -8995,6 +9141,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9067,6 +9214,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9139,6 +9287,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9211,6 +9360,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9283,6 +9433,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9355,6 +9506,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9427,6 +9579,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9499,6 +9652,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9571,6 +9725,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9643,6 +9798,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9715,6 +9871,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9787,6 +9944,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9859,6 +10017,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -9931,6 +10090,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10003,6 +10163,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10075,6 +10236,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10147,6 +10309,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10219,6 +10382,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10291,6 +10455,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10363,6 +10528,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10435,6 +10601,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10507,6 +10674,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10579,6 +10747,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10651,6 +10820,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10723,6 +10893,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10795,6 +10966,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10867,6 +11039,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -10939,6 +11112,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11011,6 +11185,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11083,6 +11258,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11155,6 +11331,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11227,6 +11404,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11299,6 +11477,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11371,6 +11550,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11443,6 +11623,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11515,6 +11696,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11587,6 +11769,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11659,6 +11842,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11731,6 +11915,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11803,6 +11988,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11875,6 +12061,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -11947,6 +12134,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12019,6 +12207,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12091,6 +12280,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12163,6 +12353,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12235,6 +12426,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12307,6 +12499,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12379,6 +12572,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12451,6 +12645,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12523,6 +12718,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12595,6 +12791,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12667,6 +12864,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12739,6 +12937,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12811,6 +13010,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12883,6 +13083,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -12955,6 +13156,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13027,6 +13229,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13099,6 +13302,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13171,6 +13375,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13243,6 +13448,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13315,6 +13521,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13387,6 +13594,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13459,6 +13667,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13531,6 +13740,7 @@
       },
       "archetype_page": {
         "status": "missing",
+        "content_status": null,
         "url": null
       },
       "archetype_image": {
@@ -13595,13 +13805,35 @@
   },
   "workflow_runs": [
     {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 10,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-04T20:24:18Z",
+      "updated_at": "2026-12-04T20:24:25Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47418235176",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 9,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-04T17:49:31Z",
+      "updated_at": "2026-12-04T17:50:30Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47391139310",
+      "event": "workflow_dispatch"
+    },
+    {
       "workflow": "build-set-page.yml",
       "name": "Build Set Page",
       "run_number": 3,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-04T17:14:37Z",
-      "updated_at": "2026-12-04T17:14:42Z",
+      "updated_at": "2026-12-04T17:14:54Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47384855446",
       "event": "workflow_dispatch"
     },
@@ -13680,28 +13912,6 @@
       "created_at": "2026-12-02T18:38:57Z",
       "updated_at": "2026-12-02T19:38:59Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46942614458",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "publish-card-metrics.yml",
-      "name": "Publish Canonical Card Metrics",
-      "run_number": 5,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-02T18:26:59Z",
-      "updated_at": "2026-12-02T18:28:24Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46940213582",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "publish-card-metrics.yml",
-      "name": "Publish Canonical Card Metrics",
-      "run_number": 4,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-02T17:40:18Z",
-      "updated_at": "2026-12-02T17:41:33Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46934166151",
       "event": "workflow_dispatch"
     },
     {
@@ -13799,5 +14009,5 @@
     "build_set_page": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
     "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
   },
-  "discovery_generated_at": "2026-12-04T16:49:58.064794+00:00"
+  "discovery_generated_at": "2026-12-04T17:22:07.589Z"
 }
