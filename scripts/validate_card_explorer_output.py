@@ -7,7 +7,7 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 
-SET_CODES = ("TRK", "HOB", "ECL", "TDM", "SOS")
+
 SCRIPT_IDS = {"card-explorer-data", "card-explorer-scores"}
 
 
@@ -86,9 +86,13 @@ def validate_page(public_dir: Path, set_code: str) -> tuple[int, int]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--public-dir", type=Path, default=Path("website/public"))
+    parser.add_argument("--set-codes", nargs="+", help="Optional explicit set codes; otherwise discover rendered Card Explorer routes.")
     args = parser.parse_args()
 
-    for set_code in SET_CODES:
+    set_codes = args.set_codes or sorted(path.parent.name.upper() for path in (args.public_dir / "cards").glob("*/index.html"))
+    if not set_codes:
+        raise SystemExit("No Card Explorer routes found to validate.")
+    for set_code in set_codes:
         card_count, scored_count = validate_page(args.public_dir, set_code)
         print(f"{set_code}: {scored_count}/{card_count} cards have canonical metrics in rendered HTML")
 
