@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       set_code:
-        description: Set to publish (all includes every currently supported set)
+        description: Set code to publish, or all acquired sets
         required: true
         type: string
         default: all
@@ -70,8 +70,8 @@ jobs:
             mkdir -p "$WORK"
             PREDICTIVE_DIR="$(find "dist/predictive-artifacts/runs/$SET_CODE" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
             test -n "$PREDICTIVE_DIR"
-            CARD_SOURCE="$(python3 scripts/resolve_predictive_card_source.py "$SET_CODE" "$SOURCE_MANIFEST")"
             SOURCE_MANIFEST="website/static/data/sets/$SET_CODE/manifest.json"
+            CARD_SOURCE="$(python3 scripts/resolve_predictive_card_source.py "$SET_CODE" "$SOURCE_MANIFEST")"
             test -s "$CARD_SOURCE"
             test -s "$SOURCE_MANIFEST"
 
@@ -162,6 +162,8 @@ jobs:
         run: hugo --minify --destination /tmp/oculus-hugo-public
 
       - name: Verify rendered Card Explorer metrics
+        env:
+          SET_CODES: ${{ steps.sets.outputs.codes }}
         run: python3 scripts/validate_card_explorer_output.py --public-dir /tmp/oculus-hugo-public --set-codes $SET_CODES --skip-missing
 
       - name: Upload canonical artifacts and site preview
