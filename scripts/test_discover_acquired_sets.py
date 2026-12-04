@@ -28,7 +28,7 @@ class DiscoverAcquiredSetsTests(unittest.TestCase):
             directory = root / "website/static/data/sets" / "TLA"
             cards = directory / "scryfall" / "tla-cards.json"
             cards.parent.mkdir(parents=True)
-            cards.write_text(json.dumps({"object": "list", "data": [{"id": "card-1"}]}), encoding="utf-8")
+            cards.write_text(json.dumps({"set_code": "TLA", "cards": [{"id": "card-1"}]}), encoding="utf-8")
             (directory / "manifest.json").write_text(json.dumps({
                 "set_code": "TLA",
                 "generated_at": "2026-12-04T00:00:00Z",
