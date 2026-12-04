@@ -2,6 +2,10 @@ import json
 import pathlib
 import tempfile
 import unittest
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from resolve_predictive_card_source import resolve
 
