@@ -51,7 +51,9 @@ public enum SeventeenLandsCSVReader {
         from url: URL,
         chunkSize: Int = 64 * 1024,
         onHeader: @escaping (SeventeenLandsCSVHeader) throws -> Void,
-        onRow: @escaping ([String]) throws -> Void
+        onRow: @escaping ([String]) throws -> Void,
+        progressInterval: Int? = nil,
+        onProgress: ((Int) -> Void)? = nil
     ) throws -> Int {
         var header: SeventeenLandsCSVHeader?
         var rowCount = 0
@@ -69,6 +71,10 @@ public enum SeventeenLandsCSVReader {
                 }
                 try onRow(values)
                 rowCount += 1
+                if let progressInterval, progressInterval > 0,
+                   rowCount.isMultiple(of: progressInterval) {
+                    onProgress?(rowCount)
+                }
             }
         }
         guard header != nil else { throw SeventeenLandsCSVError.missingHeader }
