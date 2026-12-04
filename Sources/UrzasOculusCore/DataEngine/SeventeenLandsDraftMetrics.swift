@@ -105,7 +105,9 @@ public final class SeventeenLandsDraftMetricsAccumulator {
         }
         currentPack = key
         let lane = rawPickNumber % 8
-        var sightings = currentSightings[lane] ?? [:]
+        // Remove before mutating so Swift can keep the lane dictionary uniquely owned.
+        // Copying the nested dictionary on every pick is expensive for wide archives.
+        var sightings = currentSightings.removeValue(forKey: lane) ?? [:]
 
         for column in packCardColumns {
             let count = try Self.parseCount(row[column.index], column: header.columns[column.index])
@@ -196,6 +198,7 @@ public final class SeventeenLandsDraftMetricsAccumulator {
     }
 
     private static func parseCount(_ value: String, column: String) throws -> Int {
+        if value.isEmpty { return 0 }
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return 0 }
         guard let count = Int(trimmed), count >= 0 else {
@@ -216,7 +219,8 @@ public enum SeventeenLandsDraftMetricsImporter {
         snapshotID: String,
         sourceUpdatedAt: Date? = nil,
         importedAt: Date = .now,
-        into store: LocalDataStore
+        into store: LocalDataStore,
+        progressHandler: ((Int) -> Void)? = nil
     ) throws -> DatasetSnapshot {
         guard request.userGroup == "all" else {
             throw SeventeenLandsMetricsError.unsupportedUserGroup(request.userGroup)
@@ -230,7 +234,9 @@ public enum SeventeenLandsDraftMetricsImporter {
             },
             onRow: { row in
                 try accumulator?.consume(row)
-            }
+            },
+            progressInterval: progressHandler == nil ? nil : 100_000,
+            onProgress: progressHandler
         )
         let metrics = accumulator?.finish() ?? []
         guard rowCount > 0, !metrics.isEmpty else {
