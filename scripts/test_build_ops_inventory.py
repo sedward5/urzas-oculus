@@ -90,6 +90,41 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["archetype_image"]["status"], "present")
             self.assertEqual(item["next_step"]["label"], "Review prerelease guide")
 
+
+    def test_flags_archived_set_not_yet_supported_by_metrics_workflow(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/SOS"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text(json.dumps({
+                "generated_at": "2026-12-04T00:35:01Z",
+                "status": {"scryfall": "acquired"},
+                "files": [{"path": "scryfall/sos-cards.json", "records": 271}]
+            }))
+            (set_root / "scryfall/sos-cards.json").write_text("{}")
+            archetypes = root / "scripts/data"
+            archetypes.mkdir(parents=True)
+            (archetypes / "reviewed_archetypes.json").write_text(json.dumps({
+                "sets": {"SOS": {"source_url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"}}
+            }))
+            event_root = root / "website/static/data/17lands/SOS/PremierDraft"
+            event_root.mkdir(parents=True)
+            (event_root / "manifest.json").write_text(json.dumps({
+                "set_code": "SOS", "event_type": "PremierDraft",
+                "archives": {
+                    "draft": {"url": "https://example.test/draft.csv.gz", "bytes": 100, "sha256": "a", "gzip_valid": True},
+                    "game": {"url": "https://example.test/game.csv.gz", "bytes": 100, "sha256": "b", "gzip_valid": True}
+                }
+            }))
+            page = root / "website/content/archetypes/sos"
+            page.mkdir(parents=True)
+            (page / "_index.md").write_text("---\ncontent_status: \"reviewed\"\n---\n")
+            report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["next_step"]["label"], "Add set to metrics pipeline")
+            self.assertIn("currently supports TRK, HOB, ECL, and TDM only", item["next_step"]["detail"])
+            self.assertIn(".github/workflows/publish-card-metrics.yml", item["next_step"]["url"])
+
     def test_prerelease_search_fallback_uses_search_engine_not_broken_wizards_route(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
