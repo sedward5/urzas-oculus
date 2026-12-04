@@ -32,9 +32,12 @@ class EmbeddedJSONParser(HTMLParser):
             self.current_id = None
 
 
-def validate_page(public_dir: Path, set_code: str) -> tuple[int, int]:
+def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False) -> tuple[int, int] | None:
     page = public_dir / "cards" / set_code.lower() / "index.html"
     if not page.is_file():
+        if skip_missing:
+            print(f"{set_code}: no Card Explorer route exists yet; metrics will be indexed for a future route.")
+            return None
         raise ValueError(f"{set_code}: built Card Explorer page is missing: {page}")
 
     parser = EmbeddedJSONParser()
@@ -87,14 +90,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--public-dir", type=Path, default=Path("website/public"))
     parser.add_argument("--set-codes", nargs="+", help="Optional explicit set codes; otherwise discover rendered Card Explorer routes.")
+    parser.add_argument("--skip-missing", action="store_true", help="Skip selected sets that do not have a Card Explorer route yet.")
     args = parser.parse_args()
 
     set_codes = args.set_codes or sorted(path.parent.name.upper() for path in (args.public_dir / "cards").glob("*/index.html"))
     if not set_codes:
         raise SystemExit("No Card Explorer routes found to validate.")
     for set_code in set_codes:
-        card_count, scored_count = validate_page(args.public_dir, set_code)
-        print(f"{set_code}: {scored_count}/{card_count} cards have canonical metrics in rendered HTML")
+        result = validate_page(args.public_dir, set_code, skip_missing=args.skip_missing)
+        if result is not None:
+            card_count, scored_count = result
+            print(f"{set_code}: {scored_count}/{card_count} cards have canonical metrics in rendered HTML")
 
 
 if __name__ == "__main__":
