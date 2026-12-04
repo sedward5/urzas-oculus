@@ -1,6 +1,6 @@
 # Project state and accumulated decisions
 
-Last reviewed: 2026-12-02
+Last reviewed: 2026-12-03
 
 This is the durable project handoff, consolidating decisions and findings previously spread across PRs, workflow artifacts, and planning discussions. It complements [steering](PROJECT_STEERING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [decision records](DECISIONS.md), and the [Draft Cockpit UX specification](DRAFT_COCKPIT_UX.md).
 
@@ -26,7 +26,9 @@ Do not describe independent foundations as a complete connected workflow.
 ## Recent implementation updates (November 25–December 2)
 
 - **PRs #103–107 — canonical metrics publication milestone:** normalized Scryfall input, immutable predictive runs, empirical 17Lands exports, a versioned combined schema, automated publication, and shared offline app/Hugo consumers are merged. The first publication run and HOB PremierDraft source/coverage reconciliation remain maintainer tasks. This does not change the Phase 0 capture-validation gate or make live draft recommendations available.
-- **PR #108 — CI/CD efficiency (in progress):** concurrency cancellation, path-aware validation, SwiftPM build caching, main-only packaging/release, and main/weekly CodeQL scans. See [CI efficiency policy](CI_EFFICIENCY.md) for the measured baseline, trade-offs, and maintainer test plan.
+- **PR #108 — CI/CD efficiency (merged):** concurrency cancellation, path-aware validation, SwiftPM build caching, main-only packaging/release, and main/weekly CodeQL scans are implemented. The remaining maintainer work is to exercise the documented change-type matrix and collect comparable timing/cache measurements. See [CI efficiency policy](CI_EFFICIENCY.md).
+- **PR #119 — Card Explorer metrics publication fix (merged):** restored Hugo's default data mount, corrected ECL to Lorwyn Eclipsed, and added rendered-output validation for all four sets. The final revision passed macOS CI, Website CI/Hugo, CodeQL, and Cloudflare preview validation.
+- **PR #120 — workflow operations cleanup (in progress):** add an operator runbook and retire the completed one-time replay-quality audit from the Actions menu. See [workflow runbook](WORKFLOWS.md).
 
 ## Recent implementation updates (November 25–27)
 

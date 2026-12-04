@@ -2,7 +2,7 @@
 
 ## Follow-up after metrics pipeline epic (#103–#107)
 
-- [ ] **PR #108 — CI efficiency for AI-assisted development (in progress)** — reduce workflow-run amplification and wall-clock time without weakening regression coverage. See [CI efficiency policy and maintainer plan](CI_EFFICIENCY.md).
+- [x] **PR #108 — CI efficiency for AI-assisted development (merged)** — concurrency cancellation, path-aware validation, SwiftPM caching, main-only packaging, and targeted CodeQL are implemented. The seven-path maintainer validation matrix and three-PR performance measurement remain open follow-up tasks. See [CI efficiency policy](CI_EFFICIENCY.md).
   - [x] **Run cancellation and deduplication:** add concurrency groups keyed by workflow and PR/ref; cancel queued and in-progress runs for superseded commits where safe; ensure the newest commit always receives required validation; avoid duplicate push/PR triggers for the same change.
   - [x] **Batching-aware workflow design:** document one coherent push after a related batch, with concurrency cancellation as the safety net rather than treating every intermediate SHA as a required release candidate.
   - [x] **Change-aware checks:** use path filters and lightweight change detection to select Python, Swift, predictive data/artifact, app packaging, and Hugo checks. Documentation-only changes do not start macOS build/test or predictive generation. Workflow changes trigger broad validation.
@@ -33,9 +33,21 @@ Last reviewed: 2026-12-03
 
 This page distinguishes implemented foundations from an integrated, user-ready feature. Code and tests existing does not mean a feature is connected to the macOS workflow or validated with real users.
 
+## Card Explorer and scoring presentation (published; PR #119 verified rendered metrics)
+- [x] Add set-specific card catalog routes for supported datasets (TRK, ECL, TDM, HOB), with search, color/type/rarity/mana-value filters, and sorting by name, mana value, rarity, predictive baseline, 17L regularized GIH, raw GIH, and sample size.
+- [x] Add Card Explorer navigation and guide-to-explorer links.
+- [x] Extend shared card-preview and card-image shortcodes with optional score labels; preserve mobile-accessible click/expand preview.
+- [x] Build the score artifact read path into explorer and existing card scoring partials.
+- [x] Publish canonical predictive and available empirical score artifacts for TRK, HOB, ECL, and TDM.
+- [x] Validate the Hugo build and rendered Card Explorer score lookups for all four sets in CI (PR #119).
+
+Last reviewed: 2026-12-03
+
+This page distinguishes implemented foundations from an integrated, user-ready feature. Code and tests existing does not mean a feature is connected to the macOS workflow or validated with real users.
+
 ## Next delivery milestone: metrics generation and publication (PRs #103–#107)
 
-PRs #103–#107 are merged. The #105 HOB PremierDraft export/reconciliation remains an explicit maintainer validation task carried into the #107 publication walkthrough. The metrics pipeline implementation and app/website integration are merged; actual publication still requires the documented manual workflow run and artifact review. PR #108 is now optimizing CI/CD scheduling, path selection, caching, and validation boundaries. See [Metrics Pipeline Delivery Plan](METRICS_PIPELINE_DELIVERY_PLAN.md) and [CI efficiency policy](CI_EFFICIENCY.md). Each milestone retains a resumable maintainer test plan; CI completion does not replace hands-on review.
+PRs #103–#107 are merged. The #105 HOB PremierDraft export/reconciliation remains an explicit maintainer validation task carried into the #107 publication walkthrough. The metrics pipeline implementation and app/website integration are merged. Canonical artifacts have been published for all four supported sets, and PR #119 verified their rendered Card Explorer lookups. The remaining #105/#107 maintainer task is the HOB PremierDraft source/archive/coverage reconciliation. PR #108's CI efficiency implementation is merged; follow-up measurement and workflow validation remain open. See [Metrics Pipeline Delivery Plan](METRICS_PIPELINE_DELIVERY_PLAN.md) and [CI efficiency policy](CI_EFFICIENCY.md). Each milestone retains a resumable maintainer test plan; CI completion does not replace hands-on review.
 
 | PR | Scope | Maintainer review focus |
 |---|---|---|
@@ -46,6 +58,12 @@ PRs #103–#107 are merged. The #105 HOB PremierDraft export/reconciliation rema
 | #107 | Automated publication, native app/Hugo integration, complete docs and website content — merged | Run publication; reconcile HOB PremierDraft archives/coverage; verify app/site byte identity and rendering |
 
 **Post-merge validation for #107:** run the publication workflow, review predictive-only TRK and observed historical sets, complete the HOB PremierDraft source/archive/coverage reconciliation, and verify the app resource bytes match the website artifact. The implementation, documentation, and public content changes are merged; successful automation alone does not establish adequate samples or complete the maintainer review.
+
+## CI operations follow-up (PR #120)
+
+- [ ] Add a single operator runbook covering automatic checks, scheduled data maintenance, and manual acquisition/analysis workflows.
+- [ ] Retire the completed one-time replay-quality audit from the Actions menu while retaining its script for local rechecks.
+- [ ] Validate that the remaining workflows have clear ownership, triggers, and safe manual-run instructions.
 
 ## Current milestone: Phase 0 real-world capture validation
 
@@ -121,7 +139,7 @@ The macOS app is distributed through automated GitHub Releases as a DMG and ZIP.
 - [ ] Establish held-out model-version regression tests across historical sets; report gains and regressions.
 - [ ] Integrate pool synergy, set speed, curve, and deck-needs factors only after explicit input contracts and tests.
 
-The 17Lands evaluator remains a separate empirical baseline; its regularized GIH score requires compatible observed data and is unavailable pre-release. The predictive engine is an experimental deterministic rules model, not a trained statistical model and not yet validated against Limited outcomes. It emits independent ordinal dimensions; the Card Explorer now derives a clearly labeled, noncanonical Oculus Pick Index for comparative browsing. No cross-source aggregate is calculated. See [PREDICTION_SCORING_MODEL.md](PREDICTION_SCORING_MODEL.md). GIH observations are copy-weighted, not independent game samples.
+The 17Lands evaluator remains a separate empirical baseline; its regularized GIH score requires compatible observed data and is unavailable pre-release. The predictive engine is an experimental deterministic rules model, not a trained statistical model and not yet validated against Limited outcomes. It emits independent ordinal dimensions, not a combined pick grade. See [PREDICTION_SCORING_MODEL.md](PREDICTION_SCORING_MODEL.md). GIH observations are copy-weighted, not independent game samples.
 
 ## Product UX design
 
