@@ -324,7 +324,6 @@ def build_inventory(root, discovered=None, runs=None):
             "url": image_url,
             "review_status": image.get("review_status") or evidence.get("review_status")
         }
-        guide_review = evidence.get("review_status")
         guide_status = ("found_in_reviewed_catalog" if archetype.get("source_url") else
             "found_in_acquisition_evidence" if evidence.get("source_url") else
             "found_on_archetype_page" if page_meta.get("source_url") else "search_available")
