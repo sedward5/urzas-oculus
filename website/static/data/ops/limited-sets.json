@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-04T17:14:46.340350+00:00",
+  "generated_at": "2026-12-04T17:22:07.589Z",
   "sets": [
     {
       "code": "MDD",
@@ -1005,7 +1005,8 @@
         }
       },
       "archetype_page": {
-        "status": "preliminary",
+        "status": "published",
+        "content_status": "preliminary",
         "url": "/archetypes/tla/"
       },
       "archetype_image": {
