@@ -9,15 +9,19 @@ import argparse
 import json
 from pathlib import Path
 
-SUPPORTED_SETS = ("TRK", "HOB", "ECL", "TDM", "SOS")
+
 ARTIFACT_TYPE = "urzas-oculus-card-metrics"
 SCHEMA_VERSION = 1
 
 
 def build_index(root: Path) -> dict:
     sets = {}
-    for code in SUPPORTED_SETS:
-        path = root / "website/static/data/metrics" / code / "current.json"
+    metrics_root = root / "website/static/data/metrics"
+    for set_dir in sorted(metrics_root.iterdir()) if metrics_root.is_dir() else []:
+        if not set_dir.is_dir():
+            continue
+        code = set_dir.name.upper()
+        path = set_dir / "current.json"
         if not path.is_file():
             continue
         artifact = json.loads(path.read_text(encoding="utf-8"))

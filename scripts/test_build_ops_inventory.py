@@ -125,9 +125,24 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["next_step"]["label"], "Publish canonical card metrics")
-            self.assertIn("Import the retained public archives", item["next_step"]["detail"])
+            self.assertIn("import retained public archives", item["next_step"]["detail"])
             self.assertIn("publish-card-metrics.yml", item["next_step"]["url"])
             self.assertEqual(item["next_step"]["link_label"], "Open metrics workflow")
+
+    def test_routes_new_predictive_only_set_to_dynamic_metrics_workflow(self):
+        item = {
+            "code": "TLA",
+            "acquisition": {"card_file_present": True},
+            "wizards_guide": {"status": "found_in_reviewed_catalog"},
+            "archetype_page": {"status": "published"},
+            "17lands": [],
+            "metrics_publication": {"state": "not_yet_eligible", "predictive_status": "missing"},
+            "prediction": {"artifacts": []},
+        }
+        next_step = build_ops_inventory.recommended_next_step(item)
+        self.assertEqual(next_step["label"], "Generate predictive baseline")
+        self.assertEqual(next_step["url"], build_ops_inventory.METRICS_WORKFLOW)
+        self.assertEqual(next_step["link_label"], "Open metrics workflow")
 
     def test_prerelease_search_fallback_uses_search_engine_not_broken_wizards_route(self):
         with tempfile.TemporaryDirectory() as directory:

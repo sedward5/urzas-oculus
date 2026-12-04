@@ -1,25 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Generate deterministic, source-pinned predictive runs for all supported sets.
+# Generate deterministic, source-pinned predictive runs for any acquired set.
 # Outputs are run-scoped; this script never updates a mutable "current" pointer.
 OUTPUT_ROOT="${1:-dist/predictive-artifacts}"
-SET_CODES="${2:-TRK HOB ECL TDM SOS}"
+SET_CODES="${2:?Pass discovered set codes as the second argument}"
 RELATIONSHIPS="scripts/data/reviewed_cards.json"
 
-card_source_fallback_for_set() {
-  case "$1" in
-    TRK) printf '%s' "website/static/data/sets/TRK/scryfall/trk-cards.json" ;;
-    HOB) printf '%s' "website/static/data/sets/HOB/scryfall/hob-cards.json" ;;
-    ECL) printf '%s' "website/static/data/sets/ECL/scryfall/ecl-cards.json" ;;
-    TDM) printf '%s' "website/static/data/sets/TDM/scryfall/tdm-cards.json" ;;
-    SOS) printf '%s' "website/static/data/sets/SOS/scryfall/sos-cards.json" ;;
-    *) echo "Unsupported set: $1" >&2; return 1 ;;
-  esac
-}
-
 for set_code in $SET_CODES; do
-  card_source="$(python3 scripts/resolve_predictive_card_source.py "$set_code" "website/static/data/sets/$set_code/manifest.json" "$(card_source_fallback_for_set "$set_code")")"
+  card_source="$(python3 scripts/resolve_predictive_card_source.py "$set_code" "website/static/data/sets/$set_code/manifest.json")"
   source_manifest="website/static/data/sets/$set_code/manifest.json"
   work_dir="$(mktemp -d)"
   trap 'rm -rf "$work_dir"' EXIT

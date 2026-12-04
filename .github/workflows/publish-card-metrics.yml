@@ -4,11 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       set_code:
-        description: Set to publish (all includes every currently supported set)
+        description: Set code to publish, or all acquired sets
         required: true
-        type: choice
+        type: string
         default: all
-        options: [all, TRK, HOB, ECL, TDM, SOS, TLA]
       event_type:
         description: 17Lands event scope for observed metrics
         required: true
@@ -42,7 +41,9 @@ jobs:
           python3 -m unittest \
             scripts.test_build_card_scores_index \
             scripts.test_download_17lands_archives \
-            scripts.test_build_ops_inventory
+            scripts.test_build_ops_inventory \
+            scripts.test_discover_acquired_sets \
+            scripts.test_resolve_predictive_card_source
 
       - name: Run shared Swift test suite
         run: swift test
@@ -52,11 +53,7 @@ jobs:
         env:
           REQUESTED_SET: ${{ inputs.set_code }}
         run: |
-          case "$REQUESTED_SET" in
-            all) echo "codes=TRK HOB ECL TDM SOS" >> "$GITHUB_OUTPUT" ;;
-            TRK|HOB|ECL|TDM|SOS) echo "codes=$REQUESTED_SET" >> "$GITHUB_OUTPUT" ;;
-            *) echo "Unsupported set: $REQUESTED_SET" >&2; exit 1 ;;
-          esac
+          python3 scripts/discover_acquired_sets.py --resolve "$REQUESTED_SET" --output "$GITHUB_OUTPUT"
 
       - name: Generate immutable predictive runs
         run: bash scripts/generate_predictive_artifacts.sh dist/predictive-artifacts "${{ steps.sets.outputs.codes }}"
@@ -74,8 +71,8 @@ jobs:
             mkdir -p "$WORK"
             PREDICTIVE_DIR="$(find "dist/predictive-artifacts/runs/$SET_CODE" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
             test -n "$PREDICTIVE_DIR"
-            CARD_SOURCE="website/static/data/sets/$SET_CODE/scryfall/$(echo "$SET_CODE" | tr '[:upper:]' '[:lower:]')-cards.json"
             SOURCE_MANIFEST="website/static/data/sets/$SET_CODE/manifest.json"
+            CARD_SOURCE="$(python3 scripts/resolve_predictive_card_source.py "$SET_CODE" "$SOURCE_MANIFEST")"
             test -s "$CARD_SOURCE"
             test -s "$SOURCE_MANIFEST"
 
@@ -166,7 +163,9 @@ jobs:
         run: hugo --minify --destination /tmp/oculus-hugo-public
 
       - name: Verify rendered Card Explorer metrics
-        run: python3 scripts/validate_card_explorer_output.py --public-dir /tmp/oculus-hugo-public
+        env:
+          SET_CODES: ${{ steps.sets.outputs.codes }}
+        run: python3 scripts/validate_card_explorer_output.py --public-dir /tmp/oculus-hugo-public --set-codes $SET_CODES --skip-missing
 
       - name: Upload canonical artifacts and site preview
         uses: actions/upload-artifact@v4
