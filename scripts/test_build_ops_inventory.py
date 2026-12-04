@@ -333,6 +333,21 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["next_step"]["url"], build_ops_inventory.BUILD_SET_PAGE_WORKFLOW)
             self.assertEqual(item["next_step"]["link_label"], "Run Build Set Page")
 
+    def test_inventory_refresh_timestamp_is_distinct_from_discovery_timestamp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            discovery_time = "2026-12-04T00:35:16Z"
+            report = build_ops_inventory.build_inventory(
+                directory,
+                {"generated_at": discovery_time, "sets": []},
+                runs=[]
+            )
+            self.assertEqual(report["discovery_generated_at"], discovery_time)
+            self.assertNotEqual(report["generated_at"], discovery_time)
+            refreshed = build_ops_inventory.datetime.fromisoformat(
+                report["generated_at"].replace("Z", "+00:00")
+            )
+            self.assertIsNotNone(refreshed.tzinfo)
+
     def test_inventory_output_is_valid_json_with_real_trailing_newline(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "inventory.json"
