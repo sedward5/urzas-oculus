@@ -264,8 +264,23 @@ def recommended_next_step(item):
         return {"label": "Build set page", "detail": "Run the deterministic page builder. It turns acquired Wizards guide evidence and reviewed set taxonomy into a preliminary page and opens a review PR; no card relationships are inferred.",
                 "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Run Build Set Page"}
     if code not in METRICS_SUPPORTED_SETS and archive_count:
-        return {"label": "Add set to metrics pipeline", "detail": "This set has retained 17Lands archives, but canonical metrics publication currently supports TRK, HOB, ECL, and TDM only.",
-                "url": "https://github.com/sedward5/urzas-oculus/blob/main/.github/workflows/publish-card-metrics.yml", "link_label": "Review metrics workflow"}
+        if code == "SOS":
+            detail = (
+                "The SOS Archetype Notes page is published and PremierDraft game/draft archives are retained, "
+                "but SOS is not yet connected to canonical metrics or Card Explorer. This is an engineering "
+                "integration step, not a workflow to run: add SOS to predictive generation, observed metrics "
+                "publication, the score index, Card Explorer generation, and rendered-page CI validation. "
+                "After that integration merges, run Publish Canonical Card Metrics for SOS."
+            )
+        else:
+            detail = (
+                "This set has retained 17Lands archives, but canonical metrics publication currently supports "
+                "TRK, HOB, ECL, and TDM only. Add the set to predictive generation, observed publication, "
+                "Card Explorer indexing, and CI validation before running the publication workflow."
+            )
+        return {"label": "Enable Card Explorer metrics (engineering work)", "detail": detail,
+                "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
+                "link_label": "Review metrics integration code"}
     metrics = item.get("metrics_publication") or {}
     if metrics.get("state") == "missing" and archive_count:
         return {"label": "Publish canonical card metrics", "detail": "Import the retained public archives and publish observed metrics alongside the predictive baseline.",
