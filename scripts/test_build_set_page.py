@@ -36,6 +36,11 @@ class BuildSetPageTests(unittest.TestCase):
                 "Lorehold strategy.", "Quandrix strategy."
             ]
         }), encoding="utf-8")
+        inventory = root / "website/static/data/ops/limited-sets.json"
+        inventory.parent.mkdir(parents=True, exist_ok=True)
+        inventory.write_text(json.dumps({"sets": [
+            {"code": "SOS", "released_at": "2026-04-24"}
+        ]}), encoding="utf-8")
         return set_root
 
     def test_generates_preliminary_page_from_acquired_evidence(self):
@@ -45,6 +50,7 @@ class BuildSetPageTests(unittest.TestCase):
             page = build("SOS", root)
             text = page.read_text(encoding="utf-8")
             self.assertIn('content_status: "preliminary"', text)
+            self.assertIn("date: 2026-04-24T00:00:00Z", text)
             self.assertIn('name: "Silverquill Repartee Aggro"', text)
             self.assertIn('colors: "WB"', text)
             self.assertIn('strategy: "Silverquill strategy."', text)
@@ -63,6 +69,10 @@ class BuildSetPageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source_root = self.fixture(root)
+            inventory_path = root / "website/static/data/ops/limited-sets.json"
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+            inventory["sets"].append({"code": "TLA", "released_at": "2025-11-21"})
+            inventory_path.write_text(json.dumps(inventory), encoding="utf-8")
             tla_root = root / "website/static/data/sets/TLA"
             (tla_root / "wizards").mkdir(parents=True)
             (tla_root / "scryfall").mkdir()
@@ -90,6 +100,16 @@ class BuildSetPageTests(unittest.TestCase):
             for name, color in zip(names, expected_colors):
                 self.assertIn(f'name: "{name}"', generated)
                 self.assertIn(f'colors: "{color}"', generated)
+            self.assertIn("date: 2025-11-21T00:00:00Z", generated)
+
+    def test_refuses_to_guess_missing_release_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root)
+            (root / "website/static/data/ops/limited-sets.json").write_text(
+                json.dumps({"sets": []}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "No valid Scryfall release date"):
+                build("SOS", root)
 
     def test_refuses_to_guess_unknown_color_taxonomy(self):
         with tempfile.TemporaryDirectory() as tmp:
