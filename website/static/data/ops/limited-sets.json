@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-04T16:49:58.064794+00:00",
+  "generated_at": "2026-12-04T17:14:46.340350+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -1005,8 +1005,8 @@
         }
       },
       "archetype_page": {
-        "status": "missing",
-        "url": null
+        "status": "preliminary",
+        "url": "/archetypes/tla/"
       },
       "archetype_image": {
         "status": "present",
@@ -1041,10 +1041,10 @@
         "sample_coverage": {}
       },
       "next_step": {
-        "label": "Build set page",
-        "detail": "Run the deterministic page builder. It turns acquired Wizards guide evidence and reviewed set taxonomy into a preliminary page and opens a review PR; no card relationships are inferred.",
-        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
-        "link_label": "Run Build Set Page"
+        "label": "Enable Card Explorer metrics (engineering work)",
+        "detail": "This set has retained 17Lands archives, but canonical metrics publication currently supports TRK, HOB, ECL, and TDM only. Add the set to predictive generation, observed publication, Card Explorer indexing, and CI validation before running the publication workflow.",
+        "url": "https://github.com/sedward5/urzas-oculus/blob/main/scripts/generate_predictive_artifacts.sh",
+        "link_label": "Review metrics integration code"
       }
     },
     {
@@ -13594,13 +13594,35 @@
   },
   "workflow_runs": [
     {
+      "workflow": "build-set-page.yml",
+      "name": "Build Set Page",
+      "run_number": 3,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-04T17:14:37Z",
+      "updated_at": "2026-12-04T17:14:42Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47384855446",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "build-set-page.yml",
+      "name": "Build Set Page",
+      "run_number": 2,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-04T17:03:30Z",
+      "updated_at": "2026-12-04T17:03:40Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47382818078",
+      "event": "workflow_dispatch"
+    },
+    {
       "workflow": "acquire-set-data-bundle.yml",
       "name": "Acquire Set Data (Recommended)",
       "run_number": 28,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-04T16:49:28Z",
-      "updated_at": "2026-12-04T16:49:33Z",
+      "updated_at": "2026-12-04T16:50:17Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47380256909",
       "event": "workflow_dispatch"
     },
@@ -13776,5 +13798,5 @@
     "build_set_page": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
     "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
   },
-  "discovery_generated_at": "2026-12-04T16:49:57.926519+00:00"
+  "discovery_generated_at": "2026-12-04T16:49:58.064794+00:00"
 }
