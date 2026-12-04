@@ -54,6 +54,29 @@ jobs:
           python3 scripts/build_ops_inventory.py \
             --discovery website/static/data/ops/limited-sets.json \
             --output website/static/data/ops/limited-sets.json
+      - name: Verify published page and release date in Ops
+        env:
+          SET_CODE: ${{ inputs.set_code }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          code = os.environ["SET_CODE"].upper()
+          page = Path(f"website/content/archetypes/{code.lower()}/_index.md").read_text(encoding="utf-8")
+          match = re.search(r"(?m)^date: (\\d{4}-\\d{2}-\\d{2})T00:00:00Z$", page)
+          if not match:
+              raise SystemExit(f"{code} page is missing its canonical release date")
+          inventory = json.loads(Path("website/static/data/ops/limited-sets.json").read_text(encoding="utf-8"))
+          item = next((entry for entry in inventory.get("sets", []) if entry.get("code", "").upper() == code), None)
+          page_state = (item or {}).get("archetype_page", {})
+          if page_state.get("status") != "published":
+              raise SystemExit(f"Ops does not mark {code} page as published")
+          if page_state.get("content_status") not in {"preliminary", "reviewed"}:
+              raise SystemExit(f"Ops has no valid content maturity for {code}")
+          if item.get("released_at") != match.group(1):
+              raise SystemExit(f"{code} page date {match.group(1)} does not match Scryfall release date {item.get('released_at')}")
+          print(f"Verified {code}: published page, {page_state['content_status']} content, release date {match.group(1)}")
+          PY
       - name: Build website
         working-directory: website
         run: hugo --minify --panicOnWarning --destination public
