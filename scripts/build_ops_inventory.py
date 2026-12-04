@@ -425,6 +425,10 @@ def build_inventory(root, discovered=None, runs=None):
         if retained_events and not discovered_events:
             item["17lands_status"] = "catalog_unavailable_acquisition_retained" if report.get("source_status", {}).get("17lands", {}).get("status") == "unavailable" else "acquisition_manifest_present"
     report["schema_version"] = 4
+    # Discovery time describes the source catalog, not this enriched inventory.
+    # Keep both timestamps so Ops never presents an old discovery time as a stale refresh.
+    report["discovery_generated_at"] = report.get("generated_at")
+    report["generated_at"] = datetime.now(timezone.utc).isoformat()
     report["workflow_runs"] = runs if runs is not None else workflow_history()
     report["workflow_urls"] = {
         "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
