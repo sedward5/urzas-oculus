@@ -21,9 +21,21 @@ SET_TAXONOMY = {
         "Lorehold": "WR",
         "Quandrix": "UG",
     }
+,    "TLA": {
+        "White-Blue": "WU",
+        "Blue-Black": "UB",
+        "Black-Red": "BR",
+        "Red-Green": "RG",
+        "Green-White": "GW",
+        "White-Black": "WB",
+        "Blue-Red": "UR",
+        "Black-Green": "BG",
+        "Red-White": "RW",
+        "Green-Blue": "GU",
+    }
 }
 ARCHETYPE_SECTION = re.compile(r"draft archetypes", re.IGNORECASE)
-STRATEGY_INTRO = "Here's a brief description of each draft archetype"
+STRATEGY_INTRO = re.compile(r"(?:brief description of each draft archetype|list of each draft archetype)", re.IGNORECASE)
 
 
 def yaml_quote(value: str) -> str:
@@ -78,7 +90,7 @@ def build(set_code: str, root: Path = ROOT) -> Path:
         )
 
     paragraphs = evidence.get("paragraphs") or []
-    intro_index = next((i for i, p in enumerate(paragraphs) if STRATEGY_INTRO in p), None)
+    intro_index = next((i for i, p in enumerate(paragraphs) if STRATEGY_INTRO.search(p)), None)
     if intro_index is None:
         raise ValueError("Could not locate the official archetype strategy-description block.")
     strategy_paragraphs = paragraphs[intro_index + 1:intro_index + 1 + len(archetype_headings)]
