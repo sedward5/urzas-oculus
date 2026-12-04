@@ -670,9 +670,11 @@
         "url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"
       },
       "prediction": {
-        "status": "not_generated",
-        "artifacts": [],
-        "source": null
+        "status": "available",
+        "artifacts": [
+          "website/static/data/metrics/SOS/current.json"
+        ],
+        "source": "canonical_metrics"
       },
       "processed_data": {
         "status": "not_generated",
@@ -680,23 +682,48 @@
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "missing",
-        "artifact_status": "missing",
-        "artifact_path": null,
-        "predictive_status": "missing",
-        "observed_status": "not_imported",
+        "state": "partial",
+        "artifact_status": "available",
+        "artifact_path": "website/static/data/metrics/SOS/current.json",
+        "generated_at": "2026-12-04T15:21:19Z",
+        "artifact_age_days": 0,
+        "predictive_status": "available",
+        "predictive_run_id": "a463a6a027d6cd6512de1549869bf696cdcd9ac8f743ff9bcd6c83b607296ed0",
+        "predictive_model_version": "predictive-rules-0.1.0",
+        "predictive_cutoff": "2026-12-04T00:35:01.809678+00:00",
+        "observed_status": "available",
+        "observed_snapshot_id": "17lands-SOS-PremierDraft-204dffb9bd53ae840751",
+        "observed_scope": {
+          "eventType": "PremierDraft",
+          "format": "Limited",
+          "setCode": "SOS",
+          "userGroup": "all"
+        },
+        "observed_card_count": 235,
+        "expected_card_count": 271,
         "archive_count": 2,
         "archive_manifest_dates": [
           "2026-12-04T00:35:01.809678+00:00"
         ],
-        "next_action": "Run the metrics publication workflow to import the retained public archives.",
-        "sample_coverage": {}
+        "archive_manifest_age_days": [
+          0
+        ],
+        "sample_coverage": {
+          "cardMetricCount": 346,
+          "metricsWithDraftSample": 346,
+          "metricsWithGIHSample": 346,
+          "metricsWithoutDraftSample": 0,
+          "metricsWithoutGIHSample": 0,
+          "printingIDsLinked": 235,
+          "printingIDsUnlinked": 111
+        },
+        "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       },
       "next_step": {
-        "label": "Add set to metrics pipeline",
-        "detail": "This set has retained 17Lands archives, but canonical metrics publication currently supports TRK, HOB, ECL, and TDM only.",
-        "url": "https://github.com/sedward5/urzas-oculus/blob/main/.github/workflows/publish-card-metrics.yml",
-        "link_label": "Review metrics workflow"
+        "label": "Review metric coverage",
+        "detail": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold.",
+        "url": "/",
+        "link_label": "Review published metrics"
       }
     },
     {
@@ -13528,13 +13555,24 @@
   },
   "workflow_runs": [
     {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 8,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-04T14:19:50Z",
+      "updated_at": "2026-12-04T14:19:55Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47352775422",
+      "event": "workflow_dispatch"
+    },
+    {
       "workflow": "build-set-page.yml",
       "name": "Build Set Page",
       "run_number": 1,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-04T03:44:39Z",
-      "updated_at": "2026-12-04T03:44:42Z",
+      "updated_at": "2026-12-04T03:44:55Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47261442065",
       "event": "workflow_dispatch"
     },
@@ -13591,17 +13629,6 @@
       "created_at": "2026-12-02T17:40:18Z",
       "updated_at": "2026-12-02T17:41:33Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46934166151",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "publish-card-metrics.yml",
-      "name": "Publish Canonical Card Metrics",
-      "run_number": 3,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-02T17:35:50Z",
-      "updated_at": "2026-12-02T17:36:38Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46933910793",
       "event": "workflow_dispatch"
     },
     {
