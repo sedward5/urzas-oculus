@@ -125,7 +125,7 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["next_step"]["label"], "Publish canonical card metrics")
-            self.assertIn("Import the retained public archives", item["next_step"]["detail"])
+            self.assertIn("import retained public archives", item["next_step"]["detail"])
             self.assertIn("publish-card-metrics.yml", item["next_step"]["url"])
             self.assertEqual(item["next_step"]["link_label"], "Open metrics workflow")
 
