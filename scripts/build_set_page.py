@@ -99,7 +99,7 @@ def build(set_code: str, root: Path = ROOT) -> Path:
 
     archetypes = []
     for name, strategy in zip(archetype_headings, strategy_paragraphs):
-        college = name.split()[0] if code == "SOS" else name.split()[0] + "-" + name.split()[1]
+        college = name.split()[0]
         identity = colors.get(college)
         if not identity:
             raise ValueError(f"No reviewed color identity is registered for archetype {name!r}.")
