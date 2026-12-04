@@ -22,6 +22,20 @@ class DiscoverAcquiredSetsTests(unittest.TestCase):
             self.add_set(root, "SOS")
             self.assertEqual(resolve(root, "all"), ["SOS", "TLA"])
             self.assertEqual(resolve(root, "tla"), ["TLA"])
+    def test_discovers_scryfall_search_response_with_data_wrapper(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / "website/static/data/sets" / "TLA"
+            cards = directory / "scryfall" / "tla-cards.json"
+            cards.parent.mkdir(parents=True)
+            cards.write_text(json.dumps({"object": "list", "data": [{"id": "card-1"}]}), encoding="utf-8")
+            (directory / "manifest.json").write_text(json.dumps({
+                "set_code": "TLA",
+                "generated_at": "2026-12-04T00:00:00Z",
+                "files": [{"path": "scryfall/tla-cards.json"}]
+            }), encoding="utf-8")
+            self.assertEqual(resolve(root, "all"), ["TLA"])
+
     def test_rejects_unacquired_or_malformed_set(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
