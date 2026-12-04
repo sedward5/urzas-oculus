@@ -85,10 +85,10 @@ class OpsInventoryTests(unittest.TestCase):
             }))
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
-            self.assertEqual(item["wizards_guide"]["status"], "acquired_unreviewed")
+            self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
             self.assertEqual(item["wizards_guide"]["url"], "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide")
             self.assertEqual(item["archetype_image"]["status"], "present")
-            self.assertEqual(item["next_step"]["label"], "Review prerelease guide")
+            self.assertEqual(item["next_step"]["label"], "Review archetypes and build set page")
 
 
     def test_flags_archived_set_not_yet_supported_by_metrics_workflow(self):
