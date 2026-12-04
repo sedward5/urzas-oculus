@@ -269,6 +269,38 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(status["observed_card_count"], 1)
             self.assertEqual(status["sample_coverage"]["metricsWithGIHSample"], 42)
 
+    def test_canonical_metrics_artifact_counts_as_predictive_baseline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/TRK"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text(json.dumps({
+                "generated_at": "2026-12-02T20:32:20Z",
+                "status": {"scryfall": "acquired"},
+                "files": [{"path": "scryfall/trk-cards.json", "records": 311}]
+            }))
+            (set_root / "scryfall/trk-cards.json").write_text("{}")
+            metrics_path = root / "website/static/data/metrics/TRK/current.json"
+            metrics_path.parent.mkdir(parents=True)
+            metrics_path.write_text(json.dumps({
+                "schemaVersion": 1,
+                "artifactType": "urzas-oculus-card-metrics",
+                "generatedAt": "2026-12-02T20:32:20Z",
+                "set": {"code": "TRK", "cardCount": 311},
+                "predictive": {"runID": "run-1", "modelVersion": "predictive-rules-0.1.0"},
+                "observed": None,
+                "cards": []
+            }))
+            report = {"sets": [{"code": "TRK", "name": "Star Trek", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["metrics_publication"]["predictive_status"], "available")
+            self.assertEqual(item["prediction"]["status"], "available")
+            self.assertEqual(item["prediction"]["source"], "canonical_metrics")
+            self.assertEqual(item["prediction"]["artifacts"],
+                ["website/static/data/metrics/TRK/current.json"])
+            self.assertNotEqual(item["next_step"]["label"], "Generate predictive baseline")
+            self.assertEqual(item["next_step"]["label"], "Review metric coverage")
+
     def test_inventory_output_is_valid_json_with_real_trailing_newline(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "inventory.json"
