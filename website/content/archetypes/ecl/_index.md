@@ -1,7 +1,8 @@
 ---
 title: "Lorwyn Eclipsed"
-description: "Five two-color draft archetypes built around the plane's creature types."
-date: 2026-01-23T00:00:00Z
+description: "Human-reviewed Limited archetypes and card relationships for Lorwyn Eclipsed. Includes 5 reviewed archetype entries."
 set_code: "ECL"
+release_date: "2026-01-23"
+content_status: "reviewed"
 layout: "archetype-set"
 ---

@@ -44,11 +44,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Marvel%3A%20Darkhold%20Destiny%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Marvel%3A%20Darkhold%20Destiny%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -115,11 +116,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Nauctis%3A%20The%20Sunken%20Realm%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Nauctis%3A%20The%20Sunken%20Realm%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -274,11 +276,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Mystery%20Booster%20Commander%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Mystery%20Booster%20Commander%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -345,11 +348,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Reality%20Fracture%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Reality%20Fracture%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -554,11 +558,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Marvel%20Super%20Heroes%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Marvel%20Super%20Heroes%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -652,13 +657,13 @@
         }
       },
       "archetype_page": {
-        "status": "missing",
-        "url": null
+        "status": "preliminary",
+        "url": "/archetypes/sos/"
       },
       "archetype_image": {
-        "status": "missing",
-        "url": null,
-        "review_status": null
+        "status": "present",
+        "url": "https://media.wizards.com/2026/images/daily/OZfSVyDpGX/en_rzDXZFIZjU.jpg",
+        "review_status": "source_evidence_only_not_reviewed"
       },
       "wizards_guide": {
         "status": "found_in_acquisition_evidence",
@@ -666,7 +671,8 @@
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_generated",
@@ -687,10 +693,10 @@
         "sample_coverage": {}
       },
       "next_step": {
-        "label": "Review archetypes and build set page",
-        "detail": "Promote guide-derived archetypes into the catalog, add card relationships, then generate and inspect the set overview. Correct source interpretations later if needed.",
-        "url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide",
-        "link_label": "Open source guide"
+        "label": "Add set to metrics pipeline",
+        "detail": "This set has retained 17Lands archives, but canonical metrics publication currently supports TRK, HOB, ECL, and TDM only.",
+        "url": "https://github.com/sedward5/urzas-oculus/blob/main/.github/workflows/publish-card-metrics.yml",
+        "link_label": "Review metrics workflow"
       }
     },
     {
@@ -735,11 +741,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Teenage%20Mutant%20Ninja%20Turtles%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Teenage%20Mutant%20Ninja%20Turtles%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -944,11 +951,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Avatar%3A%20The%20Last%20Airbender%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Avatar%3A%20The%20Last%20Airbender%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1015,11 +1023,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Marvel%27s%20Spider-Man%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Marvel%27s%20Spider-Man%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1086,11 +1095,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Edge%20of%20Eternities%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Edge%20of%20Eternities%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1157,11 +1167,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Final%20Fantasy%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Final%20Fantasy%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1366,11 +1377,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Aetherdrift%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Aetherdrift%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1437,11 +1449,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Innistrad%20Remastered%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Innistrad%20Remastered%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1508,11 +1521,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Foundations%20Jumpstart%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Foundations%20Jumpstart%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1579,11 +1593,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Foundations%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Foundations%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1650,11 +1665,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Duskmourn%3A%20House%20of%20Horror%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Duskmourn%3A%20House%20of%20Horror%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1721,11 +1737,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Mystery%20Booster%202%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Mystery%20Booster%202%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1792,11 +1809,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Bloomburrow%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Bloomburrow%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1863,11 +1881,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Assassin%27s%20Creed%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Assassin%27s%20Creed%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -1934,11 +1953,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Horizons%203%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Horizons%203%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2005,11 +2025,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Horizons%202%20Timeshifts%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Horizons%202%20Timeshifts%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2076,11 +2097,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Outlaws%20of%20Thunder%20Junction%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Outlaws%20of%20Thunder%20Junction%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2147,11 +2169,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=The%20Big%20Score%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22The%20Big%20Score%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2218,11 +2241,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ravnica%3A%20Clue%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ravnica%3A%20Clue%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2289,11 +2313,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Murders%20at%20Karlov%20Manor%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Murders%20at%20Karlov%20Manor%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2360,11 +2385,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ravnica%20Remastered%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ravnica%20Remastered%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2431,11 +2457,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=The%20Lost%20Caverns%20of%20Ixalan%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22The%20Lost%20Caverns%20of%20Ixalan%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2502,11 +2529,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Wilds%20of%20Eldraine%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Wilds%20of%20Eldraine%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2573,11 +2601,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Commander%20Masters%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Commander%20Masters%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2644,11 +2673,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=The%20Lord%20of%20the%20Rings%3A%20Tales%20of%20Middle-earth%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22The%20Lord%20of%20the%20Rings%3A%20Tales%20of%20Middle-earth%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2715,11 +2745,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=March%20of%20the%20Machine%3A%20The%20Aftermath%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22March%20of%20the%20Machine%3A%20The%20Aftermath%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2786,11 +2817,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=March%20of%20the%20Machine%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22March%20of%20the%20Machine%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2857,11 +2889,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Phyrexia%3A%20All%20Will%20Be%20One%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Phyrexia%3A%20All%20Will%20Be%20One%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2928,11 +2961,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Dominaria%20Remastered%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Dominaria%20Remastered%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -2999,11 +3033,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Jumpstart%202022%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Jumpstart%202022%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3070,11 +3105,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=The%20Brothers%27%20War%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22The%20Brothers%27%20War%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3141,11 +3177,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Dominaria%20United%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Dominaria%20United%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3212,11 +3249,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Double%20Masters%202022%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Double%20Masters%202022%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3283,11 +3321,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Commander%20Legends%3A%20Battle%20for%20Baldur%27s%20Gate%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Commander%20Legends%3A%20Battle%20for%20Baldur%27s%20Gate%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3354,11 +3393,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Streets%20of%20New%20Capenna%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Streets%20of%20New%20Capenna%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3425,11 +3465,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Universes%20Within%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Universes%20Within%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3496,11 +3537,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Kamigawa%3A%20Neon%20Dynasty%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Kamigawa%3A%20Neon%20Dynasty%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3567,11 +3609,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Innistrad%3A%20Double%20Feature%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Innistrad%3A%20Double%20Feature%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3638,11 +3681,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Innistrad%3A%20Crimson%20Vow%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Innistrad%3A%20Crimson%20Vow%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3709,11 +3753,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Innistrad%3A%20Midnight%20Hunt%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Innistrad%3A%20Midnight%20Hunt%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3780,11 +3825,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Adventures%20in%20the%20Forgotten%20Realms%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Adventures%20in%20the%20Forgotten%20Realms%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3851,11 +3897,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Horizons%202%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Horizons%202%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3922,11 +3969,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Horizons%201%20Timeshifts%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Horizons%201%20Timeshifts%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -3993,11 +4041,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Strixhaven%3A%20School%20of%20Mages%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Strixhaven%3A%20School%20of%20Mages%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4064,11 +4113,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Time%20Spiral%20Remastered%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Time%20Spiral%20Remastered%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4135,11 +4185,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Kaldheim%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Kaldheim%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4206,11 +4257,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Commander%20Legends%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Commander%20Legends%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4277,11 +4329,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=The%20List%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22The%20List%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4348,11 +4401,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Zendikar%20Rising%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Zendikar%20Rising%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4419,11 +4473,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Double%20Masters%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Double%20Masters%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4490,11 +4545,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Jumpstart%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Jumpstart%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4561,11 +4617,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Core%20Set%202021%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Core%20Set%202021%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4632,11 +4689,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ikoria%3A%20Lair%20of%20Behemoths%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ikoria%3A%20Lair%20of%20Behemoths%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4703,11 +4761,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Theros%20Beyond%20Death%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Theros%20Beyond%20Death%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4774,11 +4833,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Throne%20of%20Eldraine%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Throne%20of%20Eldraine%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4845,11 +4905,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Core%20Set%202020%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Core%20Set%202020%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4916,11 +4977,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Horizons%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Horizons%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -4987,11 +5049,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=War%20of%20the%20Spark%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22War%20of%20the%20Spark%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5058,11 +5121,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ravnica%20Allegiance%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ravnica%20Allegiance%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5129,11 +5193,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ultimate%20Masters%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ultimate%20Masters%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5200,11 +5265,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Guilds%20of%20Ravnica%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Guilds%20of%20Ravnica%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5271,11 +5337,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Core%20Set%202019%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Core%20Set%202019%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5342,11 +5409,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Battlebond%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Battlebond%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5413,11 +5481,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Dominaria%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Dominaria%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5484,11 +5553,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Masters%2025%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Masters%2025%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5555,11 +5625,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Rivals%20of%20Ixalan%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Rivals%20of%20Ixalan%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5626,11 +5697,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Iconic%20Masters%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Iconic%20Masters%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5697,11 +5769,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ixalan%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ixalan%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5768,11 +5841,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Hour%20of%20Devastation%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Hour%20of%20Devastation%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5839,11 +5913,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Amonkhet%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Amonkhet%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5910,11 +5985,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Masters%202017%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Masters%202017%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -5981,11 +6057,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Aether%20Revolt%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Aether%20Revolt%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6052,11 +6129,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Kaladesh%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Kaladesh%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6123,11 +6201,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Conspiracy%3A%20Take%20the%20Crown%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Conspiracy%3A%20Take%20the%20Crown%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6194,11 +6273,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Eldritch%20Moon%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Eldritch%20Moon%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6265,11 +6345,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Eternal%20Masters%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Eternal%20Masters%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6336,11 +6417,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Shadows%20over%20Innistrad%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Shadows%20over%20Innistrad%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6407,11 +6489,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Oath%20of%20the%20Gatewatch%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Oath%20of%20the%20Gatewatch%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6478,11 +6561,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Battle%20for%20Zendikar%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Battle%20for%20Zendikar%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6549,11 +6633,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Magic%20Origins%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Magic%20Origins%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6620,11 +6705,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Masters%202015%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Masters%202015%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6691,11 +6777,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Dragons%20of%20Tarkir%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Dragons%20of%20Tarkir%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6762,11 +6849,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Fate%20Reforged%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Fate%20Reforged%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6833,11 +6921,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Khans%20of%20Tarkir%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Khans%20of%20Tarkir%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6904,11 +6993,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Magic%202015%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Magic%202015%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -6975,11 +7065,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Conspiracy%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Conspiracy%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7046,11 +7137,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Journey%20into%20Nyx%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Journey%20into%20Nyx%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7117,11 +7209,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Born%20of%20the%20Gods%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Born%20of%20the%20Gods%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7188,11 +7281,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Theros%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Theros%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7259,11 +7353,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Magic%202014%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Magic%202014%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7330,11 +7425,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Modern%20Masters%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Modern%20Masters%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7401,11 +7497,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Dragon%27s%20Maze%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Dragon%27s%20Maze%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7472,11 +7569,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Gatecrash%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Gatecrash%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7543,11 +7641,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Return%20to%20Ravnica%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Return%20to%20Ravnica%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7614,11 +7713,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Magic%202013%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Magic%202013%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7685,11 +7785,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Avacyn%20Restored%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Avacyn%20Restored%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7756,11 +7857,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Dark%20Ascension%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Dark%20Ascension%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7827,11 +7929,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Innistrad%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Innistrad%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7898,11 +8001,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Magic%202012%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Magic%202012%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -7969,11 +8073,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=New%20Phyrexia%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22New%20Phyrexia%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8040,11 +8145,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Mirrodin%20Besieged%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Mirrodin%20Besieged%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8111,11 +8217,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Scars%20of%20Mirrodin%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Scars%20of%20Mirrodin%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8182,11 +8289,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Magic%202011%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Magic%202011%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8253,11 +8361,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Rise%20of%20the%20Eldrazi%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Rise%20of%20the%20Eldrazi%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8324,11 +8433,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Worldwake%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Worldwake%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8395,11 +8505,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Zendikar%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Zendikar%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8466,11 +8577,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Magic%202010%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Magic%202010%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8537,11 +8649,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Alara%20Reborn%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Alara%20Reborn%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8608,11 +8721,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Conflux%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Conflux%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8679,11 +8793,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Shards%20of%20Alara%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Shards%20of%20Alara%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8750,11 +8865,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Eventide%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Eventide%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8821,11 +8937,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Shadowmoor%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Shadowmoor%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8892,11 +9009,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Morningtide%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Morningtide%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -8963,11 +9081,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Lorwyn%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Lorwyn%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9034,11 +9153,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Tenth%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Tenth%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9105,11 +9225,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Future%20Sight%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Future%20Sight%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9176,11 +9297,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Planar%20Chaos%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Planar%20Chaos%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9247,11 +9369,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Time%20Spiral%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Time%20Spiral%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9318,11 +9441,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Time%20Spiral%20Timeshifted%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Time%20Spiral%20Timeshifted%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9389,11 +9513,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Coldsnap%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Coldsnap%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9460,11 +9585,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Dissension%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Dissension%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9531,11 +9657,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Guildpact%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Guildpact%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9602,11 +9729,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ravnica%3A%20City%20of%20Guilds%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ravnica%3A%20City%20of%20Guilds%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9673,11 +9801,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ninth%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ninth%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9744,11 +9873,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Saviors%20of%20Kamigawa%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Saviors%20of%20Kamigawa%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9815,11 +9945,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Betrayers%20of%20Kamigawa%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Betrayers%20of%20Kamigawa%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9886,11 +10017,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Champions%20of%20Kamigawa%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Champions%20of%20Kamigawa%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -9957,11 +10089,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Fifth%20Dawn%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Fifth%20Dawn%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10028,11 +10161,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Darksteel%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Darksteel%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10099,11 +10233,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Mirrodin%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Mirrodin%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10170,11 +10305,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Eighth%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Eighth%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10241,11 +10377,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Scourge%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Scourge%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10312,11 +10449,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Legions%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Legions%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10383,11 +10521,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Onslaught%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Onslaught%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10454,11 +10593,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Judgment%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Judgment%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10525,11 +10665,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Torment%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Torment%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10596,11 +10737,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Odyssey%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Odyssey%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10667,11 +10809,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Apocalypse%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Apocalypse%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10738,11 +10881,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Seventh%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Seventh%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10809,11 +10953,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Planeshift%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Planeshift%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10880,11 +11025,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Invasion%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Invasion%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -10951,11 +11097,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Prophecy%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Prophecy%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11022,11 +11169,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Nemesis%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Nemesis%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11093,11 +11241,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Mercadian%20Masques%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Mercadian%20Masques%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11164,11 +11313,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Urza%27s%20Destiny%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Urza%27s%20Destiny%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11235,11 +11385,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Classic%20Sixth%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Classic%20Sixth%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11306,11 +11457,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Urza%27s%20Legacy%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Urza%27s%20Legacy%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11377,11 +11529,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Urza%27s%20Saga%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Urza%27s%20Saga%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11448,11 +11601,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Exodus%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Exodus%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11519,11 +11673,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Stronghold%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Stronghold%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11590,11 +11745,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Tempest%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Tempest%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11661,11 +11817,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Weatherlight%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Weatherlight%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11732,11 +11889,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Fifth%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Fifth%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11803,11 +11961,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Visions%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Visions%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11874,11 +12033,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Mirage%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Mirage%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -11945,11 +12105,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Alliances%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Alliances%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12016,11 +12177,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Homelands%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Homelands%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12087,11 +12249,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Rinascimento%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Rinascimento%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12158,11 +12321,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Renaissance%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Renaissance%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12229,11 +12393,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Chronicles%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Chronicles%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12300,11 +12465,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Chronicles%20Foreign%20Black%20Border%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Chronicles%20Foreign%20Black%20Border%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12371,11 +12537,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Ice%20Age%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Ice%20Age%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12442,11 +12609,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Fourth%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Fourth%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12513,11 +12681,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Fourth%20Edition%20Foreign%20Black%20Border%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Fourth%20Edition%20Foreign%20Black%20Border%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12584,11 +12753,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Fallen%20Empires%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Fallen%20Empires%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12655,11 +12825,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=The%20Dark%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22The%20Dark%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12726,11 +12897,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Summer%20Magic%20/%20Edgar%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Summer%20Magic%20/%20Edgar%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12797,11 +12969,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Legends%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Legends%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12868,11 +13041,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Foreign%20Black%20Border%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Foreign%20Black%20Border%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -12939,11 +13113,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Revised%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Revised%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -13010,11 +13185,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Antiquities%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Antiquities%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -13081,11 +13257,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Arabian%20Nights%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Arabian%20Nights%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -13152,11 +13329,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Unlimited%20Edition%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Unlimited%20Edition%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -13223,11 +13401,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Limited%20Edition%20Beta%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Limited%20Edition%20Beta%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -13294,11 +13473,12 @@
       },
       "wizards_guide": {
         "status": "search_available",
-        "url": "https://magic.wizards.com/en/search?search=Limited%20Edition%20Alpha%20prerelease%20guide"
+        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Limited%20Edition%20Alpha%22%20%22Prerelease%20Guide%22"
       },
       "prediction": {
         "status": "not_generated",
-        "artifacts": []
+        "artifacts": [],
+        "source": null
       },
       "processed_data": {
         "status": "not_checked",
@@ -13348,13 +13528,24 @@
   },
   "workflow_runs": [
     {
+      "workflow": "build-set-page.yml",
+      "name": "Build Set Page",
+      "run_number": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-04T03:44:39Z",
+      "updated_at": "2026-12-04T03:44:42Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47261442065",
+      "event": "workflow_dispatch"
+    },
+    {
       "workflow": "acquire-set-data-bundle.yml",
       "name": "Acquire Set Data (Recommended)",
       "run_number": 27,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-04T00:34:54Z",
-      "updated_at": "2026-12-04T00:34:58Z",
+      "updated_at": "2026-12-04T00:35:31Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47237285719",
       "event": "workflow_dispatch"
     },
@@ -13516,6 +13707,7 @@
   "workflow_urls": {
     "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
     "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml",
+    "build_set_page": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
     "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
   }
 }
