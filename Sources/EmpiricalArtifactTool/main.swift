@@ -145,14 +145,31 @@ do {
         for card in cards { try store.upsert(card: card) }
         let request = SeventeenLandsImportRequest(setCode: setCode, eventType: event, userGroup: userGroup, colorFilter: colorFilter)
         let sourceUpdatedAt = try parseDate(value("--source-updated-at", args))
-        _ = try SeventeenLandsGameMetricsImporter.importCSV(
+        let gameStartedAt = ProcessInfo.processInfo.systemUptime
+        print("Importing 17Lands game archive...")
+        let gameSnapshot = try SeventeenLandsGameMetricsImporter.importCSV(
             from: gameArchiveURL, request: request, snapshotID: snapshot,
-            sourceUpdatedAt: sourceUpdatedAt, into: store
+            sourceUpdatedAt: sourceUpdatedAt, into: store,
+            progressHandler: { rows in
+                let elapsed = ProcessInfo.processInfo.systemUptime - gameStartedAt
+                let rate = Double(rows) / max(elapsed, 0.001)
+                print("Game archive: \(rows) rows · \(Int(rate)) rows/sec · \(Int(elapsed))s")
+            }
         )
-        _ = try SeventeenLandsDraftMetricsImporter.importCSV(
+        print("Game archive complete: \(gameSnapshot.recordCount) card metrics in \(Int(ProcessInfo.processInfo.systemUptime - gameStartedAt))s")
+
+        let draftStartedAt = ProcessInfo.processInfo.systemUptime
+        print("Importing 17Lands draft archive...")
+        let draftSnapshot = try SeventeenLandsDraftMetricsImporter.importCSV(
             from: draftArchiveURL, request: request, snapshotID: snapshot,
-            sourceUpdatedAt: sourceUpdatedAt, into: store
+            sourceUpdatedAt: sourceUpdatedAt, into: store,
+            progressHandler: { rows in
+                let elapsed = ProcessInfo.processInfo.systemUptime - draftStartedAt
+                let rate = Double(rows) / max(elapsed, 0.001)
+                print("Draft archive: \(rows) rows · \(Int(rate)) rows/sec · \(Int(elapsed))s")
+            }
         )
+        print("Draft archive complete: \(draftSnapshot.recordCount) card metrics in \(Int(ProcessInfo.processInfo.systemUptime - draftStartedAt))s")
     }
 
     guard let baselineRecord = try store.baseline(datasetKey: datasetKey, snapshotID: snapshot),
