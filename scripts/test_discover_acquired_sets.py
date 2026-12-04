@@ -22,7 +22,7 @@ class DiscoverAcquiredSetsTests(unittest.TestCase):
             self.add_set(root, "SOS")
             self.assertEqual(resolve(root, "all"), ["SOS", "TLA"])
             self.assertEqual(resolve(root, "tla"), ["TLA"])
-    def test_discovers_scryfall_search_response_with_data_wrapper(self):
+    def test_discovers_scryfall_acquisition_export_wrapper(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             directory = root / "website/static/data/sets" / "TLA"
