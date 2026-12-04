@@ -14,9 +14,9 @@
 
 ## Ops provenance and next-action clarity
 
-- [ ] Read retained Wizards guide evidence directly from each set's acquisition manifest, distinguish acquired-but-unreviewed evidence from reviewed sources, and show the exact official article URL.
-- [ ] Replace the broken Wizards search route with a durable external search fallback.
-- [ ] Give every set one prioritized, truthful next action in the inventory, including explicit warnings when a set has acquired archives but is not yet supported by canonical metrics publication.
+- [x] Read retained Wizards guide evidence directly from each set's acquisition manifest, distinguish acquired-but-unreviewed evidence from reviewed sources, and show the exact official article URL.
+- [x] Replace the broken Wizards search route with a durable external search fallback.
+- [x] Give every set one prioritized, truthful next action in the inventory, including explicit warnings when a set has acquired archives but is not yet supported by canonical metrics publication.
 
 ## Set identity and visual polish
 - [x] Add restrained gold set-symbol accents to set cards without background artwork or card-art overlays.
