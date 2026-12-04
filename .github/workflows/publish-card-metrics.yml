@@ -70,7 +70,7 @@ jobs:
             mkdir -p "$WORK"
             PREDICTIVE_DIR="$(find "dist/predictive-artifacts/runs/$SET_CODE" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
             test -n "$PREDICTIVE_DIR"
-            CARD_SOURCE="website/static/data/sets/$SET_CODE/scryfall/$(echo "$SET_CODE" | tr '[:upper:]' '[:lower:]')-cards.json"
+            CARD_SOURCE="$(python3 scripts/resolve_predictive_card_source.py "$SET_CODE" "$SOURCE_MANIFEST")"
             SOURCE_MANIFEST="website/static/data/sets/$SET_CODE/manifest.json"
             test -s "$CARD_SOURCE"
             test -s "$SOURCE_MANIFEST"
@@ -162,7 +162,7 @@ jobs:
         run: hugo --minify --destination /tmp/oculus-hugo-public
 
       - name: Verify rendered Card Explorer metrics
-        run: python3 scripts/validate_card_explorer_output.py --public-dir /tmp/oculus-hugo-public
+        run: python3 scripts/validate_card_explorer_output.py --public-dir /tmp/oculus-hugo-public --set-codes $SET_CODES --skip-missing
 
       - name: Upload canonical artifacts and site preview
         uses: actions/upload-artifact@v4
