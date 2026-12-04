@@ -58,7 +58,7 @@ Scheduled times are UTC. These are data-maintenance/diagnostic tasks, not part o
 1. Run **Discover Limited Sets** if the set is not in the current inventory.
 2. Run **Acquire Set Data (Recommended)** for the exact set and event; add the official Wizards guide URL when known.
 3. Review and merge the source-data PR. Confirm Ops reports the guide as acquired when evidence was included.
-4. Review the extracted guide evidence and archetype notes; add verified archetypes and card relationships to the reviewed catalogs before generating the set page.
+4. Use the acquired guide as the source for archetype definitions and card relationships, then generate the set page. There is no separate guide-reviewed gate; correct the catalog later if an interpretation proves wrong.
 5. Run **Publish Canonical Card Metrics** only when the set is listed as supported by that workflow. New sets must first be added to its predictive and observed publication inputs.
 
 ### Update reviewed card metadata
