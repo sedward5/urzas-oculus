@@ -21,6 +21,18 @@ SET_TAXONOMY = {
         "Lorehold": "WR",
         "Quandrix": "UG",
     }
+,    "TLA": {
+        "White-Blue": "WU",
+        "Blue-Black": "UB",
+        "Black-Red": "BR",
+        "Red-Green": "RG",
+        "Green-White": "GW",
+        "White-Black": "WB",
+        "Blue-Red": "UR",
+        "Black-Green": "BG",
+        "Red-White": "RW",
+        "Green-Blue": "GU",
+    }
 }
 ARCHETYPE_SECTION = re.compile(r"draft archetypes", re.IGNORECASE)
 STRATEGY_INTRO = "Here's a brief description of each draft archetype"
@@ -87,7 +99,7 @@ def build(set_code: str, root: Path = ROOT) -> Path:
 
     archetypes = []
     for name, strategy in zip(archetype_headings, strategy_paragraphs):
-        college = name.split()[0]
+        college = name.split()[0] if code == "SOS" else name.split()[0] + "-" + name.split()[1]
         identity = colors.get(college)
         if not identity:
             raise ValueError(f"No reviewed color identity is registered for archetype {name!r}.")
