@@ -19,6 +19,12 @@ A sample of three successful PR #107 revisions (macOS CI runs 406–408) showed 
 
 Across those three revisions this was 27 job records (24 executed jobs and 3 skipped release jobs), including three separate Swift CodeQL analyses and three separate Hugo builds. Cloudflare Pages also created a separate preview build/check for branch commits; that GitHub App check is not included in the 27 Actions job records. The sample is a job-count baseline, not a runner-minute benchmark; queue and execution times vary.
 
+## Current status after PR #108 and PR #119
+
+PR #108 is merged. Its orchestration changes are in place; the seven-path validation matrix and three-PR performance measurement remain maintainer follow-up, not claims of completed measurement. PR #119 is also merged and adds a rendered Card Explorer metrics validator to both Website CI and metrics publication. Its final PR revision passed macOS CI, Website CI/Hugo, CodeQL, and the Cloudflare preview build. This is a correctness check, not yet a runner-minute benchmark.
+
+For the operator-facing workflow inventory and task-by-task instructions, see [Workflow runbook](WORKFLOWS.md). The runbook is the source of truth for what to run and when.
+
 ## New workflow policy
 
 ### 1. Superseded runs cancel
@@ -111,6 +117,8 @@ In Workers & Pages → the Urza's Oculus Pages project → Settings → Build �
 Leave excludes empty. These cover the Hugo source tree, generated archetype pages, score index, and reviewed catalog inputs. Ops-inventory and archive-downloader helper changes are covered by the Python suite without triggering a Hugo build; a changed published ops JSON file is still covered by `website/*`. Verify that a docs-only PR no longer creates a Cloudflare preview build, while a `website/**` change still creates a preview. Cloudflare documents that any matching changed path triggers a build and that non-matching changes are skipped.
 
 ## Measurement after rollout
+
+PR #119 provides one post-optimization observation: the final revision completed macOS CI, Website CI, and CodeQL successfully, with a Cloudflare Pages preview build. This confirms the relevant checks can pass together; it does not provide comparable runner-minute or time-to-green data. Continue the three-PR measurement below.
 
 For at least the next three PRs, record:
 - commits pushed to the PR;

@@ -117,6 +117,8 @@ Third-party datasets, card images, and trademarks are not relicensed by this rep
 - [Data analysis and production plan](docs/ANALYSIS_AND_PRODUCTION_PLAN.md)
 - [macOS distribution](docs/DISTRIBUTION.md)
 - [Set discovery and acquisition](docs/SET_DISCOVERY_AND_ACQUISITION.md)
+- [CI/CD workflow runbook — what runs automatically and what to run manually](docs/WORKFLOWS.md)
+- [CI efficiency policy and validation matrix](docs/CI_EFFICIENCY.md)
 - [Brand and visual style guide](docs/BRANDING.md)
 
 ## License
