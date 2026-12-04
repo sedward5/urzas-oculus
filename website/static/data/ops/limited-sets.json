@@ -682,7 +682,7 @@
       },
       "next_step": {
         "label": "Review archetypes and build set page",
-        "detail": "Promote the verified archetypes into the reviewed catalog, then generate and inspect the set overview.",
+        "detail": "Promote guide-derived archetypes into the catalog, add card relationships, then generate and inspect the set overview. Correct source interpretations later if needed.",
         "url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide",
         "link_label": "Open source guide"
       }
