@@ -4,7 +4,7 @@ set -euo pipefail
 # Generate deterministic, source-pinned predictive runs for all supported sets.
 # Outputs are run-scoped; this script never updates a mutable "current" pointer.
 OUTPUT_ROOT="${1:-dist/predictive-artifacts}"
-SET_CODES="${2:-TRK HOB ECL TDM}"
+SET_CODES="${2:-TRK HOB ECL TDM SOS}"
 RELATIONSHIPS="scripts/data/reviewed_cards.json"
 
 card_source_fallback_for_set() {
@@ -13,6 +13,7 @@ card_source_fallback_for_set() {
     HOB) printf '%s' "website/static/data/sets/HOB/scryfall/hob-cards.json" ;;
     ECL) printf '%s' "website/static/data/sets/ECL/scryfall/ecl-cards.json" ;;
     TDM) printf '%s' "website/static/data/sets/TDM/scryfall/tdm-cards.json" ;;
+    SOS) printf '%s' "website/static/data/sets/SOS/scryfall/sos-cards.json" ;;
     *) echo "Unsupported set: $1" >&2; return 1 ;;
   esac
 }

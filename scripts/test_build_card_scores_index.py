@@ -28,6 +28,15 @@ class CardScoresIndexTests(unittest.TestCase):
             result = build_card_scores_index.build_index(root)
             self.assertEqual(result["sets"]["HOB"]["cards"], [card])
 
+    def test_sos_is_a_supported_canonical_set(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            card = {"printingID": "sos-printing-1", "oracleID": "sos-oracle-1",
+                    "predictive": {"baselinePower": {"value": 3}}, "observed": None}
+            self.write_artifact(root, code="SOS", cards=[card])
+            result = build_card_scores_index.build_index(root)
+            self.assertEqual(result["sets"]["SOS"]["cards"], [card])
+
     def test_missing_set_artifacts_are_omitted(self):
         with tempfile.TemporaryDirectory() as directory:
             result = build_card_scores_index.build_index(Path(directory))

@@ -16,7 +16,7 @@ This page answers two questions: **what runs automatically**, and **which workfl
 | Workflow | When it runs | What it does | Maintainer action |
 |---|---|---|---|
 | **macOS CI** (`ci.yml`) | Pull requests and pushes to `main`; path-aware | Detects changes; runs Python tests, Swift tests/build, and/or predictive artifact generation as applicable. On `main`, app changes also package/verify the DMG and ZIP and publish a GitHub Release. | None for routine work. Review the job matrix and ensure the newest PR SHA completed every applicable check. |
-| **Website CI** (`website-ci.yml`) | PRs touching website sources, site-generation helpers, or reviewed catalog inputs; manual dispatch | Syncs reviewed catalogs, generates archetype pages and card-score index, builds Hugo, then verifies rendered metrics for TRK/HOB/ECL/TDM. | None for normal PRs. Use manual dispatch only to diagnose or re-run a site build outside a PR. |
+| **Website CI** (`website-ci.yml`) | PRs touching website sources, site-generation helpers, or reviewed catalog inputs; manual dispatch | Syncs reviewed catalogs, generates archetype pages and card-score index, builds Hugo, then verifies rendered metrics for TRK/HOB/ECL/TDM and verifies the SOS Card Explorer route/catalog; once SOS metrics are published, CI requires complete score coverage. | None for normal PRs. Use manual dispatch only to diagnose or re-run a site build outside a PR. |
 | **CodeQL** (`codeql.yml`) | Relevant pushes to `main`, weekly schedule, manual dispatch; workflow-definition PRs get Actions-only scan | Swift, Python, and GitHub Actions security analysis, selected by changed language. Scheduled/manual scans cover all configured languages. | Usually none. A source-code scan may report after merge; the workflow PR Actions scan is pre-merge. |
 | **Cloudflare Pages** | Git integration on matching branch changes | Builds preview deployments and deploys production from `main`. | Check preview for visual/site behavior. Build Watch Paths are configured in Cloudflare, not this repository; see [CI efficiency policy](CI_EFFICIENCY.md). |
 
@@ -61,7 +61,7 @@ Scheduled times are UTC. These are data-maintenance/diagnostic tasks, not part o
 3. Review and merge the source-data PR. Confirm Ops reports the guide as acquired when evidence was included.
 4. Run **Build Set Page**. It creates a preliminary Hugo page from structured guide evidence and an explicit reviewed color taxonomy, then opens a PR and refreshes the Ops next action.
 5. Review the generated names, colors, and strategy summaries against the official guide. Card relationships remain empty until independently reviewed; the builder never assigns signposts, enablers, payoffs, or supporting roles.
-6. Run **Publish Canonical Card Metrics** only when the set is listed as supported by that workflow. New sets must first be added to its predictive and observed publication inputs.
+6. Run **Publish Canonical Card Metrics** only when the set is listed as supported by that workflow. SOS is now wired into predictive generation, observed archive import, the canonical score index, Card Explorer, and rendered-page CI. Other new sets must first be added to those inputs.
 
 ### Update reviewed card metadata
 

@@ -8,7 +8,7 @@ on:
         required: true
         type: choice
         default: all
-        options: [all, TRK, HOB, ECL, TDM]
+        options: [all, TRK, HOB, ECL, TDM, SOS]
       event_type:
         description: 17Lands event scope for observed metrics
         required: true
@@ -53,8 +53,8 @@ jobs:
           REQUESTED_SET: ${{ inputs.set_code }}
         run: |
           case "$REQUESTED_SET" in
-            all) echo "codes=TRK HOB ECL TDM" >> "$GITHUB_OUTPUT" ;;
-            TRK|HOB|ECL|TDM) echo "codes=$REQUESTED_SET" >> "$GITHUB_OUTPUT" ;;
+            all) echo "codes=TRK HOB ECL TDM SOS" >> "$GITHUB_OUTPUT" ;;
+            TRK|HOB|ECL|TDM|SOS) echo "codes=$REQUESTED_SET" >> "$GITHUB_OUTPUT" ;;
             *) echo "Unsupported set: $REQUESTED_SET" >&2; exit 1 ;;
           esac
 

@@ -93,7 +93,7 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["next_step"]["link_label"], "Run Build Set Page")
 
 
-    def test_flags_archived_set_not_yet_supported_by_metrics_workflow(self):
+    def test_routes_sos_to_metrics_publication_after_pipeline_support_is_added(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             set_root = root / "website/static/data/sets/SOS"
@@ -123,9 +123,10 @@ class OpsInventoryTests(unittest.TestCase):
             (page / "_index.md").write_text("---\ncontent_status: \"reviewed\"\n---\n")
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
-            self.assertEqual(item["next_step"]["label"], "Add set to metrics pipeline")
-            self.assertIn("currently supports TRK, HOB, ECL, and TDM only", item["next_step"]["detail"])
-            self.assertIn(".github/workflows/publish-card-metrics.yml", item["next_step"]["url"])
+            self.assertEqual(item["next_step"]["label"], "Publish canonical card metrics")
+            self.assertIn("Import the retained public archives", item["next_step"]["detail"])
+            self.assertIn("publish-card-metrics.yml", item["next_step"]["url"])
+            self.assertEqual(item["next_step"]["link_label"], "Open metrics workflow")
 
     def test_prerelease_search_fallback_uses_search_engine_not_broken_wizards_route(self):
         with tempfile.TemporaryDirectory() as directory:
