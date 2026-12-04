@@ -40,6 +40,21 @@ final class SeventeenLandsDraftMetricsTests: XCTestCase {
         XCTAssertEqual(picked.averageLastSeen, 1.0)
     }
 
+    func testEmptyPackCardCellsDoNotCreateSightings() throws {
+        let header = try SeventeenLandsCSVHeader(columns: [
+            "draft_id", "pack_number", "pick_number", "pick",
+            "pack_card_Picked Card", "pack_card_Empty Card"
+        ])
+        let accumulator = try SeventeenLandsDraftMetricsAccumulator(header: header)
+
+        try accumulator.consume(["draft-a", "0", "0", "Picked Card", "", ""])
+
+        let metrics = Dictionary(uniqueKeysWithValues: accumulator.finish().map { ($0.cardName, $0) })
+        XCTAssertEqual(metrics["Picked Card"]?.seenCount, 1)
+        XCTAssertEqual(metrics["Picked Card"]?.pickCount, 1)
+        XCTAssertNil(metrics["Empty Card"])
+    }
+
     func testRejectsMissingColumnsAndNegativePickNumbers() throws {
         let missing = try SeventeenLandsCSVHeader(columns: ["draft_id", "pack_number", "pick_number", "pick"])
         XCTAssertThrowsError(try SeventeenLandsDraftMetricsAccumulator(header: missing))
