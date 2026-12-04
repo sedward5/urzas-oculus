@@ -120,7 +120,7 @@ jobs:
         if: needs.detect-changes.outputs.swift == 'true'
         run: swift build
 
-      - name: Generate predictive artifacts for TRK, HOB, ECL, and TDM
+      - name: Generate predictive artifacts for TRK, HOB, ECL, TDM, and SOS
         if: needs.detect-changes.outputs.predictive == 'true'
         run: bash scripts/generate_predictive_artifacts.sh "$RUNNER_TEMP/predictive-artifacts"
 
@@ -137,7 +137,7 @@ jobs:
         if: needs.detect-changes.outputs.predictive == 'true'
         run: |
           echo "## Predictive artifacts" >> "$GITHUB_STEP_SUMMARY"
-          echo "Generated deterministic, run-scoped predictions for TRK, HOB, ECL, and TDM." >> "$GITHUB_STEP_SUMMARY"
+          echo "Generated deterministic, run-scoped predictions for TRK, HOB, ECL, TDM, and SOS." >> "$GITHUB_STEP_SUMMARY"
           echo "Download **UrzasOculus-predictive-runs-${{ github.run_number }}** from this workflow run to inspect the per-set manifests and prediction payloads." >> "$GITHUB_STEP_SUMMARY"
 
   package-app:
