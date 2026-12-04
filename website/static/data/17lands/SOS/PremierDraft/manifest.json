@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "set_code": "SOS",
+  "event_type": "PremierDraft",
+  "generated_at": "2026-12-04T00:35:01.809678+00:00",
+  "archives": {
+    "draft": {
+      "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.SOS.PremierDraft.csv.gz",
+      "bytes": 162617186,
+      "sha256": "df6220d8941e99b7264a54a7a7427096246ee6510057a83d4c9424b472761853",
+      "physical_lines": 4515042,
+      "gzip_valid": true
+    },
+    "game": {
+      "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.SOS.PremierDraft.csv.gz",
+      "bytes": 49412352,
+      "sha256": "1be513933918ca243c137af0314aae099c721c408786c9cb56f08027d9b113fb",
+      "physical_lines": 582915,
+      "gzip_valid": true
+    }
+  },
+  "archive_retention": "ci_ephemeral_not_committed_or_published",
+  "probes": {
+    "draft": "acquired",
+    "game": "acquired",
+    "replay": "not_checked"
+  },
+  "catalog_status": "unavailable",
+  "catalog_last_updated": null,
+  "catalog_error": {
+    "type": "ValueError",
+    "message": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The response may be an access-denied page or changed markup. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/static/favicon-32x32.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/static/favicon-16x16.png\" /> <link rel=\"manifest\" href=\"/static/site.webmanifest\" /> <!-- style sheets --> <link'"
+  }
+}

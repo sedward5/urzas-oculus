@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-02T17:32:47.673066+00:00",
+  "generated_at": "2026-12-04T00:35:16.155553+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -194,7 +194,7 @@
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/TRK/current.json",
         "generated_at": "2026-12-02T20:32:20Z",
-        "artifact_age_days": 0,
+        "artifact_age_days": 1,
         "predictive_status": "available",
         "predictive_run_id": "e7af08bcdac08a7e3d545e9bb5123995483fe86e998b6e027eb8db64b820321d",
         "predictive_model_version": "predictive-rules-0.1.0",
@@ -436,7 +436,7 @@
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/HOB/current.json",
         "generated_at": "2026-12-02T20:51:02Z",
-        "artifact_age_days": 0,
+        "artifact_age_days": 1,
         "predictive_status": "available",
         "predictive_run_id": "909c73b63216274e8b44015a3872546175097e46b21ae4521b322de3fd256ba5",
         "predictive_model_version": "predictive-rules-0.1.0",
@@ -456,7 +456,7 @@
           "2026-11-24T22:08:22.622314+00:00"
         ],
         "archive_manifest_age_days": [
-          8
+          9
         ],
         "sample_coverage": {
           "cardMetricCount": 193,
@@ -542,7 +542,40 @@
       "set_type": "expansion",
       "card_count": 368,
       "age_days": 220,
-      "17lands": [],
+      "17lands": [
+        {
+          "event_type": "PremierDraft",
+          "archives": {
+            "draft": {
+              "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.SOS.PremierDraft.csv.gz",
+              "bytes": 162617186,
+              "sha256": "df6220d8941e99b7264a54a7a7427096246ee6510057a83d4c9424b472761853",
+              "physical_lines": 4515042,
+              "gzip_valid": true
+            },
+            "game": {
+              "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.SOS.PremierDraft.csv.gz",
+              "bytes": 49412352,
+              "sha256": "1be513933918ca243c137af0314aae099c721c408786c9cb56f08027d9b113fb",
+              "physical_lines": 582915,
+              "gzip_valid": true
+            }
+          },
+          "provenance_archive_count": 2,
+          "local_raw_archive_count": 0,
+          "processed_data": {
+            "status": "not_generated",
+            "artifacts": [],
+            "artifact_count": 0,
+            "invalid_artifacts": []
+          },
+          "local_acquired_at": "2026-12-04T00:35:01.809678+00:00",
+          "last_updated_date": null,
+          "days_since_update": null,
+          "refresh_recommended": false,
+          "refresh_reason": "source listing unavailable"
+        }
+      ],
       "17lands_candidates": {
         "draft": {
           "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.SOS.PremierDraft.csv.gz",
@@ -555,16 +588,20 @@
           "http_status": 206
         }
       },
-      "17lands_status": "candidate_url_available",
+      "17lands_status": "catalog_unavailable_acquisition_retained",
       "local_archetypes": "missing",
       "local_reviewed_cards": "missing",
       "acquisition": {
-        "status": "not_run",
-        "generated_at": null,
-        "manifest_present": false,
-        "card_file_present": false,
-        "card_record_count": null,
-        "manifest_status": {}
+        "status": "acquired",
+        "generated_at": "2026-12-04T00:35:01.809678+00:00",
+        "manifest_present": true,
+        "card_file_present": true,
+        "card_record_count": 271,
+        "manifest_status": {
+          "scryfall": "acquired",
+          "17lands": "acquired",
+          "wizards": "evidence_acquired_unreviewed"
+        }
       },
       "archetype_page": {
         "status": "missing",
@@ -584,19 +621,21 @@
         "artifacts": []
       },
       "processed_data": {
-        "status": "not_checked",
+        "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "not_yet_eligible",
+        "state": "missing",
         "artifact_status": "missing",
         "artifact_path": null,
         "predictive_status": "missing",
-        "observed_status": "not_yet_eligible",
-        "archive_count": 0,
-        "archive_manifest_dates": [],
-        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "observed_status": "not_imported",
+        "archive_count": 2,
+        "archive_manifest_dates": [
+          "2026-12-04T00:35:01.809678+00:00"
+        ],
+        "next_action": "Run the metrics publication workflow to import the retained public archives.",
         "sample_coverage": {}
       }
     },
@@ -760,7 +799,7 @@
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/ECL/current.json",
         "generated_at": "2026-12-02T21:31:53Z",
-        "artifact_age_days": 0,
+        "artifact_age_days": 1,
         "predictive_status": "available",
         "predictive_run_id": "2e8f7329af10f2cef3732e41cd66755a9e903a0d264b1721e8647d2296c382fd",
         "predictive_model_version": "predictive-rules-0.1.0",
@@ -780,7 +819,7 @@
           "2026-12-02T17:32:33.739301+00:00"
         ],
         "archive_manifest_age_days": [
-          0
+          1
         ],
         "sample_coverage": {
           "cardMetricCount": 293,
@@ -1149,7 +1188,7 @@
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/TDM/current.json",
         "generated_at": "2026-12-02T22:15:47Z",
-        "artifact_age_days": 0,
+        "artifact_age_days": 1,
         "predictive_status": "available",
         "predictive_run_id": "fc79f7d308c17bc9035591076e33575c4e7c01206359c5b66daf76f6842d8709",
         "predictive_model_version": "predictive-rules-0.1.0",
@@ -1169,7 +1208,7 @@
           "2026-12-02T17:29:17.447927+00:00"
         ],
         "archive_manifest_age_days": [
-          0
+          1
         ],
         "sample_coverage": {
           "cardMetricCount": 286,
@@ -12193,13 +12232,24 @@
   },
   "workflow_runs": [
     {
+      "workflow": "acquire-set-data-bundle.yml",
+      "name": "Acquire Set Data (Recommended)",
+      "run_number": 27,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-04T00:34:54Z",
+      "updated_at": "2026-12-04T00:34:58Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47237285719",
+      "event": "workflow_dispatch"
+    },
+    {
       "workflow": "publish-card-metrics.yml",
       "name": "Publish Canonical Card Metrics",
       "run_number": 7,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-02T20:26:10Z",
-      "updated_at": "2026-12-02T20:31:16Z",
+      "updated_at": "2026-12-02T22:16:07Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46963272686",
       "event": "workflow_dispatch"
     },
@@ -12311,17 +12361,6 @@
       "created_at": "2026-11-25T04:27:31Z",
       "updated_at": "2026-11-25T04:29:05Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45546904033",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "acquire-set-data-bundle.yml",
-      "name": "Acquire Set Data (Recommended)",
-      "run_number": 22,
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-24T22:08:12Z",
-      "updated_at": "2026-11-24T22:08:44Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45497996934",
       "event": "workflow_dispatch"
     },
     {
