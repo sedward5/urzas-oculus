@@ -9,9 +9,10 @@ class DiscoverAcquiredSetsTests(unittest.TestCase):
         directory = root / "website/static/data/sets" / code
         cards = directory / "scryfall" / (file_name or f"{code.lower()}-cards.json")
         cards.parent.mkdir(parents=True)
-        cards.write_text("[]", encoding="utf-8")
+        cards.write_text('[{"id":"card-1"}]', encoding="utf-8")
         (directory / "manifest.json").write_text(json.dumps({
             "set_code": code,
+            "generated_at": "2026-12-04T00:00:00Z",
             "files": [{"path": f"scryfall/{cards.name}"}]
         }), encoding="utf-8")
     def test_discovers_new_set_without_allowlist(self):
@@ -32,7 +33,7 @@ class DiscoverAcquiredSetsTests(unittest.TestCase):
             root = Path(tmp)
             d = root / "website/static/data/sets/ABC"
             d.mkdir(parents=True)
-            (d / "manifest.json").write_text(json.dumps({"set_code":"ABC","files":[{"path":"scryfall/missing.json"}]}))
+            (d / "manifest.json").write_text(json.dumps({"set_code":"ABC","generated_at":"2026-12-04T00:00:00Z","files":[{"path":"scryfall/missing.json"}]}))
             self.assertEqual(discover(root), {})
 if __name__ == "__main__":
     unittest.main()
