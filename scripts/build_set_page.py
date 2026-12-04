@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,24 @@ def yaml_quote(value: str) -> str:
     return json.dumps(str(value), ensure_ascii=False)
 
 
+def release_date_for(set_code: str, root: Path) -> str:
+    """Return the authoritative Scryfall release date retained in the Ops discovery catalog."""
+    inventory_path = root / "website/static/data/ops/limited-sets.json"
+    try:
+        inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ValueError(f"Could not read set discovery dates from {inventory_path}.") from error
+    entry = next((item for item in inventory.get("sets", [])
+                  if item.get("code", "").upper() == set_code.upper()), None)
+    released_at = entry.get("released_at") if entry else None
+    try:
+        return date.fromisoformat(released_at).isoformat()
+    except (TypeError, ValueError) as error:
+        raise ValueError(
+            f"No valid Scryfall release date is recorded for {set_code} in {inventory_path}; refusing to publish a guessed page date."
+        ) from error
+
+
 def build(set_code: str, root: Path = ROOT) -> Path:
     code = set_code.upper()
     if not re.fullmatch(r"[A-Z0-9]{3}", code):
@@ -69,6 +88,7 @@ def build(set_code: str, root: Path = ROOT) -> Path:
         raise ValueError("A verified Wizards guide URL and overview image are required.")
     if not isinstance(cards.get("cards"), list) or not cards["cards"]:
         raise ValueError("Scryfall card catalog is empty or has an unsupported shape.")
+    release_date = release_date_for(code, root)
 
     headings = evidence.get("headings") or []
     section_index = next((i for i, h in enumerate(headings)
@@ -114,6 +134,7 @@ def build(set_code: str, root: Path = ROOT) -> Path:
         "---",
         f"title: {yaml_quote(title)}",
         f"description: {yaml_quote(description)}",
+        f"date: {release_date}T00:00:00Z",
         f"set_code: {yaml_quote(code)}",
         'content_status: "preliminary"',
         'layout: "archetype-set-preliminary"',

@@ -58,7 +58,8 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "TRK", "name": "Star Trek", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["acquisition"]["card_record_count"], 311)
-            self.assertEqual(item["archetype_page"]["status"], "preliminary")
+            self.assertEqual(item["archetype_page"]["status"], "published")
+            self.assertEqual(item["archetype_page"]["content_status"], "preliminary")
             self.assertEqual(item["archetype_image"]["status"], "present")
             self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
 

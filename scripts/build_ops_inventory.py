@@ -308,8 +308,11 @@ def build_inventory(root, discovered=None, runs=None):
         archetype = archetypes.get(code, {})
         page_path = root / "website" / "content" / "archetypes" / code.lower() / "_index.md"
         page_meta = read_front_matter(page_path)
-        page_status = ("reviewed" if archetype else
+        content_status = ("reviewed" if archetype else
             page_meta.get("content_status", "preliminary") if page_path.is_file() else "missing")
+        # Existence means the page is published with the repository; content maturity
+        # remains a separate field so preliminary pages are not mistaken for missing.
+        page_status = "published" if page_path.is_file() else "missing"
         evidence_path = page_meta.get("evidence_path")
         evidence = read_json(root / "website" / evidence_path) if evidence_path else {}
         if not evidence:
@@ -334,6 +337,7 @@ def build_inventory(root, discovered=None, runs=None):
         }
         item["archetype_page"] = {
             "status": page_status,
+            "content_status": content_status if page_path.is_file() else None,
             "url": f"/archetypes/{code.lower()}/" if page_path.is_file() else None
         }
         item["archetype_image"] = {

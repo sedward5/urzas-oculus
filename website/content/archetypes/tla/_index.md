@@ -1,6 +1,7 @@
 ---
 title: "Avatar: The Last Airbender"
 description: "Official Wizards draft archetypes and strategy notes for Avatar: The Last Airbender. Preliminary source-based content; card relationships await review."
+date: 2025-11-21T00:00:00Z
 set_code: "TLA"
 content_status: "preliminary"
 layout: "archetype-set-preliminary"
