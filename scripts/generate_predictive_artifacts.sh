@@ -8,7 +8,7 @@ SET_CODES="${2:?Pass discovered set codes as the second argument}"
 RELATIONSHIPS="scripts/data/reviewed_cards.json"
 
 for set_code in $SET_CODES; do
-  card_source="$(python3 scripts/resolve_predictive_card_source.py "$set_code" "website/static/data/sets/$set_code/manifest.json" "")"
+  card_source="$(python3 scripts/resolve_predictive_card_source.py "$set_code" "website/static/data/sets/$set_code/manifest.json")"
   source_manifest="website/static/data/sets/$set_code/manifest.json"
   work_dir="$(mktemp -d)"
   trap 'rm -rf "$work_dir"' EXIT
