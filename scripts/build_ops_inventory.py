@@ -12,9 +12,10 @@ from urllib.parse import quote
 
 import set_catalog
 
-WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml", "publish-card-metrics.yml")
+WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml", "build-set-page.yml", "publish-card-metrics.yml")
 REPOSITORY = "sedward5/urzas-oculus"
 UA = "UrzasOculus-OpsInventory/1.0"
+BUILD_SET_PAGE_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main"
 
 
 def read_json(path):
@@ -260,8 +261,8 @@ def recommended_next_step(item):
         return {"label": "Find official prerelease guide", "detail": "Locate the Wizards article and rerun acquisition with its exact URL so Ops can retain source evidence.",
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
     if page.get("status") == "missing":
-        return {"label": "Review archetypes and build set page", "detail": "Promote the verified archetypes into the reviewed catalog, then generate and inspect the set overview.",
-                "url": guide.get("url") or "/archetypes/", "link_label": "Open source guide" if guide.get("url") else "Open archetypes"}
+        return {"label": "Build set page", "detail": "Run the deterministic page builder. It turns acquired Wizards guide evidence and reviewed set taxonomy into a preliminary page and opens a review PR; no card relationships are inferred.",
+                "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Run Build Set Page"}
     if code not in METRICS_SUPPORTED_SETS and archive_count:
         return {"label": "Add set to metrics pipeline", "detail": "This set has retained 17Lands archives, but canonical metrics publication currently supports TRK, HOB, ECL, and TDM only.",
                 "url": "https://github.com/sedward5/urzas-oculus/blob/main/.github/workflows/publish-card-metrics.yml", "link_label": "Review metrics workflow"}
@@ -413,6 +414,7 @@ def build_inventory(root, discovered=None, runs=None):
     report["workflow_urls"] = {
         "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
         "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml",
+        "build_set_page": BUILD_SET_PAGE_WORKFLOW,
         "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
     }
     return report

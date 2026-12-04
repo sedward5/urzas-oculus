@@ -88,7 +88,9 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
             self.assertEqual(item["wizards_guide"]["url"], "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide")
             self.assertEqual(item["archetype_image"]["status"], "present")
-            self.assertEqual(item["next_step"]["label"], "Review archetypes and build set page")
+            self.assertEqual(item["next_step"]["label"], "Build set page")
+            self.assertEqual(item["next_step"]["url"], build_ops_inventory.BUILD_SET_PAGE_WORKFLOW)
+            self.assertEqual(item["next_step"]["link_label"], "Run Build Set Page")
 
 
     def test_flags_archived_set_not_yet_supported_by_metrics_workflow(self):
@@ -303,6 +305,32 @@ class OpsInventoryTests(unittest.TestCase):
                 ["website/static/data/metrics/TRK/current.json"])
             self.assertNotEqual(item["next_step"]["label"], "Generate predictive baseline")
             self.assertEqual(item["next_step"]["label"], "Review metric coverage")
+
+    def test_missing_archetype_page_points_to_build_set_page_workflow(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/SOS"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "wizards").mkdir()
+            (set_root / "manifest.json").write_text(json.dumps({
+                "set_code": "SOS", "set_name": "Secrets of Strixhaven",
+                "generated_at": "2026-12-04T00:35:01Z",
+                "status": {"scryfall": "acquired", "wizards": "evidence_acquired_unreviewed"},
+                "files": [{"path": "scryfall/sos-cards.json", "records": 271}]
+            }))
+            (set_root / "scryfall/sos-cards.json").write_text('{"cards": []}')
+            (set_root / "wizards/guide-evidence.json").write_text(json.dumps({
+                "set_code": "SOS",
+                "source_url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide",
+                "review_status": "source_evidence_only_not_reviewed",
+                "overview_images": [{"url": "https://media.wizards.com/example.jpg"}]
+            }))
+            report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["archetype_page"]["status"], "missing")
+            self.assertEqual(item["next_step"]["label"], "Build set page")
+            self.assertEqual(item["next_step"]["url"], build_ops_inventory.BUILD_SET_PAGE_WORKFLOW)
+            self.assertEqual(item["next_step"]["link_label"], "Run Build Set Page")
 
     def test_inventory_output_is_valid_json_with_real_trailing_newline(self):
         with tempfile.TemporaryDirectory() as directory:

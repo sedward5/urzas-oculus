@@ -17,6 +17,12 @@
 - [x] Read retained Wizards guide evidence directly from each set's acquisition manifest, show acquired official guide evidence without requiring a separate review-state workflow, and show the exact official article URL.
 - [x] Replace the broken Wizards search route with a durable external search fallback.
 - [x] Give every set one prioritized, truthful next action in the inventory, including explicit warnings when a set has acquired archives but is not yet supported by canonical metrics publication.
+- [x] Add a deterministic **Build Set Page** workflow that consumes acquired guide evidence and reviewed set taxonomy, generates a preliminary Hugo page, validates the site, and opens a review PR.
+- [x] Make Ops recommend and directly link to **Build Set Page** when source data exists but the archetype page is missing; refresh Ops as part of page generation so the next task advances after merge.
+- [ ] Expand the builder's explicit reviewed taxonomy to additional set structures (including multi-color and overlapping themes) before treating it as a universal set-page generator.
+- [x] Add a deterministic **Build Set Page** workflow that consumes acquired guide evidence and reviewed set taxonomy, generates a preliminary Hugo page, validates the site, and opens a review PR.
+- [x] Make Ops recommend and directly link to **Build Set Page** when source data exists but the archetype page is missing; refresh Ops as part of page generation so the next task advances after merge.
+- [ ] Expand the builder's explicit reviewed taxonomy to additional set structures (including multi-color and overlapping themes) before treating it as a universal set-page generator.
 
 ## Set identity and visual polish
 - [x] Add restrained gold set-symbol accents to set cards without background artwork or card-art overlays.

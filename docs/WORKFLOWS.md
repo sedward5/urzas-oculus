@@ -9,7 +9,7 @@ This page answers two questions: **what runs automatically**, and **which workfl
 - **Website or Card Explorer change:** Website CI starts automatically when relevant paths change.
 - **App release:** happens automatically after an app/package-affecting change merges to `main` and macOS CI passes. Do not manually package or publish a release.
 - **Metrics refresh:** manually run **Publish Canonical Card Metrics** after the relevant source archives and card inputs are present. Review and merge its generated data PR.
-- **New set/source data:** use the acquisition workflows below; they create candidate PRs or artifacts for review.
+- **New set/source data:** run **Acquire Set Data (Recommended)**, merge its source-data PR, then run **Build Set Page**. That workflow deterministically generates a preliminary page and opens a review PR; it does not infer card relationships.
 
 ## Automatic validation and security
 
@@ -36,6 +36,7 @@ Scheduled times are UTC. These are data-maintenance/diagnostic tasks, not part o
 
 | Workflow | Use it when | Inputs / output |
 |---|---|---|
+| **Build Set Page** (`build-set-page.yml`) | Source acquisition is merged and the set has Scryfall cards plus official Wizards guide evidence, but no archetype page exists. | Enter the set code (SOS is the current supported taxonomy). The builder extracts explicit archetype headings and strategy paragraphs, applies only a reviewed color map, builds Hugo, refreshes Ops, and opens/updates a preliminary-page PR. Review the page before merging. It never invents card-role relationships. |
 | **Publish Canonical Card Metrics** (`publish-card-metrics.yml`) | You want to regenerate the canonical predictive + available observed metrics consumed by the app and Card Explorer. Run after source card files and archive manifests are ready. | Choose a set or `all`, and an event type. It validates artifacts, builds the Hugo lookup, and opens/updates a publication PR. Review sample sizes, provenance, and predictive-vs-observed coverage before merging. A green workflow does not prove samples are adequate. |
 | **Scryfall Card Catalog Enrichment** (`scryfall-card-enrichment.yml`) | Reviewed cards need current Scryfall identity/display metadata. | Choose `All` or a supported set. Produces an enrichment candidate artifact; it does not promote it. |
 | **Promote Scryfall Card Enrichment** (`promote-scryfall-enrichment.yml`) | After enrichment succeeds and you have reviewed the candidate. | Supply the successful enrichment run ID. Promotes the candidate onto the selected branch and syncs the app/site catalogs. Review the resulting diff. |
@@ -58,8 +59,9 @@ Scheduled times are UTC. These are data-maintenance/diagnostic tasks, not part o
 1. Run **Discover Limited Sets** if the set is not in the current inventory.
 2. Run **Acquire Set Data (Recommended)** for the exact set and event; add the official Wizards guide URL when known.
 3. Review and merge the source-data PR. Confirm Ops reports the guide as acquired when evidence was included.
-4. Use the acquired guide as the source for archetype definitions and card relationships, then generate the set page. There is no separate guide-reviewed gate; correct the catalog later if an interpretation proves wrong.
-5. Run **Publish Canonical Card Metrics** only when the set is listed as supported by that workflow. New sets must first be added to its predictive and observed publication inputs.
+4. Run **Build Set Page**. It creates a preliminary Hugo page from structured guide evidence and an explicit reviewed color taxonomy, then opens a PR and refreshes the Ops next action.
+5. Review the generated names, colors, and strategy summaries against the official guide. Card relationships remain empty until independently reviewed; the builder never assigns signposts, enablers, payoffs, or supporting roles.
+6. Run **Publish Canonical Card Metrics** only when the set is listed as supported by that workflow. New sets must first be added to its predictive and observed publication inputs.
 
 ### Update reviewed card metadata
 

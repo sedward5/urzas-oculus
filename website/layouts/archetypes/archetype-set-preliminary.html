@@ -8,7 +8,8 @@
 {{ end }}
 <article class="page-content archetype-set-page">
   <div class="eyebrow"><span class="eyebrow-line"></span> {{ .Params.set_code }} · PRELIMINARY LIMITED INTELLIGENCE</div>
-  <h1>{{ .Title }}</h1><p><a class="text-link" href="/cards/trk/">Browse all Star Trek cards ↗</a></p>
+  <h1>{{ .Title }}</h1>
+  {{ with site.GetPage (printf "/cards/%s" (lower $.Params.set_code)) }}<p><a class="text-link" href="{{ .RelPermalink }}">Browse all {{ $.Title }} cards ↗</a></p>{{ end }}
   <p class="page-lede">{{ .Description }}</p>
   <figure class="archetype-overview">
     <img src="{{ $overview.url }}" alt="{{ $overview.alt }}" fetchpriority="high" loading="eager">
@@ -16,7 +17,7 @@
   </figure>
   <div class="source-status">
     <strong>Official prerelease content · Oculus review pending</strong>
-    <p>All ten archetypes, strategy summaries, and highlighted card examples on this page are drawn from Wizards' Star Trek Prerelease Guide. They describe Wizards' intended draft themes; they are not yet independent Oculus evaluations or performance conclusions.</p>
+    <p>Archetype names, color identities, and strategy summaries are generated from retained Wizards guide evidence and reviewed set taxonomy. They describe Wizards' intended draft themes; they are not independent Oculus evaluations or performance conclusions. Card-role relationships are never inferred by this workflow.</p>
     <p>Evidence retrieved {{ dateFormat "Jan 2, 2006" $evidence.retrieved_at }} · <a href="{{ .Params.source_url }}" rel="external noopener">Read the full Wizards guide ↗</a></p>
   </div>
   <h2>Draft archetypes</h2>
@@ -28,7 +29,7 @@
           <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
         </div>
         <p>{{ .strategy }}</p>
-        <span class="archetype-kind">Wizards-highlighted cards</span>
+        {{ if .cards }}<span class="archetype-kind">Wizards-highlighted cards</span>
         <section class="archetype-role">
           <ul>
             {{ range .cards }}
@@ -48,10 +49,10 @@
               {{ end }}
             {{ end }}
           </ul>
-        </section>
+        </section>{{ end }}
       </article>
     {{ end }}
   </div>
-  <p class="page-note">Hover or select a card name to preview its image. Scryfall links open the matching TRK printing. The guide highlights these cards but does not assign Oculus roles such as enabler or payoff; those classifications will be added separately after review. Performance data will be incorporated when permitted public datasets become available.</p>
+  <p class="page-note">Where card examples are available, hover or select a card name to preview its image. Scryfall links open the matching set printing. The guide does not assign Oculus roles such as enabler or payoff; those classifications are maintained separately after review. Performance data will be incorporated when permitted public datasets become available.</p>
 </article>
 {{ end }}
