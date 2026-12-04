@@ -6,9 +6,8 @@ on:
       set_code:
         description: Set to publish (all includes every currently supported set)
         required: true
-        type: choice
+        type: string
         default: all
-        options: [all, TRK, HOB, ECL, TDM, SOS, TLA]
       event_type:
         description: 17Lands event scope for observed metrics
         required: true
@@ -42,7 +41,8 @@ jobs:
           python3 -m unittest \
             scripts.test_build_card_scores_index \
             scripts.test_download_17lands_archives \
-            scripts.test_build_ops_inventory
+            scripts.test_build_ops_inventory \
+            scripts.test_discover_acquired_sets
 
       - name: Run shared Swift test suite
         run: swift test
@@ -52,11 +52,7 @@ jobs:
         env:
           REQUESTED_SET: ${{ inputs.set_code }}
         run: |
-          case "$REQUESTED_SET" in
-            all) echo "codes=TRK HOB ECL TDM SOS" >> "$GITHUB_OUTPUT" ;;
-            TRK|HOB|ECL|TDM|SOS) echo "codes=$REQUESTED_SET" >> "$GITHUB_OUTPUT" ;;
-            *) echo "Unsupported set: $REQUESTED_SET" >&2; exit 1 ;;
-          esac
+          python3 scripts/discover_acquired_sets.py --resolve "$REQUESTED_SET" --output "$GITHUB_OUTPUT"
 
       - name: Generate immutable predictive runs
         run: bash scripts/generate_predictive_artifacts.sh dist/predictive-artifacts "${{ steps.sets.outputs.codes }}"
