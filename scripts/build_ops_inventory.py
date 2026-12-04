@@ -240,7 +240,7 @@ def metrics_publication_status(root, code):
 
 
 
-METRICS_SUPPORTED_SETS = {"TRK", "HOB", "ECL", "TDM"}
+METRICS_SUPPORTED_SETS = {"TRK", "HOB", "ECL", "TDM", "SOS"}
 METRICS_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml?ref=main"
 ACQUISITION_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main"
 
