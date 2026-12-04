@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "set_code": "TLA",
+  "event_type": "PremierDraft",
+  "generated_at": "2026-12-04T16:49:37.621656+00:00",
+  "files": [
+    {
+      "path": "scryfall/tla-cards.json",
+      "bytes": 1913350,
+      "sha256": "c1be00973c1223b1dd18fc12ccf1a1c45cf74255c9fc936f1a952345152cfe3d",
+      "records": 286
+    },
+    {
+      "path": "wizards/guide-evidence.json",
+      "bytes": 12071,
+      "sha256": "77b60e29aea2ec37a07a06dd6a4f1e4865189508f1bee83f8302518b3064de03"
+    }
+  ],
+  "status": {
+    "scryfall": "acquired",
+    "17lands": "acquired",
+    "wizards": "evidence_acquired_unreviewed"
+  },
+  "set_name": "Avatar: The Last Airbender",
+  "wizards_guide": {
+    "url": "https://magic.wizards.com/en/news/feature/avatar-the-last-airbender-prerelease-guide",
+    "discovery": "provided"
+  },
+  "17lands": {
+    "event_type": "PremierDraft",
+    "catalog_url": "https://www.17lands.com/public_datasets",
+    "candidate_urls": {
+      "draft": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TLA.PremierDraft.csv.gz",
+      "game": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.TLA.PremierDraft.csv.gz"
+    },
+    "catalog_status": "unavailable",
+    "catalog_last_updated": null,
+    "catalog_error": {
+      "type": "ValueError",
+      "message": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The response may be an access-denied page or changed markup. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/static/favicon-32x32.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/static/favicon-16x16.png\" /> <link rel=\"manifest\" href=\"/static/site.webmanifest\" /> <!-- style sheets --> <link'"
+    },
+    "archives": {
+      "draft": {
+        "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TLA.PremierDraft.csv.gz",
+        "bytes": 152942109,
+        "sha256": "e4a801b12cbe3d711dce7d92bd2d256db64e0be18d22da14b477d512567627bb",
+        "physical_lines": 4214514,
+        "gzip_valid": true
+      },
+      "game": {
+        "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.TLA.PremierDraft.csv.gz",
+        "bytes": 47153098,
+        "sha256": "6bb12e5cf17e57a2624ca8ac83f15fd4415ea347aa58eac0ed82feb1b17d536b",
+        "physical_lines": 562925,
+        "gzip_valid": true
+      }
+    },
+    "probes": {
+      "draft": "acquired",
+      "game": "acquired",
+      "replay": "not_checked"
+    },
+    "source_selection": {
+      "bulk_available": [
+        "draft",
+        "game"
+      ],
+      "bulk_missing": []
+    },
+    "archive_retention": "ci_ephemeral_not_committed_or_published"
+  }
+}

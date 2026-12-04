@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-04T00:35:16.155553+00:00",
+  "generated_at": "2026-12-04T16:49:58.064794+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -943,7 +943,40 @@
       "set_type": "expansion",
       "card_count": 394,
       "age_days": 374,
-      "17lands": [],
+      "17lands": [
+        {
+          "event_type": "PremierDraft",
+          "archives": {
+            "draft": {
+              "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TLA.PremierDraft.csv.gz",
+              "bytes": 152942109,
+              "sha256": "e4a801b12cbe3d711dce7d92bd2d256db64e0be18d22da14b477d512567627bb",
+              "physical_lines": 4214514,
+              "gzip_valid": true
+            },
+            "game": {
+              "url": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.TLA.PremierDraft.csv.gz",
+              "bytes": 47153098,
+              "sha256": "6bb12e5cf17e57a2624ca8ac83f15fd4415ea347aa58eac0ed82feb1b17d536b",
+              "physical_lines": 562925,
+              "gzip_valid": true
+            }
+          },
+          "provenance_archive_count": 2,
+          "local_raw_archive_count": 0,
+          "processed_data": {
+            "status": "not_generated",
+            "artifacts": [],
+            "artifact_count": 0,
+            "invalid_artifacts": []
+          },
+          "local_acquired_at": "2026-12-04T16:49:37.621656+00:00",
+          "last_updated_date": null,
+          "days_since_update": null,
+          "refresh_recommended": false,
+          "refresh_reason": "source listing unavailable"
+        }
+      ],
       "17lands_candidates": {
         "draft": {
           "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TLA.PremierDraft.csv.gz",
@@ -956,29 +989,33 @@
           "http_status": 206
         }
       },
-      "17lands_status": "candidate_url_available",
+      "17lands_status": "catalog_unavailable_acquisition_retained",
       "local_archetypes": "missing",
       "local_reviewed_cards": "missing",
       "acquisition": {
-        "status": "not_run",
-        "generated_at": null,
-        "manifest_present": false,
-        "card_file_present": false,
-        "card_record_count": null,
-        "manifest_status": {}
+        "status": "acquired",
+        "generated_at": "2026-12-04T16:49:37.621656+00:00",
+        "manifest_present": true,
+        "card_file_present": true,
+        "card_record_count": 286,
+        "manifest_status": {
+          "scryfall": "acquired",
+          "17lands": "acquired",
+          "wizards": "evidence_acquired_unreviewed"
+        }
       },
       "archetype_page": {
         "status": "missing",
         "url": null
       },
       "archetype_image": {
-        "status": "missing",
-        "url": null,
-        "review_status": null
+        "status": "present",
+        "url": "https://media.wizards.com/2025/images/daily/en_BWZmZI6yPW.png",
+        "review_status": "source_evidence_only_not_reviewed"
       },
       "wizards_guide": {
-        "status": "search_available",
-        "url": "https://www.google.com/search?q=site%3Amagic.wizards.com/en/news/feature%20%22Avatar%3A%20The%20Last%20Airbender%22%20%22Prerelease%20Guide%22"
+        "status": "found_in_acquisition_evidence",
+        "url": "https://magic.wizards.com/en/news/feature/avatar-the-last-airbender-prerelease-guide"
       },
       "prediction": {
         "status": "not_generated",
@@ -986,26 +1023,28 @@
         "source": null
       },
       "processed_data": {
-        "status": "not_checked",
+        "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
       },
       "metrics_publication": {
-        "state": "not_yet_eligible",
+        "state": "missing",
         "artifact_status": "missing",
         "artifact_path": null,
         "predictive_status": "missing",
-        "observed_status": "not_yet_eligible",
-        "archive_count": 0,
-        "archive_manifest_dates": [],
-        "next_action": "No compatible retained public archive is recorded; check the public catalog during the next data review.",
+        "observed_status": "not_imported",
+        "archive_count": 2,
+        "archive_manifest_dates": [
+          "2026-12-04T16:49:37.621656+00:00"
+        ],
+        "next_action": "Run the metrics publication workflow to import the retained public archives.",
         "sample_coverage": {}
       },
       "next_step": {
-        "label": "Acquire source data",
-        "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
-        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main",
-        "link_label": "Open acquisition workflow"
+        "label": "Build set page",
+        "detail": "Run the deterministic page builder. It turns acquired Wizards guide evidence and reviewed set taxonomy into a preliminary page and opens a review PR; no card relationships are inferred.",
+        "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
+        "link_label": "Run Build Set Page"
       }
     },
     {
@@ -13555,13 +13594,24 @@
   },
   "workflow_runs": [
     {
+      "workflow": "acquire-set-data-bundle.yml",
+      "name": "Acquire Set Data (Recommended)",
+      "run_number": 28,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-04T16:49:28Z",
+      "updated_at": "2026-12-04T16:49:33Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47380256909",
+      "event": "workflow_dispatch"
+    },
+    {
       "workflow": "publish-card-metrics.yml",
       "name": "Publish Canonical Card Metrics",
       "run_number": 8,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-04T14:19:50Z",
-      "updated_at": "2026-12-04T14:19:55Z",
+      "updated_at": "2026-12-04T15:21:42Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47352775422",
       "event": "workflow_dispatch"
     },
@@ -13665,17 +13715,6 @@
       "event": "workflow_dispatch"
     },
     {
-      "workflow": "acquire-set-data-bundle.yml",
-      "name": "Acquire Set Data (Recommended)",
-      "run_number": 23,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-01T00:07:56Z",
-      "updated_at": "2026-12-01T00:08:17Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/46542616297",
-      "event": "schedule"
-    },
-    {
       "workflow": "discover-limited-sets.yml",
       "name": "Discover Limited Sets and Refresh Ops Inventory",
       "run_number": 8,
@@ -13736,5 +13775,6 @@
     "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml",
     "build_set_page": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
     "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
-  }
+  },
+  "discovery_generated_at": "2026-12-04T16:49:57.926519+00:00"
 }
