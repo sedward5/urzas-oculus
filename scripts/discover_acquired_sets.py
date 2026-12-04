@@ -24,12 +24,20 @@ def discover(root: Path) -> dict[str, Path]:
             continue
         if str(manifest.get("set_code", "")).upper() != directory.name.upper():
             continue
+        if not manifest.get("generated_at"):
+            continue
         for record in manifest.get("files", []):
             relative = record.get("path", "")
             if "scryfall" not in relative.lower():
                 continue
-            candidate = directory / relative
-            if candidate.is_file() and candidate.stat().st_size:
+            candidate = (directory / relative).resolve()
+            if not candidate.is_relative_to(directory.resolve()) or not candidate.is_file() or not candidate.stat().st_size:
+                continue
+            try:
+                cards = json.loads(candidate.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if isinstance(cards, list) and cards:
                 acquired[directory.name.upper()] = candidate
                 break
     return acquired
