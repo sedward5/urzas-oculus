@@ -15,3 +15,6 @@ footer{display:flex;justify-content:space-between;gap:1rem;padding:2rem 0;color:
 
 /* Quiet set identity marker shared with the public Sets index. */
 .ops-set-identity{display:inline-flex;align-items:center;gap:.55rem}.ops-set-symbol,.ops-set-symbol-fallback{width:1.25rem;height:1.25rem;flex:0 0 1.25rem;object-fit:contain;filter:brightness(0) saturate(100%) invert(82%) sepia(30%) saturate(590%) hue-rotate(2deg) brightness(95%) contrast(88%)}.ops-set-symbol-fallback{display:inline-grid;place-items:center;color:var(--amber);font-size:1.1rem;filter:none}
+
+/* Make the per-set recommendation visible without opening the detail panel. */
+.inventory-table{min-width:1120px}.next-step-cell{min-width:260px;max-width:360px}.next-step-cell strong{display:block;color:var(--amber);font-size:.78rem}.next-step-cell small{white-space:normal;line-height:1.45}.next-step-section{border-color:rgba(140,235,255,.32);background:rgba(53,189,242,.055)}.next-step-section strong{color:var(--cyan)}
