@@ -22,6 +22,16 @@ class PredictiveCardSourceResolverTests(unittest.TestCase):
             fallback.write_text("[]", encoding="utf-8")
             self.assertEqual(resolve("TST", manifest, fallback), source)
 
+    def test_resolves_paths_relative_to_manifest_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            source = root / "website/static/data/sets/TLA/scryfall/tla-cards.json"
+            source.parent.mkdir(parents=True)
+            source.write_text('[{"id":"one"}]', encoding="utf-8")
+            manifest = source.parents[1] / "manifest.json"
+            manifest.write_text(json.dumps({"set_code": "TLA", "files": [{"path": "scryfall/tla-cards.json"}]}), encoding="utf-8")
+            self.assertEqual(resolve("TLA", manifest), source)
+
     def test_uses_committed_fallback_when_manifest_source_not_present(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
