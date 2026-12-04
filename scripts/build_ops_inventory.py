@@ -256,9 +256,6 @@ def recommended_next_step(item):
     if not acquisition.get("card_file_present"):
         return {"label": "Acquire source data", "detail": "Collect Scryfall cards, available 17Lands archives, and the official Wizards guide.",
                 "url": ACQUISITION_WORKFLOW, "link_label": "Open acquisition workflow"}
-    if guide.get("status") == "acquired_unreviewed":
-        return {"label": "Review prerelease guide", "detail": "Confirm the extracted archetypes and key-card evidence, then add reviewed archetype definitions and card relationships.",
-                "url": guide.get("url"), "link_label": "Open official Wizards guide"}
     if guide.get("status") == "search_available":
         return {"label": "Find official prerelease guide", "detail": "Locate the Wizards article and rerun acquisition with its exact URL so Ops can retain source evidence.",
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
@@ -329,7 +326,6 @@ def build_inventory(root, discovered=None, runs=None):
         }
         guide_review = evidence.get("review_status")
         guide_status = ("found_in_reviewed_catalog" if archetype.get("source_url") else
-            "acquired_unreviewed" if evidence.get("source_url") and guide_review == "source_evidence_only_not_reviewed" else
             "found_in_acquisition_evidence" if evidence.get("source_url") else
             "found_on_archetype_page" if page_meta.get("source_url") else "search_available")
         search_query = quote(f'site:magic.wizards.com/en/news/feature "{item["name"]}" "Prerelease Guide"')
@@ -387,6 +383,7 @@ def build_inventory(root, discovered=None, runs=None):
             )
             merged_events.append(event)
         item["17lands"] = merged_events
+        item["next_step"] = recommended_next_step(item)
         if merged_events:
             statuses = [event["processed_data"]["status"] for event in merged_events]
             processed_status = ("available" if "available" in statuses else
@@ -404,7 +401,7 @@ def build_inventory(root, discovered=None, runs=None):
         # Keep catalog health separate from retained acquisition evidence.
         if retained_events and not discovered_events:
             item["17lands_status"] = "catalog_unavailable_acquisition_retained" if report.get("source_status", {}).get("17lands", {}).get("status") == "unavailable" else "acquisition_manifest_present"
-    report["schema_version"] = 3
+    report["schema_version"] = 4
     report["workflow_runs"] = runs if runs is not None else workflow_history()
     report["workflow_urls"] = {
         "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
