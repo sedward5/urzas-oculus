@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-SUPPORTED_SETS = ("TRK", "HOB", "ECL", "TDM")
+SUPPORTED_SETS = ("TRK", "HOB", "ECL", "TDM", "SOS")
 ARTIFACT_TYPE = "urzas-oculus-card-metrics"
 SCHEMA_VERSION = 1
 
