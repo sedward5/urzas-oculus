@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Generate a preliminary Hugo set page from acquired, structured source evidence.
+
+The builder is deterministic and deliberately conservative: it uses explicit
+Wizards archetype headings and strategy paragraphs, and only applies color
+identities from a small, reviewed set taxonomy. It never infers card roles.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SET_TAXONOMY = {
+    "SOS": {
+        "Silverquill": "WB",
+        "Prismari": "UR",
+        "Witherbloom": "BG",
+        "Lorehold": "WR",
+        "Quandrix": "UG",
+    }
+}
+ARCHETYPE_SECTION = re.compile(r"draft archetypes", re.IGNORECASE)
+STRATEGY_INTRO = "Here's a brief description of each draft archetype"
+
+
+def yaml_quote(value: str) -> str:
+    return json.dumps(str(value), ensure_ascii=False)
+
+
+def build(set_code: str, root: Path = ROOT) -> Path:
+    code = set_code.upper()
+    if not re.fullmatch(r"[A-Z0-9]{3}", code):
+        raise ValueError("Set code must be exactly three uppercase letters or digits.")
+    if code not in SET_TAXONOMY:
+        raise ValueError(f"No reviewed color taxonomy is registered for {code}; refusing to guess colors.")
+    set_root = root / "website/static/data/sets" / code
+    manifest_path = set_root / "manifest.json"
+    evidence_path = set_root / "wizards/guide-evidence.json"
+    cards_path = set_root / "scryfall" / f"{code.lower()}-cards.json"
+    for path in (manifest_path, evidence_path, cards_path):
+        if not path.is_file():
+            raise FileNotFoundError(f"Required acquired source file is missing: {path.relative_to(root)}")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+    cards = json.loads(cards_path.read_text(encoding="utf-8"))
+    if manifest.get("set_code", "").upper() != code or evidence.get("set_code", "").upper() != code:
+        raise ValueError(f"Set identity mismatch for {code}.")
+    if evidence.get("review_status") not in {"source_evidence_only_not_reviewed", "reviewed"}:
+        raise ValueError("Guide evidence has an unexpected review status.")
+    source_url = evidence.get("source_url") or (manifest.get("wizards_guide") or {}).get("url")
+    images = evidence.get("overview_images") or []
+    if not source_url or not images or not images[0].get("url"):
+        raise ValueError("A verified Wizards guide URL and overview image are required.")
+    if not isinstance(cards.get("cards"), list) or not cards["cards"]:
+        raise ValueError("Scryfall card catalog is empty or has an unsupported shape.")
+
+    headings = evidence.get("headings") or []
+    section_index = next((i for i, h in enumerate(headings)
+                          if h.get("level") == "h2" and ARCHETYPE_SECTION.search(h.get("text", ""))), None)
+    if section_index is None:
+        raise ValueError("Could not find an explicit Wizards draft-archetypes section.")
+    archetype_headings = []
+    for heading in headings[section_index + 1:]:
+        if heading.get("level") == "h2":
+            break
+        if heading.get("level") == "h3":
+            name = heading.get("text", "").strip()
+            if name and not name.lower().startswith(("magic rules blog", "collecting ", "idic:")):
+                archetype_headings.append(name)
+    colors = SET_TAXONOMY[code]
+    if len(archetype_headings) != len(colors):
+        raise ValueError(
+            f"Expected {len(colors)} archetype headings for {code}, found {len(archetype_headings)}."
+        )
+
+    paragraphs = evidence.get("paragraphs") or []
+    intro_index = next((i for i, p in enumerate(paragraphs) if STRATEGY_INTRO in p), None)
+    if intro_index is None:
+        raise ValueError("Could not locate the official archetype strategy-description block.")
+    strategy_paragraphs = paragraphs[intro_index + 1:intro_index + 1 + len(archetype_headings)]
+    if len(strategy_paragraphs) != len(archetype_headings):
+        raise ValueError("The guide does not contain one strategy paragraph per detected archetype.")
+
+    archetypes = []
+    for name, strategy in zip(archetype_headings, strategy_paragraphs):
+        college = name.split()[0]
+        identity = colors.get(college)
+        if not identity:
+            raise ValueError(f"No reviewed color identity is registered for archetype {name!r}.")
+        archetypes.append({"name": name, "colors": identity, "strategy": strategy, "cards": []})
+
+    title = manifest.get("set_name") or evidence.get("article_title") or code
+    description = (
+        f"Official Wizards draft archetypes and strategy notes for {title}. "
+        "Preliminary source-based content; card relationships await review."
+    )
+    front = [
+        "---",
+        f"title: {yaml_quote(title)}",
+        f"description: {yaml_quote(description)}",
+        f"set_code: {yaml_quote(code)}",
+        'content_status: "preliminary"',
+        'layout: "archetype-set-preliminary"',
+        f"evidence_path: {yaml_quote(f'static/data/sets/{code}/wizards/guide-evidence.json')}",
+        f"scryfall_cards_path: {yaml_quote(f'static/data/sets/{code}/scryfall/{code.lower()}-cards.json')}",
+        f"source_url: {yaml_quote(source_url)}",
+        "archetypes:",
+    ]
+    for archetype in archetypes:
+        front.extend([
+            f"  - name: {yaml_quote(archetype['name'])}",
+            f"    colors: {yaml_quote(archetype['colors'])}",
+            f"    strategy: {yaml_quote(archetype['strategy'])}",
+            "    cards: []",
+        ])
+    front.append("---")
+    destination = root / "website/content/archetypes" / code.lower() / "_index.md"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text("\n".join(front) + "\n", encoding="utf-8")
+    print(f"Generated preliminary {code} set page: {destination.relative_to(root)}")
+    print(f"Archetypes: {len(archetypes)}; card relationships inferred: 0")
+    return destination
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--set-code", required=True)
+    args = parser.parse_args()
+    build(args.set_code)
+
+
+if __name__ == "__main__":
+    main()

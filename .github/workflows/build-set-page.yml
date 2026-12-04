@@ -1,0 +1,83 @@
+name: Build Set Page
+on:
+  workflow_dispatch:
+    inputs:
+      set_code:
+        description: Acquired set code with Scryfall cards and Wizards guide evidence
+        required: true
+        default: SOS
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: build-set-page-${{ inputs.set_code }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate builder
+        run: python3 -m unittest scripts.test_build_set_page
+      - name: Generate preliminary set page
+        env:
+          SET_CODE: ${{ inputs.set_code }}
+        run: python3 scripts/build_set_page.py --set-code "$SET_CODE"
+      - name: Build and validate Hugo site
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf
+        with:
+          hugo-version: "0.147.9"
+          extended: true
+      - name: Generate canonical site inputs
+        run: |
+          python3 scripts/sync_reviewed_card_catalog.py
+          python3 scripts/generate_website_archetype_pages.py
+          python3 scripts/build_card_scores_index.py
+      - name: Refresh Ops next action
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 scripts/build_ops_inventory.py \
+            --discovery website/static/data/ops/limited-sets.json \
+            --output website/static/data/ops/limited-sets.json
+      - name: Build website
+        working-directory: website
+        run: hugo --minify --panicOnWarning --destination public
+      - name: Verify rendered Card Explorer metrics
+        run: python3 scripts/validate_card_explorer_output.py --public-dir website/public
+      - name: Open or update generated set-page PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: |
+            website/content/archetypes/
+            website/static/data/ops/limited-sets.json
+          branch: generated/set-page-${{ inputs.set_code }}
+          base: main
+          delete-branch: false
+          commit-message: "Generate preliminary ${{ inputs.set_code }} set page"
+          title: "Generate preliminary ${{ inputs.set_code }} set page"
+          body: |
+            Deterministically generated from the committed Scryfall set manifest and official Wizards guide evidence.
+
+            - Archetype headings, strategy descriptions, colors, and source links are grounded in the retained guide evidence and explicit set taxonomy.
+            - This is a preliminary page. Review the generated content before merging.
+            - No signpost, enabler, payoff, or supporting-card relationships are inferred.
+            - Website CI rebuilds and validates the page on this PR.
+
+            Source data: website/static/data/sets/${{ inputs.set_code }}/
+            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
