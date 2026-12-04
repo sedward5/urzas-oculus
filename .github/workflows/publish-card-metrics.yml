@@ -42,7 +42,8 @@ jobs:
             scripts.test_build_card_scores_index \
             scripts.test_download_17lands_archives \
             scripts.test_build_ops_inventory \
-            scripts.test_discover_acquired_sets
+            scripts.test_discover_acquired_sets \
+            scripts.test_resolve_predictive_card_source
 
       - name: Run shared Swift test suite
         run: swift test
