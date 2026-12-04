@@ -207,3 +207,10 @@ Do not describe Oculus as a complete draft companion until capture is validated 
 - [x] Add separate predictive and empirical score display surfaces to the macOS cockpit mockup and website; production artifact publication and live app wiring remain open.
 
 The `/ops` inventory is implemented as a static, read-only page; its processed-data status is driven by explicit per-event manifests, separate from ephemeral raw archive inputs. The closed learning loop is a primary product direction. 17Lands is the observation/evaluation layer, not a source of pre-release prediction features. Model changes are deterministic, versioned, and replayable. See [PROJECT_STEERING.md](PROJECT_STEERING.md) and [PREDICTION_SCORING_MODEL.md](PREDICTION_SCORING_MODEL.md).
+
+
+## Ops canonical predictive status
+
+- [x] Derive predictive-baseline availability from the canonical per-set metrics artifact used by Card Explorer, not only the legacy `predictions/` directory.
+- [x] Treat predictive-only publication as available when no 17Lands observed archive exists (TRK).
+- [ ] Verify the Ops work queue against all four canonical set artifacts after publication.
