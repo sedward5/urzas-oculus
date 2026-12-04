@@ -16,11 +16,15 @@ def resolve(set_code: str, manifest_path: pathlib.Path, fallback: pathlib.Path |
         if "scryfall" not in source_path.lower() or not source_path:
             continue
         candidate = pathlib.Path(source_path)
-        if candidate.is_file():
+        if not candidate.is_absolute():
+            manifest_relative = manifest_path.parent / candidate
+            if manifest_relative.is_file():
+                return manifest_relative
+            repo_relative = pathlib.Path.cwd() / candidate
+            if repo_relative.is_file():
+                return repo_relative
+        elif candidate.is_file():
             return candidate
-        repo_relative = pathlib.Path.cwd() / candidate
-        if repo_relative.is_file():
-            return repo_relative
     if fallback and fallback.is_file():
         return fallback
     raise FileNotFoundError(
