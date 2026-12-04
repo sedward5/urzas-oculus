@@ -7,7 +7,7 @@ import pathlib
 import sys
 
 
-def resolve(set_code: str, manifest_path: pathlib.Path, fallback: pathlib.Path) -> pathlib.Path:
+def resolve(set_code: str, manifest_path: pathlib.Path, fallback: pathlib.Path | None = None) -> pathlib.Path:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("set_code", "").upper() != set_code.upper():
         raise ValueError(f"Manifest set code does not match requested {set_code}")
@@ -21,19 +21,20 @@ def resolve(set_code: str, manifest_path: pathlib.Path, fallback: pathlib.Path) 
         repo_relative = pathlib.Path.cwd() / candidate
         if repo_relative.is_file():
             return repo_relative
-    if fallback.is_file():
+    if fallback and fallback.is_file():
         return fallback
     raise FileNotFoundError(
-        f"No Scryfall source found from manifest {manifest_path} or fallback {fallback}"
+        f"No Scryfall source found in acquisition manifest {manifest_path}"
     )
 
 
 def main() -> int:
-    if len(sys.argv) != 4:
-        print("Usage: resolve_predictive_card_source.py SET MANIFEST FALLBACK", file=sys.stderr)
+    if len(sys.argv) not in (3, 4):
+        print("Usage: resolve_predictive_card_source.py SET MANIFEST [FALLBACK]", file=sys.stderr)
         return 2
-    set_code, manifest, fallback = sys.argv[1:]
-    selected = resolve(set_code, pathlib.Path(manifest), pathlib.Path(fallback))
+    set_code, manifest = sys.argv[1:3]
+    fallback = pathlib.Path(sys.argv[3]) if len(sys.argv) == 4 else None
+    selected = resolve(set_code, pathlib.Path(manifest), fallback)
     raw = selected.read_bytes()
     prefix = raw[:24]
     print(f"Resolved {set_code} source: {selected} ({len(raw)} bytes; prefix={prefix!r})", file=sys.stderr)
