@@ -49,9 +49,11 @@ def discover(root: Path) -> dict[str, Path]:
             except (OSError, json.JSONDecodeError):
                 continue
 
-            # Scryfall search responses wrap cards in {"data": [...]}; some
-            # acquisition paths store the card array directly.
-            card_records = cards if isinstance(cards, list) else cards.get("data", []) if isinstance(cards, dict) else []
+            # Acquisition manifests store {"cards": [...]}; raw Scryfall
+            # search responses use {"data": [...]}. Older exports may be arrays.
+            card_records = cards if isinstance(cards, list) else (
+                cards.get("cards", cards.get("data", [])) if isinstance(cards, dict) else []
+            )
             if isinstance(card_records, list) and card_records:
                 acquired[directory.name.upper()] = candidate
                 break
