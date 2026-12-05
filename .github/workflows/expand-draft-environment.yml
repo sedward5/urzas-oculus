@@ -160,12 +160,19 @@ jobs:
         env:
           SET_CODES: ${{ steps.inputs.outputs.codes }}
         run: |
+          set -euo pipefail
           cd website
           hugo --minify --destination /tmp/oculus-environment-public
           cd ..
+          # argparse expects one argument per set code; the workflow output is space-delimited.
+          read -r -a SET_CODE_ARGS <<< "$SET_CODES"
+          if [ "${#SET_CODE_ARGS[@]}" -eq 0 ]; then
+            echo "No companion set codes were provided for Card Explorer validation."
+            exit 1
+          fi
           python3 scripts/validate_card_explorer_output.py \
             --public-dir /tmp/oculus-environment-public \
-            --set-codes "$SET_CODES"
+            --set-codes "${SET_CODE_ARGS[@]}"
 
       - name: Open draft-environment expansion PR
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676
