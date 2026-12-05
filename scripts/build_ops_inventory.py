@@ -413,6 +413,11 @@ def recommended_next_step(item):
                 "detail": f"Reconciliation suggests {codes}. Confirm draft-environment membership, then run the lightweight Scryfall + Predictive expansion; no 17Lands reprocessing is needed.",
                 "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/expand-draft-environment.yml?ref=main",
                 "link_label": "Review and expand environment"}
+    if environment.get("status") == "lookup_failed":
+        return {"label": "Retry companion-code discovery",
+                "detail": "Scryfall candidate lookup failed during the last discovery run. Retry Discover before concluding that no companion set code exists.",
+                "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml?ref=main",
+                "link_label": "Retry discovery"}
     if environment.get("status") == "unresolved_gaps":
         return {"label": "Review unmatched 17Lands cards",
                 "detail": f"{environment.get('unmatched_count', 0)} unmatched and {environment.get('ambiguous_count', 0)} ambiguous card names remain. No same-release companion code was identified.",
