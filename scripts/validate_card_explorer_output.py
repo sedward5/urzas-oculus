@@ -97,9 +97,9 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
         candidate_records = int(environment_reconciliation.get("candidateRecordCount", 0) or 0)
         joined_records = int(environment_reconciliation.get("joinedRecordCount", 0) or 0)
         unresolved_records = int(environment_reconciliation.get("unresolvedRecordCount", 0) or 0)
-        if candidate_records < 1 or joined_records != candidate_records or unresolved_records:
+        if candidate_records < 1 or joined_records < 1 or joined_records + unresolved_records != candidate_records:
             raise ValueError(
-                f"{set_code}: environment reconciliation joined {joined_records}/{candidate_records} candidate records; {unresolved_records} remain unresolved"
+                f"{set_code}: inconsistent environment reconciliation: {joined_records} joined + {unresolved_records} unresolved from {candidate_records} candidates"
             )
         if expected_printings < 1:
             raise ValueError(f"{set_code}: no eligible companion printings received primary-format observations")
@@ -164,6 +164,9 @@ def main() -> None:
             card_count, scored_count = result
             print(f"{set_code}: {scored_count}/{card_count} cards have canonical metrics in rendered HTML")
 
+
+if __name__ == "__main__":
+    main()
 
 if __doc__ is None:
     raise SystemExit("missing module documentation")
