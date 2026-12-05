@@ -20758,7 +20758,7 @@
       "printingID" : "fe85a124-0d8b-4a29-8df1-65888a39147f"
     }
   ],
-  "generatedAt" : "2026-12-04T15:21:19Z",
+  "generatedAt" : "2026-12-05T11:10:35Z",
   "limitations" : [
     "Predictive dimensions are experimental ordinal assessments, not pick grades or probabilities.",
     "Observed 17Lands values are copy-weighted where applicable and are not independent game samples.",
@@ -20766,18 +20766,18 @@
     "Missing metrics remain absent; no values are synthesized for unsupported sets or scopes."
   ],
   "observed" : {
-    "generatedAt" : "2026-12-04T15:21:17Z",
+    "generatedAt" : "2026-12-05T11:10:34Z",
     "manifest" : {
       "archive" : {
         "draft" : {
           "fileName" : "draft.csv.gz",
-          "importedAt" : "2026-12-04T14:39:31Z",
+          "importedAt" : "2026-12-05T10:32:24Z",
           "importedRecordCount" : 346,
           "sha256" : "df6220d8941e99b7264a54a7a7427096246ee6510057a83d4c9424b472761853"
         },
         "game" : {
           "fileName" : "game.csv.gz",
-          "importedAt" : "2026-12-04T14:20:54Z",
+          "importedAt" : "2026-12-05T10:16:02Z",
           "importedRecordCount" : 346,
           "sha256" : "1be513933918ca243c137af0314aae099c721c408786c9cb56f08027d9b113fb"
         }
@@ -20797,7 +20797,7 @@
         "printingIDsLinked" : 235,
         "printingIDsUnlinked" : 111
       },
-      "generatedAt" : "2026-12-04T15:21:17Z",
+      "generatedAt" : "2026-12-05T11:10:34Z",
       "limitations" : [
         "GIH and related card rates are copy-weighted observations, not independent game samples.",
         "Oculus has not established exact 17Lands whole-game eligibility parity; use these metrics with that caveat.",
@@ -27985,7 +27985,7 @@
   },
   "predictive" : {
     "cutoff" : "2026-12-04T00:35:01.809678+00:00",
-    "generatedAt" : "2026-12-04T14:20:47.900Z",
+    "generatedAt" : "2026-12-05T10:15:56.690Z",
     "manifest" : {
       "adapterVersion" : "scryfall-card-adapter-1.0.0",
       "artifactType" : "urzas-oculus-predictive-run",
@@ -27999,7 +27999,7 @@
         "contextSensitivity"
       ],
       "effectiveReviewedRelationshipsSHA256" : "53e3fbbd5a14cfcb04ffa88bcdd28e6649595616fde24f3ef71f30b50ffb86a3",
-      "generatedAt" : "2026-12-04T14:20:47.900Z",
+      "generatedAt" : "2026-12-05T10:15:56.690Z",
       "inputCardCount" : 271,
       "limitations" : [
         "Experimental deterministic rule model; ordinal dimensions are not a pick score or probability.",
