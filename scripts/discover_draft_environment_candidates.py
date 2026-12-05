@@ -182,7 +182,7 @@ def main():
     args = parser.parse_args()
     report = read_json(args.discovery)
     analyze(report, args.reconciliation_root, args.sets_root)
-    args.discovery.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n",
+    args.discovery.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
                               encoding="utf-8")
     print(f"Analyzed draft-environment gaps for {len(report['draft_environment_analysis'])} set(s).")
 
