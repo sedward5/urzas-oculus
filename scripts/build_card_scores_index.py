@@ -125,38 +125,57 @@ def add_environment_reconciled_observations(root: Path, code: str, artifact: dic
                     name_oracles.setdefault(key, set()).add(oracle_id)
 
     reconciled: dict[str, dict] = {}
-    joined_records: set[str] = set()
+    candidate_record_count = 0
+    joined_record_count = 0
+    unresolved_record_count = 0
     for record in reconciliation.get("records") or []:
+        status = record.get("status")
+        candidate_codes = {
+            str(candidate.get("setCode", "")).upper()
+            for candidate in record.get("candidates") or []
+        }
+        is_environment_candidate = (
+            status in {"unmatched", "ambiguous"}
+            or (status == "identity_resolved" and bool(candidate_codes - {code}))
+        )
+        if not is_environment_candidate:
+            continue
+        candidate_record_count += 1
         metrics = record.get("metrics")
         if not isinstance(metrics, dict) or not metrics:
+            unresolved_record_count += 1
             continue
-        status = record.get("status")
         oracle_id = None
         if status == "identity_resolved":
-            oracle_id = record.get("resolvedOracleID")
-            candidate_codes = {
-                str(candidate.get("setCode", "")).upper()
-                for candidate in record.get("candidates") or []
-            }
-            if code in candidate_codes or not (candidate_codes & companion_codes):
+            # The resolved cross-set identity must be explicitly eligible.
+            if not (candidate_codes & companion_codes):
+                unresolved_record_count += 1
                 continue
-        elif status in {"unmatched", "ambiguous"}:
+            oracle_id = record.get("resolvedOracleID")
+        else:
+            # Older reports may predate cross-set candidate reconciliation.
+            # Exact card/face-name matching is safe only when it resolves to
+            # one Oracle identity inside the confirmed eligible pool.
             identities = name_oracles.get(normalized_name(record.get("cardName")), set())
             if len(identities) == 1:
                 oracle_id = next(iter(identities))
         if not oracle_id or oracle_id not in allowed_oracles:
+            unresolved_record_count += 1
             continue
         printing_ids = oracle_printings.get(oracle_id, set())
         if not printing_ids:
+            unresolved_record_count += 1
             continue
-        joined_records.add(str(record.get("cardName") or oracle_id))
+        joined_record_count += 1
         for printing_id in printing_ids:
             reconciled.setdefault(printing_id, metrics)
 
     artifact["environmentReconciledObserved"] = reconciled
     artifact["environmentReconciliation"] = {
         "generatedAt": reconciliation.get("generatedAt"),
-        "joinedRecordCount": len(joined_records),
+        "candidateRecordCount": candidate_record_count,
+        "joinedRecordCount": joined_record_count,
+        "unresolvedRecordCount": unresolved_record_count,
         "joinedPrintingCount": len(reconciled),
         "companionSetCodes": sorted(companion_codes),
     }
@@ -200,7 +219,9 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     joined = sum(item.get("reconciliation", {}).get("joinedCount", 0) for item in result["sets"].values())
-    print(f"Indexed canonical metrics for {len(result['sets'])} set(s); joined {joined} uniquely reconciled observations.")
+    environment_joined = sum(item.get("environmentReconciliation", {}).get("joinedRecordCount", 0) for item in result["sets"].values())
+    environment_unresolved = sum(item.get("environmentReconciliation", {}).get("unresolvedRecordCount", 0) for item in result["sets"].values())
+    print(f"Indexed canonical metrics for {len(result['sets'])} set(s); joined {joined} same-set and {environment_joined} environment observations ({environment_unresolved} unresolved).")
 
 
 if __name__ == "__main__":
