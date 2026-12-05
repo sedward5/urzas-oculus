@@ -136,6 +136,42 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertIn("publish-card-metrics.yml", item["next_step"]["url"])
             self.assertEqual(item["next_step"]["link_label"], "Open metrics workflow")
 
+
+    def test_confirmed_environment_with_only_covered_candidates_is_not_review_required(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reconciliation = root / "website/static/data/reconciliation/SOS"
+            reconciliation.mkdir(parents=True)
+            (reconciliation / "current.json").write_text(json.dumps({
+                "generatedAt": "2026-12-05T00:00:00Z",
+                "summary": {"metricRecordCount": 10, "identityResolvedCount": 0,
+                            "unmatchedCount": 2, "ambiguousCount": 0},
+                "records": [
+                    {"cardName": "Abrade", "status": "unmatched"},
+                    {"cardName": "Big Score", "status": "unmatched"}
+                ]
+            }))
+            environment = root / "website/static/data/draft-environments/SOS"
+            environment.mkdir(parents=True)
+            (environment / "current.json").write_text(json.dumps({
+                "artifactType": "urzas-oculus-draft-environment",
+                "primarySetCode": "SOS", "setCodes": ["SOS", "SOA", "SPG"],
+                "generatedAt": "2026-12-05T00:00:00Z",
+                "cardMembership": {
+                    "SOA": {"matchedCardNames": ["Abrade", "Big Score"]},
+                    "SPG": {"matchedCardNames": []}
+                }
+            }))
+            result = build_ops_inventory.draft_environment_status(root, {"code": "SOS"}, {
+                "status": "candidates_covered_by_confirmed_environment",
+                "candidateSetCodes": [],
+                "coveredCandidateSetCodes": [{"code": "SOC", "matchingCardCount": 2}]
+            })
+            self.assertEqual(result["status"], "confirmed")
+            self.assertEqual(result["unconfirmed_candidate_set_codes"], [])
+            self.assertEqual(result["covered_candidate_set_codes"][0]["code"], "SOC")
+            self.assertIn("no additional expansion is indicated", result["note"])
+
     def test_missing_card_explorer_route_is_not_confused_with_metrics_publication(self):
         item = {
             "code": "TLA",
