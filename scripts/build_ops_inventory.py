@@ -363,6 +363,9 @@ def draft_environment_status(root, item, discovery_analysis=None):
     if analysis.get("status") == "lookup_failed":
         status = "lookup_failed"
         note = "Scryfall candidate lookup failed. Retry discovery; unmatched names remain unresolved."
+    elif not analysis.get("status") and (unmatched or ambiguous):
+        status = "awaiting_candidate_discovery"
+        note = "Reconciliation gaps are present, but the deterministic Scryfall candidate lookup has not run yet."
     elif unconfirmed:
         status = "review_required"
         note = "Same-release exact-name printings suggest companion codes. Confirm membership before expansion."
@@ -433,7 +436,7 @@ def recommended_next_step(item):
                 "detail": f"Reconciliation suggests {codes}. Confirm draft-environment membership, then run the lightweight Scryfall + Predictive expansion; no 17Lands reprocessing is needed.",
                 "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/expand-draft-environment.yml?ref=main",
                 "link_label": "Review and expand environment"}
-    if environment.get("status") == "lookup_failed":
+    if environment.get("status") in {"lookup_failed", "awaiting_candidate_discovery"}:
         return {"label": "Retry companion-code discovery",
                 "detail": "Scryfall candidate lookup failed during the last discovery run. Retry Discover before concluding that no companion set code exists.",
                 "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml?ref=main",
