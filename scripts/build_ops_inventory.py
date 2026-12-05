@@ -303,10 +303,8 @@ def lands_expectation(item):
         status = "before_expected_window"
     elif today < game_day:
         status = "draft_expected_game_pending"
-    elif item.get("17lands_initial_analysis"):
-        status = "likely_available_unverified"
     else:
-        status = "expected_but_not_verified"
+        status = "likely_available_unverified"
     return {
         "status": status, "draft_expected_at": draft_day.isoformat(),
         "game_expected_at": game_day.isoformat(), "both_expected_at": game_day.isoformat(),
