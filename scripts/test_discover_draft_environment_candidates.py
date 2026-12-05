@@ -94,6 +94,7 @@ class DraftEnvironmentCandidateTests(unittest.TestCase):
             self.assertEqual(result["candidateSetCodes"], [])
             self.assertEqual(result["coveredCandidateSetCodes"][0]["code"], "SOC")
             self.assertEqual(result["coveredCandidateSetCodes"][0]["matchingCardCount"], 2)
+            self.assertEqual(result["coveredCandidateSetCodes"][0]["coveredByConfirmedSetCodes"], ["SOA"])
 
     def test_no_gaps_skips_scryfall_queries(self):
         result = candidates.analyze_primary(
