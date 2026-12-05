@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate builder
-        run: python3 -m unittest scripts.test_build_set_page
+        run: python3 -m unittest scripts.test_build_set_page scripts.test_validate_card_explorer_output
       - name: Generate preliminary set page
         env:
           SET_CODE: ${{ inputs.set_code }}
@@ -75,7 +75,10 @@ jobs:
               raise SystemExit(f"Ops has no valid content maturity for {code}")
           if item.get("released_at") != match.group(1):
               raise SystemExit(f"{code} page date {match.group(1)} does not match Scryfall release date {item.get('released_at')}")
-          print(f"Verified {code}: published page, {page_state['content_status']} content, release date {match.group(1)}")
+          card_state = item.get("card_explorer", {})
+          if card_state.get("status") != "published" or card_state.get("url") != f"/cards/{code.lower()}/":
+              raise SystemExit(f"Ops does not mark {code} Card Explorer route as published")
+          print(f"Verified {code}: archetype page, Card Explorer route, and release date {match.group(1)}")
           PY
       - name: Build website
         working-directory: website
