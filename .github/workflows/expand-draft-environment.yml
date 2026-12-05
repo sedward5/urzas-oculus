@@ -47,7 +47,7 @@ jobs:
           python3 - "$PRIMARY" "$ADDITIONAL" "$GITHUB_OUTPUT" <<'PY'
           import re, sys
           primary = sys.argv[1].strip().upper()
-          codes = [x.upper() for x in re.split(r"[,\\s]+", sys.argv[2].strip()) if x]
+          codes = [x.upper() for x in re.split(r"[,\s]+", sys.argv[2].strip()) if x]
           valid = re.compile(r"^[A-Z0-9]{2,8}$")
           if not valid.fullmatch(primary):
               raise SystemExit(f"Invalid primary set code: {primary!r}")
@@ -56,7 +56,7 @@ jobs:
           if primary in codes or len(codes) != len(set(codes)):
               raise SystemExit("Primary and additional set codes must be unique.")
           with open(sys.argv[3], "a", encoding="utf-8") as output:
-              output.write(f"codes={' '.join(codes)}\\n")
+              output.write(f"codes={' '.join(codes)}\n")
           PY
           test -s "website/static/data/sets/$PRIMARY/manifest.json"
           python3 scripts/discover_acquired_sets.py --resolve "$PRIMARY"
@@ -114,7 +114,7 @@ jobs:
           observed = current.get("observed")
           manifest = observed.get("manifest") if isinstance(observed, dict) else None
           if isinstance(manifest, dict):
-              Path(sys.argv[2]).write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+              Path(sys.argv[2]).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
               print("Preserving existing observed 17Lands snapshot.")
           else:
               print("No existing observed snapshot; companion remains predictive-only.")
@@ -128,7 +128,7 @@ jobs:
               --generated-at "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" \
               --predictive-manifest "$PREDICTIVE_DIR/manifest.json" \
               --predictions "$PREDICTIVE_DIR/predictions.json" \
-              ${OBSERVED_ARGS[@]+"\${OBSERVED_ARGS[@]}"} \
+              ${OBSERVED_ARGS[@]+"${OBSERVED_ARGS[@]}"} \
               --output "$WORK/combined.json"
 
             DEST="website/static/data/metrics/$CODE"
