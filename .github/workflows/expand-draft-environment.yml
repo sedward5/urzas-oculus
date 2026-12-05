@@ -182,9 +182,8 @@ jobs:
           hugo-version: "0.147.9"
           extended: true
 
-      - name: Verify rendered companion metrics
+      - name: Verify rendered primary Card Explorer
         env:
-          SET_CODES: ${{ steps.inputs.outputs.codes }}
           PRIMARY: ${{ steps.inputs.outputs.primary }}
         run: |
           set -euo pipefail
