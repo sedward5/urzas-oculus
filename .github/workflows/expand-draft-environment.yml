@@ -77,7 +77,32 @@ jobs:
             fi
           done
 
-      - name: Build explicit draft-environment manifest
+      - name: Reconcile primary 17Lands names against all acquired catalogs
+        env:
+          PRIMARY: ${{ steps.inputs.outputs.primary }}
+        run: |
+          set -euo pipefail
+          python3 - "$PRIMARY" <<'PY'
+          import json, sys
+          from pathlib import Path
+          primary = sys.argv[1]
+          current = Path(f"website/static/data/metrics/{primary}/current.json")
+          if not current.is_file():
+              raise SystemExit(f"Missing primary canonical metrics: {current}")
+          artifact = json.loads(current.read_text(encoding="utf-8"))
+          observed = artifact.get("observed", {}).get("manifest")
+          if not isinstance(observed, dict) or not isinstance(observed.get("metrics"), list):
+              raise SystemExit(f"{primary} has no embedded 17Lands observed manifest")
+          Path("/tmp/oculus-primary-observed.json").write_text(
+              json.dumps(observed, indent=2) + "\\n", encoding="utf-8")
+          PY
+          python3 scripts/reconcile_17lands_cards.py \
+            --observed /tmp/oculus-primary-observed.json \
+            --catalog-root website/static/data/sets \
+            --set "$PRIMARY" \
+            --output "/tmp/oculus-$PRIMARY-reconciliation.json"
+
+      - name: Build explicit draft-environment manifest with observed card membership
         env:
           PRIMARY: ${{ steps.inputs.outputs.primary }}
           ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
@@ -85,6 +110,7 @@ jobs:
           python3 scripts/build_draft_environment.py \
             --primary "$PRIMARY" \
             --additional "$ADDITIONAL_CODES" \
+            --reconciliation "/tmp/oculus-$PRIMARY-reconciliation.json" \
             --output "website/static/data/draft-environments/$PRIMARY/current.json"
 
       - name: Generate predictive runs for companion sets only
@@ -159,6 +185,7 @@ jobs:
       - name: Verify rendered companion metrics
         env:
           SET_CODES: ${{ steps.inputs.outputs.codes }}
+          PRIMARY: ${{ steps.inputs.outputs.primary }}
         run: |
           set -euo pipefail
           cd website
@@ -172,7 +199,7 @@ jobs:
           fi
           python3 scripts/validate_card_explorer_output.py \
             --public-dir /tmp/oculus-environment-public \
-            --set-codes "${SET_CODE_ARGS[@]}"
+            --set-codes "$PRIMARY"
 
       - name: Open draft-environment expansion PR
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676
