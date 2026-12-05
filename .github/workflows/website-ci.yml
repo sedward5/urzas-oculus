@@ -70,4 +70,6 @@ jobs:
         run: hugo --minify --panicOnWarning --destination public
 
       - name: Verify rendered Card Explorer metrics
-        run: python3 scripts/validate_card_explorer_output.py --public-dir website/public
+        run: |
+          python3 scripts/validate_card_explorer_output.py --public-dir website/public
+          python3 scripts/validate_card_explorer_output.py --public-dir website/public --set-codes SOS TDM --require-expanded-environment --require-reconciliation --require-environment-reconciliation
