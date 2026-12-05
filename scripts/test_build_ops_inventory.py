@@ -231,7 +231,7 @@ class OpsInventoryTests(unittest.TestCase):
                 "archive_retention": "ci_ephemeral_not_committed_or_published"
             }))
             report = {"source_status": {"17lands": {"status": "unavailable"}},
-                      "sets": [{"code": "HOB", "name": "The Hobbit", "17lands": []}]}
+                      "sets": [{"code": "HOB", "name": "The Hobbit", "released_at": "2026-08-30", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual([e["event_type"] for e in item["17lands"]], ["PremierDraft"])
             event = item["17lands"][0]
@@ -523,7 +523,10 @@ class OpsInventoryTests(unittest.TestCase):
             for name in ("reviewed_archetypes.json", "reviewed_cards.json"):
                 path = root / "scripts/data" / name
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps({"sets": {"SOS": {"cards": []}}}))
+                entry = {"cards": []}
+                if name == "reviewed_archetypes.json":
+                    entry["source_url"] = "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"
+                path.write_text(json.dumps({"sets": {"SOS": entry}}))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
             (page / "_index.md").write_text('---\\ncontent_status: "reviewed"\\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\\n---\\n')
