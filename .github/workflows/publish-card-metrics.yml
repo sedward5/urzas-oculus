@@ -44,7 +44,8 @@ jobs:
             scripts.test_build_ops_inventory \
             scripts.test_discover_acquired_sets \
             scripts.test_resolve_predictive_card_source \
-            scripts.test_validate_card_explorer_output
+            scripts.test_validate_card_explorer_output \
+            scripts.test_reconcile_17lands_cards
 
       - name: Run shared Swift test suite
         run: swift test
@@ -66,7 +67,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          mkdir -p /tmp/oculus-metrics
+          mkdir -p /tmp/oculus-metrics website/static/data/reconciliation
           for SET_CODE in $SET_CODES; do
             WORK="/tmp/oculus-metrics/$SET_CODE"
             mkdir -p "$WORK"
@@ -122,6 +123,11 @@ jobs:
                 --prior-weight 40 --cards "$WORK/cards.json" --import-archives \
                 --output "$WORK/observed.json"
               OBSERVED_ARGS+=(--observed "$WORK/observed.json")
+              python3 scripts/reconcile_17lands_cards.py \
+                --observed "$WORK/observed.json" \
+                --catalog-root website/static/data/sets \
+                --set "$SET_CODE" \
+                --output "website/static/data/reconciliation/$SET_CODE/current.json"
             else
               echo "No complete $EVENT_TYPE game+draft archive pair for $SET_CODE; publishing predictive metrics only."
             fi
@@ -174,6 +180,7 @@ jobs:
           name: canonical-card-metrics-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             website/static/data/metrics/
+            website/static/data/reconciliation/
             website/data/card_scores.json
             Sources/UrzasOculusApp/Resources/Metrics/
             /tmp/oculus-hugo-public/
@@ -185,7 +192,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add website/static/data/metrics website/data/card_scores.json \
+          git add website/static/data/metrics website/static/data/reconciliation website/data/card_scores.json \
             website/static/data/ops/limited-sets.json Sources/UrzasOculusApp/Resources/Metrics
           if git diff --cached --quiet; then
             echo "No generated artifact changes."
@@ -201,6 +208,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           add-paths: |
             website/static/data/metrics/
+            website/static/data/reconciliation/
             website/data/card_scores.json
             website/static/data/ops/limited-sets.json
             Sources/UrzasOculusApp/Resources/Metrics/
@@ -217,6 +225,7 @@ jobs:
             - Predictive and observed evidence remain separate.
             - Immutable run files are retained; current.json advances in the same commit.
             - The Hugo lookup index is derived from canonical artifacts without recalculating metrics.
+            - 17Lands-to-Scryfall reconciliation reports preserve candidate identities and unmatched metrics without guessing printings.
             - The same canonical bytes are bundled for offline macOS reference.
 
             Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
