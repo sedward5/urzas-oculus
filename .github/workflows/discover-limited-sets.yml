@@ -16,13 +16,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 -m unittest scripts.test_set_catalog scripts.test_build_ops_inventory
+      - run: python3 -m unittest scripts.test_set_catalog scripts.test_build_ops_inventory scripts.test_discover_draft_environment_candidates
       - name: Build operations inventory
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python3 scripts/set_catalog.py discover --output set-discovery-output
+          python3 scripts/discover_draft_environment_candidates.py \\
+            --discovery set-discovery-output/set-discovery.json \\
+            --reconciliation-root website/static/data/reconciliation \\
+            --sets-root website/static/data/sets
           python3 scripts/build_ops_inventory.py --discovery set-discovery-output/set-discovery.json --output website/static/data/ops/limited-sets.json
       - name: Publish inventory update
         uses: peter-evans/create-pull-request@v7
@@ -35,9 +39,9 @@ jobs:
           commit-message: "Refresh Limited set operations inventory"
           title: "Refresh Limited set operations inventory"
           body: |
-            Automated inventory from Scryfall, the 17Lands public archive listing, local acquisition manifests, reviewed archetypes, and GitHub Actions run history.
+            Automated inventory from Scryfall, verified 17Lands archive probes, reconciliation evidence, same-release Scryfall candidate printings, local acquisition manifests, reviewed archetypes, and GitHub Actions run history.
 
-            This workflow does not call 17Lands analytics APIs or modify prediction artifacts.
+            This workflow does not call 17Lands analytics APIs or modify prediction artifacts. Candidate set codes are evidence for maintainer review, not automatic draft-environment membership decisions.
       - uses: actions/upload-artifact@v4
         with:
           name: limited-set-discovery-${{ github.run_id }}
