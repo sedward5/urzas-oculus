@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "set_code": "SOA",
+  "event_type": "DraftEnvironmentSupplement",
+  "generated_at": "2026-12-05T16:55:32.111356+00:00",
+  "set_name": "Secrets of Strixhaven Mystical Archive",
+  "files": [
+    {
+      "path": "scryfall/soa-cards.json",
+      "bytes": 420761,
+      "sha256": "1b927cdc5c6db37ff9d1ef1e5bce97b88c0498e58eb6864cc7aa734d4a330a2e",
+      "records": 65
+    }
+  ],
+  "status": {
+    "scryfall": "acquired",
+    "17lands": "not_requested_environment_supplement",
+    "wizards": "not_requested"
+  },
+  "acquisition_scope": "scryfall_only_draft_environment_supplement"
+}

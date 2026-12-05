@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "set_code": "SPG",
+  "event_type": "DraftEnvironmentSupplement",
+  "generated_at": "2026-12-05T16:55:31.712595+00:00",
+  "set_name": "Special Guests",
+  "files": [
+    {
+      "path": "scryfall/spg-cards.json",
+      "bytes": 975107,
+      "sha256": "c89cbf1a2397dbf510d71ad00f2a2829397ad1b0f8a1c599bd92fbe64c51dfff",
+      "records": 149
+    }
+  ],
+  "status": {
+    "scryfall": "acquired",
+    "17lands": "not_requested_environment_supplement",
+    "wizards": "not_requested"
+  },
+  "acquisition_scope": "scryfall_only_draft_environment_supplement"
+}
