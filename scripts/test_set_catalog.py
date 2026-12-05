@@ -160,7 +160,7 @@ class CatalogTests(unittest.TestCase):
             with patch.object(set_catalog,"fetch",side_effect=fake_fetch):
                 report=set_catalog.discover(root)
         self.assertEqual(report["source_status"]["17lands"]["status"],"available")
-        self.assertEqual(report["sets"][0]["17lands_status"],"available")
+        self.assertEqual(report["sets"][0]["17lands_status"],"listed_unverified")
         self.assertEqual(report["sets"][0]["icon_svg_uri"],"https://svgs.scryfall.io/sets/hob.svg")
         self.assertEqual(set(report["sets"][0]["17lands"][0]["archives"]),{"draft","game"})
 
