@@ -94,8 +94,15 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
     if require_environment_reconciliation:
         environment_reconciliation = provenance.get("environmentReconciliation", {})
         expected_printings = int(environment_reconciliation.get("joinedPrintingCount", 0) or 0)
-        if int(environment_reconciliation.get("joinedRecordCount", 0) or 0) < 1 or expected_printings < 1:
-            raise ValueError(f"{set_code}: no eligible companion observations reached the Card Explorer")
+        candidate_records = int(environment_reconciliation.get("candidateRecordCount", 0) or 0)
+        joined_records = int(environment_reconciliation.get("joinedRecordCount", 0) or 0)
+        unresolved_records = int(environment_reconciliation.get("unresolvedRecordCount", 0) or 0)
+        if candidate_records < 1 or joined_records != candidate_records or unresolved_records:
+            raise ValueError(
+                f"{set_code}: environment reconciliation joined {joined_records}/{candidate_records} candidate records; {unresolved_records} remain unresolved"
+            )
+        if expected_printings < 1:
+            raise ValueError(f"{set_code}: no eligible companion printings received primary-format observations")
         companion_ids = {
             card.get("id") for card in cards
             if isinstance(card, dict) and card.get("id")
