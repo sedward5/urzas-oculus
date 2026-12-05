@@ -16,7 +16,7 @@
 {{ end }}
 
 {{/* An expansion manifest is optional. When present, its observed printing IDs are authoritative. */}}
-{{ $environmentPath := printf "static/data/draft-environments/%s/current.json" ($setCode | lower) }}
+{{ $environmentPath := printf "static/data/draft-environments/%s/current.json" $setCode }}
 {{ $environment := dict }}
 {{ $environmentSets := slice }}
 {{ if fileExists $environmentPath }}
