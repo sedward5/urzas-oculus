@@ -13,7 +13,9 @@ def load_set(sets_root: Path, code: str) -> dict:
     sources = [item for item in manifest.get("files", []) if "scryfall" in str(item.get("path", "")).lower()]
     if len(sources) != 1: raise ValueError(f"{code} must have exactly one Scryfall source in its manifest")
     source = sources[0]
-    source_path = sets_root / code / source["path"]
+    source_path = (sets_root / code / source["path"]).resolve()
+    if not source_path.is_relative_to((sets_root / code).resolve()):
+        raise ValueError(f"{code} Scryfall source path escapes its set directory")
     if not source_path.is_file(): raise FileNotFoundError(f"{code} Scryfall source is missing: {source_path}")
     raw = source_path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -21,6 +23,8 @@ def load_set(sets_root: Path, code: str) -> dict:
     payload = json.loads(raw.decode("utf-8"))
     cards = payload if isinstance(payload, list) else payload.get("cards", payload.get("data", []))
     if not isinstance(cards, list) or not cards: raise ValueError(f"{code} Scryfall source has no cards")
+    if any(not isinstance(card, dict) or str(card.get("set", "")).upper() != code for card in cards):
+        raise ValueError(f"{code} Scryfall source contains a card with a different set code")
     if source.get("records") is not None and source["records"] != len(cards): raise ValueError(f"{code} Scryfall card count does not match its manifest")
     return {"code": code, "name": manifest.get("set_name") or code,
             "manifestGeneratedAt": manifest["generated_at"], "cardCount": len(cards),
