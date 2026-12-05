@@ -30,6 +30,30 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Require Step 3 reviewed catalog integration
+        env:
+          SET_CODE: ${{ inputs.set_code }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          from scripts.build_set_page import SET_TAXONOMY
+          code = os.environ["SET_CODE"].upper()
+          for catalog in ("reviewed_archetypes.json", "reviewed_cards.json"):
+              path = Path("scripts/data") / catalog
+              sets = json.loads(path.read_text(encoding="utf-8")).get("sets", {})
+              if code not in sets:
+                  raise SystemExit(
+                      f"Step 3 is incomplete: add {code} to scripts/data/{catalog} "
+                      "and merge the reviewed-content PR before building pages."
+                  )
+          if code not in SET_TAXONOMY:
+              raise SystemExit(
+                  f"Step 3 is incomplete: add an explicit {code} archetype color mapping "
+                  "to scripts/build_set_page.py and merge the reviewed-content PR."
+              )
+          print(f"Step 3 complete for {code}: reviewed catalogs and builder taxonomy are present.")
+          PY
       - name: Validate builder
         run: python3 -m unittest scripts.test_build_set_page scripts.test_validate_card_explorer_output
       - name: Generate preliminary set page
