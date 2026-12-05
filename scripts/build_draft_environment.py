@@ -64,7 +64,7 @@ def observed_membership(reconciliation_path: Path, code: str, catalog_cards: lis
             if oracle in ids_by_oracle:
                 matched_oracles.add(oracle)
                 matched_names.add(record.get("cardName", ""))
-        elif matching or record.get("status") in {"ambiguous", "unmatched"}:
+        elif matching:
             unresolved_names.add(record.get("cardName", ""))
     included = sorted({printing_id for oracle in matched_oracles for printing_id in ids_by_oracle[oracle]})
     return {
