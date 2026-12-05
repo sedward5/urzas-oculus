@@ -154,7 +154,28 @@ def build(set_code: str, root: Path = ROOT) -> Path:
     destination = root / "website/content/archetypes" / code.lower() / "_index.md"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text("\n".join(front) + "\n", encoding="utf-8")
+
+    # Keep the Card Explorer route in lockstep with every generated set page.
+    # It is a separate Hugo content page, backed by the same acquired catalog.
+    card_page = root / "website/content/cards" / f"{code.lower()}.md"
+    card_page.parent.mkdir(parents=True, exist_ok=True)
+    card_title = f"{title} Card Explorer"
+    card_description = f"Search and filter the {title} Limited card pool."
+    card_front = [
+        "---",
+        f"title: {yaml_quote(card_title)}",
+        f"description: {yaml_quote(card_description)}",
+        f"date: {release_date}T00:00:00Z",
+        f"set_code: {yaml_quote(code)}",
+        'layout: "set"',
+        f"cards_data_path: {yaml_quote(f'static/data/sets/{code}/scryfall/{code.lower()}-cards.json')}",
+        f"archetype_url: {yaml_quote(f'/archetypes/{code.lower()}/')}",
+        "---",
+    ]
+    card_page.write_text("\n".join(card_front) + "\n", encoding="utf-8")
+
     print(f"Generated preliminary {code} set page: {destination.relative_to(root)}")
+    print(f"Generated {code} Card Explorer route: {card_page.relative_to(root)}")
     print(f"Archetypes: {len(archetypes)}; card relationships inferred: 0")
     return destination
 
