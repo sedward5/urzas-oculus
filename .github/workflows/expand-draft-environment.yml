@@ -1,0 +1,198 @@
+name: Expand Draft Environment (Scryfall + Predictive)
+
+on:
+  workflow_dispatch:
+    inputs:
+      primary_set_code:
+        description: Existing primary draft set code (for example SOS)
+        required: true
+        type: string
+      additional_set_codes:
+        description: Companion Scryfall set codes, separated by spaces or commas (for example SOA SPG)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  expand:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate helper tests
+        run: |
+          python3 -m unittest scripts.test_draft_environment scripts.test_reconcile_17lands_cards
+          swift test
+
+      - name: Validate environment inputs
+        id: inputs
+        env:
+          PRIMARY: ${{ inputs.primary_set_code }}
+          ADDITIONAL: ${{ inputs.additional_set_codes }}
+        run: |
+          set -euo pipefail
+          PRIMARY="${PRIMARY^^}"
+          python3 - "$PRIMARY" "$ADDITIONAL" "$GITHUB_OUTPUT" <<'PY'
+          import re, sys
+          primary = sys.argv[1].strip().upper()
+          codes = [x.upper() for x in re.split(r"[,\s]+", sys.argv[2].strip()) if x]
+          valid = re.compile(r"^[A-Z0-9]{2,8}$")
+          if not valid.fullmatch(primary):
+              raise SystemExit(f"Invalid primary set code: {primary!r}")
+          if not codes or any(not valid.fullmatch(x) for x in codes):
+              raise SystemExit("Provide one or more valid additional Scryfall set codes.")
+          if primary in codes or len(codes) != len(set(codes)):
+              raise SystemExit("Primary and additional set codes must be unique.")
+          with open(sys.argv[3], "a", encoding="utf-8") as output:
+              output.write(f"codes={' '.join(codes)}\n")
+          PY
+          test -s "website/static/data/sets/$PRIMARY/manifest.json"
+          python3 scripts/discover_acquired_sets.py --resolve "$PRIMARY"
+
+      - name: Acquire missing companion Scryfall catalogs only
+        env:
+          ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
+        run: |
+          set -euo pipefail
+          for CODE in $ADDITIONAL_CODES; do
+            MANIFEST="website/static/data/sets/$CODE/manifest.json"
+            if [ -s "$MANIFEST" ]; then
+              echo "Reusing existing $CODE Scryfall acquisition; no overwrite."
+            else
+              python3 scripts/acquire_scryfall_catalog.py --set-code "$CODE"
+            fi
+          done
+
+      - name: Build explicit draft-environment manifest
+        env:
+          PRIMARY: ${{ inputs.primary_set_code }}
+          ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
+        run: |
+          PRIMARY="${PRIMARY^^}"
+          python3 scripts/build_draft_environment.py \
+            --primary "$PRIMARY" \
+            --additional "$ADDITIONAL_CODES" \
+            --output "website/static/data/draft-environments/$PRIMARY/current.json"
+
+      - name: Generate predictive runs for companion sets only
+        env:
+          ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
+        run: bash scripts/generate_predictive_artifacts.sh dist/predictive-artifacts "$ADDITIONAL_CODES"
+
+      - name: Publish companion canonical artifacts without reimporting 17Lands
+        env:
+          ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/oculus-environment
+          for CODE in $ADDITIONAL_CODES; do
+            WORK="/tmp/oculus-environment/$CODE"
+            mkdir -p "$WORK"
+            PREDICTIVE_DIR="$(find "dist/predictive-artifacts/runs/$CODE" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
+            test -n "$PREDICTIVE_DIR"
+            SOURCE_MANIFEST="website/static/data/sets/$CODE/manifest.json"
+            SET_NAME="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("set_name",sys.argv[2]))' "$SOURCE_MANIFEST" "$CODE")"
+            OBSERVED_ARGS=()
+            CURRENT="website/static/data/metrics/$CODE/current.json"
+            if [ -s "$CURRENT" ]; then
+              python3 - "$CURRENT" "$WORK/observed.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          current = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          observed = current.get("observed")
+          manifest = observed.get("manifest") if isinstance(observed, dict) else None
+          if isinstance(manifest, dict):
+              Path(sys.argv[2]).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+              print("Preserving existing observed 17Lands snapshot.")
+          else:
+              print("No existing observed snapshot; companion remains predictive-only.")
+          PY
+              if [ -s "$WORK/observed.json" ]; then
+                OBSERVED_ARGS+=(--observed "$WORK/observed.json")
+              fi
+            fi
+            swift run CombinedMetricsTool \
+              --set "$CODE" --set-name "$SET_NAME" \
+              --generated-at "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" \
+              --predictive-manifest "$PREDICTIVE_DIR/manifest.json" \
+              --predictions "$PREDICTIVE_DIR/predictions.json" \
+              ${OBSERVED_ARGS[@]+"${OBSERVED_ARGS[@]}"} \
+              --output "$WORK/combined.json"
+
+            DEST="website/static/data/metrics/$CODE"
+            mkdir -p "$DEST/runs" "Sources/UrzasOculusApp/Resources/Metrics"
+            cp "$WORK/combined.json" "$DEST/runs/$RUN_ID.json"
+            cp "$WORK/combined.json" "$DEST/current.json"
+            cp "$WORK/combined.json" "Sources/UrzasOculusApp/Resources/Metrics/$CODE.json"
+          done
+
+      - name: Rebuild shared website indexes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 scripts/build_card_scores_index.py
+          python3 scripts/build_ops_inventory.py \
+            --discovery website/static/data/ops/limited-sets.json \
+            --output website/static/data/ops/limited-sets.json
+
+      - name: Build and validate Hugo site
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf
+        with:
+          hugo-version: "0.147.9"
+          extended: true
+
+      - name: Verify rendered companion metrics
+        env:
+          SET_CODES: ${{ steps.inputs.outputs.codes }}
+        run: |
+          cd website
+          hugo --minify --destination /tmp/oculus-environment-public
+          cd ..
+          python3 scripts/validate_card_explorer_output.py \
+            --public-dir /tmp/oculus-environment-public \
+            --set-codes "$SET_CODES"
+
+      - name: Open draft-environment expansion PR
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: |
+            website/static/data/sets/
+            website/static/data/draft-environments/
+            website/static/data/metrics/
+            website/data/card_scores.json
+            website/static/data/ops/limited-sets.json
+            Sources/UrzasOculusApp/Resources/Metrics/
+          branch: data/draft-environment-${{ inputs.primary_set_code }}
+          base: main
+          delete-branch: false
+          commit-message: "Expand ${{ inputs.primary_set_code }} draft environment"
+          title: "Expand ${{ inputs.primary_set_code }} draft environment"
+          body: |
+            Generated by the incremental draft-environment expansion workflow.
+
+            - Additional Scryfall catalogs were acquired independently of 17Lands.
+            - Predictive artifacts were generated only for the explicitly supplied companion set codes.
+            - Existing companion observed snapshots were preserved when present.
+            - The primary set's canonical metrics and 17Lands archives were not reprocessed.
+            - Draft-environment membership is explicit and provenance-backed; card identities are not relabeled across set codes.
+            - Website lookup, ops inventory, and Hugo output passed validation.
+
+            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            Review the primary/companion set list and source hashes before merging.
