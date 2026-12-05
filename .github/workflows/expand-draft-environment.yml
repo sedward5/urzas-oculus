@@ -44,7 +44,7 @@ jobs:
           ADDITIONAL: ${{ inputs.additional_set_codes }}
         run: |
           set -euo pipefail
-          PRIMARY="${PRIMARY^^}"
+          PRIMARY="$(printf '%s' "$PRIMARY" | tr '[:lower:]' '[:upper:]')"
           python3 - "$PRIMARY" "$ADDITIONAL" "$GITHUB_OUTPUT" <<'PY'
           import re, sys
           primary = sys.argv[1].strip().upper()
@@ -78,7 +78,7 @@ jobs:
 
       - name: Build explicit draft-environment manifest
         env:
-          PRIMARY: ${{ inputs.primary_set_code }}
+          PRIMARY: ${{ steps.inputs.outputs.primary }}
           ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
         run: |
           PRIMARY="${PRIMARY^^}"
