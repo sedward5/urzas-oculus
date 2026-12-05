@@ -151,46 +151,105 @@ def local_catalogs(root):
         for code in data.get("sets",{}): result.setdefault(code.upper(),set()).add(layer)
     return result
 
+def has_initial_analysis(root, code, local_layers):
+    """Limit explicit archive probes to sets with acquired or reviewed local inputs."""
+    set_root = root / "website" / "static" / "data" / "sets" / code
+    card_file = set_root / "scryfall" / f"{code.lower()}-cards.json"
+    return bool(
+        (set_root / "manifest.json").is_file() and card_file.is_file()
+        or local_layers
+        or (root / "website" / "static" / "data" / "metrics" / code / "current.json").is_file()
+        or (root / "website" / "static" / "data" / "reconciliation" / code / "current.json").is_file()
+    )
+
+
 def discover(root):
-    now=datetime.now(timezone.utc); sets=json.loads(fetch(SETS_API))["data"]
-    sets=[s for s in sets if s.get("set_type") in LIMITED and s.get("released_at") and s.get("digital") is not True]
+    now = datetime.now(timezone.utc)
+    sets = json.loads(fetch(SETS_API))["data"]
+    sets = [s for s in sets if s.get("set_type") in LIMITED and s.get("released_at")
+            and s.get("digital") is not True]
     # 17Lands publication discovery is optional. Keep Scryfall set discovery
     # usable when the public listing is unavailable, challenged, or changes markup.
-    # The parser itself still fails closed; only this orchestration boundary degrades.
-    lands_status={"status":"available","retrieved_at":now.isoformat(),"error":None}
+    lands_status = {"status": "available", "retrieved_at": now.isoformat(), "error": None}
     try:
-        rows=parse_lands(fetch(LANDS).decode("utf-8",errors="replace"))
+        rows = parse_lands(fetch(LANDS).decode("utf-8", errors="replace"))
     except (OSError, RuntimeError, ValueError, UnicodeError) as exc:
-        rows=[]
-        lands_status={"status":"unavailable","retrieved_at":now.isoformat(),
-            "error_type":type(exc).__name__,
-            "error":clean(str(exc))[:500]}
-    by_set={}
-    for row in rows: by_set.setdefault(row["set_code"],[]).append(row)
-    local=local_catalogs(root); records=[]
-    for s in sorted(sets,key=lambda x:(x["released_at"],x["code"]),reverse=True):
-        code=s["code"].upper(); age=(now.date()-date.fromisoformat(s["released_at"])).days
-        events=by_set.get(code,[]); layers=local.get(code,set())
-        candidates={}
-        if not events or lands_status["status"]=="unavailable":
-            for kind in ("draft","game"):
-                url=candidate_archive_url(kind,code,"PremierDraft")
-                candidates[kind]={"url":url,**probe_candidate_url(url)}
-        records.append({"code":code,"name":s["name"],"released_at":s["released_at"],"set_type":s["set_type"],
-          "card_count":s.get("card_count"),"icon_svg_uri":s.get("icon_svg_uri"),"age_days":age,"17lands":events,
-          "17lands_candidates":candidates,
-          "17lands_status":("available" if events else ("candidate_url_available" if any(v.get("status")=="available" for v in candidates.values()) else
-              ("url_not_available" if candidates and all(v.get("status")=="url_not_available" for v in candidates.values()) else
-               ("unavailable" if lands_status["status"]=="unavailable" and not any(v.get("status")=="available" for v in candidates.values()) else
-                ("awaiting_expected_publication" if age<35 else "not_listed"))))),
-          "local_archetypes":"present" if "archetypes" in layers else "missing",
-          "local_reviewed_cards":"present" if "cards" in layers else "missing"})
-    return {"schema_version":1,"generated_at":now.isoformat(),"sets":records,
-      "sources":{"scryfall":SETS_API,"17lands":LANDS},
-      "source_status":{"scryfall":{"status":"available","retrieved_at":now.isoformat()},
-          "17lands":lands_status},
-      "17lands_publication_guidance":{"draft_days":14,"game_days":21,"replay_days":35,
-        "note":"17Lands stated intentions, not guaranteed dates."}}
+        rows = []
+        lands_status = {"status": "unavailable", "retrieved_at": now.isoformat(),
+                        "error_type": type(exc).__name__, "error": clean(str(exc))[:500]}
+    by_set = {}
+    for row in rows:
+        by_set.setdefault(row["set_code"], []).append(row)
+
+    local = local_catalogs(root)
+    records = []
+    for item in sorted(sets, key=lambda x: (x["released_at"], x["code"]), reverse=True):
+        code = item["code"].upper()
+        age = (now.date() - date.fromisoformat(item["released_at"])).days
+        events = by_set.get(code, [])
+        layers = local.get(code, set())
+        initial_analysis = has_initial_analysis(root, code, layers)
+        premier = next((event for event in events if event.get("event_type") == "PremierDraft"), {})
+        listed_archives = premier.get("archives") or {}
+        candidates = {}
+
+        # Verify the Draft + Game pair for every acquired/analyzed set, even when
+        # the 17Lands HTML catalog is accessible. For other sets, avoid probing
+        # hundreds of unrelated URLs; use release-age expectations and listings.
+        should_probe = age >= 0 and initial_analysis
+        if should_probe:
+            for kind in ("draft", "game"):
+                url = listed_archives.get(kind) or candidate_archive_url(kind, code, "PremierDraft")
+                candidates[kind] = {
+                    "url": url,
+                    **probe_candidate_url(url),
+                    "checked_at": now.isoformat(),
+                    "verification": "range_get_gzip_magic",
+                }
+
+        probe_statuses = [candidates.get(kind, {}).get("status") for kind in ("draft", "game")]
+        listed_kinds = set(listed_archives)
+        if probe_statuses == ["available", "available"]:
+            lands_set_status = "available"
+        elif "available" in probe_statuses:
+            lands_set_status = "partially_available"
+        elif "probe_failed" in probe_statuses or "invalid_response" in probe_statuses:
+            lands_set_status = "probe_failed"
+        elif candidates and all(status == "url_not_available" for status in probe_statuses):
+            lands_set_status = "awaiting_expected_publication" if age < 21 else "not_available_after_expected_window"
+        elif {"draft", "game"}.issubset(listed_kinds):
+            lands_set_status = "listed_unverified"
+        elif listed_kinds:
+            lands_set_status = "partially_listed"
+        elif age < 21:
+            lands_set_status = "awaiting_expected_publication"
+        else:
+            lands_set_status = "likely_available_unverified" if age >= 21 else "not_listed"
+
+        records.append({
+            "code": code, "name": item["name"], "released_at": item["released_at"],
+            "set_type": item["set_type"], "card_count": item.get("card_count"),
+            "icon_svg_uri": item.get("icon_svg_uri"), "age_days": age,
+            "17lands": events, "17lands_candidates": candidates,
+            "17lands_status": lands_set_status,
+            "17lands_initial_analysis": initial_analysis,
+            "local_archetypes": "present" if "archetypes" in layers else "missing",
+            "local_reviewed_cards": "present" if "cards" in layers else "missing",
+        })
+
+    return {
+        "schema_version": 1, "generated_at": now.isoformat(), "sets": records,
+        "sources": {"scryfall": SETS_API, "17lands": LANDS},
+        "source_status": {
+            "scryfall": {"status": "available", "retrieved_at": now.isoformat()},
+            "17lands": lands_status,
+        },
+        "17lands_publication_guidance": {
+            "draft_days": 14, "game_days": 21, "replay_days": 35,
+            "both_required_days": 21,
+            "note": "17Lands stated intentions, not guaranteed dates. Draft is expected around 14 days after release; Game around 21 days.",
+        },
+    }
 
 def guide_slug(set_name):
     """Create the conventional DailyMTG prerelease-guide slug from a Scryfall set name."""
