@@ -71,8 +71,8 @@
 {{/* Keep primary-format observations, but companion score artifacts contribute predictive data only. */}}
 {{ $scores := dict }}
 {{ $provenance := dict }}
-{{ $primaryScoreSet := dict }}
-{{ with index site.Data.card_scores.sets $setCode }}{{ $primaryScoreSet = . }}{{ end }}
+{{ $primaryEnvironmentScoreSet := dict }}
+{{ with index site.Data.card_scores_environment.sets $setCode }}{{ $primaryEnvironmentScoreSet = . }}{{ end }}
 {{ $scoreSetCodes := slice $setCode }}
 {{ range $environmentSets }}
   {{ $scoreSetCodes = $scoreSetCodes | append .code }}
@@ -92,16 +92,16 @@
     {{ else }}
       {{ range .cards }}
         {{ $predictiveOnly := merge . (dict "observed" (dict)) }}
-        {{ $environmentObserved := index (index $primaryScoreSet "environmentReconciledObserved" | default dict) .printingID }}
+        {{ $environmentObserved := index (index $primaryEnvironmentScoreSet "environmentReconciledObserved" | default dict) .printingID }}
         {{ if $environmentObserved }}
-          {{ $predictiveOnly = merge $predictiveOnly (dict "observed" $environmentObserved) }}
+          {{ $predictiveOnly = merge (dict "observed" $environmentObserved) $predictiveOnly }}
         {{ end }}
         {{ $scores = merge $scores (dict .printingID $predictiveOnly) }}
       {{ end }}
     {{ end }}
   {{ end }}
 {{ end }}
-{{ $provenance = merge $provenance (dict "environmentReconciliation" (index $primaryScoreSet "environmentReconciliation")) }}
+{{ $provenance = merge $provenance (dict "environmentReconciliation" (index $primaryEnvironmentScoreSet "environmentReconciliation")) }}
 {{ $provenance = merge $provenance (dict "environment" (dict
   "primarySetCode" $setCode
   "generatedAt" $environment.generatedAt
