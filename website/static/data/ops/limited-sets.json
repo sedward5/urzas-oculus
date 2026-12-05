@@ -15849,5 +15849,35 @@
     "build_set_page": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
     "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
   },
-  "discovery_generated_at": "2026-12-04T21:19:18.810014+00:00"
+  "discovery_generated_at": "2026-12-04T21:19:18.810014+00:00",
+  "workflow_estimates": {
+    "discover-limited-sets.yml": {
+      "median_seconds": 56,
+      "min_seconds": 18,
+      "max_seconds": 94,
+      "sample_count": 2,
+      "basis": "successful GitHub Actions runs observed 2026-12-05"
+    },
+    "acquire-set-data-bundle.yml": {
+      "median_seconds": 24,
+      "min_seconds": 16,
+      "max_seconds": 49,
+      "sample_count": 21,
+      "basis": "successful GitHub Actions runs observed 2026-12-05"
+    },
+    "build-set-page.yml": {
+      "median_seconds": 17,
+      "min_seconds": 16,
+      "max_seconds": 17,
+      "sample_count": 2,
+      "basis": "successful GitHub Actions runs observed 2026-12-05"
+    },
+    "publish-card-metrics.yml": {
+      "median_seconds": 3530,
+      "min_seconds": 3319,
+      "max_seconds": 6597,
+      "sample_count": 4,
+      "basis": "successful GitHub Actions runs observed 2026-12-05"
+    }
+  }
 }
