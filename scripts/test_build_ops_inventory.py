@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -345,7 +346,8 @@ class OpsInventoryTests(unittest.TestCase):
             card_pages.mkdir(parents=True)
             (card_pages / "trk.md").write_text('---\nset_code: "TRK"\n---\n')
             report = {"sets": [{"code": "TRK", "name": "Star Trek", "17lands": []}]}
-            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            with patch.dict(build_ops_inventory.SET_TAXONOMY, {"TRK": {"Spacecraft": "WU"}}):
+                item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["metrics_publication"]["predictive_status"], "available")
             self.assertEqual(item["prediction"]["status"], "available")
             self.assertEqual(item["prediction"]["source"], "canonical_metrics")
@@ -407,7 +409,7 @@ class OpsInventoryTests(unittest.TestCase):
 
     def test_recommends_integration_before_building_a_new_set(self):
         item = {
-            "code": "XYZ",
+            "code": "SOS",
             "acquisition": {"card_file_present": True},
             "wizards_guide": {"status": "found_in_acquisition_evidence"},
             "reviewed_content": {"archetypes": "missing", "card_relationships": "missing", "status": "missing"},
@@ -423,21 +425,21 @@ class OpsInventoryTests(unittest.TestCase):
     def test_reviewed_content_gate_is_visible_before_page_generation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            set_root = root / "website/static/data/sets/XYZ"
+            set_root = root / "website/static/data/sets/SOS"
             (set_root / "scryfall").mkdir(parents=True)
             (set_root / "manifest.json").write_text(json.dumps({
-                "set_code": "XYZ", "status": {"scryfall": "acquired"}
+                "set_code": "SOS", "status": {"scryfall": "acquired"}
             }))
-            (set_root / "scryfall/xyz-cards.json").write_text('{"cards": [{"name": "Sample"}]}')
+            (set_root / "scryfall/sos-cards.json").write_text('{"cards": [{"name": "Sample"}]}')
             catalog = root / "scripts/data"
             catalog.mkdir(parents=True)
             (catalog / "reviewed_archetypes.json").write_text(json.dumps({
-                "sets": {"XYZ": {"source_url": "https://example.test/guide"}}
+                "sets": {"SOS": {"source_url": "https://example.test/guide"}}
             }))
             (catalog / "reviewed_cards.json").write_text(json.dumps({
-                "sets": {"XYZ": {"cards": []}}
+                "sets": {"SOS": {"cards": []}}
             }))
-            report = {"sets": [{"code": "XYZ", "name": "Example", "17lands": []}]}
+            report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["reviewed_content"]["status"], "reviewed")
             self.assertEqual(item["archetype_page"]["status"], "missing")
@@ -449,9 +451,9 @@ class OpsInventoryTests(unittest.TestCase):
             catalog = root / "scripts/data"
             catalog.mkdir(parents=True)
             (catalog / "reviewed_archetypes.json").write_text(json.dumps({
-                "sets": {"XYZ": {"source_url": "https://example.test/guide"}}
+                "sets": {"SOS": {"source_url": "https://example.test/guide"}}
             }))
-            report = {"sets": [{"code": "XYZ", "name": "Example", "17lands": []}]}
+            report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
             self.assertEqual(item["reviewed_content"]["card_relationships"], "missing")

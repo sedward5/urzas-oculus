@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import quote
 
 import set_catalog
+from build_set_page import SET_TAXONOMY
 
 WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml", "build-set-page.yml", "publish-card-metrics.yml")
 REPOSITORY = "sedward5/urzas-oculus"
@@ -330,7 +331,8 @@ def build_inventory(root, discovered=None, runs=None):
         item["reviewed_content"] = {
             "archetypes": "reviewed" if code in archetypes else "missing",
             "card_relationships": "reviewed" if code in reviewed_cards else "missing",
-            "status": "reviewed" if code in archetypes and code in reviewed_cards else "missing"
+            "builder_taxonomy": "present" if code in SET_TAXONOMY else "missing",
+            "status": "reviewed" if code in archetypes and code in reviewed_cards and code in SET_TAXONOMY else "missing"
         }
         item["archetype_page"] = {
             "status": page_status,
