@@ -1083,6 +1083,10 @@
         "detail": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold.",
         "url": "/",
         "link_label": "Review published metrics"
+      },
+      "card_explorer": {
+        "status": "published",
+        "url": "/cards/tla/"
       }
     },
     {

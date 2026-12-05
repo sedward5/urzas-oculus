@@ -32,7 +32,8 @@ class EmbeddedJSONParser(HTMLParser):
             self.current_id = None
 
 
-def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False) -> tuple[int, int] | None:
+def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
+                  allow_unscored: bool = False) -> tuple[int, int] | None:
     page = public_dir / "cards" / set_code.lower() / "index.html"
     if not page.is_file():
         if skip_missing:
@@ -58,8 +59,8 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False) -
     if not isinstance(cards, list) or not cards:
         raise ValueError(f"{set_code}: no card records embedded in Card Explorer")
     if not isinstance(scores, dict) or not scores:
-        if set_code == "SOS":
-            print("SOS: Card Explorer route and card catalog render; canonical metrics are pending publication.")
+        if allow_unscored or set_code == "SOS":
+            print(f"{set_code}: Card Explorer route and card catalog render; canonical metrics are pending publication.")
             return len(cards), 0
         raise ValueError(f"{set_code}: canonical score lookup is empty")
 
@@ -91,13 +92,15 @@ def main() -> None:
     parser.add_argument("--public-dir", type=Path, default=Path("website/public"))
     parser.add_argument("--set-codes", nargs="+", help="Optional explicit set codes; otherwise discover rendered Card Explorer routes.")
     parser.add_argument("--skip-missing", action="store_true", help="Skip selected sets that do not have a Card Explorer route yet.")
+    parser.add_argument("--allow-unscored", action="store_true", help="Validate the route and card catalog before canonical metrics are published.")
     args = parser.parse_args()
 
     set_codes = args.set_codes or sorted(path.parent.name.upper() for path in (args.public_dir / "cards").glob("*/index.html"))
     if not set_codes:
         raise SystemExit("No Card Explorer routes found to validate.")
     for set_code in set_codes:
-        result = validate_page(args.public_dir, set_code, skip_missing=args.skip_missing)
+        result = validate_page(args.public_dir, set_code, skip_missing=args.skip_missing,
+                               allow_unscored=args.allow_unscored)
         if result is not None:
             card_count, scored_count = result
             print(f"{set_code}: {scored_count}/{card_count} cards have canonical metrics in rendered HTML")

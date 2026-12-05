@@ -56,6 +56,13 @@ class BuildSetPageTests(unittest.TestCase):
             self.assertIn('strategy: "Silverquill strategy."', text)
             self.assertIn("cards: []", text)
             self.assertIn("source_url:", text)
+            card_page = root / "website/content/cards/sos.md"
+            card_text = card_page.read_text(encoding="utf-8")
+            self.assertIn('title: "Secrets of Strixhaven Card Explorer"', card_text)
+            self.assertIn('set_code: "SOS"', card_text)
+            self.assertIn('layout: "set"', card_text)
+            self.assertIn('cards_data_path: "static/data/sets/SOS/scryfall/sos-cards.json"', card_text)
+            self.assertIn('archetype_url: "/archetypes/sos/"', card_text)
 
     def test_generates_tla_page_with_reviewed_color_pairs(self):
         names = [
@@ -101,6 +108,11 @@ class BuildSetPageTests(unittest.TestCase):
                 self.assertIn(f'name: "{name}"', generated)
                 self.assertIn(f'colors: "{color}"', generated)
             self.assertIn("date: 2025-11-21T00:00:00Z", generated)
+            card_page = root / "website/content/cards/tla.md"
+            card_text = card_page.read_text(encoding="utf-8")
+            self.assertIn('title: "Avatar: The Last Airbender Card Explorer"', card_text)
+            self.assertIn('date: 2025-11-21T00:00:00Z', card_text)
+            self.assertIn('cards_data_path: "static/data/sets/TLA/scryfall/tla-cards.json"', card_text)
 
     def test_refuses_to_guess_missing_release_date(self):
         with tempfile.TemporaryDirectory() as tmp:

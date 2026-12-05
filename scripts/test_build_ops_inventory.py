@@ -60,6 +60,8 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["acquisition"]["card_record_count"], 311)
             self.assertEqual(item["archetype_page"]["status"], "published")
             self.assertEqual(item["archetype_page"]["content_status"], "preliminary")
+            self.assertEqual(item["card_explorer"]["status"], "missing")
+            self.assertIsNone(item["card_explorer"]["url"])
             self.assertEqual(item["archetype_image"]["status"], "present")
             self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
 
@@ -122,12 +124,31 @@ class OpsInventoryTests(unittest.TestCase):
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
             (page / "_index.md").write_text("---\ncontent_status: \"reviewed\"\n---\n")
+            card_pages = root / "website/content/cards"
+            card_pages.mkdir(parents=True)
+            (card_pages / "sos.md").write_text("---\nset_code: \"SOS\"\n---\n")
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["next_step"]["label"], "Publish canonical card metrics")
             self.assertIn("import retained public archives", item["next_step"]["detail"])
             self.assertIn("publish-card-metrics.yml", item["next_step"]["url"])
             self.assertEqual(item["next_step"]["link_label"], "Open metrics workflow")
+
+    def test_missing_card_explorer_route_is_not_confused_with_metrics_publication(self):
+        item = {
+            "code": "TLA",
+            "acquisition": {"card_file_present": True},
+            "wizards_guide": {"status": "found_in_reviewed_catalog"},
+            "archetype_page": {"status": "published"},
+            "card_explorer": {"status": "missing", "url": None},
+            "17lands": [],
+            "metrics_publication": {"state": "current", "predictive_status": "available"},
+            "prediction": {"artifacts": ["website/static/data/metrics/TLA/current.json"]},
+        }
+        next_step = build_ops_inventory.recommended_next_step(item)
+        self.assertEqual(next_step["label"], "Build Card Explorer route")
+        self.assertEqual(next_step["url"], build_ops_inventory.BUILD_SET_PAGE_WORKFLOW)
+        self.assertEqual(next_step["link_label"], "Generate Card Explorer")
 
     def test_routes_new_predictive_only_set_to_dynamic_metrics_workflow(self):
         item = {
@@ -313,6 +334,9 @@ class OpsInventoryTests(unittest.TestCase):
             page = root / "website/content/archetypes/trk"
             page.mkdir(parents=True)
             (page / "_index.md").write_text('---\ncontent_status: "reviewed"\nsource_url: "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide"\n---\n')
+            card_pages = root / "website/content/cards"
+            card_pages.mkdir(parents=True)
+            (card_pages / "trk.md").write_text('---\nset_code: "TRK"\n---\n')
             report = {"sets": [{"code": "TRK", "name": "Star Trek", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["metrics_publication"]["predictive_status"], "available")

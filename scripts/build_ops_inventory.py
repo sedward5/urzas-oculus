@@ -260,8 +260,12 @@ def recommended_next_step(item):
         return {"label": "Find official prerelease guide", "detail": "Locate the Wizards article and rerun acquisition with its exact URL so Ops can retain source evidence.",
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
     if page.get("status") == "missing":
-        return {"label": "Build set page", "detail": "Run the deterministic page builder. It turns acquired Wizards guide evidence and reviewed set taxonomy into a preliminary page and opens a review PR; no card relationships are inferred.",
+        return {"label": "Build set page", "detail": "Generate the archetype page and matching Card Explorer route from the acquired source catalog.",
                 "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Run Build Set Page"}
+    card_explorer = item.get("card_explorer")
+    if card_explorer is not None and card_explorer.get("status") == "missing":
+        return {"label": "Build Card Explorer route", "detail": "The archetype page exists, but the separate /cards route has not been generated. Run Build Set Page to create both routes.",
+                "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Generate Card Explorer"}
     metrics = item.get("metrics_publication") or {}
     if metrics.get("state") == "missing" and archive_count:
         return {"label": "Publish canonical card metrics", "detail": "Generate the predictive baseline and import retained public archives when a complete game/draft pair is available.",
@@ -288,6 +292,7 @@ def build_inventory(root, discovered=None, runs=None):
         card_file = set_root / "scryfall" / f"{code.lower()}-cards.json"
         archetype = archetypes.get(code, {})
         page_path = root / "website" / "content" / "archetypes" / code.lower() / "_index.md"
+        card_explorer_path = root / "website" / "content" / "cards" / f"{code.lower()}.md"
         page_meta = read_front_matter(page_path)
         content_status = ("reviewed" if archetype else
             page_meta.get("content_status", "preliminary") if page_path.is_file() else "missing")
@@ -320,6 +325,10 @@ def build_inventory(root, discovered=None, runs=None):
             "status": page_status,
             "content_status": content_status if page_path.is_file() else None,
             "url": f"/archetypes/{code.lower()}/" if page_path.is_file() else None
+        }
+        item["card_explorer"] = {
+            "status": "published" if card_explorer_path.is_file() else "missing",
+            "url": f"/cards/{code.lower()}/" if card_explorer_path.is_file() else None
         }
         item["archetype_image"] = {
             "status": "present" if image_url else "missing",
