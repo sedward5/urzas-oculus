@@ -193,7 +193,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
         "candidateSetCodes": candidates, "coveredCandidateSetCodes": covered_candidates,
         "lookupBatchCount": lookup_batches, "releaseWindowDays": RELEASE_WINDOW_DAYS,
         "note": (
-            "Additional same-release printings remain outside confirmed Oracle-identity membership. Review candidate codes before expanding."
+            "Additional same-release printings remain outside confirmed Oracle-identity membership. Confirm draft-environment membership before expanding."
             if candidates else
             "Same-release candidates were found, but their Oracle identities are already covered by the confirmed draft environment. No additional set expansion is indicated."
             if covered_candidates else
