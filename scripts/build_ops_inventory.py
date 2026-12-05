@@ -358,8 +358,37 @@ def draft_environment_status(root, item, discovery_analysis=None):
     manifest = read_json(manifest_path) if manifest_path.is_file() else {}
     confirmed = [str(value).upper() for value in manifest.get("setCodes", [code])]
     unconfirmed = [candidate for candidate in candidates if candidate.get("code", "").upper() not in confirmed]
-    unmatched = int(summary.get("unmatchedCount", 0) or 0)
-    ambiguous = int(summary.get("ambiguousCount", 0) or 0)
+    raw_unmatched = int(summary.get("unmatchedCount", 0) or 0)
+    raw_ambiguous = int(summary.get("ambiguousCount", 0) or 0)
+
+    # The original reconciliation predates expanded environments. Count an
+    # unmatched/ambiguous 17Lands name as resolved when the confirmed companion
+    # manifest explicitly maps that exact name to an included Oracle identity.
+    # Never infer membership from candidate discovery or from an unconfirmed set.
+    def name_key(value):
+        return " ".join(str(value or "").casefold().split())
+
+    companion_names = set()
+    membership = manifest.get("cardMembership") or {}
+    for companion_code in confirmed:
+        if companion_code == code:
+            continue
+        companion = membership.get(companion_code) or membership.get(companion_code.upper()) or {}
+        companion_names.update(name_key(value) for value in companion.get("matchedCardNames", [])
+                               if name_key(value))
+    gap_rows = [row for row in reconciliation.get("records", [])
+                if row.get("status") in {"unmatched", "ambiguous"}]
+    resolved_rows = [row for row in gap_rows
+                     if name_key(row.get("cardName")) in companion_names]
+    resolved_unmatched = sum(1 for row in resolved_rows if row.get("status") == "unmatched")
+    resolved_ambiguous = sum(1 for row in resolved_rows if row.get("status") == "ambiguous")
+    # If older reconciliation artifacts omit records, retain the raw summary
+    # rather than guessing how many names a manifest resolves.
+    if not gap_rows:
+        resolved_unmatched = resolved_ambiguous = 0
+    unmatched = max(0, raw_unmatched - resolved_unmatched)
+    ambiguous = max(0, raw_ambiguous - resolved_ambiguous)
+    environment_resolved = resolved_unmatched + resolved_ambiguous
     if analysis.get("status") == "lookup_failed":
         status = "lookup_failed"
         note = "Scryfall candidate lookup failed. Retry discovery; unmatched names remain unresolved."
@@ -384,6 +413,8 @@ def draft_environment_status(root, item, discovery_analysis=None):
         "metric_record_count": int(summary.get("metricRecordCount", 0) or 0),
         "identity_resolved_count": int(summary.get("identityResolvedCount", 0) or 0),
         "unmatched_count": unmatched, "ambiguous_count": ambiguous,
+        "raw_unmatched_count": raw_unmatched, "raw_ambiguous_count": raw_ambiguous,
+        "environment_resolved_count": environment_resolved,
         "candidate_discovery_status": analysis.get("status", "not_run"),
         "candidate_set_codes": candidates,
         "unconfirmed_candidate_set_codes": unconfirmed,
