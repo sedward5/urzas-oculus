@@ -14,6 +14,12 @@ Use **Expand Draft Environment (Scryfall + Predictive)** after the primary set's
 
 The primary set's existing canonical artifact is not rebuilt. Its 17Lands observed snapshot is not downloaded or recalculated. This is deliberately a per-companion incremental operation, not `Publish Canonical Card Metrics: all`.
 
+## Card Explorer behavior
+
+The primary set's Card Explorer reads the matching `draft-environments/{PRIMARY}/current.json` artifact when one exists. It always includes the complete primary Scryfall catalog, then adds only companion printings whose IDs appear in that companion's `cardMembership.includedPrintingIDs` list. A companion's complete acquired catalog is never treated as draft-pool membership by itself.
+
+Card scores are looked up by each printing's own ID across the primary and companion canonical artifacts. The primary set retains its 17Lands observations. Companion artifacts contribute predictive scores only; observed metrics are not borrowed from a different draft format. Cards identify their source set in the explorer, and grades are ranked across the displayed environment. Without an expansion manifest, the page behaves as a normal single-set Card Explorer.
+
 ## Run it
 
 1. Open Actions → **Expand Draft Environment (Scryfall + Predictive)** → Run workflow.
