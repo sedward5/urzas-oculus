@@ -131,7 +131,8 @@
       };
       return value(b) - value(a) || a.name.localeCompare(b.name);
     });
-    status.textContent = cards.length ? `${filtered.length} cards shown · Grades are relative to the displayed card pool and rank the two sources independently.` : "Card data is unavailable for this set.";
+    const poolLabel = provenance.environment?.sets?.length ? "the expanded draft environment" : "this set";
+    status.textContent = cards.length ? `${filtered.length} cards shown · Grades are relative to ${poolLabel} and rank the two sources independently.` : "Card data is unavailable for this set.";
     grid.innerHTML = filtered.map(card => {
       const img = image(card), c = colors(card).join("") || "Colorless", faces = card.card_faces || [];
       const sourceSet = String(card.set || primarySetCode).toUpperCase();
