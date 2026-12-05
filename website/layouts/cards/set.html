@@ -12,7 +12,7 @@
 {{/* Build the output as an explicit slice; never use the source wrapper map as an append target. */}}
 {{ $cards := slice }}
 {{ range $primaryRecords }}
-  {{ $cards = append $cards . }}
+  {{ $cards = $cards | append . }}
 {{ end }}
 
 {{/* An expansion manifest is optional. When present, its observed printing IDs are authoritative. */}}
@@ -58,7 +58,7 @@
           {{ end }}
         {{ end }}
       {{ end }}
-      {{ $environmentSets = append $environmentSets (dict
+      {{ $environmentSets = $environmentSets | append (dict
         "code" $code
         "name" $setRecord.name
         "includedCardCount" (len $includedIDs)
@@ -73,7 +73,7 @@
 {{ $provenance := dict }}
 {{ $scoreSetCodes := slice $setCode }}
 {{ range $environmentSets }}
-  {{ $scoreSetCodes = append $scoreSetCodes .code }}
+  {{ $scoreSetCodes = $scoreSetCodes | append .code }}
 {{ end }}
 {{ range $scoreSetCodes }}
   {{ $code := . }}
