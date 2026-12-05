@@ -6,7 +6,8 @@ Use **Expand Draft Environment (Scryfall + Predictive)** after the primary set's
 
 1. Takes a primary draft set code and explicit additional set codes confirmed by maintainer review. Ops identifies candidates from exact-name/face-name printings and release-date proximity; the operator confirms actual draft-environment membership.
 2. Acquires only the additional Scryfall card catalogs. It makes no 17Lands requests and does not download or import game/draft archives.
-3. Reconciles the primary set's existing 17Lands card names against the primary and acquired companion Scryfall catalogs. This uses the already-published observed manifest; it does not download or reprocess 17Lands archives.\n4. Generates deterministic predictive runs for only the additional set codes.
+3. Reconciles the primary set's existing 17Lands card names against the primary and acquired companion Scryfall catalogs. This uses the already-published observed manifest; it does not download or reprocess 17Lands archives.
+4. Generates deterministic predictive runs for only the additional set codes.
 5. Publishes canonical predictive metrics for those additional sets. If a companion already has a canonical artifact with observed metrics, the workflow preserves its embedded observed source snapshot while refreshing predictive metrics.
 6. Writes `website/static/data/draft-environments/{PRIMARY}/current.json`, linking the primary set to its additional set codes and recording per-companion `includedPrintingIDs`, `includedOracleIDs`, matched names, and unresolved names. Companion catalogs remain complete; card-level environment membership is restricted to identities actually resolved from the primary format's 17Lands records.
 7. Rebuilds the website lookup index and ops inventory and validates the primary Card Explorer route. Companion set codes do not need standalone Card Explorer routes to participate in an environment.
