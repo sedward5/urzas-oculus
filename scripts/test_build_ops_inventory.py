@@ -231,7 +231,7 @@ class OpsInventoryTests(unittest.TestCase):
                 "archive_retention": "ci_ephemeral_not_committed_or_published"
             }))
             report = {"source_status": {"17lands": {"status": "unavailable"}},
-                      "sets": [{"code": "HOB", "name": "The Hobbit", "17lands": []}]}
+                      "sets": [{"code": "HOB", "name": "The Hobbit", "released_at": "2026-08-30", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual([e["event_type"] for e in item["17lands"]], ["PremierDraft"])
             event = item["17lands"][0]
@@ -241,6 +241,8 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(event["processed_data"]["status"], "not_generated")
             self.assertEqual(item["processed_data"]["status"], "not_generated")
             self.assertEqual(item["17lands_status"], "catalog_unavailable_acquisition_retained")
+            self.assertEqual(item["17lands_expectation"]["status"], "acquired_both")
+            self.assertEqual(item["17lands_expectation"]["local_acquired_at"], "2026-11-24T22:08:22Z")
 
     def test_processed_data_requires_manifest_and_valid_declared_json(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -458,6 +460,128 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
             self.assertEqual(item["reviewed_content"]["card_relationships"], "missing")
             self.assertEqual(item["reviewed_content"]["status"], "missing")
+
+    def test_workflow_estimates_use_successful_action_runs_only(self):
+        estimates = build_ops_inventory.workflow_duration_estimates([
+            {"workflow": "publish-card-metrics.yml", "conclusion": "success", "duration_seconds": 3300},
+            {"workflow": "publish-card-metrics.yml", "conclusion": "success", "duration_seconds": 3900},
+            {"workflow": "publish-card-metrics.yml", "conclusion": "failure", "duration_seconds": 10},
+            {"workflow": "acquire-set-data-bundle.yml", "conclusion": "cancelled", "duration_seconds": 8},
+        ])
+        self.assertEqual(estimates["publish-card-metrics.yml"]["median_seconds"], 3600)
+        self.assertEqual(estimates["publish-card-metrics.yml"]["sample_count"], 2)
+        self.assertNotIn("acquire-set-data-bundle.yml", estimates)
+
+    def test_ops_reports_reconciliation_gaps_and_candidate_codes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            recon = root / "website/static/data/reconciliation/SOS"
+            recon.mkdir(parents=True)
+            (recon / "current.json").write_text(json.dumps({
+                "artifactType": "urzas-oculus-17lands-reconciliation",
+                "generatedAt": "2026-12-05T00:00:00Z",
+                "summary": {"metricRecordCount": 10, "identityResolvedCount": 6,
+                            "unmatchedCount": 4, "ambiguousCount": 0},
+                "records": [],
+            }))
+            analysis = {"status": "candidate_codes_found", "candidateSetCodes": [{
+                "code": "SPG", "name": "Special Guests", "matchingCardCount": 4,
+                "matchingCardNames": ["Card A", "Card B", "Card C", "Card D"],
+                "strength": "strong", "catalogAcquired": False,
+            }]}
+            report = {
+                "generated_at": "2026-12-05T01:00:00Z",
+                "sets": [{"code": "SOS", "name": "Secrets of Strixhaven",
+                          "released_at": "2026-04-24", "age_days": 225,
+                          "17lands": [], "17lands_candidates": {
+                              "draft": {"status": "available", "checked_at": "2026-12-05T01:00:00Z"},
+                              "game": {"status": "available", "checked_at": "2026-12-05T01:00:00Z"},
+                          }, "17lands_initial_analysis": True}],
+                "draft_environment_analysis": {"SOS": analysis},
+            }
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["draft_environment"]["status"], "review_required")
+            self.assertEqual(item["draft_environment"]["unmatched_count"], 4)
+            self.assertEqual(item["draft_environment"]["unconfirmed_candidate_set_codes"][0]["code"], "SPG")
+            self.assertEqual(item["next_step"]["label"], "Acquire source data")
+            self.assertEqual(item["17lands_expectation"]["status"], "verified_both_available")
+            self.assertEqual(item["17lands_expectation"]["draft_expected_at"], "2026-05-08")
+            self.assertEqual(item["17lands_expectation"]["game_expected_at"], "2026-05-15")
+            self.assertEqual(item["17lands_expectation"]["last_checked_at"], "2026-12-05T01:00:00Z")
+
+    def test_environment_expansion_becomes_next_step_after_set_pipeline_is_complete(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/SOS"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text(json.dumps({
+                "generated_at": "2026-12-04T00:00:00Z",
+                "status": {"scryfall": "acquired"},
+                "files": [{"path": "scryfall/sos-cards.json", "records": 10}],
+            }))
+            (set_root / "scryfall/sos-cards.json").write_text("[]")
+            for name in ("reviewed_archetypes.json", "reviewed_cards.json"):
+                path = root / "scripts/data" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                entry = {"cards": []}
+                if name == "reviewed_archetypes.json":
+                    entry["source_url"] = "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"
+                path.write_text(json.dumps({"sets": {"SOS": entry}}))
+            page = root / "website/content/archetypes/sos"
+            page.mkdir(parents=True)
+            (page / "_index.md").write_text('---\\ncontent_status: "reviewed"\\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\\n---\\n')
+            card_pages = root / "website/content/cards"
+            card_pages.mkdir(parents=True)
+            (card_pages / "sos.md").write_text("---\\nset_code: SOS\\n---\\n")
+            metrics = root / "website/static/data/metrics/SOS"
+            metrics.mkdir(parents=True)
+            (metrics / "current.json").write_text(json.dumps({
+                "schemaVersion": 1, "artifactType": "urzas-oculus-card-metrics",
+                "generatedAt": "2026-12-04T00:00:00Z",
+                "set": {"code": "SOS", "cardCount": 10},
+                "predictive": {"runID": "run-1"}, "observed": None, "cards": [],
+            }))
+            recon = root / "website/static/data/reconciliation/SOS"
+            recon.mkdir(parents=True)
+            (recon / "current.json").write_text(json.dumps({
+                "generatedAt": "2026-12-05T00:00:00Z",
+                "summary": {"metricRecordCount": 10, "identityResolvedCount": 6,
+                            "unmatchedCount": 4, "ambiguousCount": 0},
+            }))
+            report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven",
+                                "released_at": "2026-04-24", "17lands": []}],
+                      "draft_environment_analysis": {"SOS": {
+                          "status": "candidate_codes_found",
+                          "candidateSetCodes": [{"code": "SPG", "matchingCardCount": 4,
+                                                 "strength": "strong"}]}}}
+            with patch.dict(build_ops_inventory.SET_TAXONOMY, {"SOS": {"WU": "WU"}}):
+                item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["draft_environment"]["status"], "review_required")
+            self.assertEqual(item["next_step"]["label"], "Review companion set codes")
+            self.assertIn("expand-draft-environment.yml", item["next_step"]["url"])
+
+    def test_single_set_with_no_reconciliation_gaps_does_not_need_expansion(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            recon = root / "website/static/data/reconciliation/ABC"
+            recon.mkdir(parents=True)
+            (recon / "current.json").write_text(json.dumps({
+                "generatedAt": "2026-12-05T00:00:00Z",
+                "summary": {"metricRecordCount": 5, "identityResolvedCount": 5,
+                            "unmatchedCount": 0, "ambiguousCount": 0},
+            }))
+            item = {"code": "ABC"}
+            status = build_ops_inventory.draft_environment_status(root, item, {})
+            self.assertEqual(status["status"], "not_needed")
+            self.assertEqual(status["candidate_set_codes"], [])
+
+    def test_discovery_timestamp_is_preserved_separately_from_inventory_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = {"generated_at": "2026-12-04T21:19:18Z",
+                      "sets": [{"code": "ZZZ", "name": "Unknown", "17lands": []}]}
+            result = build_ops_inventory.build_inventory(directory, report, runs=[])
+            self.assertEqual(result["discovery_generated_at"], "2026-12-04T21:19:18Z")
+            self.assertNotEqual(result["generated_at"], result["discovery_generated_at"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,8 @@ import argparse
 import json
 import os
 import re
-from datetime import date, datetime, timezone
+import statistics
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -13,7 +14,7 @@ from urllib.parse import quote
 import set_catalog
 from build_set_page import SET_TAXONOMY
 
-WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml", "build-set-page.yml", "publish-card-metrics.yml")
+WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml", "build-set-page.yml", "publish-card-metrics.yml", "expand-draft-environment.yml")
 REPOSITORY = "sedward5/urzas-oculus"
 UA = "UrzasOculus-OpsInventory/1.0"
 BUILD_SET_PAGE_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main"
@@ -50,7 +51,7 @@ def workflow_history(repository=None, token=None):
         return []
     runs = []
     for workflow in WORKFLOWS:
-        url = f"https://api.github.com/repos/{repository}/actions/workflows/{workflow}/runs?per_page=5"
+        url = f"https://api.github.com/repos/{repository}/actions/workflows/{workflow}/runs?per_page=20"
         request = Request(url, headers={"Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": UA})
@@ -58,10 +59,22 @@ def workflow_history(repository=None, token=None):
             with urlopen(request, timeout=20) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             for run in payload.get("workflow_runs", []):
+                started = run.get("run_started_at")
+                completed = run.get("updated_at") if run.get("status") == "completed" else None
+                duration_seconds = None
+                if started and completed:
+                    try:
+                        duration_seconds = max(0, int((
+                            datetime.fromisoformat(completed.replace("Z", "+00:00"))
+                            - datetime.fromisoformat(started.replace("Z", "+00:00"))
+                        ).total_seconds()))
+                    except (TypeError, ValueError):
+                        pass
                 runs.append({"workflow": workflow, "name": run.get("name"),
                     "run_number": run.get("run_number"), "status": run.get("status"),
                     "conclusion": run.get("conclusion"), "created_at": run.get("created_at"),
-                    "updated_at": run.get("updated_at"), "html_url": run.get("html_url"),
+                    "run_started_at": started, "updated_at": run.get("updated_at"),
+                    "duration_seconds": duration_seconds, "html_url": run.get("html_url"),
                     "event": run.get("event")})
         except (OSError, URLError, ValueError) as error:
             runs.append({"workflow": workflow, "status": "unavailable", "note": str(error)[:200]})
@@ -245,6 +258,142 @@ METRICS_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/p
 ACQUISITION_WORKFLOW = "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml?ref=main"
 
 
+def workflow_duration_estimates(runs):
+    """Use successful completed Actions runs to estimate workflow wall-clock time."""
+    grouped = {}
+    for run in runs or []:
+        workflow = run.get("workflow")
+        seconds = run.get("duration_seconds")
+        if workflow and run.get("conclusion") == "success" and isinstance(seconds, (int, float)) and seconds > 0:
+            grouped.setdefault(workflow, []).append(int(seconds))
+    estimates = {}
+    for workflow, samples in grouped.items():
+        estimates[workflow] = {
+            "median_seconds": int(round(statistics.median(samples))),
+            "min_seconds": min(samples), "max_seconds": max(samples),
+            "sample_count": len(samples), "basis": "successful GitHub Actions runs",
+        }
+    return estimates
+
+
+def lands_expectation(item):
+    """Describe expected and verified Draft + Game archive availability."""
+    released = item.get("released_at")
+    try:
+        release_day = date.fromisoformat(released)
+    except (TypeError, ValueError):
+        return {"status": "unknown", "note": "Release date is unavailable."}
+    draft_day = release_day + timedelta(days=14)
+    game_day = release_day + timedelta(days=21)
+    today = datetime.now(timezone.utc).date()
+    local_events = item.get("17lands") or []
+    local_kinds = {kind for event in local_events for kind in (event.get("local_archive_kinds") or [])}
+    local_acquisitions = [event.get("local_acquired_at") for event in local_events if event.get("local_acquired_at")]
+    local_acquired_at = max(local_acquisitions) if local_acquisitions else None
+    if {"draft", "game"}.issubset(local_kinds):
+        return {"status": "acquired_both", "draft_expected_at": draft_day.isoformat(),
+                "game_expected_at": game_day.isoformat(), "both_expected_at": game_day.isoformat(),
+                "days_until_both_expected": (game_day - today).days,
+                "days_after_both_expected": max(0, (today - game_day).days),
+                "draft_probe_status": "acquired_and_validated", "game_probe_status": "acquired_and_validated",
+                "last_checked_at": None, "local_acquired_at": local_acquired_at,
+                "initial_analysis": bool(item.get("17lands_initial_analysis")),
+                "note": "Both source archives are locally acquired with retained validation provenance."}
+    if local_kinds:
+        local_status = "acquired_partial"
+    else:
+        local_status = None
+    candidates = item.get("17lands_candidates") or {}
+    draft = candidates.get("draft") or {}
+    game = candidates.get("game") or {}
+    draft_status, game_status = draft.get("status"), game.get("status")
+    checked = [value.get("checked_at") for value in (draft, game) if value.get("checked_at")]
+    if local_status:
+        status = local_status
+    elif draft_status == "available" and game_status == "available":
+        status = "verified_both_available"
+    elif item.get("17lands_status") == "listed_unverified":
+        status = "listed_but_not_probe_verified"
+    elif item.get("17lands_status") == "partially_listed":
+        status = "partially_listed"
+    elif "available" in {draft_status, game_status}:
+        status = "verified_partial"
+    elif "probe_failed" in {draft_status, game_status} or "invalid_response" in {draft_status, game_status}:
+        status = "probe_inconclusive"
+    elif draft_status == "url_not_available" and game_status == "url_not_available":
+        status = "not_available_after_expected_window" if today >= game_day else "awaiting_expected_publication"
+    elif today < draft_day:
+        status = "before_expected_window"
+    elif today < game_day:
+        status = "draft_expected_game_pending"
+    else:
+        status = "likely_available_unverified"
+    return {
+        "status": status, "draft_expected_at": draft_day.isoformat(),
+        "game_expected_at": game_day.isoformat(), "both_expected_at": game_day.isoformat(),
+        "days_until_both_expected": (game_day - today).days,
+        "days_after_both_expected": max(0, (today - game_day).days),
+        "draft_probe_status": draft_status or "not_checked",
+        "game_probe_status": game_status or "not_checked",
+        "last_checked_at": max(checked) if checked else None,
+        "local_acquired_at": local_acquired_at,
+        "initial_analysis": bool(item.get("17lands_initial_analysis")),
+        "note": "17Lands guidance is approximate: Draft around day 14 and Game around day 21 after release.",
+    }
+
+
+def draft_environment_status(root, item, discovery_analysis=None):
+    """Summarize reconciliation gaps and candidate codes without asserting membership."""
+    code = item.get("code", "").upper()
+    reconciliation_path = Path(root) / "website/static/data/reconciliation" / code / "current.json"
+    if not reconciliation_path.is_file():
+        return {"status": "awaiting_reconciliation", "analysis_present": False,
+                "unmatched_count": 0, "ambiguous_count": 0, "candidate_set_codes": [],
+                "confirmed_set_codes": [code], "note": "No 17Lands reconciliation report is published for this set."}
+    reconciliation = read_json(reconciliation_path)
+    summary = reconciliation.get("summary") or {}
+    analysis = discovery_analysis or {}
+    candidates = analysis.get("candidateSetCodes") or []
+    manifest_path = Path(root) / "website/static/data/draft-environments" / code / "current.json"
+    manifest = read_json(manifest_path) if manifest_path.is_file() else {}
+    confirmed = [str(value).upper() for value in manifest.get("setCodes", [code])]
+    unconfirmed = [candidate for candidate in candidates if candidate.get("code", "").upper() not in confirmed]
+    unmatched = int(summary.get("unmatchedCount", 0) or 0)
+    ambiguous = int(summary.get("ambiguousCount", 0) or 0)
+    if analysis.get("status") == "lookup_failed":
+        status = "lookup_failed"
+        note = "Scryfall candidate lookup failed. Retry discovery; unmatched names remain unresolved."
+    elif not analysis.get("status") and (unmatched or ambiguous):
+        status = "awaiting_candidate_discovery"
+        note = "Reconciliation gaps are present, but the deterministic Scryfall candidate lookup has not run yet."
+    elif unconfirmed:
+        status = "review_required"
+        note = "Same-release exact-name printings suggest companion codes. Confirm membership before expansion."
+    elif manifest and len(confirmed) > 1:
+        status = "confirmed_with_gaps" if unmatched or ambiguous else "confirmed"
+        note = "Draft-environment membership is recorded in the provenance-backed manifest."
+    elif unmatched or ambiguous:
+        status = "unresolved_gaps"
+        note = "Card-name gaps remain, but no unconfirmed same-release companion code was identified."
+    else:
+        status = "not_needed"
+        note = "No unmatched or ambiguous card names remain; this set currently needs no environment expansion."
+    return {
+        "status": status, "analysis_present": True,
+        "analysis_generated_at": reconciliation.get("generatedAt"),
+        "metric_record_count": int(summary.get("metricRecordCount", 0) or 0),
+        "identity_resolved_count": int(summary.get("identityResolvedCount", 0) or 0),
+        "unmatched_count": unmatched, "ambiguous_count": ambiguous,
+        "candidate_discovery_status": analysis.get("status", "not_run"),
+        "candidate_set_codes": candidates,
+        "unconfirmed_candidate_set_codes": unconfirmed,
+        "confirmed_set_codes": confirmed,
+        "environment_manifest_present": bool(manifest),
+        "environment_manifest_generated_at": manifest.get("generatedAt"),
+        "note": note,
+    }
+
+
 def recommended_next_step(item):
     """Return one honest, prioritized maintainer action for the set."""
     code = item.get("code", "").upper()
@@ -280,6 +429,22 @@ def recommended_next_step(item):
     if metrics.get("predictive_status") != "available" and not prediction.get("artifacts"):
         return {"label": "Generate predictive baseline", "detail": "No canonical predictive baseline is published for this set. Run the metrics publication workflow; observed metrics will be imported when a complete retained game/draft archive pair is available.",
                 "url": METRICS_WORKFLOW, "link_label": "Open metrics workflow"}
+    environment = item.get("draft_environment") or {}
+    if environment.get("status") == "review_required":
+        codes = ", ".join(candidate.get("code", "") for candidate in environment.get("unconfirmed_candidate_set_codes", []))
+        return {"label": "Review companion set codes",
+                "detail": f"Reconciliation suggests {codes}. Confirm draft-environment membership, then run the lightweight Scryfall + Predictive expansion; no 17Lands reprocessing is needed.",
+                "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/expand-draft-environment.yml?ref=main",
+                "link_label": "Review and expand environment"}
+    if environment.get("status") in {"lookup_failed", "awaiting_candidate_discovery"}:
+        return {"label": "Retry companion-code discovery",
+                "detail": "Scryfall candidate lookup failed during the last discovery run. Retry Discover before concluding that no companion set code exists.",
+                "url": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml?ref=main",
+                "link_label": "Retry discovery"}
+    if environment.get("status") == "unresolved_gaps":
+        return {"label": "Review unmatched 17Lands cards",
+                "detail": f"{environment.get('unmatched_count', 0)} unmatched and {environment.get('ambiguous_count', 0)} ambiguous card names remain. No same-release companion code was identified.",
+                "url": f"/data/reconciliation/{code}/current.json", "link_label": "Open reconciliation report"}
     if metrics.get("predictive_status") == "available" and metrics.get("state") in {"current", "partial", "stale", "not_yet_eligible"}:
         return {"label": "Review metric coverage", "detail": metrics.get("next_action") or "Check sample counts and source freshness before relying on individual ratings.",
                 "url": "/", "link_label": "Review published metrics"}
@@ -369,6 +534,9 @@ def build_inventory(root, discovered=None, runs=None):
             "source": "canonical_metrics" if canonical_prediction else ("legacy_prediction" if legacy_prediction_files else None)
         }
         item["metrics_publication"] = metrics_status
+        item["draft_environment"] = draft_environment_status(
+            root, item, (report.get("draft_environment_analysis") or {}).get(code)
+        )
 
         # Merge public discovery with retained event manifests. The public
         # listing is optional and may be unavailable long after acquisition.
@@ -381,6 +549,8 @@ def build_inventory(root, discovered=None, runs=None):
             event["event_type"] = event_type
             event["archives"] = event.get("archives") or event_manifest.get("archives", {})
             event["provenance_archive_count"] = validated_archive_count(event_manifest)
+            event["local_archives"] = event_manifest.get("archives", {})
+            event["local_archive_kinds"] = sorted(event["local_archives"])
             event["local_raw_archive_count"] = (
                 len(list(event_root.glob("*.csv.gz"))) if event_root and event_root.is_dir() else 0
             )
@@ -414,6 +584,7 @@ def build_inventory(root, discovered=None, runs=None):
             )
             merged_events.append(event)
         item["17lands"] = merged_events
+        item["17lands_expectation"] = lands_expectation(item)
         item["next_step"] = recommended_next_step(item)
         if merged_events:
             statuses = [event["processed_data"]["status"] for event in merged_events]
@@ -438,11 +609,13 @@ def build_inventory(root, discovered=None, runs=None):
     report["discovery_generated_at"] = report.get("generated_at")
     report["generated_at"] = datetime.now(timezone.utc).isoformat()
     report["workflow_runs"] = runs if runs is not None else workflow_history()
+    report["workflow_estimates"] = workflow_duration_estimates(report["workflow_runs"])
     report["workflow_urls"] = {
         "discovery": "https://github.com/sedward5/urzas-oculus/actions/workflows/discover-limited-sets.yml",
         "acquisition": "https://github.com/sedward5/urzas-oculus/actions/workflows/acquire-set-data-bundle.yml",
         "build_set_page": BUILD_SET_PAGE_WORKFLOW,
-        "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
+        "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml",
+        "draft_environment": "https://github.com/sedward5/urzas-oculus/actions/workflows/expand-draft-environment.yml"
     }
     return report
 
