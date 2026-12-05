@@ -86,6 +86,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
     # Such printings are already covered and must not become new set suggestions.
     environment_path = sets_root.parent / "draft-environments" / primary_code.lower() / "current.json"
     confirmed_oracle_ids = set()
+    confirmed_oracle_codes = defaultdict(set)
     confirmed_codes = set()
     if environment_path.is_file():
         environment = read_json(environment_path)
@@ -97,7 +98,9 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
                     continue
                 confirmed_codes.add(companion_code)
                 membership = (environment.get("cardMembership") or {}).get(companion_code) or {}
-                confirmed_oracle_ids.update(membership.get("includedOracleIDs") or [])
+                for oracle_id in membership.get("includedOracleIDs") or []:
+                    confirmed_oracle_ids.add(oracle_id)
+                    confirmed_oracle_codes[oracle_id].add(companion_code)
 
     matches = defaultdict(lambda: defaultdict(set))
     display_names = {normalize(name): name for name in unmatched_names}
@@ -142,12 +145,18 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
     candidates = []
     covered_candidates = []
     for code, names in matches.items():
+        # A confirmed companion is evidence, not a recommendation.
+        if code in confirmed_codes:
+            continue
         uncovered_names = []
+        candidate_covering_codes = set()
         covered_names = []
         for name, oracle_ids in names.items():
             known_ids = {value for value in oracle_ids if value}
             if confirmed_oracle_ids and known_ids and known_ids.issubset(confirmed_oracle_ids):
                 covered_names.append(name)
+                for oracle_id in known_ids:
+                    candidate_covering_codes.update(confirmed_oracle_codes.get(oracle_id, set()))
             else:
                 uncovered_names.append(name)
         days = abs((date.fromisoformat(set_dates[code]) - base_date).days)
@@ -161,7 +170,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
             covered_candidates.append({
                 **common, "matchingCardCount": len(covered_names),
                 "matchingCardNames": sorted(covered_names),
-                "coveredByConfirmedSetCodes": sorted(confirmed_codes),
+                "coveredByConfirmedSetCodes": sorted(candidate_covering_codes),
             })
         if uncovered_names:
             candidates.append({
