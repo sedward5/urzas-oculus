@@ -174,3 +174,27 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .set-symbol-slot{display:inline-grid;place-items:center;width:2.35rem;height:2.35rem;margin-bottom:.9rem;border:1px solid rgba(196,154,82,.42);border-radius:9px;background:rgba(196,154,82,.09);color:var(--pale-brass);font-size:1.5rem;line-height:1}
 .set-symbol{display:block;width:1.45rem;height:1.45rem;object-fit:contain;filter:brightness(0) saturate(100%) invert(82%) sepia(30%) saturate(590%) hue-rotate(2deg) brightness(95%) contrast(88%)}
 @media(max-width:650px){.set-symbol-slot{width:2.1rem;height:2.1rem;margin-bottom:.65rem}}
+
+
+/* Engineering journal */
+.blog-page{max-width:1080px;margin:0 auto;padding:4.5rem 0 7rem}
+.blog-page>h1{font-size:clamp(3rem,6vw,5rem);letter-spacing:-.055em;margin:1.2rem 0}
+.blog-lede{max-width:760px;color:var(--muted);font-size:1.08rem;line-height:1.8;margin-bottom:3rem}
+.blog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.blog-card{display:flex;flex-direction:column;min-height:250px;padding:1.5rem;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(38,59,85,.42),rgba(16,29,50,.25));transition:border-color .2s ease,transform .2s ease}
+.blog-card:hover{border-color:rgba(140,235,255,.5);transform:translateY(-2px)}
+.blog-card-meta,.blog-article-meta{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center;color:var(--brass);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.blog-card h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.035em;margin:1rem 0 .7rem;color:var(--mist)}
+.blog-card h2 a{text-decoration:none}
+.blog-card p{color:var(--muted);font-size:.9rem;line-height:1.7}
+.blog-card .text-link{margin-top:auto;padding-top:1rem}
+.blog-article{max-width:820px}
+.blog-article .blog-article-meta{margin:1rem 0 2.2rem}
+.blog-article .page-lede{margin-bottom:2rem}
+.blog-article .prose{font-size:1.02rem}
+.blog-article .prose h2{margin-top:3rem}
+.blog-article .prose ol{padding-left:1.4rem}
+.blog-article .prose li{margin:.55rem 0}
+.blog-article-footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.blog-article-footer a{color:var(--cyan)}
+@media(max-width:700px){.blog-grid{grid-template-columns:1fr}.blog-page{padding:3rem 0 5rem}.blog-card{min-height:0}}
