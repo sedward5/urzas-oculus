@@ -34,7 +34,8 @@ class EmbeddedJSONParser(HTMLParser):
 
 def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
                   allow_unscored: bool = False, require_expanded_environment: bool = False,
-                  require_reconciliation: bool = False) -> tuple[int, int] | None:
+                  require_reconciliation: bool = False,
+                  require_environment_reconciliation: bool = False) -> tuple[int, int] | None:
     page = public_dir / "cards" / set_code.lower() / "index.html"
     if not page.is_file():
         if skip_missing:
@@ -48,7 +49,7 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
     for script_id in SCRIPT_IDS:
         raw = "".join(parser.parts[script_id]).strip()
         if not raw:
-            if script_id == "card-explorer-provenance-data" and not (require_expanded_environment or require_reconciliation):
+            if script_id == "card-explorer-provenance-data" and not (require_expanded_environment or require_reconciliation or require_environment_reconciliation):
                 payloads[script_id] = {}
                 continue
             raise ValueError(f"{set_code}: missing embedded #{script_id} payload")
@@ -90,6 +91,32 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
         if int(reconciliation.get("joinedCount", 0)) < 1:
             raise ValueError(f"{set_code}: no uniquely reconciled 17Lands observations reached the Card Explorer")
 
+    if require_environment_reconciliation:
+        environment_reconciliation = provenance.get("environmentReconciliation", {})
+        expected_printings = int(environment_reconciliation.get("joinedPrintingCount", 0) or 0)
+        candidate_records = int(environment_reconciliation.get("candidateRecordCount", 0) or 0)
+        joined_records = int(environment_reconciliation.get("joinedRecordCount", 0) or 0)
+        unresolved_records = int(environment_reconciliation.get("unresolvedRecordCount", 0) or 0)
+        if candidate_records < 1 or joined_records < 1 or joined_records + unresolved_records != candidate_records:
+            raise ValueError(
+                f"{set_code}: inconsistent environment reconciliation: {joined_records} joined + {unresolved_records} unresolved from {candidate_records} candidates"
+            )
+        if expected_printings < 1:
+            raise ValueError(f"{set_code}: no eligible companion printings received primary-format observations")
+        companion_ids = {
+            card.get("id") for card in cards
+            if isinstance(card, dict) and card.get("id")
+            and str(card.get("set", "")).upper() != set_code.upper()
+        }
+        companion_observed = {
+            printing_id for printing_id in companion_ids
+            if isinstance(scores.get(printing_id), dict) and scores[printing_id].get("observed")
+        }
+        if len(companion_observed) < expected_printings:
+            raise ValueError(
+                f"{set_code}: expected at least {expected_printings} companion printings with primary-format observations, found {len(companion_observed)}"
+            )
+
     card_ids = {card.get("id") for card in cards if isinstance(card, dict) and card.get("id")}
     matched = card_ids.intersection(scores)
     missing = card_ids - matched
@@ -121,6 +148,7 @@ def main() -> None:
     parser.add_argument("--allow-unscored", action="store_true", help="Validate the route and card catalog before canonical metrics are published.")
     parser.add_argument("--require-expanded-environment", action="store_true", help="Require every declared companion card to appear in the rendered pool.")
     parser.add_argument("--require-reconciliation", action="store_true", help="Require unique name-to-printing reconciliation metadata in the rendered page.")
+    parser.add_argument("--require-environment-reconciliation", action="store_true", help="Require primary-format observations on eligible companion printings in the rendered page.")
     args = parser.parse_args()
 
     set_codes = args.set_codes or sorted(path.parent.name.upper() for path in (args.public_dir / "cards").glob("*/index.html"))
@@ -130,11 +158,15 @@ def main() -> None:
         result = validate_page(args.public_dir, set_code, skip_missing=args.skip_missing,
                                allow_unscored=args.allow_unscored,
                                require_expanded_environment=args.require_expanded_environment,
-                               require_reconciliation=args.require_reconciliation)
+                               require_reconciliation=args.require_reconciliation,
+                               require_environment_reconciliation=args.require_environment_reconciliation)
         if result is not None:
             card_count, scored_count = result
             print(f"{set_code}: {scored_count}/{card_count} cards have canonical metrics in rendered HTML")
 
+
+if __name__ == "__main__":
+    main()
 
 if __doc__ is None:
     raise SystemExit("missing module documentation")

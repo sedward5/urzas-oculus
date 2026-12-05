@@ -25,6 +25,10 @@
       const faceMatches = Number(reconciliation.faceNameJoinedCount || 0);
       details.push(`17Lands name reconciliation: ${reconciliation.joinedCount} unique same-set matches${faceMatches ? ` · ${faceMatches} face-name matches` : ""}`);
     }
+    const environmentReconciliation = provenance.environmentReconciliation || {};
+    if (Number(environmentReconciliation.joinedRecordCount || 0) > 0) {
+      details.push("17Lands environment reconciliation: " + environmentReconciliation.joinedRecordCount + " companion identities · " + (environmentReconciliation.joinedPrintingCount || 0) + " eligible printings");
+    }
     const environment = provenance.environment || {};
     if (environment.sets?.length) {
       const companions = environment.sets.map(set => `${set.code} ${set.includedCardCount}/${set.catalogCardCount}`).join(" · ");

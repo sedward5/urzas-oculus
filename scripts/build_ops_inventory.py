@@ -354,6 +354,7 @@ def draft_environment_status(root, item, discovery_analysis=None):
     summary = reconciliation.get("summary") or {}
     analysis = discovery_analysis or {}
     candidates = analysis.get("candidateSetCodes") or []
+    covered_candidates = analysis.get("coveredCandidateSetCodes") or []
     manifest_path = Path(root) / "website/static/data/draft-environments" / code / "current.json"
     manifest = read_json(manifest_path) if manifest_path.is_file() else {}
     confirmed = [str(value).upper() for value in manifest.get("setCodes", [code])]
@@ -401,6 +402,8 @@ def draft_environment_status(root, item, discovery_analysis=None):
     elif manifest and len(confirmed) > 1:
         status = "confirmed_with_gaps" if unmatched or ambiguous else "confirmed"
         note = "Draft-environment membership is recorded in the provenance-backed manifest."
+        if covered_candidates:
+            note += " Other same-release candidates were excluded because their Oracle identities are already covered by confirmed companion sets; no additional expansion is indicated."
     elif unmatched or ambiguous:
         status = "unresolved_gaps"
         note = "Card-name gaps remain, but no unconfirmed same-release companion code was identified."
@@ -418,6 +421,7 @@ def draft_environment_status(root, item, discovery_analysis=None):
         "candidate_discovery_status": analysis.get("status", "not_run"),
         "candidate_set_codes": candidates,
         "unconfirmed_candidate_set_codes": unconfirmed,
+        "covered_candidate_set_codes": covered_candidates,
         "confirmed_set_codes": confirmed,
         "environment_manifest_present": bool(manifest),
         "environment_manifest_generated_at": manifest.get("generatedAt"),
