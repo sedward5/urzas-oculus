@@ -15,6 +15,8 @@ class DraftEnvironmentCandidateTests(unittest.TestCase):
             sets = root / "sets"
             (sets / "SPG").mkdir(parents=True)
             (sets / "SPG" / "manifest.json").write_text("{}")
+            (sets / "SPG" / "scryfall").mkdir()
+            (sets / "SPG" / "scryfall" / "spg-cards.json").write_text("[]")
             reconciliation = {
                 "artifactType": "urzas-oculus-17lands-reconciliation",
                 "generatedAt": "2026-12-01T00:00:00Z",
