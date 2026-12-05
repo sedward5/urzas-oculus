@@ -398,5 +398,42 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertFalse(raw.endswith(chr(92) + "n"))
             self.assertEqual(json.loads(raw), payload)
 
+    def test_reviewed_content_gate_is_visible_before_page_generation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/XYZ"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text(json.dumps({
+                "set_code": "XYZ", "status": {"scryfall": "acquired"}
+            }))
+            (set_root / "scryfall/xyz-cards.json").write_text('{"cards": [{"name": "Sample"}]}')
+            catalog = root / "scripts/data"
+            catalog.mkdir(parents=True)
+            (catalog / "reviewed_archetypes.json").write_text(json.dumps({
+                "sets": {"XYZ": {"source_url": "https://example.test/guide"}}
+            }))
+            (catalog / "reviewed_cards.json").write_text(json.dumps({
+                "sets": {"XYZ": {"cards": []}}
+            }))
+            report = {"sets": [{"code": "XYZ", "name": "Example", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["reviewed_content"]["status"], "reviewed")
+            self.assertEqual(item["archetype_page"]["status"], "missing")
+            self.assertEqual(item["archetype_page"]["content_status"], "reviewed")
+
+    def test_reviewed_content_gate_stays_blocked_until_both_catalogs_exist(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog = root / "scripts/data"
+            catalog.mkdir(parents=True)
+            (catalog / "reviewed_archetypes.json").write_text(json.dumps({
+                "sets": {"XYZ": {"source_url": "https://example.test/guide"}}
+            }))
+            report = {"sets": [{"code": "XYZ", "name": "Example", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["card_relationships"], "missing")
+            self.assertEqual(item["reviewed_content"]["status"], "missing")
+
 if __name__ == "__main__":
     unittest.main()

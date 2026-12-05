@@ -285,6 +285,7 @@ def build_inventory(root, discovered=None, runs=None):
     root = Path(root)
     report = discovered if discovered is not None else set_catalog.discover(root)
     archetypes = read_json(root / "scripts" / "data" / "reviewed_archetypes.json").get("sets", {})
+    reviewed_cards = read_json(root / "scripts" / "data" / "reviewed_cards.json").get("sets", {})
     for item in report.get("sets", []):
         code = item["code"].upper()
         set_root = root / "website" / "static" / "data" / "sets" / code
@@ -321,9 +322,15 @@ def build_inventory(root, discovered=None, runs=None):
             "card_record_count": scryfall_records or None,
             "manifest_status": manifest.get("status", {})
         }
+        item["reviewed_content"] = {
+            "archetypes": "reviewed" if code in archetypes else "missing",
+            "card_relationships": "reviewed" if code in reviewed_cards else "missing",
+            "status": "reviewed" if code in archetypes and code in reviewed_cards else "missing"
+        }
         item["archetype_page"] = {
             "status": page_status,
-            "content_status": content_status if page_path.is_file() else None,
+            # Catalog readiness is meaningful before the generated page exists.
+            "content_status": content_status,
             "url": f"/archetypes/{code.lower()}/" if page_path.is_file() else None
         }
         item["card_explorer"] = {
