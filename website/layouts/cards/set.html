@@ -54,7 +54,7 @@
         {{ end }}
         {{ range $companionRecords }}
           {{ if and .id (in $includedIDs .id) }}
-            {{ $cards = append $cards . }}
+            {{ $cards = $cards | append . }}
           {{ end }}
         {{ end }}
       {{ end }}
