@@ -334,6 +334,9 @@ class OpsInventoryTests(unittest.TestCase):
             page = root / "website/content/archetypes/trk"
             page.mkdir(parents=True)
             (page / "_index.md").write_text('---\ncontent_status: "reviewed"\nsource_url: "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide"\n---\n')
+            card_pages = root / "website/content/cards"
+            card_pages.mkdir(parents=True)
+            (card_pages / "trk.md").write_text('---\nset_code: "TRK"\n---\n')
             report = {"sets": [{"code": "TRK", "name": "Star Trek", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["metrics_publication"]["predictive_status"], "available")
