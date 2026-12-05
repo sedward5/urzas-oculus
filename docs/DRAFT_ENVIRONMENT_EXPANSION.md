@@ -6,10 +6,10 @@ Use **Expand Draft Environment (Scryfall + Predictive)** after the primary set's
 
 1. Takes a primary draft set code and explicit additional set codes confirmed by maintainer review. Ops identifies candidates from exact-name/face-name printings and release-date proximity; the operator confirms actual draft-environment membership.
 2. Acquires only the additional Scryfall card catalogs. It makes no 17Lands requests and does not download or import game/draft archives.
-3. Generates deterministic predictive runs for only the additional set codes.
-4. Publishes canonical predictive metrics for those additional sets. If a companion already has a canonical artifact with observed metrics, the workflow preserves its embedded observed source snapshot while refreshing predictive metrics.
-5. Writes `website/static/data/draft-environments/{PRIMARY}/current.json`, linking the primary set to its additional set codes while preserving each code's own Scryfall identity and provenance.
-6. Rebuilds the website lookup index and ops inventory and validates the Hugo output.
+3. Reconciles the primary set's existing 17Lands card names against the primary and acquired companion Scryfall catalogs. This uses the already-published observed manifest; it does not download or reprocess 17Lands archives.\n4. Generates deterministic predictive runs for only the additional set codes.
+5. Publishes canonical predictive metrics for those additional sets. If a companion already has a canonical artifact with observed metrics, the workflow preserves its embedded observed source snapshot while refreshing predictive metrics.
+6. Writes `website/static/data/draft-environments/{PRIMARY}/current.json`, linking the primary set to its additional set codes and recording per-companion `includedPrintingIDs`, `includedOracleIDs`, matched names, and unresolved names. Companion catalogs remain complete; card-level environment membership is restricted to identities actually resolved from the primary format's 17Lands records.
+7. Rebuilds the website lookup index and ops inventory and validates the primary Card Explorer route. Companion set codes do not need standalone Card Explorer routes to participate in an environment.
 
 The primary set's existing canonical artifact is not rebuilt. Its 17Lands observed snapshot is not downloaded or recalculated. This is deliberately a per-companion incremental operation, not `Publish Canonical Card Metrics: all`.
 
@@ -25,12 +25,12 @@ Run this after any in-flight canonical publication PR has merged. The generated 
 
 ## Boundaries
 
-- Membership is explicit input, not inferred from cross-set name matches. The discovery report is deterministic evidence only: exact names/face names, Scryfall release dates, and match counts. A human must confirm that a candidate set actually belonged to the draft environment.
+- Companion set-code membership remains explicit operator input. Once a code is confirmed, card-level membership is derived from the primary format's reconciled 17Lands names. Only identity-resolved Oracle IDs with a printing in that companion catalog are included. Ambiguous and unmatched names remain visible as unresolved evidence; they are never guessed into the pool.
 - Candidate discovery searches Scryfall printings for unmatched/ambiguous 17Lands names in small batches. It only recommends codes with printings within seven days of the primary set release; two or more distinct matches within two days are labeled stronger evidence. Reprints from older sets are not treated as environment candidates.
 - Ops reports reconciliation counts for every set with a report, including unmatched and ambiguous records, even when no companion candidate can be identified.
 - Existing Scryfall acquisitions are reused and never overwritten by this workflow.
-- Each companion remains a separate set for card identity, predictive provenance, and canonical metrics. This avoids falsely relabeling SOA/SPG printings as SOS.
-- The step does not create 17Lands observed metrics for companion sets. If 17Lands later publishes independent archives for one, the normal publication workflow can process that code.
+- Each companion remains a separate set for card identity, predictive provenance, and canonical metrics. The environment manifest references eligible companion printing IDs without relabeling SOA/SPG printings as SOS. 17Lands names cannot prove which physical printing appeared, so all matching printings for a resolved Oracle identity in that companion catalog are retained.
+- The step does not create 17Lands observed metrics for companion sets. Companion predictive artifacts are still generated for their complete Scryfall catalogs; `cardMembership` is the authoritative subset for deciding which companion cards belong in this primary draft environment. If 17Lands later publishes independent archives for one, the normal publication workflow can process that code.
 - Reviewed archetype relationships are not copied from the primary set. Without reviewed relationships, the predictive model still emits its ordinary baseline feature assessments, with no invented archetype assignments.
 
 
