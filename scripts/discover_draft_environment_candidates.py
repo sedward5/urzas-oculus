@@ -80,6 +80,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
         }
 
     matches = defaultdict(set)
+    display_names = {normalize(name): name for name in unmatched_names}
     set_names = {}
     set_dates = {}
     lookup_batches = 0
@@ -102,7 +103,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
                     continue
                 card_names = card_name_keys(card) & requested
                 for name in card_names:
-                    matches[code].add(name)
+                    matches[code].add(display_names.get(name, name))
                     set_names[code] = card.get("set_name") or code
                     set_dates[code] = released
             if offset + BATCH_SIZE < len(unmatched_names):
