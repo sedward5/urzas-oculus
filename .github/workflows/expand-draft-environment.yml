@@ -44,7 +44,7 @@ jobs:
           ADDITIONAL: ${{ inputs.additional_set_codes }}
         run: |
           set -euo pipefail
-          PRIMARY="${PRIMARY^^}"
+          PRIMARY="$(printf '%s' "$PRIMARY" | tr '[:lower:]' '[:upper:]')"
           python3 - "$PRIMARY" "$ADDITIONAL" "$GITHUB_OUTPUT" <<'PY'
           import re, sys
           primary = sys.argv[1].strip().upper()
@@ -57,6 +57,7 @@ jobs:
           if primary in codes or len(codes) != len(set(codes)):
               raise SystemExit("Primary and additional set codes must be unique.")
           with open(sys.argv[3], "a", encoding="utf-8") as output:
+              output.write(f"primary={primary}\n")
               output.write(f"codes={' '.join(codes)}\n")
           PY
           test -s "website/static/data/sets/$PRIMARY/manifest.json"
@@ -78,10 +79,9 @@ jobs:
 
       - name: Build explicit draft-environment manifest
         env:
-          PRIMARY: ${{ inputs.primary_set_code }}
+          PRIMARY: ${{ steps.inputs.outputs.primary }}
           ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
         run: |
-          PRIMARY="${PRIMARY^^}"
           python3 scripts/build_draft_environment.py \
             --primary "$PRIMARY" \
             --additional "$ADDITIONAL_CODES" \
