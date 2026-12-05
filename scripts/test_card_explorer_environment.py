@@ -13,6 +13,11 @@ class CardExplorerEnvironmentContractTests(unittest.TestCase):
         self.assertIn("includedPrintingIDs", layout)
         self.assertIn("in $includedIDs .id", layout)
         self.assertIn("Expanded Card Explorer is missing companion catalog", layout)
+        self.assertIn("{{ $cards := slice }}", layout)
+        self.assertIn("{{ $cards = append $cards . }}", layout)
+        self.assertIn("reflect.IsSlice $primaryRecords", layout)
+        self.assertIn("reflect.IsSlice $companionRecords", layout)
+        self.assertNotIn("{{ $cards := $raw }}", layout)
 
     def test_companion_scores_do_not_import_cross_format_observations(self):
         layout = (ROOT / "website/layouts/cards/set.html").read_text(encoding="utf-8")
