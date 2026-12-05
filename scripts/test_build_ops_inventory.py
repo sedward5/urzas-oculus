@@ -60,6 +60,8 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["acquisition"]["card_record_count"], 311)
             self.assertEqual(item["archetype_page"]["status"], "published")
             self.assertEqual(item["archetype_page"]["content_status"], "preliminary")
+            self.assertEqual(item["card_explorer"]["status"], "missing")
+            self.assertIsNone(item["card_explorer"]["url"])
             self.assertEqual(item["archetype_image"]["status"], "present")
             self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
 
@@ -128,6 +130,22 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertIn("import retained public archives", item["next_step"]["detail"])
             self.assertIn("publish-card-metrics.yml", item["next_step"]["url"])
             self.assertEqual(item["next_step"]["link_label"], "Open metrics workflow")
+
+    def test_missing_card_explorer_route_is_not_confused_with_metrics_publication(self):
+        item = {
+            "code": "TLA",
+            "acquisition": {"card_file_present": True},
+            "wizards_guide": {"status": "found_in_reviewed_catalog"},
+            "archetype_page": {"status": "published"},
+            "card_explorer": {"status": "missing", "url": None},
+            "17lands": [],
+            "metrics_publication": {"state": "current", "predictive_status": "available"},
+            "prediction": {"artifacts": ["website/static/data/metrics/TLA/current.json"]},
+        }
+        next_step = build_ops_inventory.recommended_next_step(item)
+        self.assertEqual(next_step["label"], "Build Card Explorer route")
+        self.assertEqual(next_step["url"], build_ops_inventory.BUILD_SET_PAGE_WORKFLOW)
+        self.assertEqual(next_step["link_label"], "Generate Card Explorer")
 
     def test_routes_new_predictive_only_set_to_dynamic_metrics_workflow(self):
         item = {
