@@ -104,6 +104,82 @@ class CardScoresIndexTests(unittest.TestCase):
             self.assertEqual(result["cards"][0]["observed"], observed)
             self.assertEqual(result["reconciledObserved"], {})
 
+
+    def write_environment(self, root, code, companion_code, printing_ids, oracle_ids):
+        path = root / "website/static/data/draft-environments" / code / "current.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({
+            "artifactType": "urzas-oculus-draft-environment",
+            "primarySetCode": code,
+            "sets": [{"code": code}, {"code": companion_code}],
+            "cardMembership": {companion_code: {
+                "includedPrintingIDs": printing_ids, "includedOracleIDs": oracle_ids
+            }}
+        }), encoding="utf-8")
+
+    def write_companion_catalog(self, root, code, cards):
+        path = root / "website/static/data/sets" / code / "scryfall" / f"{code.lower()}-cards.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"cards": cards}), encoding="utf-8")
+
+    def test_joins_cross_set_observations_only_for_confirmed_environment_members(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_artifact(root, code="TDM", cards=[
+                {"printingID": "tdm-printing", "oracleID": "tdm-oracle", "observed": None}
+            ])
+            self.write_environment(root, "TDM", "SPG", ["spg-printing"], ["spg-oracle"])
+            self.write_companion_catalog(root, "SPG", [
+                {"id": "spg-printing", "oracle_id": "spg-oracle", "name": "Cross-set Card"}
+            ])
+            observed = {"cardName": "Cross-set Card", "regularizedGIHWinRate": 0.61}
+            self.write_reconciliation(root, "TDM", [{
+                "cardName": "Cross-set Card", "status": "identity_resolved",
+                "resolvedOracleID": "spg-oracle", "resolvedScryfallID": "spg-printing",
+                "candidates": [{"setCode": "SPG", "oracleID": "spg-oracle"}], "metrics": observed
+            }])
+            result = build_card_scores_index.build_index(root)["sets"]["TDM"]
+            self.assertEqual(result["environmentReconciledObserved"], {"spg-printing": observed})
+            self.assertEqual(result["environmentReconciliation"]["joinedRecordCount"], 1)
+
+    def test_joins_older_unmatched_face_names_by_unique_manifest_oracle_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_artifact(root, code="SOS", cards=[
+                {"printingID": "sos-printing", "oracleID": "sos-oracle", "observed": None}
+            ])
+            self.write_environment(root, "SOS", "SOA", ["soa-printing"], ["soa-oracle"])
+            self.write_companion_catalog(root, "SOA", [{
+                "id": "soa-printing", "oracle_id": "soa-oracle",
+                "name": "Front Face // Back Face",
+                "card_faces": [{"name": "Front Face"}, {"name": "Back Face"}]
+            }])
+            observed = {"cardName": "Front Face", "regularizedGIHWinRate": 0.58}
+            self.write_reconciliation(root, "SOS", [{
+                "cardName": "Front Face", "status": "unmatched", "metrics": observed
+            }])
+            result = build_card_scores_index.build_index(root)["sets"]["SOS"]
+            self.assertEqual(result["environmentReconciledObserved"], {"soa-printing": observed})
+
+    def test_does_not_join_printings_outside_confirmed_membership(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_artifact(root, code="SOS", cards=[
+                {"printingID": "sos-printing", "oracleID": "sos-oracle", "observed": None}
+            ])
+            self.write_environment(root, "SOS", "SOA", ["eligible-printing"], ["eligible-oracle"])
+            self.write_companion_catalog(root, "SOA", [
+                {"id": "eligible-printing", "oracle_id": "eligible-oracle", "name": "Allowed Name"},
+                {"id": "not-eligible", "oracle_id": "other-oracle", "name": "Excluded Name"}
+            ])
+            self.write_reconciliation(root, "SOS", [
+                {"cardName": "Allowed Name", "status": "unmatched", "metrics": {"value": 1}},
+                {"cardName": "Excluded Name", "status": "unmatched", "metrics": {"value": 2}}
+            ])
+            result = build_card_scores_index.build_index(root)["sets"]["SOS"]
+            self.assertEqual(result["environmentReconciledObserved"], {"eligible-printing": {"value": 1}})
+
+
     def test_missing_set_artifacts_are_omitted(self):
         with tempfile.TemporaryDirectory() as directory:
             result = build_card_scores_index.build_index(Path(directory))
