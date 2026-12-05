@@ -210,6 +210,18 @@ def build_index(root: Path) -> dict:
     return {"schemaVersion": 1, "sets": sets}
 
 
+def build_environment_index(result: dict) -> dict:
+    """Return the small deployable lookup for primary-format companion observations."""
+    sets = {}
+    for code, artifact in result.get("sets", {}).items():
+        if artifact.get("environmentReconciledObserved"):
+            sets[code] = {
+                "environmentReconciledObserved": artifact["environmentReconciledObserved"],
+                "environmentReconciliation": artifact.get("environmentReconciliation", {}),
+            }
+    return {"schemaVersion": 1, "sets": sets}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -218,6 +230,12 @@ def main():
     result = build_index(args.root)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    environment_output = args.output.with_name("card_scores_environment.json")
+    environment_index = build_environment_index(result)
+    environment_output.write_text(
+        json.dumps(environment_index, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     joined = sum(item.get("reconciliation", {}).get("joinedCount", 0) for item in result["sets"].values())
     environment_joined = sum(item.get("environmentReconciliation", {}).get("joinedRecordCount", 0) for item in result["sets"].values())
     environment_unresolved = sum(item.get("environmentReconciliation", {}).get("unresolvedRecordCount", 0) for item in result["sets"].values())
