@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -91,9 +92,9 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
             self.assertEqual(item["wizards_guide"]["url"], "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide")
             self.assertEqual(item["archetype_image"]["status"], "present")
-            self.assertEqual(item["next_step"]["label"], "Build set page")
-            self.assertEqual(item["next_step"]["url"], build_ops_inventory.BUILD_SET_PAGE_WORKFLOW)
-            self.assertEqual(item["next_step"]["link_label"], "Run Build Set Page")
+            self.assertEqual(item["next_step"]["label"], "Integrate reviewed set content")
+            self.assertEqual(item["next_step"]["url"], "/ops/")
+            self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
 
 
     def test_routes_sos_to_metrics_publication_after_pipeline_support_is_added(self):
@@ -112,6 +113,7 @@ class OpsInventoryTests(unittest.TestCase):
             (archetypes / "reviewed_archetypes.json").write_text(json.dumps({
                 "sets": {"SOS": {"source_url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"}}
             }))
+            (archetypes / "reviewed_cards.json").write_text(json.dumps({"sets": {"SOS": {"cards": []}}}))
             event_root = root / "website/static/data/17lands/SOS/PremierDraft"
             event_root.mkdir(parents=True)
             (event_root / "manifest.json").write_text(json.dumps({
@@ -140,6 +142,7 @@ class OpsInventoryTests(unittest.TestCase):
             "acquisition": {"card_file_present": True},
             "wizards_guide": {"status": "found_in_reviewed_catalog"},
             "archetype_page": {"status": "published"},
+            "reviewed_content": {"status": "reviewed"},
             "card_explorer": {"status": "missing", "url": None},
             "17lands": [],
             "metrics_publication": {"state": "current", "predictive_status": "available"},
@@ -156,6 +159,7 @@ class OpsInventoryTests(unittest.TestCase):
             "acquisition": {"card_file_present": True},
             "wizards_guide": {"status": "found_in_reviewed_catalog"},
             "archetype_page": {"status": "published"},
+            "reviewed_content": {"status": "reviewed"},
             "17lands": [],
             "metrics_publication": {"state": "not_yet_eligible", "predictive_status": "missing"},
             "prediction": {"artifacts": []},
@@ -331,6 +335,10 @@ class OpsInventoryTests(unittest.TestCase):
                 "observed": None,
                 "cards": []
             }))
+            catalogs = root / "scripts/data"
+            catalogs.mkdir(parents=True)
+            (catalogs / "reviewed_archetypes.json").write_text(json.dumps({"sets": {"TRK": {"source_url": "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide"}}}))
+            (catalogs / "reviewed_cards.json").write_text(json.dumps({"sets": {"TRK": {"cards": []}}}))
             page = root / "website/content/archetypes/trk"
             page.mkdir(parents=True)
             (page / "_index.md").write_text('---\ncontent_status: "reviewed"\nsource_url: "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide"\n---\n')
@@ -338,7 +346,8 @@ class OpsInventoryTests(unittest.TestCase):
             card_pages.mkdir(parents=True)
             (card_pages / "trk.md").write_text('---\nset_code: "TRK"\n---\n')
             report = {"sets": [{"code": "TRK", "name": "Star Trek", "17lands": []}]}
-            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            with patch.dict(build_ops_inventory.SET_TAXONOMY, {"TRK": {"Spacecraft": "WU"}}):
+                item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["metrics_publication"]["predictive_status"], "available")
             self.assertEqual(item["prediction"]["status"], "available")
             self.assertEqual(item["prediction"]["source"], "canonical_metrics")
@@ -369,9 +378,9 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["archetype_page"]["status"], "missing")
-            self.assertEqual(item["next_step"]["label"], "Build set page")
-            self.assertEqual(item["next_step"]["url"], build_ops_inventory.BUILD_SET_PAGE_WORKFLOW)
-            self.assertEqual(item["next_step"]["link_label"], "Run Build Set Page")
+            self.assertEqual(item["next_step"]["label"], "Integrate reviewed set content")
+            self.assertEqual(item["next_step"]["url"], "/ops/")
+            self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
 
     def test_inventory_refresh_timestamp_is_distinct_from_discovery_timestamp(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -397,6 +406,58 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertTrue(raw.endswith("\n"))
             self.assertFalse(raw.endswith(chr(92) + "n"))
             self.assertEqual(json.loads(raw), payload)
+
+    def test_recommends_integration_before_building_a_new_set(self):
+        item = {
+            "code": "SOS",
+            "acquisition": {"card_file_present": True},
+            "wizards_guide": {"status": "found_in_acquisition_evidence"},
+            "reviewed_content": {"archetypes": "missing", "card_relationships": "missing", "status": "missing"},
+            "archetype_page": {"status": "missing"},
+            "card_explorer": {"status": "missing"},
+            "17lands": [],
+            "metrics_publication": {"state": "not_yet_eligible"}
+        }
+        next_step = build_ops_inventory.recommended_next_step(item)
+        self.assertEqual(next_step["label"], "Integrate reviewed set content")
+        self.assertEqual(next_step["link_label"], "Open Step 3 instructions")
+
+    def test_reviewed_content_gate_is_visible_before_page_generation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/SOS"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text(json.dumps({
+                "set_code": "SOS", "status": {"scryfall": "acquired"}
+            }))
+            (set_root / "scryfall/sos-cards.json").write_text('{"cards": [{"name": "Sample"}]}')
+            catalog = root / "scripts/data"
+            catalog.mkdir(parents=True)
+            (catalog / "reviewed_archetypes.json").write_text(json.dumps({
+                "sets": {"SOS": {"source_url": "https://example.test/guide"}}
+            }))
+            (catalog / "reviewed_cards.json").write_text(json.dumps({
+                "sets": {"SOS": {"cards": []}}
+            }))
+            report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["reviewed_content"]["status"], "reviewed")
+            self.assertEqual(item["archetype_page"]["status"], "missing")
+            self.assertEqual(item["archetype_page"]["content_status"], "reviewed")
+
+    def test_reviewed_content_gate_stays_blocked_until_both_catalogs_exist(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog = root / "scripts/data"
+            catalog.mkdir(parents=True)
+            (catalog / "reviewed_archetypes.json").write_text(json.dumps({
+                "sets": {"SOS": {"source_url": "https://example.test/guide"}}
+            }))
+            report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["card_relationships"], "missing")
+            self.assertEqual(item["reviewed_content"]["status"], "missing")
 
 if __name__ == "__main__":
     unittest.main()

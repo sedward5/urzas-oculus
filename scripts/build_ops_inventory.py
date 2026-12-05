@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import quote
 
 import set_catalog
+from build_set_page import SET_TAXONOMY
 
 WORKFLOWS = ("discover-limited-sets.yml", "acquire-set-data-bundle.yml", "build-set-page.yml", "publish-card-metrics.yml")
 REPOSITORY = "sedward5/urzas-oculus"
@@ -259,6 +260,11 @@ def recommended_next_step(item):
     if guide.get("status") == "search_available":
         return {"label": "Find official prerelease guide", "detail": "Locate the Wizards article and rerun acquisition with its exact URL so Ops can retain source evidence.",
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
+    reviewed_content = item.get("reviewed_content") or {}
+    if reviewed_content.get("status") != "reviewed":
+        return {"label": "Integrate reviewed set content",
+                "detail": "Add this set to the reviewed archetype and card catalogs, update the builder taxonomy, and merge that code PR before generating pages.",
+                "url": "/ops/", "link_label": "Open Step 3 instructions"}
     if page.get("status") == "missing":
         return {"label": "Build set page", "detail": "Generate the archetype page and matching Card Explorer route from the acquired source catalog.",
                 "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Run Build Set Page"}
@@ -285,6 +291,7 @@ def build_inventory(root, discovered=None, runs=None):
     root = Path(root)
     report = discovered if discovered is not None else set_catalog.discover(root)
     archetypes = read_json(root / "scripts" / "data" / "reviewed_archetypes.json").get("sets", {})
+    reviewed_cards = read_json(root / "scripts" / "data" / "reviewed_cards.json").get("sets", {})
     for item in report.get("sets", []):
         code = item["code"].upper()
         set_root = root / "website" / "static" / "data" / "sets" / code
@@ -321,9 +328,16 @@ def build_inventory(root, discovered=None, runs=None):
             "card_record_count": scryfall_records or None,
             "manifest_status": manifest.get("status", {})
         }
+        item["reviewed_content"] = {
+            "archetypes": "reviewed" if code in archetypes else "missing",
+            "card_relationships": "reviewed" if code in reviewed_cards else "missing",
+            "builder_taxonomy": "present" if code in SET_TAXONOMY else "missing",
+            "status": "reviewed" if code in archetypes and code in reviewed_cards and code in SET_TAXONOMY else "missing"
+        }
         item["archetype_page"] = {
             "status": page_status,
-            "content_status": content_status if page_path.is_file() else None,
+            # Catalog readiness is meaningful before the generated page exists.
+            "content_status": content_status,
             "url": f"/archetypes/{code.lower()}/" if page_path.is_file() else None
         }
         item["card_explorer"] = {
