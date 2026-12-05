@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-05T19:30:09.449343+00:00",
+  "generated_at": "2026-12-05T20:17:34.173011+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -2159,14 +2159,14 @@
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       },
       "draft_environment": {
-        "status": "review_required",
+        "status": "confirmed",
         "analysis_present": true,
         "analysis_generated_at": "2026-12-05T14:44:24Z",
         "metric_record_count": 286,
-        "identity_resolved_count": 276,
-        "unmatched_count": 10,
+        "identity_resolved_count": 286,
+        "unmatched_count": 0,
         "ambiguous_count": 0,
-        "raw_unmatched_count": 10,
+        "raw_unmatched_count": 0,
         "raw_ambiguous_count": 0,
         "environment_resolved_count": 0,
         "candidate_discovery_status": "candidate_codes_found",
@@ -2193,35 +2193,14 @@
             "catalogAcquired": true
           }
         ],
-        "unconfirmed_candidate_set_codes": [
-          {
-            "code": "SPG",
-            "name": "Special Guests",
-            "releasedAt": "2025-04-11",
-            "daysFromPrimaryRelease": 0,
-            "matchingCardCount": 10,
-            "matchingCardNames": [
-              "Arid Mesa",
-              "Eerie Ultimatum",
-              "Emergent Ultimatum",
-              "Genesis Ultimatum",
-              "Inspired Ultimatum",
-              "Marsh Flats",
-              "Misty Rainforest",
-              "Ruinous Ultimatum",
-              "Scalding Tarn",
-              "Verdant Catacombs"
-            ],
-            "strength": "strong",
-            "catalogAcquired": true
-          }
-        ],
+        "unconfirmed_candidate_set_codes": [],
         "confirmed_set_codes": [
-          "TDM"
+          "TDM",
+          "SPG"
         ],
-        "environment_manifest_present": false,
-        "environment_manifest_generated_at": null,
-        "note": "Same-release exact-name printings suggest companion codes. Confirm membership before expansion."
+        "environment_manifest_present": true,
+        "environment_manifest_generated_at": "2026-12-05T20:17:28.172845+00:00",
+        "note": "Draft-environment membership is recorded in the provenance-backed manifest."
       },
       "17lands_expectation": {
         "status": "acquired_both",
@@ -19177,18 +19156,44 @@
       "note": "Same-release exact-name printings are candidate companion codes only. Confirm draft-environment membership before running expansion."
     }
   },
-  "discovery_generated_at": "2026-12-05T19:29:53.122334+00:00",
+  "discovery_generated_at": "2026-12-05T19:30:09.449343+00:00",
   "workflow_runs": [
+    {
+      "workflow": "expand-draft-environment.yml",
+      "name": "Expand Draft Environment (Scryfall + Predictive)",
+      "run_number": 6,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-05T20:16:31Z",
+      "run_started_at": "2026-12-05T20:16:31Z",
+      "updated_at": "2026-12-05T20:16:37Z",
+      "duration_seconds": null,
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47564431795",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "expand-draft-environment.yml",
+      "name": "Expand Draft Environment (Scryfall + Predictive)",
+      "run_number": 5,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-05T19:48:50Z",
+      "run_started_at": "2026-12-05T19:48:50Z",
+      "updated_at": "2026-12-05T19:50:07Z",
+      "duration_seconds": 77,
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47561736182",
+      "event": "workflow_dispatch"
+    },
     {
       "workflow": "discover-limited-sets.yml",
       "name": "Discover Limited Sets and Refresh Ops Inventory",
       "run_number": 9,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-05T19:29:44Z",
       "run_started_at": "2026-12-05T19:29:44Z",
-      "updated_at": "2026-12-05T19:29:49Z",
-      "duration_seconds": null,
+      "updated_at": "2026-12-05T19:30:21Z",
+      "duration_seconds": 37,
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47559905163",
       "event": "workflow_dispatch"
     },
@@ -19818,6 +19823,13 @@
     }
   ],
   "workflow_estimates": {
+    "discover-limited-sets.yml": {
+      "median_seconds": 59,
+      "min_seconds": 18,
+      "max_seconds": 94,
+      "sample_count": 4,
+      "basis": "successful GitHub Actions runs"
+    },
     "expand-draft-environment.yml": {
       "median_seconds": 88,
       "min_seconds": 88,
@@ -19844,13 +19856,6 @@
       "min_seconds": 16,
       "max_seconds": 49,
       "sample_count": 18,
-      "basis": "successful GitHub Actions runs"
-    },
-    "discover-limited-sets.yml": {
-      "median_seconds": 81,
-      "min_seconds": 18,
-      "max_seconds": 94,
-      "sample_count": 3,
       "basis": "successful GitHub Actions runs"
     }
   },

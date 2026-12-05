@@ -8637,7 +8637,7 @@
       "printingID" : "ffd745cc-330e-4476-b4f2-fcb3d202826f"
     }
   ],
-  "generatedAt" : "2026-12-05T16:55:38Z",
+  "generatedAt" : "2026-12-05T20:17:31Z",
   "limitations" : [
     "Predictive dimensions are experimental ordinal assessments, not pick grades or probabilities.",
     "Observed 17Lands values are copy-weighted where applicable and are not independent game samples.",
@@ -8646,7 +8646,7 @@
   ],
   "predictive" : {
     "cutoff" : "2026-12-05T16:55:31.712595+00:00",
-    "generatedAt" : "2026-12-05T16:55:35.933Z",
+    "generatedAt" : "2026-12-05T20:17:30.833Z",
     "manifest" : {
       "adapterVersion" : "scryfall-card-adapter-1.0.0",
       "artifactType" : "urzas-oculus-predictive-run",
@@ -8660,7 +8660,7 @@
         "contextSensitivity"
       ],
       "effectiveReviewedRelationshipsSHA256" : "c25171333c5cf131e0228fd118b967ee3edd7b01a2306c87f6637682bd43658b",
-      "generatedAt" : "2026-12-05T16:55:35.933Z",
+      "generatedAt" : "2026-12-05T20:17:30.833Z",
       "inputCardCount" : 149,
       "limitations" : [
         "Experimental deterministic rule model; ordinal dimensions are not a pick score or probability.",
