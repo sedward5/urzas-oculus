@@ -14,6 +14,7 @@ class DraftEnvironmentCandidateTests(unittest.TestCase):
             root = Path(directory)
             sets = root / "sets"
             (sets / "SPG").mkdir(parents=True)
+            (sets / "SPG" / "manifest.json").write_text("{}")
             reconciliation = {
                 "artifactType": "urzas-oculus-17lands-reconciliation",
                 "generatedAt": "2026-12-01T00:00:00Z",
@@ -83,7 +84,7 @@ class DraftEnvironmentCandidateTests(unittest.TestCase):
             sleeper=lambda _: None,
         )
         self.assertEqual(result["candidateSetCodes"][0]["code"], "SOA")
-        self.assertEqual(result["candidateSetCodes"][0]["matchingCardNames"], ["front face"])
+        self.assertEqual(result["candidateSetCodes"][0]["matchingCardNames"], ["Front Face"])
 
 
 if __name__ == "__main__":
