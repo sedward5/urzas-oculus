@@ -1,0 +1,3806 @@
+{
+  "artifactType" : "urzas-oculus-card-metrics",
+  "cards" : [
+    {
+      "name" : "Royal Treatment",
+      "oracleID" : "fd0f8fdc-4065-41f4-b8fb-ecb8f185774d",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Royal Treatment",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.if-you"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "009bad41-5e96-4bb3-9f5e-66500fb8af29",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "fd0f8fdc-4065-41f4-b8fb-ecb8f185774d",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.tokenMaker"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "tokenMaker"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard",
+            "text.token"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "009bad41-5e96-4bb3-9f5e-66500fb8af29"
+    },
+    {
+      "name" : "Subterranean Tremors",
+      "oracleID" : "f0881756-de74-43b1-a9fe-c2fde93faf5a",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Subterranean Tremors",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "02a20564-90af-4dbd-bf5c-debc49e4f391",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "f0881756-de74-43b1-a9fe-c2fde93faf5a",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.evasion",
+            "role.removal",
+            "role.sweeper"
+          ],
+          "rationale" : "The structural rules detect 3 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 5
+        },
+        "roles" : [
+          "evasion",
+          "removal",
+          "sweeper"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact",
+            "text.token"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "02a20564-90af-4dbd-bf5c-debc49e4f391"
+    },
+    {
+      "name" : "Smallpox",
+      "oracleID" : "7bd22c98-0782-447f-a5fa-4281585a3eab",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Smallpox",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "0f6f64b9-145c-4ed2-b90c-cbcf021b353d",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "7bd22c98-0782-447f-a5fa-4281585a3eab",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "0f6f64b9-145c-4ed2-b90c-cbcf021b353d"
+    },
+    {
+      "name" : "Berserk",
+      "oracleID" : "8b67d192-9a05-4a47-82ae-5fc4b7834d88",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Berserk",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "0fe6e7d3-7e33-4e6b-91c8-47fd4ba3cb5b",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "8b67d192-9a05-4a47-82ae-5fc4b7834d88",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "0fe6e7d3-7e33-4e6b-91c8-47fd4ba3cb5b"
+    },
+    {
+      "name" : "Hop to It",
+      "oracleID" : "e8a9350a-07c1-47ed-8c4f-88e4b3b17545",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Hop to It",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "16fabbbf-e35b-468c-9aea-09aa6a388dee",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "e8a9350a-07c1-47ed-8c4f-88e4b3b17545",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.token"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "16fabbbf-e35b-468c-9aea-09aa6a388dee"
+    },
+    {
+      "name" : "Repel Calamity",
+      "oracleID" : "ba58f508-8036-496c-8a2f-c1e410165e93",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Repel Calamity",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "1c2cf02f-97f3-47f0-9382-c580f3033635",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "ba58f508-8036-496c-8a2f-c1e410165e93",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "interaction",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "1c2cf02f-97f3-47f0-9382-c580f3033635"
+    },
+    {
+      "name" : "Bring to Light",
+      "oracleID" : "67183256-23cc-4af5-991e-d7148e942c63",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Bring to Light",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "2b5cfc9b-90c0-4073-8584-8cf59d13fd60",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "67183256-23cc-4af5-991e-d7148e942c63",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "2b5cfc9b-90c0-4073-8584-8cf59d13fd60"
+    },
+    {
+      "name" : "Culling Ritual",
+      "oracleID" : "15e5136e-ed15-49a8-b027-e09436673fb4",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Culling Ritual",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.for-each"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "2bcd7858-7ae6-4419-bc58-a5c133c97577",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "15e5136e-ed15-49a8-b027-e09436673fb4",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.ramp"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "ramp"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "2bcd7858-7ae6-4419-bc58-a5c133c97577"
+    },
+    {
+      "name" : "Fracture",
+      "oracleID" : "f21d0319-0509-4ac1-b6e3-10955a26fd7a",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Fracture",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "34005b2e-6270-4ac3-9d35-021d916125ee",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "f21d0319-0509-4ac1-b6e3-10955a26fd7a",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.artifactHate",
+            "role.interaction",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "artifactHate",
+          "interaction",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "34005b2e-6270-4ac3-9d35-021d916125ee"
+    },
+    {
+      "name" : "Disdainful Stroke",
+      "oracleID" : "11e02134-7b1a-46a4-a89e-7539dd1efada",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Disdainful Stroke",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "3a057032-6ece-4aa7-8e99-df2a07359b2b",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "11e02134-7b1a-46a4-a89e-7539dd1efada",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "interaction"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "3a057032-6ece-4aa7-8e99-df2a07359b2b"
+    },
+    {
+      "name" : "Shared Roots",
+      "oracleID" : "9e0fd3bf-f47a-4f06-8ff1-73f6bf5d1e03",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Shared Roots",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "3aeb1fe1-3ff3-466c-9eda-b8747702734c",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "9e0fd3bf-f47a-4f06-8ff1-73f6bf5d1e03",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.fixing"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "fixing"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "3aeb1fe1-3ff3-466c-9eda-b8747702734c"
+    },
+    {
+      "name" : "Armageddon",
+      "oracleID" : "c9ed8b01-959a-47d6-891e-0abbdccf6e4f",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Armageddon",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "41954132-2c71-4b3a-8893-20e0df68a848",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "c9ed8b01-959a-47d6-891e-0abbdccf6e4f",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "41954132-2c71-4b3a-8893-20e0df68a848"
+    },
+    {
+      "name" : "Reprieve",
+      "oracleID" : "f0449cbd-855c-4c20-a1f5-f76a395d8d39",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Reprieve",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "426038f3-f21e-43a5-bea8-0cfd8658c009",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "f0449cbd-855c-4c20-a1f5-f76a395d8d39",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "cardAdvantage"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "426038f3-f21e-43a5-bea8-0cfd8658c009"
+    },
+    {
+      "name" : "Knockout Maneuver",
+      "oracleID" : "7e4931f4-f518-4200-aad4-4ac8acf202e5",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Knockout Maneuver",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "42d90959-b88c-4321-b2af-78ac7aab9909",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "7e4931f4-f518-4200-aad4-4ac8acf202e5",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "42d90959-b88c-4321-b2af-78ac7aab9909"
+    },
+    {
+      "name" : "Monstrous Rage",
+      "oracleID" : "646a2371-54c0-4492-ac2f-20f109d6108c",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Monstrous Rage",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.if-you"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "4b2e000b-a147-443b-9138-9ff2d16c0422",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "646a2371-54c0-4492-ac2f-20f109d6108c",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.combatTrick",
+            "role.tokenMaker"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "combatTrick",
+          "tokenMaker"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard",
+            "text.token"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "4b2e000b-a147-443b-9138-9ff2d16c0422"
+    },
+    {
+      "name" : "Expressive Iteration",
+      "oracleID" : "c7aecca5-2f67-4245-ab2d-e723d8b23a67",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Expressive Iteration",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "5697541f-a03f-48b9-a0fd-ee0cf5357660",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "c7aecca5-2f67-4245-ab2d-e723d8b23a67",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "5697541f-a03f-48b9-a0fd-ee0cf5357660"
+    },
+    {
+      "name" : "Veil of Summer",
+      "oracleID" : "002965be-a36f-4a09-9ce0-c6535bca1703",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Veil of Summer",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "5724a4a3-dd66-4a66-af8b-5374119ecdfb",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "002965be-a36f-4a09-9ce0-c6535bca1703",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "cardAdvantage"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "5724a4a3-dd66-4a66-af8b-5374119ecdfb"
+    },
+    {
+      "name" : "Pongify",
+      "oracleID" : "05849bd6-8f38-4031-be2b-e2aa03beb8cc",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Pongify",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "5780936e-629d-4737-9005-651234f5426d",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "05849bd6-8f38-4031-be2b-e2aa03beb8cc",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "interaction",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.token"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "5780936e-629d-4737-9005-651234f5426d"
+    },
+    {
+      "name" : "Triumph of the Hordes",
+      "oracleID" : "3ded0c0c-40ce-4d14-a9a6-b023bc19ee0e",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Triumph of the Hordes",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "5a0bc9d4-d99d-48e1-aeca-d2e5b1c99a84",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "3ded0c0c-40ce-4d14-a9a6-b023bc19ee0e",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.combatTrick"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "combatTrick"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "5a0bc9d4-d99d-48e1-aeca-d2e5b1c99a84"
+    },
+    {
+      "name" : "Stargaze",
+      "oracleID" : "db8b4869-f898-40ad-bbad-62390a02d1b1",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Stargaze",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.among"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "5c9caa7b-0268-4606-a71d-82dff16e6418",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "db8b4869-f898-40ad-bbad-62390a02d1b1",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "5c9caa7b-0268-4606-a71d-82dff16e6418"
+    },
+    {
+      "name" : "Shamanic Revelation",
+      "oracleID" : "d1d171de-1c6d-4fb9-817a-9c689c709f3d",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Shamanic Revelation",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.for-each"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "5dc1904b-b0e6-49e5-9ef3-7ea538db202b",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "d1d171de-1c6d-4fb9-817a-9c689c709f3d",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "cardAdvantage"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "5dc1904b-b0e6-49e5-9ef3-7ea538db202b"
+    },
+    {
+      "name" : "Empty the Warrens",
+      "oracleID" : "3a59c882-8bb8-49ba-862f-125020dd5bec",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Empty the Warrens",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.when-you",
+            "context.for-each"
+          ],
+          "rationale" : "Rules text contains 2 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 4
+        },
+        "id" : "622daabf-987d-4311-b3d3-b27d62cd5e6e",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "3a59c882-8bb8-49ba-862f-125020dd5bec",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.tokenMaker"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "tokenMaker"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.token"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "622daabf-987d-4311-b3d3-b27d62cd5e6e"
+    },
+    {
+      "name" : "Giant Growth",
+      "oracleID" : "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Giant Growth",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "62652aa9-57e7-42a7-8f2f-62e9a6aefb16",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.combatTrick"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "combatTrick"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "62652aa9-57e7-42a7-8f2f-62e9a6aefb16"
+    },
+    {
+      "name" : "Akroma's Will",
+      "oracleID" : "fd949f82-fc10-4e37-8aa9-6c7569fe3c55",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Akroma's Will",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.if-you",
+            "context.choose-one",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 3 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 5
+        },
+        "id" : "674e08ef-5291-4465-99c0-7313698f7a93",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "fd949f82-fc10-4e37-8aa9-6c7569fe3c55",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.evasion",
+            "role.modal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "evasion",
+          "modal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "674e08ef-5291-4465-99c0-7313698f7a93"
+    },
+    {
+      "name" : "Culling the Weak",
+      "oracleID" : "6385fd0d-256d-4400-9319-afa8170024db",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Culling the Weak",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "6c84aa77-bcb0-4a59-b94c-8cb9cbf6af76",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "6385fd0d-256d-4400-9319-afa8170024db",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.ramp",
+            "role.sacrificeOutlet"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "ramp",
+          "sacrificeOutlet"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "6c84aa77-bcb0-4a59-b94c-8cb9cbf6af76"
+    },
+    {
+      "name" : "Crackle with Power",
+      "oracleID" : "273f5483-b67e-4dd6-bba8-c0a047fa34d7",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Crackle with Power",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "6d4e121d-c46c-4028-9582-3bb9c1621cbb",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "273f5483-b67e-4dd6-bba8-c0a047fa34d7",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "6d4e121d-c46c-4028-9582-3bb9c1621cbb"
+    },
+    {
+      "name" : "Requisition Raid",
+      "oracleID" : "09669283-eb14-46a2-b37a-51d7a52da891",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Requisition Raid",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.choose-one"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "6d9efae9-365d-46c8-be92-d4a3038f0414",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "09669283-eb14-46a2-b37a-51d7a52da891",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.artifactHate",
+            "role.interaction",
+            "role.modal",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "artifactHate",
+          "interaction",
+          "modal",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact",
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "6d9efae9-365d-46c8-be92-d4a3038f0414"
+    },
+    {
+      "name" : "Duty Beyond Death",
+      "oracleID" : "67e6ce99-4883-4713-9822-cb2334765b5b",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Duty Beyond Death",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "6f8f8183-d17a-41b8-b3b5-914f193fd964",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "67e6ce99-4883-4713-9822-cb2334765b5b",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.sacrificeOutlet"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "sacrificeOutlet"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.sacrifice",
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "6f8f8183-d17a-41b8-b3b5-914f193fd964"
+    },
+    {
+      "name" : "Cyclonic Rift",
+      "oracleID" : "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Cyclonic Rift",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.if-you",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 2 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 4
+        },
+        "id" : "7037f57a-ca89-41bd-bf7f-2f54593c0f48",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "7037f57a-ca89-41bd-bf7f-2f54593c0f48"
+    },
+    {
+      "name" : "Ad Nauseam",
+      "oracleID" : "981b0e21-e5e6-4a1e-bfde-679d56623f7f",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Ad Nauseam",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "763fb195-6fd1-428a-b129-ec688f7b0066",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "981b0e21-e5e6-4a1e-bfde-679d56623f7f",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "763fb195-6fd1-428a-b129-ec688f7b0066"
+    },
+    {
+      "name" : "Living End",
+      "oracleID" : "3939fbe0-3be4-41ef-828d-c93f2cb33b4f",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Living End",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "77cf5316-a0bf-4dbc-a388-01d6825c85b1",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "3939fbe0-3be4-41ef-828d-c93f2cb33b4f",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard",
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "77cf5316-a0bf-4dbc-a388-01d6825c85b1"
+    },
+    {
+      "name" : "Force of Will",
+      "oracleID" : "956381ba-6d37-4a8a-846c-bad79222dbee",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Force of Will",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "7a87f8bc-1b3e-4cb2-9343-5f008e942411",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "interaction"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "7a87f8bc-1b3e-4cb2-9343-5f008e942411"
+    },
+    {
+      "name" : "Glimpse of Nature",
+      "oracleID" : "5fae52ed-1b84-406e-951d-b0d329dc48a7",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Glimpse of Nature",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.whenever"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "7cb6fd05-0bd9-4f2f-b159-280aba98d3a5",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "5fae52ed-1b84-406e-951d-b0d329dc48a7",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "cardAdvantage"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "7cb6fd05-0bd9-4f2f-b159-280aba98d3a5"
+    },
+    {
+      "name" : "Preordain",
+      "oracleID" : "ac641490-ca14-48d7-8cc4-b69ce984befa",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Preordain",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "8221b564-acf0-4d82-94f5-2ba1337ff5e1",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "cardAdvantage"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "8221b564-acf0-4d82-94f5-2ba1337ff5e1"
+    },
+    {
+      "name" : "Awaken the Woods",
+      "oracleID" : "3cc79d36-1a24-4395-8ad1-915a65db8a60",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Awaken the Woods",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "914e582c-978f-46fd-b06b-1ff2c20e5506",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "3cc79d36-1a24-4395-8ad1-915a65db8a60",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.token"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "914e582c-978f-46fd-b06b-1ff2c20e5506"
+    },
+    {
+      "name" : "Dismember",
+      "oracleID" : "fd74f8eb-0253-42dd-8277-186d4934da38",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Dismember",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "94c131d2-6b55-456c-a30d-e5ffb6d5efd7",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "fd74f8eb-0253-42dd-8277-186d4934da38",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "94c131d2-6b55-456c-a30d-e5ffb6d5efd7"
+    },
+    {
+      "name" : "Brotherhood's End",
+      "oracleID" : "fe7bf8ca-88ae-4c6d-8d71-ef170a87c0d0",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Brotherhood's End",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.choose-one"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "98a399fa-822d-4e8c-8be0-fa929c9bbd4d",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "fe7bf8ca-88ae-4c6d-8d71-ef170a87c0d0",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.modal",
+            "role.removal",
+            "role.sweeper"
+          ],
+          "rationale" : "The structural rules detect 2 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 4
+        },
+        "roles" : [
+          "modal",
+          "removal",
+          "sweeper"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "98a399fa-822d-4e8c-8be0-fa929c9bbd4d"
+    },
+    {
+      "name" : "Daze",
+      "oracleID" : "70486bee-6ee7-41ea-b834-8caf4699302b",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Daze",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.unless",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 2 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 4
+        },
+        "id" : "9d9a5654-6795-4799-ae3b-5827bfdf7a97",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "interaction"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "9d9a5654-6795-4799-ae3b-5827bfdf7a97"
+    },
+    {
+      "name" : "Feed the Swarm",
+      "oracleID" : "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Feed the Swarm",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "a041cfe3-a02d-41e2-aea3-76bc2bacc10e",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "interaction",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "a041cfe3-a02d-41e2-aea3-76bc2bacc10e"
+    },
+    {
+      "name" : "Pick Your Poison",
+      "oracleID" : "9af4a832-d634-47aa-91ed-79d44fe08864",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Pick Your Poison",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.choose-one"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "a11f1013-d747-4cf2-bbf5-0bd68a949ddf",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "9af4a832-d634-47aa-91ed-79d44fe08864",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.evasion",
+            "role.modal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "evasion",
+          "modal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact",
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "a11f1013-d747-4cf2-bbf5-0bd68a949ddf"
+    },
+    {
+      "name" : "Deduce",
+      "oracleID" : "eeae4161-9f35-45df-8b3c-c55e37f49cd1",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Deduce",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "a6813cd2-7151-459a-a2f1-52808584de53",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "eeae4161-9f35-45df-8b3c-c55e37f49cd1",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage",
+            "role.tokenMaker"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "cardAdvantage",
+          "tokenMaker"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact",
+            "text.token",
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "a6813cd2-7151-459a-a2f1-52808584de53"
+    },
+    {
+      "name" : "Jeska's Will",
+      "oracleID" : "0fd114c4-092b-4e28-b0dc-ef529f3bc73e",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Jeska's Will",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.if-you",
+            "context.for-each",
+            "context.choose-one",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 4 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 5
+        },
+        "id" : "aa1e5db0-4cd8-4d42-bde1-3e3d0041339f",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "0fd114c4-092b-4e28-b0dc-ef529f3bc73e",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.modal",
+            "role.ramp"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "modal",
+          "ramp"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "aa1e5db0-4cd8-4d42-bde1-3e3d0041339f"
+    },
+    {
+      "name" : "Stock Up",
+      "oracleID" : "2251e34e-4ce8-4452-9dc6-d8cce8583996",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Stock Up",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "ad048b7c-588f-4c34-906f-4224f1aaaeb6",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "2251e34e-4ce8-4452-9dc6-d8cce8583996",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "ad048b7c-588f-4c34-906f-4224f1aaaeb6"
+    },
+    {
+      "name" : "Locust Spray",
+      "oracleID" : "f9dce026-2653-4793-b949-357b08a936ea",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Locust Spray",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "b221e1e9-7b14-4444-ac1c-3d5174c711e9",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "f9dce026-2653-4793-b949-357b08a936ea",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "cardAdvantage"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "b221e1e9-7b14-4444-ac1c-3d5174c711e9"
+    },
+    {
+      "name" : "Flusterstorm",
+      "oracleID" : "86bf58f2-7f25-4e10-b797-25e0e8e67769",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Flusterstorm",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.when-you",
+            "context.for-each",
+            "context.unless",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 4 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 5
+        },
+        "id" : "ba8fa9db-f24f-46d4-add1-71b7f77636e2",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "86bf58f2-7f25-4e10-b797-25e0e8e67769",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "ba8fa9db-f24f-46d4-add1-71b7f77636e2"
+    },
+    {
+      "name" : "Spell Pierce",
+      "oracleID" : "d64b0848-0193-4025-ba62-63ecd8fb9f50",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Spell Pierce",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.unless"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "bc8f80e2-dd9d-4abc-b44c-fbef4d403e6f",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "d64b0848-0193-4025-ba62-63ecd8fb9f50",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.counter"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "bc8f80e2-dd9d-4abc-b44c-fbef4d403e6f"
+    },
+    {
+      "name" : "Prismatic Ending",
+      "oracleID" : "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Prismatic Ending",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "c30342a9-9d60-4440-90fc-8df47d558be7",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "interaction",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "c30342a9-9d60-4440-90fc-8df47d558be7"
+    },
+    {
+      "name" : "Abrade",
+      "oracleID" : "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Abrade",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.choose-one"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "c5bb5307-e874-42c4-b85d-06b9f6c474c8",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.artifactHate",
+            "role.interaction",
+            "role.modal",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "artifactHate",
+          "interaction",
+          "modal",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "c5bb5307-e874-42c4-b85d-06b9f6c474c8"
+    },
+    {
+      "name" : "Big Score",
+      "oracleID" : "a5cbd257-c836-493e-bb1a-76242619dea2",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.high-impact-effect"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Rules text contains a high-impact Limited effect.",
+          "value" : 4
+        },
+        "cardName" : "Big Score",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "c7b698a1-dff1-413f-ba4f-0298c686999a",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "a5cbd257-c836-493e-bb1a-76242619dea2",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.cardAdvantage",
+            "role.ramp",
+            "role.tokenMaker"
+          ],
+          "rationale" : "The structural rules detect 2 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 4
+        },
+        "roles" : [
+          "cardAdvantage",
+          "ramp",
+          "tokenMaker"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.artifact",
+            "text.token",
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "c7b698a1-dff1-413f-ba4f-0298c686999a"
+    },
+    {
+      "name" : "Sleight of Hand",
+      "oracleID" : "05a039ad-1689-4d13-b393-6c1219583b5d",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Sleight of Hand",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "c837c418-2fe9-4ce8-b76d-c37241579a93",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "05a039ad-1689-4d13-b393-6c1219583b5d",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "c837c418-2fe9-4ce8-b76d-c37241579a93"
+    },
+    {
+      "name" : "Return to the Ranks",
+      "oracleID" : "0d4ee553-f206-4e70-a7b2-a3670440aee7",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Return to the Ranks",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "cba93c84-3468-4c03-8198-87fb6c4b0968",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "0d4ee553-f206-4e70-a7b2-a3670440aee7",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "cba93c84-3468-4c03-8198-87fb6c4b0968"
+    },
+    {
+      "name" : "Crop Rotation",
+      "oracleID" : "28b46183-c62f-47b1-9fee-3ba148202cab",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Crop Rotation",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "d5d50e02-80c8-4b7d-9f51-7f1d79f9f263",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "28b46183-c62f-47b1-9fee-3ba148202cab",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.fixing"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "fixing"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "d5d50e02-80c8-4b7d-9f51-7f1d79f9f263"
+    },
+    {
+      "name" : "Helping Hand",
+      "oracleID" : "170a5dbc-6a43-4715-9501-178b1eb7b08c",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Helping Hand",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "da5e29a8-a8fb-452b-9973-61ad613f9907",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "170a5dbc-6a43-4715-9501-178b1eb7b08c",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "da5e29a8-a8fb-452b-9973-61ad613f9907"
+    },
+    {
+      "name" : "Bitter Triumph",
+      "oracleID" : "776341cb-d2ec-423f-9250-92dc8bd8d503",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Bitter Triumph",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "db465858-0593-4850-8f1d-400fe230a18d",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "interaction",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "db465858-0593-4850-8f1d-400fe230a18d"
+    },
+    {
+      "name" : "Vampiric Tutor",
+      "oracleID" : "ededbdae-d9dc-4206-9335-d7158f2d7700",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Vampiric Tutor",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "db68c546-aca8-45d0-bf45-15b951ce66e5",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "ededbdae-d9dc-4206-9335-d7158f2d7700",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "db68c546-aca8-45d0-bf45-15b951ce66e5"
+    },
+    {
+      "name" : "Sheoldred's Edict",
+      "oracleID" : "217062f5-96f1-454c-9507-17f34ef37070",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Sheoldred's Edict",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.choose-one"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "dca66a1b-0acd-4b79-b5fe-16f2930f9c1b",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "217062f5-96f1-454c-9507-17f34ef37070",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.modal"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "modal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.token",
+            "text.sacrifice"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 3
+        }
+      },
+      "printingID" : "dca66a1b-0acd-4b79-b5fe-16f2930f9c1b"
+    },
+    {
+      "name" : "Winds of Abandon",
+      "oracleID" : "499a4715-6776-461b-bee4-22ed172d455e",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral",
+            "spell.cheap-removal"
+          ],
+          "rationale" : "Starts at the functional Limited baseline. Low-cost interaction is a meaningful standalone contribution.",
+          "value" : 4
+        },
+        "cardName" : "Winds of Abandon",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.if-you",
+            "context.for-each",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 3 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 5
+        },
+        "id" : "ddf7fa6e-e38c-4f3d-8d8b-6ecbccdbb8f9",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "499a4715-6776-461b-bee4-22ed172d455e",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.interaction",
+            "role.removal"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "interaction",
+          "removal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "ddf7fa6e-e38c-4f3d-8d8b-6ecbccdbb8f9"
+    },
+    {
+      "name" : "Angel's Grace",
+      "oracleID" : "66ca8a60-e028-4a5f-8177-860b888cb9d1",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Angel's Grace",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.as-long-as"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "de0f22af-fb85-4178-8a35-ec3ff031f4df",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "66ca8a60-e028-4a5f-8177-860b888cb9d1",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "de0f22af-fb85-4178-8a35-ec3ff031f4df"
+    },
+    {
+      "name" : "Zombify",
+      "oracleID" : "bb95db4d-5017-4121-bf79-d68476602d8c",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Zombify",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "dfec5854-70c7-4e4b-9979-58775dd7a181",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "bb95db4d-5017-4121-bf79-d68476602d8c",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "dfec5854-70c7-4e4b-9979-58775dd7a181"
+    },
+    {
+      "name" : "Pyretic Ritual",
+      "oracleID" : "86ef6474-613f-41fb-931c-d4279b03ed99",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Pyretic Ritual",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "e4507ef5-0d30-42ca-b305-f99c6e10432b",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "86ef6474-613f-41fb-931c-d4279b03ed99",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.ramp"
+          ],
+          "rationale" : "The structural rules detect 1 distinct high-value role(s); role quality and restrictions still need format review.",
+          "value" : 3
+        },
+        "roles" : [
+          "ramp"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "e4507ef5-0d30-42ca-b305-f99c6e10432b"
+    },
+    {
+      "name" : "Bulk Up",
+      "oracleID" : "fade8af0-5fdb-4237-9dd6-48bfd1d62767",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Bulk Up",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "e86fcad5-8150-4a76-b27e-47a9f05745c1",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "fade8af0-5fdb-4237-9dd6-48bfd1d62767",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "text.graveyard"
+          ],
+          "rationale" : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known.",
+          "value" : 2
+        }
+      },
+      "printingID" : "e86fcad5-8150-4a76-b27e-47a9f05745c1"
+    },
+    {
+      "name" : "Return the Favor",
+      "oracleID" : "30377bd5-99ab-4888-9ea7-e5a069b527e8",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Return the Favor",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.choose-one",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 2 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 4
+        },
+        "id" : "e968efff-635b-4780-9bbe-099e75a1841b",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "30377bd5-99ab-4888-9ea7-e5a069b527e8",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "role.modal"
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+          "modal"
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "e968efff-635b-4780-9bbe-099e75a1841b"
+    },
+    {
+      "name" : "Brain Freeze",
+      "oracleID" : "464c0150-3dbc-403b-9ada-fef25ab1f29d",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Brain Freeze",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.when-you",
+            "context.for-each",
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 3 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 5
+        },
+        "id" : "f403af12-6114-4121-b421-3448e084864c",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "464c0150-3dbc-403b-9ada-fef25ab1f29d",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "f403af12-6114-4121-b421-3448e084864c"
+    },
+    {
+      "name" : "Burst Lightning",
+      "oracleID" : "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Burst Lightning",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "context.you-may"
+          ],
+          "rationale" : "Rules text contains 1 conditional or choice signal(s), so realized value is more context-sensitive.",
+          "value" : 3
+        },
+        "id" : "f98b402a-ecdb-432f-a050-65945c8c415d",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "f98b402a-ecdb-432f-a050-65945c8c415d"
+    },
+    {
+      "name" : "Deflecting Palm",
+      "oracleID" : "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be",
+      "predictive" : {
+        "archetypeFits" : [
+
+        ],
+        "baselinePower" : {
+          "confidence" : "low",
+          "featureIDs" : [
+            "baseline.neutral"
+          ],
+          "rationale" : "Starts at the functional Limited baseline.",
+          "value" : 3
+        },
+        "cardName" : "Deflecting Palm",
+        "contextSensitivity" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "Few explicit conditional phrases were detected; actual matchup and deck context can still matter.",
+          "value" : 2
+        },
+        "id" : "fa80a2e6-303f-4cd4-b719-cdc030a51181",
+        "limitations" : [
+          "Experimental rule model; ordinal dimensions are not a pick score or probability.",
+          "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
+          "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+          "Set speed, curve demand, deck composition, and draft state are not modeled yet."
+        ],
+        "modelVersion" : "predictive-rules-0.1.0",
+        "oracleID" : "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be",
+        "roleValue" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No high-value Limited role was confidently detected by the current structural rules.",
+          "value" : 2
+        },
+        "roles" : [
+
+        ],
+        "setCode" : "SOA",
+        "synergyPotential" : {
+          "confidence" : "low",
+          "featureIDs" : [
+
+          ],
+          "rationale" : "No reviewed archetype relationship or repeated mechanic signal was supplied.",
+          "value" : 2
+        }
+      },
+      "printingID" : "fa80a2e6-303f-4cd4-b719-cdc030a51181"
+    }
+  ],
+  "generatedAt" : "2026-12-05T16:55:40Z",
+  "limitations" : [
+    "Predictive dimensions are experimental ordinal assessments, not pick grades or probabilities.",
+    "Observed 17Lands values are copy-weighted where applicable and are not independent game samples.",
+    "Oculus has not established exact 17Lands whole-game eligibility parity.",
+    "Missing metrics remain absent; no values are synthesized for unsupported sets or scopes."
+  ],
+  "predictive" : {
+    "cutoff" : "2026-12-05T16:55:32.111356+00:00",
+    "generatedAt" : "2026-12-05T16:55:38.336Z",
+    "manifest" : {
+      "adapterVersion" : "scryfall-card-adapter-1.0.0",
+      "artifactType" : "urzas-oculus-predictive-run",
+      "cardsWithReviewedRelationships" : 0,
+      "cutoff" : "2026-12-05T16:55:32.111356+00:00",
+      "dimensions" : [
+        "baselinePower",
+        "roleValue",
+        "synergyPotential",
+        "archetypeFits",
+        "contextSensitivity"
+      ],
+      "effectiveReviewedRelationshipsSHA256" : "28867102e185c20a3709b41e169eda566b92d1755185f34843f0fcb26684cc5f",
+      "generatedAt" : "2026-12-05T16:55:38.336Z",
+      "inputCardCount" : 65,
+      "limitations" : [
+        "Experimental deterministic rule model; ordinal dimensions are not a pick score or probability.",
+        "Predictive inputs contain normalized Scryfall card data and explicitly reviewed relationships only; no 17Lands observations, rarity, picks, or win rates are used.",
+        "The declared cutoff bounds the pinned set-catalog acquisition snapshot. It is not a reconstruction of every fact publicly knowable at that historical instant; the separately hashed relationship catalog has its own provenance.",
+        "Set speed, curve demand, deck composition, and draft state are not modeled."
+      ],
+      "modelVersion" : "predictive-rules-0.1.0",
+      "predictionCount" : 65,
+      "predictionPayloadSHA256" : "d2dd4cf16bcd6bd364f5035c6c8973b2fa99d48e44feece7af9c7af4c528ae1f",
+      "relationshipCatalogSchemaVersion" : 1,
+      "reviewedRelationshipCount" : 0,
+      "runID" : "2187952ecc12a0c2d5cfcafb047b32c24974bf75d202a46b3e7af80bf0e80e1d",
+      "schemaVersion" : 1,
+      "scryfallSnapshotDescriptorSHA256" : "26809040dcfc4d0ee24f5337399ebaf9280600d35e111be847994b52c836bcff",
+      "setCode" : "SOA",
+      "sourceCardSHA256" : "1b927cdc5c6db37ff9d1ef1e5bce97b88c0498e58eb6864cc7aa734d4a330a2e",
+      "sourceSnapshotGeneratedAt" : "2026-12-05T16:55:32.111356+00:00"
+    },
+    "modelVersion" : "predictive-rules-0.1.0",
+    "runID" : "2187952ecc12a0c2d5cfcafb047b32c24974bf75d202a46b3e7af80bf0e80e1d"
+  },
+  "readiness" : {
+    "notes" : [
+      "Predictive dimensions are experimental ordinal assessments, not pick grades or probabilities.",
+      "Observed 17Lands values are copy-weighted where applicable and are not independent game samples.",
+      "Oculus has not established exact 17Lands whole-game eligibility parity.",
+      "Missing metrics remain absent; no values are synthesized for unsupported sets or scopes."
+    ],
+    "observed" : "unavailable",
+    "predictive" : "available"
+  },
+  "schemaVersion" : 1,
+  "set" : {
+    "cardCount" : 65,
+    "code" : "SOA",
+    "name" : "Secrets of Strixhaven Mystical Archive"
+  }
+}
