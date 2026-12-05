@@ -293,6 +293,10 @@ def lands_expectation(item):
     checked = [value.get("checked_at") for value in (draft, game) if value.get("checked_at")]
     if draft_status == "available" and game_status == "available":
         status = "verified_both_available"
+    elif item.get("17lands_status") == "listed_unverified":
+        status = "listed_but_not_probe_verified"
+    elif item.get("17lands_status") == "partially_listed":
+        status = "partially_listed"
     elif "available" in {draft_status, game_status}:
         status = "verified_partial"
     elif "probe_failed" in {draft_status, game_status} or "invalid_response" in {draft_status, game_status}:
