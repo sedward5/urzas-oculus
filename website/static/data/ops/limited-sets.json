@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-04T21:19:18.810014+00:00",
+  "generated_at": "2026-12-04T21:30:00Z",
   "sets": [
     {
       "code": "MDD",
@@ -1083,6 +1083,10 @@
         "detail": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold.",
         "url": "/",
         "link_label": "Review published metrics"
+      },
+      "card_explorer": {
+        "status": "published",
+        "url": "/cards/tla/"
       }
     },
     {
