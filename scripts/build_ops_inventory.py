@@ -286,12 +286,28 @@ def lands_expectation(item):
     draft_day = release_day + timedelta(days=14)
     game_day = release_day + timedelta(days=21)
     today = datetime.now(timezone.utc).date()
+    local_kinds = {kind for event in (item.get("17lands") or [])
+                   for kind in (event.get("local_archive_kinds") or [])}
+    if {"draft", "game"}.issubset(local_kinds):
+        return {"status": "acquired_both", "draft_expected_at": draft_day.isoformat(),
+                "game_expected_at": game_day.isoformat(), "both_expected_at": game_day.isoformat(),
+                "days_until_both_expected": (game_day - today).days,
+                "days_after_both_expected": max(0, (today - game_day).days),
+                "draft_probe_status": "acquired_and_validated", "game_probe_status": "acquired_and_validated",
+                "last_checked_at": None, "initial_analysis": bool(item.get("17lands_initial_analysis")),
+                "note": "Both source archives are locally acquired with retained validation provenance."}
+    if local_kinds:
+        local_status = "acquired_partial"
+    else:
+        local_status = None
     candidates = item.get("17lands_candidates") or {}
     draft = candidates.get("draft") or {}
     game = candidates.get("game") or {}
     draft_status, game_status = draft.get("status"), game.get("status")
     checked = [value.get("checked_at") for value in (draft, game) if value.get("checked_at")]
-    if draft_status == "available" and game_status == "available":
+    if local_status:
+        status = local_status
+    elif draft_status == "available" and game_status == "available":
         status = "verified_both_available"
     elif item.get("17lands_status") == "listed_unverified":
         status = "listed_but_not_probe_verified"
@@ -511,7 +527,6 @@ def build_inventory(root, discovered=None, runs=None):
             "source": "canonical_metrics" if canonical_prediction else ("legacy_prediction" if legacy_prediction_files else None)
         }
         item["metrics_publication"] = metrics_status
-        item["17lands_expectation"] = lands_expectation(item)
         item["draft_environment"] = draft_environment_status(
             root, item, (report.get("draft_environment_analysis") or {}).get(code)
         )
@@ -527,6 +542,8 @@ def build_inventory(root, discovered=None, runs=None):
             event["event_type"] = event_type
             event["archives"] = event.get("archives") or event_manifest.get("archives", {})
             event["provenance_archive_count"] = validated_archive_count(event_manifest)
+            event["local_archives"] = event_manifest.get("archives", {})
+            event["local_archive_kinds"] = sorted(event["local_archives"])
             event["local_raw_archive_count"] = (
                 len(list(event_root.glob("*.csv.gz"))) if event_root and event_root.is_dir() else 0
             )
@@ -560,6 +577,7 @@ def build_inventory(root, discovered=None, runs=None):
             )
             merged_events.append(event)
         item["17lands"] = merged_events
+        item["17lands_expectation"] = lands_expectation(item)
         item["next_step"] = recommended_next_step(item)
         if merged_events:
             statuses = [event["processed_data"]["status"] for event in merged_events]
