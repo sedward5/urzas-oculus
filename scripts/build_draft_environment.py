@@ -52,7 +52,7 @@ def main():
     parser.add_argument("--sets-root", type=Path, default=Path("website/static/data/sets"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    additional = re.split(r"[,\\s]+", args.additional.strip())
+    additional = re.split(r"[,\s]+", args.additional.strip())
     result = build(args.primary, additional, args.sets_root)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
