@@ -101,6 +101,9 @@ jobs:
             --catalog-root website/static/data/sets \
             --set "$PRIMARY" \
             --output "/tmp/oculus-$PRIMARY-reconciliation.json"
+          RECONCILIATION_DEST="website/static/data/reconciliation/$PRIMARY"
+          mkdir -p "$RECONCILIATION_DEST"
+          cp "/tmp/oculus-$PRIMARY-reconciliation.json" "$RECONCILIATION_DEST/current.json"
 
       - name: Build explicit draft-environment manifest with observed card membership
         env:
@@ -201,6 +204,7 @@ jobs:
           add-paths: |
             website/static/data/sets/
             website/static/data/draft-environments/
+            website/static/data/reconciliation/
             website/static/data/metrics/
             website/data/card_scores.json
             website/static/data/ops/limited-sets.json

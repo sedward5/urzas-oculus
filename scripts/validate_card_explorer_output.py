@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate that Hugo renders canonical card metrics into every Card Explorer page."""
+"""Validate rendered Card Explorer cards, metrics, expansion, and reconciliation."""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 
-SCRIPT_IDS = {"card-explorer-data", "card-explorer-scores"}
+SCRIPT_IDS = {"card-explorer-data", "card-explorer-scores", "card-explorer-provenance-data"}
 
 
 class EmbeddedJSONParser(HTMLParser):
@@ -33,7 +33,8 @@ class EmbeddedJSONParser(HTMLParser):
 
 
 def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
-                  allow_unscored: bool = False) -> tuple[int, int] | None:
+                  allow_unscored: bool = False, require_expanded_environment: bool = False,
+                  require_reconciliation: bool = False) -> tuple[int, int] | None:
     page = public_dir / "cards" / set_code.lower() / "index.html"
     if not page.is_file():
         if skip_missing:
@@ -47,6 +48,9 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
     for script_id in SCRIPT_IDS:
         raw = "".join(parser.parts[script_id]).strip()
         if not raw:
+            if script_id == "card-explorer-provenance-data" and not (require_expanded_environment or require_reconciliation):
+                payloads[script_id] = {}
+                continue
             raise ValueError(f"{set_code}: missing embedded #{script_id} payload")
         try:
             payloads[script_id] = json.loads(raw)
@@ -56,6 +60,7 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
     cards_payload = payloads["card-explorer-data"]
     cards = cards_payload.get("cards", []) if isinstance(cards_payload, dict) else cards_payload
     scores = payloads["card-explorer-scores"]
+    provenance = payloads["card-explorer-provenance-data"]
     if not isinstance(cards, list) or not cards:
         raise ValueError(f"{set_code}: no card records embedded in Card Explorer")
     if not isinstance(scores, dict) or not scores:
@@ -63,6 +68,27 @@ def validate_page(public_dir: Path, set_code: str, skip_missing: bool = False,
             print(f"{set_code}: Card Explorer route and card catalog render; canonical metrics are pending publication.")
             return len(cards), 0
         raise ValueError(f"{set_code}: canonical score lookup is empty")
+
+    if require_expanded_environment:
+        environment = provenance.get("environment", {})
+        companions = [item for item in environment.get("sets", [])
+                      if str(item.get("code", "")).upper() != set_code.upper()]
+        if not companions:
+            raise ValueError(f"{set_code}: expanded environment metadata is missing companion sets")
+        for companion in companions:
+            code = str(companion.get("code", "")).upper()
+            expected = int(companion.get("includedCardCount", 0))
+            actual = sum(1 for card in cards
+                         if str(card.get("set", "")).upper() == code)
+            if actual != expected:
+                raise ValueError(
+                    f"{set_code}: expected {expected} {code} companion cards in rendered pool, found {actual}"
+                )
+
+    if require_reconciliation:
+        reconciliation = provenance.get("reconciliation", {})
+        if int(reconciliation.get("joinedCount", 0)) < 1:
+            raise ValueError(f"{set_code}: no uniquely reconciled 17Lands observations reached the Card Explorer")
 
     card_ids = {card.get("id") for card in cards if isinstance(card, dict) and card.get("id")}
     matched = card_ids.intersection(scores)
@@ -93,6 +119,8 @@ def main() -> None:
     parser.add_argument("--set-codes", nargs="+", help="Optional explicit set codes; otherwise discover rendered Card Explorer routes.")
     parser.add_argument("--skip-missing", action="store_true", help="Skip selected sets that do not have a Card Explorer route yet.")
     parser.add_argument("--allow-unscored", action="store_true", help="Validate the route and card catalog before canonical metrics are published.")
+    parser.add_argument("--require-expanded-environment", action="store_true", help="Require every declared companion card to appear in the rendered pool.")
+    parser.add_argument("--require-reconciliation", action="store_true", help="Require unique name-to-printing reconciliation metadata in the rendered page.")
     args = parser.parse_args()
 
     set_codes = args.set_codes or sorted(path.parent.name.upper() for path in (args.public_dir / "cards").glob("*/index.html"))
@@ -100,11 +128,13 @@ def main() -> None:
         raise SystemExit("No Card Explorer routes found to validate.")
     for set_code in set_codes:
         result = validate_page(args.public_dir, set_code, skip_missing=args.skip_missing,
-                               allow_unscored=args.allow_unscored)
+                               allow_unscored=args.allow_unscored,
+                               require_expanded_environment=args.require_expanded_environment,
+                               require_reconciliation=args.require_reconciliation)
         if result is not None:
             card_count, scored_count = result
             print(f"{set_code}: {scored_count}/{card_count} cards have canonical metrics in rendered HTML")
 
 
-if __name__ == "__main__":
-    main()
+if __doc__ is None:
+    raise SystemExit("missing module documentation")

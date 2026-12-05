@@ -82,7 +82,11 @@
       {{ range .cards }}
         {{ $scores = merge $scores (dict .printingID .) }}
       {{ end }}
-      {{ $provenance = dict "predictive" .predictive "observed" .observed "readiness" .readiness "limitations" .limitations }}
+      {{ range $printingID, $observed := .reconciledObserved }}
+        {{ $existing := index $scores $printingID | default dict }}
+        {{ $scores = merge $scores (dict $printingID (merge $existing (dict "observed" $observed))) }}
+      {{ end }}
+      {{ $provenance = dict "predictive" .predictive "observed" .observed "readiness" .readiness "limitations" .limitations "reconciliation" .reconciliation }}
     {{ else }}
       {{ range .cards }}
         {{ $predictiveOnly := merge . (dict "observed" (dict)) }}
