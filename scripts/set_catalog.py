@@ -196,9 +196,7 @@ def discover(root):
         # Verify the Draft + Game pair for every acquired/analyzed set, even when
         # the 17Lands HTML catalog is accessible. For other sets, avoid probing
         # hundreds of unrelated URLs; use release-age expectations and listings.
-        should_probe = age >= 0 and (
-            initial_analysis or not events or lands_status["status"] == "unavailable"
-        )
+        should_probe = age >= 0 and initial_analysis
         if should_probe:
             for kind in ("draft", "game"):
                 url = listed_archives.get(kind) or candidate_archive_url(kind, code, "PremierDraft")
@@ -225,10 +223,8 @@ def discover(root):
             lands_set_status = "partially_listed"
         elif age < 21:
             lands_set_status = "awaiting_expected_publication"
-        elif initial_analysis:
-            lands_set_status = "likely_available_unverified"
         else:
-            lands_set_status = "not_listed"
+            lands_set_status = "likely_available_unverified" if age >= 21 else "not_listed"
 
         records.append({
             "code": code, "name": item["name"], "released_at": item["released_at"],
