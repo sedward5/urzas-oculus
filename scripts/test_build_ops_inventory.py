@@ -551,6 +551,7 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven",
                                 "released_at": "2026-04-24", "17lands": []}],
                       "draft_environment_analysis": {"SOS": {
+                          "status": "candidate_codes_found",
                           "candidateSetCodes": [{"code": "SPG", "matchingCardCount": 4,
                                                  "strength": "strong"}]}}}
             with patch.dict(build_ops_inventory.SET_TAXONOMY, {"SOS": {"WU": "WU"}}):
