@@ -128,7 +128,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
             "daysFromPrimaryRelease": days, "matchingCardCount": len(names),
             "matchingCardNames": sorted(names),
             "strength": "strong" if len(names) >= 2 and days <= STRONG_WINDOW_DAYS else "possible",
-            "catalogAcquired": manifest.is_file(),
+            "catalogAcquired": manifest.is_file() and (sets_root / code / "scryfall" / f"{code.lower()}-cards.json").is_file(),
         })
     candidates.sort(key=lambda item: (
         0 if item["strength"] == "strong" else 1,
