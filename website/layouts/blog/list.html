@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section class="blog-page">
+  <div class="eyebrow"><span class="eyebrow-line"></span> ENGINEERING JOURNAL</div>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="blog-lede">{{ . }}</p>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  <div class="blog-grid">
+    {{ range .RegularPages.ByDate.Reverse }}
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        {{ with .Params.categories }}<span>{{ delimit . " · " }}</span>{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      </div>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 180 }}</p>{{ end }}
+      <a class="text-link" href="{{ .RelPermalink }}">Read article →</a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
