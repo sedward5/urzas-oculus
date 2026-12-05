@@ -140,7 +140,9 @@ class CardScoresIndexTests(unittest.TestCase):
             }])
             result = build_card_scores_index.build_index(root)["sets"]["TDM"]
             self.assertEqual(result["environmentReconciledObserved"], {"spg-printing": observed})
+            self.assertEqual(result["environmentReconciliation"]["candidateRecordCount"], 1)
             self.assertEqual(result["environmentReconciliation"]["joinedRecordCount"], 1)
+            self.assertEqual(result["environmentReconciliation"]["unresolvedRecordCount"], 0)
 
     def test_joins_older_unmatched_face_names_by_unique_manifest_oracle_identity(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -178,6 +180,9 @@ class CardScoresIndexTests(unittest.TestCase):
             ])
             result = build_card_scores_index.build_index(root)["sets"]["SOS"]
             self.assertEqual(result["environmentReconciledObserved"], {"eligible-printing": {"value": 1}})
+            self.assertEqual(result["environmentReconciliation"]["candidateRecordCount"], 2)
+            self.assertEqual(result["environmentReconciliation"]["joinedRecordCount"], 1)
+            self.assertEqual(result["environmentReconciliation"]["unresolvedRecordCount"], 1)
 
 
     def test_missing_set_artifacts_are_omitted(self):
