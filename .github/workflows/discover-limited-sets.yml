@@ -23,9 +23,9 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python3 scripts/set_catalog.py discover --output set-discovery-output
-          python3 scripts/discover_draft_environment_candidates.py \\
-            --discovery set-discovery-output/set-discovery.json \\
-            --reconciliation-root website/static/data/reconciliation \\
+          python3 scripts/discover_draft_environment_candidates.py \
+            --discovery set-discovery-output/set-discovery.json \
+            --reconciliation-root website/static/data/reconciliation \
             --sets-root website/static/data/sets
           python3 scripts/build_ops_inventory.py --discovery set-discovery-output/set-discovery.json --output website/static/data/ops/limited-sets.json
       - name: Publish inventory update
