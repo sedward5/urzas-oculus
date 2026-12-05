@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "artifactType": "urzas-oculus-draft-environment",
+  "primarySetCode": "TDM",
+  "additionalSetCodes": [
+    "SPG"
+  ],
+  "setCodes": [
+    "TDM",
+    "SPG"
+  ],
+  "generatedAt": "2026-12-05T20:17:28.172845+00:00",
+  "membershipBasis": "primary-catalog-plus-17lands-observed-companion-identities",
+  "sets": [
+    {
+      "code": "TDM",
+      "name": "Tarkir: Dragonstorm",
+      "manifestGeneratedAt": "2026-12-02T17:29:17.447927+00:00",
+      "cardCount": 276,
+      "scryfallSource": {
+        "path": "/Users/runner/work/urzas-oculus/urzas-oculus/website/static/data/sets/TDM/scryfall/tdm-cards.json",
+        "sha256": "251773dd71d21288349130d8e4099677673ecc746a38bf29945812de767a3e66"
+      }
+    },
+    {
+      "code": "SPG",
+      "name": "Special Guests",
+      "manifestGeneratedAt": "2026-12-05T16:55:31.712595+00:00",
+      "cardCount": 149,
+      "scryfallSource": {
+        "path": "/Users/runner/work/urzas-oculus/urzas-oculus/website/static/data/sets/SPG/scryfall/spg-cards.json",
+        "sha256": "c89cbf1a2397dbf510d71ad00f2a2829397ad1b0f8a1c599bd92fbe64c51dfff"
+      }
+    }
+  ],
+  "cardMembership": {
+    "SPG": {
+      "basis": "17lands-observed-card-identities",
+      "includedPrintingIDs": [
+        "2bd93079-b10e-4be3-9545-17fa3bc3bfd2",
+        "2cae1d08-5bda-4eeb-8134-bdb62ad6f44e",
+        "49515199-f53c-4595-94ba-3a3e46b86372",
+        "565462a6-97ad-4a83-bd1d-1b51e9d6c315",
+        "5dca6cae-b357-4ce5-a913-f4ff9cf032ed",
+        "66cc9980-be00-4351-b0d5-082a5a402a2a",
+        "894105c4-d3ce-4d38-855b-24aa47b112c1",
+        "ed36429e-ec50-4bdf-9d07-03b4e4861661",
+        "eddf05f8-9dcf-4e63-a411-6c2fc262f9c9",
+        "fe51805f-a2e3-4c29-a6a7-ca99537d13a8"
+      ],
+      "includedOracleIDs": [
+        "06f42f49-32f0-413b-8437-b8efa4d647c2",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0eecdfb3-3b05-4051-a660-060ff6df80ef",
+        "5674f6ae-ed5d-441e-a534-b5dd415165fd",
+        "67d60b24-d429-4ded-90d9-06e49f28c396",
+        "76ca315a-4979-4fda-8d3f-b7f4e5d3a622",
+        "a6f38908-aa4f-4f99-a28e-85d11dab52e4",
+        "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "dab520d0-20b4-4273-ba6b-eb07f85ea433"
+      ],
+      "matchedCardNames": [
+        "Arid Mesa",
+        "Eerie Ultimatum",
+        "Emergent Ultimatum",
+        "Genesis Ultimatum",
+        "Inspired Ultimatum",
+        "Marsh Flats",
+        "Misty Rainforest",
+        "Ruinous Ultimatum",
+        "Scalding Tarn",
+        "Verdant Catacombs"
+      ],
+      "unresolvedCardNames": [],
+      "includedCardCount": 10,
+      "catalogCardCount": 149,
+      "note": "17Lands supplies card names, not Scryfall printing IDs. Membership is resolved at Oracle identity; all matching printings in this companion catalog are retained."
+    }
+  },
+  "limitations": [
+    "The primary set includes its full Scryfall catalog. Companion catalogs remain complete acquisitions, but only card identities observed in the primary set's 17Lands records are environment members.",
+    "17Lands card names do not identify a particular Scryfall printing. Companion membership is resolved by Oracle identity and retains matching printings in the companion catalog.",
+    "Ambiguous and unmatched 17Lands names are reported but never guessed into companion membership.",
+    "Each set retains its own Scryfall identity and predictive artifact. This manifest does not relabel cards as belonging to the primary set.",
+    "17Lands archives and observed metrics are not acquired or reprocessed by this expansion step."
+  ]
+}
