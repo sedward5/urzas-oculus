@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="page-content blog-article">
+  <div class="eyebrow"><span class="eyebrow-line"></span> ENGINEERING JOURNAL</div>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
+  <div class="blog-article-meta">
+    {{ with .Params.categories }}<span>{{ delimit . " · " }}</span>{{ end }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+    <span>{{ .ReadingTime }} min read</span>
+  </div>
+  <div class="prose">{{ .Content }}</div>
+  <div class="blog-article-footer">
+    <a href="{{ "blog/" | relURL }}">← Back to the Engineering Journal</a>
+  </div>
+</article>
+{{ end }}
