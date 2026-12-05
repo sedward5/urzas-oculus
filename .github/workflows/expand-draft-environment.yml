@@ -81,7 +81,6 @@ jobs:
           PRIMARY: ${{ steps.inputs.outputs.primary }}
           ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
         run: |
-          PRIMARY="${PRIMARY^^}"
           python3 scripts/build_draft_environment.py \
             --primary "$PRIMARY" \
             --additional "$ADDITIONAL_CODES" \
