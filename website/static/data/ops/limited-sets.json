@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-05T11:10:37.952119+00:00",
+  "generated_at": "2026-12-05T14:44:27.193058+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -1542,8 +1542,8 @@
         "state": "partial",
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/TDM/current.json",
-        "generated_at": "2026-12-02T22:15:47Z",
-        "artifact_age_days": 2,
+        "generated_at": "2026-12-05T14:44:25Z",
+        "artifact_age_days": 0,
         "predictive_status": "available",
         "predictive_run_id": "fc79f7d308c17bc9035591076e33575c4e7c01206359c5b66daf76f6842d8709",
         "predictive_model_version": "predictive-rules-0.1.0",
@@ -15647,11 +15647,22 @@
     {
       "workflow": "publish-card-metrics.yml",
       "name": "Publish Canonical Card Metrics",
-      "run_number": 12,
+      "run_number": 13,
       "status": "in_progress",
       "conclusion": null,
+      "created_at": "2026-12-05T13:57:16Z",
+      "updated_at": "2026-12-05T13:57:22Z",
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47527778885",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 12,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-05T10:15:06Z",
-      "updated_at": "2026-12-05T10:15:11Z",
+      "updated_at": "2026-12-05T11:10:55Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47508392802",
       "event": "workflow_dispatch"
     },
@@ -15719,17 +15730,6 @@
       "created_at": "2026-12-04T16:49:28Z",
       "updated_at": "2026-12-04T16:50:17Z",
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47380256909",
-      "event": "workflow_dispatch"
-    },
-    {
-      "workflow": "publish-card-metrics.yml",
-      "name": "Publish Canonical Card Metrics",
-      "run_number": 8,
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-04T14:19:50Z",
-      "updated_at": "2026-12-04T15:21:42Z",
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/47352775422",
       "event": "workflow_dispatch"
     },
     {
@@ -15849,5 +15849,5 @@
     "build_set_page": "https://github.com/sedward5/urzas-oculus/actions/workflows/build-set-page.yml?ref=main",
     "metrics_publication": "https://github.com/sedward5/urzas-oculus/actions/workflows/publish-card-metrics.yml"
   },
-  "discovery_generated_at": "2026-12-04T21:19:18.810014+00:00"
+  "discovery_generated_at": "2026-12-05T11:10:37.952119+00:00"
 }
