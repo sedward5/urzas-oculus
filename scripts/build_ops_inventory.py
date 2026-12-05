@@ -338,7 +338,10 @@ def draft_environment_status(root, item, discovery_analysis=None):
     unconfirmed = [candidate for candidate in candidates if candidate.get("code", "").upper() not in confirmed]
     unmatched = int(summary.get("unmatchedCount", 0) or 0)
     ambiguous = int(summary.get("ambiguousCount", 0) or 0)
-    if unconfirmed:
+    if analysis.get("status") == "lookup_failed":
+        status = "lookup_failed"
+        note = "Scryfall candidate lookup failed. Retry discovery; unmatched names remain unresolved."
+    elif unconfirmed:
         status = "review_required"
         note = "Same-release exact-name printings suggest companion codes. Confirm membership before expansion."
     elif manifest and len(confirmed) > 1:
@@ -356,6 +359,7 @@ def draft_environment_status(root, item, discovery_analysis=None):
         "metric_record_count": int(summary.get("metricRecordCount", 0) or 0),
         "identity_resolved_count": int(summary.get("identityResolvedCount", 0) or 0),
         "unmatched_count": unmatched, "ambiguous_count": ambiguous,
+        "candidate_discovery_status": analysis.get("status", "not_run"),
         "candidate_set_codes": candidates,
         "unconfirmed_candidate_set_codes": unconfirmed,
         "confirmed_set_codes": confirmed,
