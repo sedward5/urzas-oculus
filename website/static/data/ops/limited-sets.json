@@ -991,7 +991,7 @@
         "next_action": "Observed data is imported, but some cards or facets lack samples. Review the visible counts; do not infer a quality threshold."
       },
       "draft_environment": {
-        "status": "review_required",
+        "status": "confirmed",
         "analysis_present": true,
         "analysis_generated_at": "2026-12-05T11:10:34Z",
         "metric_record_count": 346,
@@ -1001,169 +1001,9 @@
         "raw_unmatched_count": 72,
         "raw_ambiguous_count": 0,
         "environment_resolved_count": 72,
-        "candidate_discovery_status": "candidate_codes_found",
-        "candidate_set_codes": [
-          {
-            "code": "SOA",
-            "name": "Secrets of Strixhaven Mystical Archive",
-            "releasedAt": "2026-04-24",
-            "daysFromPrimaryRelease": 0,
-            "matchingCardCount": 62,
-            "matchingCardNames": [
-              "Abrade",
-              "Ad Nauseam",
-              "Akroma's Will",
-              "Angel's Grace",
-              "Armageddon",
-              "Awaken the Woods",
-              "Berserk",
-              "Big Score",
-              "Bitter Triumph",
-              "Brain Freeze",
-              "Bring to Light",
-              "Brotherhood's End",
-              "Bulk Up",
-              "Burst Lightning",
-              "Crackle with Power",
-              "Crop Rotation",
-              "Culling Ritual",
-              "Culling the Weak",
-              "Cyclonic Rift",
-              "Daze",
-              "Deduce",
-              "Deflecting Palm",
-              "Disdainful Stroke",
-              "Dismember",
-              "Empty the Warrens",
-              "Expressive Iteration",
-              "Feed the Swarm",
-              "Flusterstorm",
-              "Force of Will",
-              "Fracture",
-              "Giant Growth",
-              "Glimpse of Nature",
-              "Helping Hand",
-              "Hop to It",
-              "Jeska's Will",
-              "Living End",
-              "Locust Spray",
-              "Monstrous Rage",
-              "Pick Your Poison",
-              "Pongify",
-              "Preordain",
-              "Prismatic Ending",
-              "Pyretic Ritual",
-              "Repel Calamity",
-              "Reprieve",
-              "Requisition Raid",
-              "Return the Favor",
-              "Return to the Ranks",
-              "Royal Treatment",
-              "Shamanic Revelation",
-              "Sheoldred's Edict",
-              "Sleight of Hand",
-              "Smallpox",
-              "Spell Pierce",
-              "Stargaze",
-              "Stock Up",
-              "Subterranean Tremors",
-              "Triumph of the Hordes",
-              "Vampiric Tutor",
-              "Veil of Summer",
-              "Winds of Abandon",
-              "Zombify"
-            ],
-            "strength": "strong",
-            "catalogAcquired": true
-          },
-          {
-            "code": "SPG",
-            "name": "Special Guests",
-            "releasedAt": "2026-04-24",
-            "daysFromPrimaryRelease": 0,
-            "matchingCardCount": 10,
-            "matchingCardNames": [
-              "Adrix and Nev, Twincasters",
-              "Archaeomancer",
-              "Archmage Emeritus",
-              "Codie, Vociferous Codex",
-              "Dualcaster Mage",
-              "Grim Haruspex",
-              "Library of Alexandria",
-              "Magus of the Library",
-              "Murmuring Mystic",
-              "Sylvan Library"
-            ],
-            "strength": "strong",
-            "catalogAcquired": true
-          },
-          {
-            "code": "SOC",
-            "name": "Secrets of Strixhaven Commander",
-            "releasedAt": "2026-04-24",
-            "daysFromPrimaryRelease": 0,
-            "matchingCardCount": 6,
-            "matchingCardNames": [
-              "Abrade",
-              "Archmage Emeritus",
-              "Big Score",
-              "Culling Ritual",
-              "Expressive Iteration",
-              "Fracture"
-            ],
-            "strength": "strong",
-            "catalogAcquired": false
-          },
-          {
-            "code": "SLD",
-            "name": "Secret Lair Drop",
-            "releasedAt": "2026-04-27",
-            "daysFromPrimaryRelease": 3,
-            "matchingCardCount": 4,
-            "matchingCardNames": [
-              "Abrade",
-              "Return the Favor",
-              "Spell Pierce",
-              "Zombify"
-            ],
-            "strength": "possible",
-            "catalogAcquired": false
-          }
-        ],
-        "unconfirmed_candidate_set_codes": [
-          {
-            "code": "SOC",
-            "name": "Secrets of Strixhaven Commander",
-            "releasedAt": "2026-04-24",
-            "daysFromPrimaryRelease": 0,
-            "matchingCardCount": 6,
-            "matchingCardNames": [
-              "Abrade",
-              "Archmage Emeritus",
-              "Big Score",
-              "Culling Ritual",
-              "Expressive Iteration",
-              "Fracture"
-            ],
-            "strength": "strong",
-            "catalogAcquired": false
-          },
-          {
-            "code": "SLD",
-            "name": "Secret Lair Drop",
-            "releasedAt": "2026-04-27",
-            "daysFromPrimaryRelease": 3,
-            "matchingCardCount": 4,
-            "matchingCardNames": [
-              "Abrade",
-              "Return the Favor",
-              "Spell Pierce",
-              "Zombify"
-            ],
-            "strength": "possible",
-            "catalogAcquired": false
-          }
-        ],
+        "candidate_discovery_status": "candidates_covered_by_confirmed_environment",
+        "candidate_set_codes": [],
+        "unconfirmed_candidate_set_codes": [],
         "confirmed_set_codes": [
           "SOS",
           "SPG",
@@ -1171,7 +1011,43 @@
         ],
         "environment_manifest_present": true,
         "environment_manifest_generated_at": "2026-12-05T16:55:32.588426+00:00",
-        "note": "Same-release exact-name printings suggest companion codes. Confirm membership before expansion."
+        "note": "Draft-environment membership is recorded in the provenance-backed manifest. SOC and SLD same-release candidates are already covered by Oracle identities in confirmed SOA membership; no additional expansion is indicated.",
+        "covered_candidate_set_codes": [
+          {
+            "code": "SOC",
+            "name": "Secrets of Strixhaven Commander",
+            "releasedAt": "2026-04-24",
+            "daysFromPrimaryRelease": 0,
+            "matchingCardCount": 6,
+            "matchingCardNames": [
+              "Abrade",
+              "Archmage Emeritus",
+              "Big Score",
+              "Culling Ritual",
+              "Expressive Iteration",
+              "Fracture"
+            ],
+            "coveredByConfirmedSetCodes": [
+              "SOA"
+            ]
+          },
+          {
+            "code": "SLD",
+            "name": "Secret Lair Drop",
+            "releasedAt": "2026-04-27",
+            "daysFromPrimaryRelease": 3,
+            "matchingCardCount": 4,
+            "matchingCardNames": [
+              "Abrade",
+              "Return the Favor",
+              "Spell Pierce",
+              "Zombify"
+            ],
+            "coveredByConfirmedSetCodes": [
+              "SOA"
+            ]
+          }
+        ]
       },
       "17lands_expectation": {
         "status": "acquired_both",
