@@ -1,6 +1,6 @@
 {
   "artifactType": "urzas-oculus-17lands-reconciliation",
-  "catalogCardCount": 1610,
+  "catalogCardCount": 1824,
   "generatedAt": "2026-12-05T14:44:24Z",
   "limitations": [
     "This report resolves names to candidate Scryfall identities; it does not alter or recalculate 17Lands metrics.",
@@ -543,12 +543,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Arid Mesa",
+          "oracleID": "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+          "scryfallID": "2bd93079-b10e-4be3-9545-17fa3bc3bfd2",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Arid Mesa",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.3636811023622046,
         "averageTakenAt": 4.685636856368563,
@@ -569,9 +578,9 @@
         "regularizedGIHWinRate": 0.546841191385902,
         "seenCount": 2032
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+      "resolvedScryfallID": "2bd93079-b10e-4be3-9545-17fa3bc3bfd2",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -2744,12 +2753,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Eerie Ultimatum",
+          "oracleID": "5674f6ae-ed5d-441e-a534-b5dd415165fd",
+          "scryfallID": "5dca6cae-b357-4ce5-a913-f4ff9cf032ed",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Eerie Ultimatum",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.983325613710051,
         "averageTakenAt": 5.10828025477707,
@@ -2770,9 +2788,9 @@
         "regularizedGIHWinRate": 0.4842281709109603,
         "seenCount": 2159
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "5674f6ae-ed5d-441e-a534-b5dd415165fd",
+      "resolvedScryfallID": "5dca6cae-b357-4ce5-a913-f4ff9cf032ed",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -2898,12 +2916,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Emergent Ultimatum",
+          "oracleID": "0eecdfb3-3b05-4051-a660-060ff6df80ef",
+          "scryfallID": "66cc9980-be00-4351-b0d5-082a5a402a2a",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Emergent Ultimatum",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 4.712293577981652,
         "averageTakenAt": 6.799435028248587,
@@ -2924,9 +2951,9 @@
         "regularizedGIHWinRate": 0.5248210948188633,
         "seenCount": 2725
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "0eecdfb3-3b05-4051-a660-060ff6df80ef",
+      "resolvedScryfallID": "66cc9980-be00-4351-b0d5-082a5a402a2a",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -3748,12 +3775,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Genesis Ultimatum",
+          "oracleID": "06f42f49-32f0-413b-8437-b8efa4d647c2",
+          "scryfallID": "565462a6-97ad-4a83-bd1d-1b51e9d6c315",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Genesis Ultimatum",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.7405,
         "averageTakenAt": 4.591016548463357,
@@ -3774,9 +3810,9 @@
         "regularizedGIHWinRate": 0.5907837871222693,
         "seenCount": 2000
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "06f42f49-32f0-413b-8437-b8efa4d647c2",
+      "resolvedScryfallID": "565462a6-97ad-4a83-bd1d-1b51e9d6c315",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -4394,12 +4430,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Inspired Ultimatum",
+          "oracleID": "76ca315a-4979-4fda-8d3f-b7f4e5d3a622",
+          "scryfallID": "fe51805f-a2e3-4c29-a6a7-ca99537d13a8",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Inspired Ultimatum",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.5538387252535006,
         "averageTakenAt": 3.8227848101265822,
@@ -4420,9 +4465,9 @@
         "regularizedGIHWinRate": 0.6230899052715645,
         "seenCount": 2071
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "76ca315a-4979-4fda-8d3f-b7f4e5d3a622",
+      "resolvedScryfallID": "fe51805f-a2e3-4c29-a6a7-ca99537d13a8",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -5777,12 +5822,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Marsh Flats",
+          "oracleID": "dab520d0-20b4-4273-ba6b-eb07f85ea433",
+          "scryfallID": "2cae1d08-5bda-4eeb-8134-bdb62ad6f44e",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Marsh Flats",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.3049305887984683,
         "averageTakenAt": 4.563583815028902,
@@ -5803,9 +5857,9 @@
         "regularizedGIHWinRate": 0.5434545101835149,
         "seenCount": 2089
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "dab520d0-20b4-4273-ba6b-eb07f85ea433",
+      "resolvedScryfallID": "2cae1d08-5bda-4eeb-8134-bdb62ad6f44e",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -5931,12 +5985,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Misty Rainforest",
+          "oracleID": "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+          "scryfallID": "894105c4-d3ce-4d38-855b-24aa47b112c1",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Misty Rainforest",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.401470588235294,
         "averageTakenAt": 4.671361502347418,
@@ -5957,9 +6020,9 @@
         "regularizedGIHWinRate": 0.5596407166813818,
         "seenCount": 2040
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+      "resolvedScryfallID": "894105c4-d3ce-4d38-855b-24aa47b112c1",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -7682,12 +7745,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Ruinous Ultimatum",
+          "oracleID": "a6f38908-aa4f-4f99-a28e-85d11dab52e4",
+          "scryfallID": "eddf05f8-9dcf-4e63-a411-6c2fc262f9c9",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Ruinous Ultimatum",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.449267192784667,
         "averageTakenAt": 4.100609756097561,
@@ -7708,9 +7780,9 @@
         "regularizedGIHWinRate": 0.5411896175414999,
         "seenCount": 1774
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "a6f38908-aa4f-4f99-a28e-85d11dab52e4",
+      "resolvedScryfallID": "eddf05f8-9dcf-4e63-a411-6c2fc262f9c9",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -8162,12 +8234,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Scalding Tarn",
+          "oracleID": "cb027150-848c-4a66-88ad-e20222304dd8",
+          "scryfallID": "49515199-f53c-4595-94ba-3a3e46b86372",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Scalding Tarn",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.389392565729828,
         "averageTakenAt": 4.513513513513513,
@@ -8188,9 +8269,9 @@
         "regularizedGIHWinRate": 0.5515424396339528,
         "seenCount": 2206
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "cb027150-848c-4a66-88ad-e20222304dd8",
+      "resolvedScryfallID": "49515199-f53c-4595-94ba-3a3e46b86372",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -10814,12 +10895,21 @@
       "status": "identity_resolved"
     },
     {
-      "candidateCount": 0,
-      "candidateOracleCount": 0,
-      "candidates": [],
+      "candidateCount": 1,
+      "candidateOracleCount": 1,
+      "candidates": [
+        {
+          "layout": "normal",
+          "matchedFace": null,
+          "name": "Verdant Catacombs",
+          "oracleID": "67d60b24-d429-4ded-90d9-06e49f28c396",
+          "scryfallID": "ed36429e-ec50-4bdf-9d07-03b4e4861661",
+          "setCode": "SPG"
+        }
+      ],
       "cardName": "Verdant Catacombs",
-      "confidence": "none",
-      "matchKind": "unmatched",
+      "confidence": "high",
+      "matchKind": "exact_cross_set",
       "metrics": {
         "averageLastSeen": 3.300952380952381,
         "averageTakenAt": 4.661971830985915,
@@ -10840,9 +10930,9 @@
         "regularizedGIHWinRate": 0.54993349454096,
         "seenCount": 2100
       },
-      "resolvedOracleID": null,
-      "resolvedScryfallID": null,
-      "status": "unmatched"
+      "resolvedOracleID": "67d60b24-d429-4ded-90d9-06e49f28c396",
+      "resolvedScryfallID": "ed36429e-ec50-4bdf-9d07-03b4e4861661",
+      "status": "identity_resolved"
     },
     {
       "candidateCount": 1,
@@ -11628,9 +11718,9 @@
   "snapshotID": "17lands-TDM-PremierDraft-3bf479343f5526fab54c",
   "summary": {
     "ambiguousCount": 0,
-    "identityResolvedCount": 276,
+    "identityResolvedCount": 286,
     "metricRecordCount": 286,
-    "printingResolvedCount": 276,
-    "unmatchedCount": 10
+    "printingResolvedCount": 286,
+    "unmatchedCount": 0
   }
 }
