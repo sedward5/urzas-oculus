@@ -44,7 +44,7 @@ def exact_query_name(name: str) -> str:
 
 def search_printings(names: list[str], fetcher=fetch_json) -> list[dict]:
     """Search all printings for a small batch of exact card names."""
-    query = " or ".join(exact_query_name(name) for name in names)
+    query = "lang:en (" + " or ".join(exact_query_name(name) for name in names) + ")"
     url = f"{CARDS_API}?q={quote(query, safe='')}&unique=prints&order=released"
     cards = []
     while url:
