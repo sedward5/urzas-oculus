@@ -57,7 +57,7 @@ jobs:
           if primary in codes or len(codes) != len(set(codes)):
               raise SystemExit("Primary and additional set codes must be unique.")
           with open(sys.argv[3], "a", encoding="utf-8") as output:
-              output.write(f"primary={primary}\\n")
+              output.write(f"primary={primary}\n")
               output.write(f"codes={' '.join(codes)}\n")
           PY
           test -s "website/static/data/sets/$PRIMARY/manifest.json"
