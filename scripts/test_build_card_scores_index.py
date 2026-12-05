@@ -122,6 +122,23 @@ class CardScoresIndexTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"cards": cards}), encoding="utf-8")
 
+    def test_environment_index_is_a_small_deployable_sidecar(self):
+        result = {"sets": {
+            "SOS": {
+                "cards": [{"printingID": "primary"}],
+                "environmentReconciledObserved": {"companion": {"regularizedGIHWinRate": 0.6}},
+                "environmentReconciliation": {"joinedRecordCount": 1}
+            },
+            "HOB": {"cards": [{"printingID": "hob"}]}
+        }}
+        sidecar = build_card_scores_index.build_environment_index(result)
+        self.assertEqual(set(sidecar["sets"]), {"SOS"})
+        self.assertEqual(
+            sidecar["sets"]["SOS"]["environmentReconciledObserved"]["companion"]["regularizedGIHWinRate"],
+            0.6
+        )
+        self.assertNotIn("cards", sidecar["sets"]["SOS"])
+
     def test_joins_cross_set_observations_only_for_confirmed_environment_members(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
