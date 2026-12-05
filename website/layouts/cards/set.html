@@ -71,7 +71,8 @@
 {{/* Keep primary-format observations, but companion score artifacts contribute predictive data only. */}}
 {{ $scores := dict }}
 {{ $provenance := dict }}
-{{ $primaryScoreSet := index site.Data.card_scores.sets $setCode }}
+{{ $primaryScoreSet := dict }}
+{{ with index site.Data.card_scores.sets $setCode }}{{ $primaryScoreSet = . }}{{ end }}
 {{ $scoreSetCodes := slice $setCode }}
 {{ range $environmentSets }}
   {{ $scoreSetCodes = $scoreSetCodes | append .code }}
