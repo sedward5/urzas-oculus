@@ -44,6 +44,7 @@ jobs:
           ADDITIONAL: ${{ inputs.additional_set_codes }}
         run: |
           set -euo pipefail
+          PRIMARY="${PRIMARY^^}"
           python3 - "$PRIMARY" "$ADDITIONAL" "$GITHUB_OUTPUT" <<'PY'
           import re, sys
           primary = sys.argv[1].strip().upper()
@@ -80,6 +81,7 @@ jobs:
           PRIMARY: ${{ inputs.primary_set_code }}
           ADDITIONAL_CODES: ${{ steps.inputs.outputs.codes }}
         run: |
+          PRIMARY="${PRIMARY^^}"
           python3 scripts/build_draft_environment.py \
             --primary "$PRIMARY" \
             --additional "$ADDITIONAL_CODES" \
