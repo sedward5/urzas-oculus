@@ -42,7 +42,7 @@ def exact_query_name(name: str) -> str:
     return f'!"{escaped}"'
 
 
-def search_printings(names: list[str], fetcher=fetch_json) -> list[dict]:
+def search_printings(names: list[str], fetcher=fetch_json, sleeper=time.sleep) -> list[dict]:
     """Search all printings for a small batch of exact card names."""
     query = "lang:en (" + " or ".join(exact_query_name(name) for name in names) + ")"
     url = f"{CARDS_API}?q={quote(query, safe='')}&unique=prints&order=released"
@@ -52,7 +52,10 @@ def search_printings(names: list[str], fetcher=fetch_json) -> list[dict]:
         if payload.get("object") == "error":
             raise RuntimeError(payload.get("details") or "Scryfall search failed")
         cards.extend(payload.get("data") or [])
-        url = payload.get("next_page") if payload.get("has_more") else None
+        next_url = payload.get("next_page") if payload.get("has_more") else None
+        if next_url:
+            sleeper(0.12)
+        url = next_url
     return cards
 
 
@@ -87,7 +90,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
     try:
         for offset in range(0, len(unmatched_names), BATCH_SIZE):
             batch = unmatched_names[offset:offset + BATCH_SIZE]
-            cards = search_printings(batch, fetcher=fetcher)
+            cards = search_printings(batch, fetcher=fetcher, sleeper=sleeper)
             lookup_batches += 1
             requested = {normalize(name) for name in batch}
             for card in cards:
