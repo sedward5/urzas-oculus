@@ -124,6 +124,9 @@ class OpsInventoryTests(unittest.TestCase):
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
             (page / "_index.md").write_text("---\ncontent_status: \"reviewed\"\n---\n")
+            card_pages = root / "website/content/cards"
+            card_pages.mkdir(parents=True)
+            (card_pages / "sos.md").write_text("---\nset_code: \"SOS\"\n---\n")
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["next_step"]["label"], "Publish canonical card metrics")
