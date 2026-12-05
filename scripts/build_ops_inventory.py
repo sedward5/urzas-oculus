@@ -286,15 +286,18 @@ def lands_expectation(item):
     draft_day = release_day + timedelta(days=14)
     game_day = release_day + timedelta(days=21)
     today = datetime.now(timezone.utc).date()
-    local_kinds = {kind for event in (item.get("17lands") or [])
-                   for kind in (event.get("local_archive_kinds") or [])}
+    local_events = item.get("17lands") or []
+    local_kinds = {kind for event in local_events for kind in (event.get("local_archive_kinds") or [])}
+    local_acquisitions = [event.get("local_acquired_at") for event in local_events if event.get("local_acquired_at")]
+    local_acquired_at = max(local_acquisitions) if local_acquisitions else None
     if {"draft", "game"}.issubset(local_kinds):
         return {"status": "acquired_both", "draft_expected_at": draft_day.isoformat(),
                 "game_expected_at": game_day.isoformat(), "both_expected_at": game_day.isoformat(),
                 "days_until_both_expected": (game_day - today).days,
                 "days_after_both_expected": max(0, (today - game_day).days),
                 "draft_probe_status": "acquired_and_validated", "game_probe_status": "acquired_and_validated",
-                "last_checked_at": None, "initial_analysis": bool(item.get("17lands_initial_analysis")),
+                "last_checked_at": None, "local_acquired_at": local_acquired_at,
+                "initial_analysis": bool(item.get("17lands_initial_analysis")),
                 "note": "Both source archives are locally acquired with retained validation provenance."}
     if local_kinds:
         local_status = "acquired_partial"
@@ -333,6 +336,7 @@ def lands_expectation(item):
         "draft_probe_status": draft_status or "not_checked",
         "game_probe_status": game_status or "not_checked",
         "last_checked_at": max(checked) if checked else None,
+        "local_acquired_at": local_acquired_at,
         "initial_analysis": bool(item.get("17lands_initial_analysis")),
         "note": "17Lands guidance is approximate: Draft around day 14 and Game around day 21 after release.",
     }
