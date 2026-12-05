@@ -259,6 +259,11 @@ def recommended_next_step(item):
     if guide.get("status") == "search_available":
         return {"label": "Find official prerelease guide", "detail": "Locate the Wizards article and rerun acquisition with its exact URL so Ops can retain source evidence.",
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
+    reviewed_content = item.get("reviewed_content") or {}
+    if reviewed_content.get("status") != "reviewed":
+        return {"label": "Integrate reviewed set content",
+                "detail": "Add this set to the reviewed archetype and card catalogs, update the builder taxonomy, and merge that code PR before generating pages.",
+                "url": "/ops/", "link_label": "Open Step 3 instructions"}
     if page.get("status") == "missing":
         return {"label": "Build set page", "detail": "Generate the archetype page and matching Card Explorer route from the acquired source catalog.",
                 "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Run Build Set Page"}
