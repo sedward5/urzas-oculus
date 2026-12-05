@@ -524,7 +524,7 @@ class OpsInventoryTests(unittest.TestCase):
                 path.write_text(json.dumps({"sets": {"SOS": {"cards": []}}}))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
-            (page / "_index.md").write_text('---\\ncontent_status: "reviewed"\\n---\\n')
+            (page / "_index.md").write_text('---\\ncontent_status: "reviewed"\\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\\n---\\n')
             card_pages = root / "website/content/cards"
             card_pages.mkdir(parents=True)
             (card_pages / "sos.md").write_text("---\\nset_code: SOS\\n---\\n")
