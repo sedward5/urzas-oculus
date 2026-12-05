@@ -61,6 +61,40 @@ class DraftEnvironmentCandidateTests(unittest.TestCase):
             self.assertEqual(result["candidateSetCodes"], [])
             self.assertEqual(result["unmatchedCount"], 1)
 
+
+    def test_excludes_candidate_printings_already_covered_by_confirmed_oracle_ids(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sets = root / "sets"
+            sets.mkdir()
+            environment_root = root / "draft-environments" / "sos"
+            environment_root.mkdir(parents=True)
+            (environment_root / "current.json").write_text(json.dumps({
+                "artifactType": "urzas-oculus-draft-environment",
+                "primarySetCode": "SOS",
+                "sets": [{"code": "SOS"}, {"code": "SOA"}],
+                "cardMembership": {"SOA": {"includedOracleIDs": ["oracle-a", "oracle-b"]}}
+            }))
+            reconciliation = {
+                "records": [
+                    {"cardName": "Abrade", "status": "unmatched"},
+                    {"cardName": "Big Score", "status": "unmatched"}
+                ],
+                "summary": {"unmatchedCount": 2, "ambiguousCount": 0}
+            }
+            result = candidates.analyze_primary(
+                "SOS", "2026-04-24", reconciliation, sets,
+                fetcher=lambda _: {"data": [
+                    {"name": "Abrade", "set": "SOC", "set_name": "Commander", "released_at": "2026-04-24", "oracle_id": "oracle-a"},
+                    {"name": "Big Score", "set": "SOC", "set_name": "Commander", "released_at": "2026-04-24", "oracle_id": "oracle-b"}
+                ], "has_more": False},
+                sleeper=lambda _: None,
+            )
+            self.assertEqual(result["status"], "candidates_covered_by_confirmed_environment")
+            self.assertEqual(result["candidateSetCodes"], [])
+            self.assertEqual(result["coveredCandidateSetCodes"][0]["code"], "SOC")
+            self.assertEqual(result["coveredCandidateSetCodes"][0]["matchingCardCount"], 2)
+
     def test_no_gaps_skips_scryfall_queries(self):
         result = candidates.analyze_primary(
             "SOS", "2026-04-24",
