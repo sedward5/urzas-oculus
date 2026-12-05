@@ -94,7 +94,7 @@ jobs:
           if not isinstance(observed, dict) or not isinstance(observed.get("metrics"), list):
               raise SystemExit(f"{primary} has no embedded 17Lands observed manifest")
           Path("/tmp/oculus-primary-observed.json").write_text(
-              json.dumps(observed, indent=2) + "\\n", encoding="utf-8")
+              json.dumps(observed, indent=2) + "\n", encoding="utf-8")
           PY
           python3 scripts/reconcile_17lands_cards.py \
             --observed /tmp/oculus-primary-observed.json \
@@ -191,12 +191,6 @@ jobs:
           cd website
           hugo --minify --destination /tmp/oculus-environment-public
           cd ..
-          # argparse expects one argument per set code; the workflow output is space-delimited.
-          read -r -a SET_CODE_ARGS <<< "$SET_CODES"
-          if [ "${#SET_CODE_ARGS[@]}" -eq 0 ]; then
-            echo "No companion set codes were provided for Card Explorer validation."
-            exit 1
-          fi
           python3 scripts/validate_card_explorer_output.py \
             --public-dir /tmp/oculus-environment-public \
             --set-codes "$PRIMARY"
