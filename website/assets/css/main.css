@@ -140,6 +140,17 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .explorer-card-body{grid-column:2;grid-row:1;min-width:0}
 .explorer-card-body h2{font-size:1rem;line-height:1.25;margin:.15rem 0 .35rem}
 .explorer-card-meta{font-size:.7rem;line-height:1.4;overflow-wrap:anywhere}
+.explorer-card-meta{display:flex;align-items:center;gap:.55rem;min-height:1.5rem}
+.explorer-mana-cost{display:inline-flex;align-items:center;gap:2px;min-width:0;flex-wrap:wrap}
+.explorer-mana-symbol{width:1.05rem;height:1.05rem;vertical-align:middle}
+.explorer-no-cost{color:var(--muted)}
+.explorer-card-rarity{display:inline-flex;align-items:center;justify-content:center;width:1.2rem;height:1.2rem;flex:0 0 1.2rem}
+.explorer-rarity-symbol{display:block;width:1.05rem;height:1.05rem;object-fit:contain}
+.explorer-rarity-symbol[data-rarity="common"]{filter:grayscale(1) brightness(1.45)}
+.explorer-rarity-symbol[data-rarity="uncommon"]{filter:grayscale(1) brightness(1.9)}
+.explorer-rarity-symbol[data-rarity="rare"]{filter:brightness(0) saturate(100%) invert(82%) sepia(30%) saturate(590%) hue-rotate(2deg) brightness(95%) contrast(88%)}
+.explorer-rarity-symbol[data-rarity="mythic"]{filter:brightness(0) saturate(100%) invert(58%) sepia(85%) saturate(1114%) hue-rotate(342deg) brightness(103%) contrast(101%)}
+.explorer-rarity-label{font-size:.65rem;color:var(--muted);text-transform:capitalize}
 .explorer-oracle{font-size:.75rem;line-height:1.45;margin:.55rem 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .score-columns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.1rem;padding-top:.7rem;border-top:1px solid var(--line)}
 .score-column{min-width:0;padding:.5rem .55rem;border-radius:9px;background:rgba(255,255,255,.025)}
