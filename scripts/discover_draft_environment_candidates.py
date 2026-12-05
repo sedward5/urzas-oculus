@@ -78,11 +78,28 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
             "status": "no_gaps", "primarySetCode": primary_code,
             "reconciliationGeneratedAt": reconciliation.get("generatedAt"),
             "unmatchedCount": 0, "ambiguousCount": reconciliation.get("summary", {}).get("ambiguousCount", 0),
-            "candidateSetCodes": [], "lookupBatchCount": 0,
+            "candidateSetCodes": [], "coveredCandidateSetCodes": [], "lookupBatchCount": 0,
             "note": "No unmatched or ambiguous 17Lands card names remain in the reconciliation report.",
         }
 
-    matches = defaultdict(set)
+    # Confirmed Oracle identities outrank another same-release printing.
+    # Such printings are already covered and must not become new set suggestions.
+    environment_path = sets_root.parent / "draft-environments" / primary_code.lower() / "current.json"
+    confirmed_oracle_ids = set()
+    confirmed_codes = set()
+    if environment_path.is_file():
+        environment = read_json(environment_path)
+        if (environment.get("artifactType") == "urzas-oculus-draft-environment"
+                and str(environment.get("primarySetCode", "")).upper() == primary_code):
+            for companion in environment.get("sets", []):
+                companion_code = str(companion.get("code", "")).upper()
+                if companion_code == primary_code:
+                    continue
+                confirmed_codes.add(companion_code)
+                membership = (environment.get("cardMembership") or {}).get(companion_code) or {}
+                confirmed_oracle_ids.update(membership.get("includedOracleIDs") or [])
+
+    matches = defaultdict(lambda: defaultdict(set))
     display_names = {normalize(name): name for name in unmatched_names}
     set_names = {}
     set_dates = {}
@@ -106,7 +123,7 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
                     continue
                 card_names = card_name_keys(card) & requested
                 for name in card_names:
-                    matches[code].add(display_names.get(name, name))
+                    matches[code][display_names.get(name, name)].add(card.get("oracle_id") or "")
                     set_names[code] = card.get("set_name") or code
                     set_dates[code] = released
             if offset + BATCH_SIZE < len(unmatched_names):
@@ -123,16 +140,35 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
         }
 
     candidates = []
+    covered_candidates = []
     for code, names in matches.items():
+        uncovered_names = []
+        covered_names = []
+        for name, oracle_ids in names.items():
+            known_ids = {value for value in oracle_ids if value}
+            if confirmed_oracle_ids and known_ids and known_ids.issubset(confirmed_oracle_ids):
+                covered_names.append(name)
+            else:
+                uncovered_names.append(name)
         days = abs((date.fromisoformat(set_dates[code]) - base_date).days)
         manifest = sets_root / code / "manifest.json"
-        candidates.append({
+        common = {
             "code": code, "name": set_names[code], "releasedAt": set_dates[code],
-            "daysFromPrimaryRelease": days, "matchingCardCount": len(names),
-            "matchingCardNames": sorted(names),
-            "strength": "strong" if len(names) >= 2 and days <= STRONG_WINDOW_DAYS else "possible",
+            "daysFromPrimaryRelease": days,
             "catalogAcquired": manifest.is_file() and (sets_root / code / "scryfall" / f"{code.lower()}-cards.json").is_file(),
-        })
+        }
+        if covered_names:
+            covered_candidates.append({
+                **common, "matchingCardCount": len(covered_names),
+                "matchingCardNames": sorted(covered_names),
+                "coveredByConfirmedSetCodes": sorted(confirmed_codes),
+            })
+        if uncovered_names:
+            candidates.append({
+                **common, "matchingCardCount": len(uncovered_names),
+                "matchingCardNames": sorted(uncovered_names),
+                "strength": "strong" if len(uncovered_names) >= 2 and days <= STRONG_WINDOW_DAYS else "possible",
+            })
     candidates.sort(key=lambda item: (
         0 if item["strength"] == "strong" else 1,
         -item["matchingCardCount"], item["daysFromPrimaryRelease"], item["code"]
@@ -140,16 +176,18 @@ def analyze_primary(primary_code: str, release_date: str, reconciliation: dict,
     unmatched_count = sum(row.get("status") == "unmatched" for row in gap_rows)
     ambiguous_count = sum(row.get("status") == "ambiguous" for row in gap_rows)
     return {
-        "status": "candidate_codes_found" if candidates else "unresolved_gaps",
+        "status": ("candidate_codes_found" if candidates else
+                   "candidates_covered_by_confirmed_environment" if covered_candidates else "unresolved_gaps"),
         "primarySetCode": primary_code,
         "reconciliationGeneratedAt": reconciliation.get("generatedAt"),
         "unmatchedCount": unmatched_count, "ambiguousCount": ambiguous_count,
-        "candidateSetCodes": candidates, "lookupBatchCount": lookup_batches,
-        "releaseWindowDays": RELEASE_WINDOW_DAYS,
+        "candidateSetCodes": candidates, "coveredCandidateSetCodes": covered_candidates,
+        "lookupBatchCount": lookup_batches, "releaseWindowDays": RELEASE_WINDOW_DAYS,
         "note": (
-            "Same-release exact-name printings are candidate companion codes only. "
-            "Confirm draft-environment membership before running expansion."
+            "Additional same-release printings remain outside confirmed Oracle-identity membership. Review candidate codes before expanding."
             if candidates else
+            "Same-release candidates were found, but their Oracle identities are already covered by the confirmed draft environment. No additional set expansion is indicated."
+            if covered_candidates else
             "Unmatched names remain, but no exact Scryfall printing was found within the release window. "
             "This is an unresolved catalog gap, not proof that no companion sheet exists."
         ),
