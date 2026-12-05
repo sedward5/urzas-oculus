@@ -241,6 +241,8 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(event["processed_data"]["status"], "not_generated")
             self.assertEqual(item["processed_data"]["status"], "not_generated")
             self.assertEqual(item["17lands_status"], "catalog_unavailable_acquisition_retained")
+            self.assertEqual(item["17lands_expectation"]["status"], "acquired_both")
+            self.assertEqual(item["17lands_expectation"]["local_acquired_at"], "2026-11-24T22:08:22Z")
 
     def test_processed_data_requires_manifest_and_valid_declared_json(self):
         with tempfile.TemporaryDirectory() as directory:
