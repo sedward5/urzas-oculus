@@ -48,6 +48,21 @@
   const getScore = card => scores[card.id] || {};
   const colors = card => card.colors || card.color_identity || [];
   const image = card => card.image_uris?.normal || card.card_faces?.[0]?.image_uris?.normal || card.image_uris?.small || card.card_faces?.[0]?.image_uris?.small || "";
+  const manaCost = card => card.mana_cost || card.card_faces?.[0]?.mana_cost || "";
+  const manaSymbols = cost => {
+    const symbols = String(cost || "").match(/\\{[^}]+\\}/g) || [];
+    return symbols.map(symbol => {
+      const filename = symbol.slice(1, -1).toUpperCase().replace(/\\//g, "");
+      if (!/^[A-Z0-9]+$/.test(filename)) return esc(symbol);
+      return `<img class="mana-symbol explorer-mana-symbol" src="https://svgs.scryfall.io/card-symbols/${filename}.svg" alt="${esc(symbol)}" title="${esc(symbol)}" loading="lazy" decoding="async">`;
+    }).join("");
+  };
+  const raritySymbol = card => {
+    const rarity = String(card.rarity || "").toLowerCase();
+    const set = String(card.set || primarySetCode).toLowerCase();
+    if (!/^[a-z0-9]{2,6}$/.test(set)) return `<span class="explorer-rarity-label" data-rarity="${esc(rarity)}">${esc(rarity || "—")}</span>`;
+    return `<img class="explorer-rarity-symbol" data-rarity="${esc(rarity)}" src="https://svgs.scryfall.io/sets/${set}.svg" alt="${esc(rarity || "rarity")} set symbol" title="${esc(rarity || "rarity")}" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'explorer-rarity-label',textContent:this.title}))">`;
+  };
   const esc = value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const percent = value => value == null ? null : (Number(value) * 100).toFixed(1) + "%";
   const predictiveIndex = score => {
@@ -147,7 +162,7 @@
       const sourceSet = String(card.set || primarySetCode).toUpperCase();
       const sourceLabel = sourceSet && sourceSet !== primarySetCode ? ` · ${esc(sourceSet)} companion` : "";
       const oracle = (card.oracle_text || faces[0]?.oracle_text || "").replace(/\n/g, " ").slice(0, 150);
-      return `<article class="explorer-card"><div class="explorer-card-image">${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(card.name)} card">` : ""}</div><div class="explorer-card-body"><h2>${esc(card.name)}</h2><div class="explorer-card-meta">${esc(card.mana_cost || faces[0]?.mana_cost || "")} · MV ${esc(card.mana_value ?? "—")} · ${esc(c)} · ${esc(card.rarity || "")}${sourceLabel}</div><p class="explorer-oracle">${esc(oracle)}</p></div><div class="score-columns">${sourcePanel(card,"oculus")}${sourcePanel(card,"lands")}</div></article>`;
+      return `<article class="explorer-card"><div class="explorer-card-image">${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(card.name)} card">` : ""}</div><div class="explorer-card-body"><h2>${esc(card.name)}</h2><div class="explorer-card-meta"><span class="explorer-mana-cost" aria-label="Mana cost">${manaSymbols(manaCost(card)) || '<span class="explorer-no-cost">—</span>'}</span><span class="explorer-card-rarity" aria-label="Rarity">${raritySymbol(card)}</span>${sourceLabel}</div><p class="explorer-oracle">${esc(oracle)}</p></div><div class="score-columns">${sourcePanel(card,"oculus")}${sourcePanel(card,"lands")}</div></article>`;
     }).join("");
   }
   ids.forEach(element => { element.addEventListener("input", render); element.addEventListener("change", render); });
