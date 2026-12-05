@@ -560,6 +560,68 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["next_step"]["label"], "Review companion set codes")
             self.assertIn("expand-draft-environment.yml", item["next_step"]["url"])
 
+    def test_confirmed_companion_membership_resolves_stale_reconciliation_gaps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            recon = root / "website/static/data/reconciliation/SOS"
+            recon.mkdir(parents=True)
+            (recon / "current.json").write_text(json.dumps({
+                "generatedAt": "2026-12-05T11:10:34Z",
+                "summary": {"metricRecordCount": 10, "identityResolvedCount": 4,
+                            "unmatchedCount": 3, "ambiguousCount": 1},
+                "records": [
+                    {"cardName": "Companion Card A", "status": "unmatched"},
+                    {"cardName": "Companion Card B", "status": "unmatched"},
+                    {"cardName": "Still Missing", "status": "unmatched"},
+                    {"cardName": "Companion Ambiguous", "status": "ambiguous"},
+                ],
+            }))
+            env = root / "website/static/data/draft-environments/SOS"
+            env.mkdir(parents=True)
+            (env / "current.json").write_text(json.dumps({
+                "artifactType": "urzas-oculus-draft-environment",
+                "primarySetCode": "SOS",
+                "setCodes": ["SOS", "SPG", "SOA"],
+                "cardMembership": {
+                    "SPG": {"matchedCardNames": ["Companion Card A", "Companion Card B"]},
+                    "SOA": {"matchedCardNames": ["Companion Ambiguous"]},
+                },
+            }))
+            status = build_ops_inventory.draft_environment_status(root, {"code": "SOS"}, {
+                "status": "candidate_codes_found", "candidateSetCodes": [
+                    {"code": "SPG"}, {"code": "SOA"}
+                ],
+            })
+            self.assertEqual(status["status"], "confirmed_with_gaps")
+            self.assertEqual(status["raw_unmatched_count"], 3)
+            self.assertEqual(status["raw_ambiguous_count"], 1)
+            self.assertEqual(status["environment_resolved_count"], 3)
+            self.assertEqual(status["unmatched_count"], 1)
+            self.assertEqual(status["ambiguous_count"], 0)
+            self.assertEqual(status["confirmed_set_codes"], ["SOS", "SPG", "SOA"])
+
+    def test_unconfirmed_companion_candidate_does_not_resolve_reconciliation_gaps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            recon = root / "website/static/data/reconciliation/SOS"
+            recon.mkdir(parents=True)
+            (recon / "current.json").write_text(json.dumps({
+                "summary": {"unmatchedCount": 1, "ambiguousCount": 0},
+                "records": [{"cardName": "Candidate Only", "status": "unmatched"}],
+            }))
+            env = root / "website/static/data/draft-environments/SOS"
+            env.mkdir(parents=True)
+            (env / "current.json").write_text(json.dumps({
+                "setCodes": ["SOS"],
+                "cardMembership": {"SPG": {"matchedCardNames": ["Candidate Only"]}},
+            }))
+            status = build_ops_inventory.draft_environment_status(root, {"code": "SOS"}, {
+                "status": "candidate_codes_found", "candidateSetCodes": [{"code": "SPG"}],
+            })
+            self.assertEqual(status["status"], "review_required")
+            self.assertEqual(status["unmatched_count"], 1)
+            self.assertEqual(status["environment_resolved_count"], 0)
+
     def test_single_set_with_no_reconciliation_gaps_does_not_need_expansion(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
