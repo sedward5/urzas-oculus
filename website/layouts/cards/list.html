@@ -1,1 +1,59 @@
-{{ define "main" }}<section class="page-content"><div class="eyebrow"><span class="eyebrow-line"></span> LIMITED RESEARCH</div><h1>{{ .Title }}</h1><p class="page-lede">{{ .Description }}</p><div class="set-link-grid">{{ range sort .Pages "Date" "desc" }}<article class="set-link-card"><div class="eyebrow">{{ .Params.set_code }}</div><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p><a class="text-link" href="{{ .RelPermalink }}">Explore cards ↗</a></article>{{ end }}</div></section>{{ end }}
+{{ define "main" }}
+{{ $environments := slice }}
+{{ $environmentPrimaryCodes := slice }}
+{{ range readDir "static/data/draft-environments" }}
+  {{ if .IsDir }}
+    {{ $path := printf "static/data/draft-environments/%s/current.json" .Name }}
+    {{ if fileExists $path }}
+      {{ $environment := readFile $path | transform.Unmarshal }}
+      {{ if eq $environment.artifactType "urzas-oculus-draft-environment" }}
+        {{ $environments = $environments | append $environment }}
+        {{ $environmentPrimaryCodes = $environmentPrimaryCodes | append ($environment.primarySetCode | upper) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<section class="page-content">
+  <div class="eyebrow"><span class="eyebrow-line"></span> LIMITED RESEARCH</div>
+  <h1>{{ .Title }}</h1>
+  <p class="page-lede">{{ .Description }}</p>
+  {{ if gt (len $environments) 0 }}
+    <h2>Expanded draft environments</h2>
+    <div class="set-link-grid">
+      {{ range sort $environments "generatedAt" "desc" }}
+        {{ $environment := . }}
+        {{ $primaryCode := .primarySetCode | upper }}
+        {{ range $.Pages }}
+          {{ if eq (.Params.set_code | upper) $primaryCode }}
+            <article class="set-link-card">
+              <div class="eyebrow">EXPANDED DRAFT ENVIRONMENT · {{ $primaryCode }}</div>
+              <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+              <p>
+                {{ range $i, $set := $environment.sets }}
+                  {{ if gt $i 0 }} · {{ end }}
+                  {{ $code := $set.code | upper }}
+                  {{ $set.name }} ({{ $code }}{{ if eq $code $primaryCode }} primary · {{ $set.cardCount }} cards{{ else }} · {{ with index $environment.cardMembership $code }}{{ .includedCardCount }} included{{ else }}0 included{{ end }}{{ end }})
+                {{ end }}
+              </p>
+              <a class="text-link" href="{{ .RelPermalink }}">Explore expanded card pool ↗</a>
+            </article>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ end }}
+  <h2>Individual set explorers</h2>
+  <div class="set-link-grid">
+    {{ range sort .Pages "Date" "desc" }}
+      {{ if not (in $environmentPrimaryCodes (.Params.set_code | upper)) }}
+        <article class="set-link-card">
+          <div class="eyebrow">{{ .Params.set_code }}</div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p>{{ .Description }}</p>
+          <a class="text-link" href="{{ .RelPermalink }}">Explore cards ↗</a>
+        </article>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

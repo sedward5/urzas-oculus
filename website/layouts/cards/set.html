@@ -1,10 +1,18 @@
 {{ define "main" }}
 {{ $setCode := .Params.set_code | upper }}
 {{ $raw := readFile .Params.cards_data_path | transform.Unmarshal }}
-{{ $cards := $raw }}
+{{ $primaryRecords := $raw }}
 {{ if reflect.IsMap $raw }}
-  {{ $cards = index $raw "cards" }}
-  {{ if not $cards }}{{ $cards = index $raw "data" }}{{ end }}
+  {{ $primaryRecords = index $raw "cards" }}
+  {{ if not $primaryRecords }}{{ $primaryRecords = index $raw "data" }}{{ end }}
+{{ end }}
+{{ if not (reflect.IsSlice $primaryRecords) }}
+  {{ errorf "Card Explorer %s catalog must contain a card array; got %T" $setCode $primaryRecords }}
+{{ end }}
+{{/* Build the output as an explicit slice; never use the source wrapper map as an append target. */}}
+{{ $cards := slice }}
+{{ range $primaryRecords }}
+  {{ $cards = $cards | append . }}
 {{ end }}
 
 {{/* An expansion manifest is optional. When present, its observed printing IDs are authoritative. */}}
@@ -36,18 +44,21 @@
       {{ end }}
       {{ if fileExists $catalogPath }}
         {{ $companionRaw := readFile $catalogPath | transform.Unmarshal }}
-        {{ $companionCards := $companionRaw }}
+        {{ $companionRecords := $companionRaw }}
         {{ if reflect.IsMap $companionRaw }}
-          {{ $companionCards = index $companionRaw "cards" }}
-          {{ if not $companionCards }}{{ $companionCards = index $companionRaw "data" }}{{ end }}
+          {{ $companionRecords = index $companionRaw "cards" }}
+          {{ if not $companionRecords }}{{ $companionRecords = index $companionRaw "data" }}{{ end }}
         {{ end }}
-        {{ range $companionCards }}
+        {{ if not (reflect.IsSlice $companionRecords) }}
+          {{ errorf "Companion Card Explorer catalog %s must contain a card array; got %T" $catalogPath $companionRecords }}
+        {{ end }}
+        {{ range $companionRecords }}
           {{ if and .id (in $includedIDs .id) }}
-            {{ $cards = append $cards . }}
+            {{ $cards = $cards | append . }}
           {{ end }}
         {{ end }}
       {{ end }}
-      {{ $environmentSets = append $environmentSets (dict
+      {{ $environmentSets = $environmentSets | append (dict
         "code" $code
         "name" $setRecord.name
         "includedCardCount" (len $includedIDs)
@@ -62,7 +73,7 @@
 {{ $provenance := dict }}
 {{ $scoreSetCodes := slice $setCode }}
 {{ range $environmentSets }}
-  {{ $scoreSetCodes = append $scoreSetCodes .code }}
+  {{ $scoreSetCodes = $scoreSetCodes | append .code }}
 {{ end }}
 {{ range $scoreSetCodes }}
   {{ $code := . }}
@@ -71,7 +82,11 @@
       {{ range .cards }}
         {{ $scores = merge $scores (dict .printingID .) }}
       {{ end }}
-      {{ $provenance = dict "predictive" .predictive "observed" .observed "readiness" .readiness "limitations" .limitations }}
+      {{ range $printingID, $observed := .reconciledObserved }}
+        {{ $existing := index $scores $printingID | default dict }}
+        {{ $scores = merge $scores (dict $printingID (merge $existing (dict "observed" $observed))) }}
+      {{ end }}
+      {{ $provenance = dict "predictive" .predictive "observed" .observed "readiness" .readiness "limitations" .limitations "reconciliation" .reconciliation }}
     {{ else }}
       {{ range .cards }}
         {{ $predictiveOnly := merge . (dict "observed" (dict)) }}

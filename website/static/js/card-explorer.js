@@ -20,6 +20,11 @@
       const scope = provenance.observed.scope || {};
       details.push(`17Lands ${scope.eventType || "event unknown"} · ${scope.userGroup || "population unknown"} · snapshot ${provenance.observed.snapshotID}`);
     } else details.push("17Lands observations unavailable for this set/scope");
+    const reconciliation = provenance.reconciliation || {};
+    if (reconciliation.joinedCount != null) {
+      const faceMatches = Number(reconciliation.faceNameJoinedCount || 0);
+      details.push(`17Lands name reconciliation: ${reconciliation.joinedCount} unique same-set matches${faceMatches ? ` · ${faceMatches} face-name matches` : ""}`);
+    }
     const environment = provenance.environment || {};
     if (environment.sets?.length) {
       const companions = environment.sets.map(set => `${set.code} ${set.includedCardCount}/${set.catalogCardCount}`).join(" · ");
