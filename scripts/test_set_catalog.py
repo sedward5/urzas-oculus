@@ -185,8 +185,8 @@ class CatalogTests(unittest.TestCase):
                 report=set_catalog.discover(root)
         self.assertEqual(len(report["sets"]),1)
         self.assertEqual(report["sets"][0]["code"],"TRK")
-        self.assertEqual(report["sets"][0]["17lands_status"],"url_not_available")
-        self.assertEqual(report["sets"][0]["17lands_candidates"]["draft"]["status"],"url_not_available")
+        self.assertEqual(report["sets"][0]["17lands_status"],"awaiting_expected_publication")
+        self.assertEqual(report["sets"][0]["17lands_candidates"], {})
         self.assertEqual(report["source_status"]["17lands"]["status"],"unavailable")
         self.assertEqual(report["source_status"]["17lands"]["error_type"],"ValueError")
 
@@ -207,9 +207,45 @@ class CatalogTests(unittest.TestCase):
             (root/"scripts/data/reviewed_cards.json").write_text('{"sets":{}}')
             with patch.object(set_catalog,"fetch",side_effect=fake_fetch), patch.object(set_catalog,"probe_candidate_url",return_value={"status":"url_not_available"}):
                 report=set_catalog.discover(root)
-        self.assertEqual(report["sets"][0]["17lands_status"],"url_not_available")
+        self.assertEqual(report["sets"][0]["17lands_status"],"awaiting_expected_publication")
+        self.assertEqual(report["sets"][0]["17lands_candidates"], {})
         self.assertEqual(report["source_status"]["17lands"]["error_type"],"TimeoutError")
 
+
+    def test_discovery_probes_both_archives_for_an_acquired_set_even_with_partial_listing(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        scryfall = {"data": [{"code": "TRK", "name": "Star Trek", "set_type": "expansion",
+            "released_at": "2026-11-20", "digital": False, "card_count": 311}]}
+        html = """<table><tr><td>TRK</td><td>PremierDraft</td><td>2026-12-04</td>
+        <td><a href="https://17lands-public.s3.amazonaws.com/analysis_data/draft_data/draft_data_public.TRK.PremierDraft.csv.gz">draft</a></td>
+        </tr></table>"""
+        def fake_fetch(url, timeout=90):
+            if url == set_catalog.SETS_API:
+                return json.dumps(scryfall).encode()
+            if url == set_catalog.LANDS:
+                return html.encode()
+            raise AssertionError(url)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "scripts/data").mkdir(parents=True)
+            (root / "scripts/data/reviewed_archetypes.json").write_text('{"sets":{}}')
+            (root / "scripts/data/reviewed_cards.json").write_text('{"sets":{}}')
+            set_root = root / "website/static/data/sets/TRK"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text('{"status":{"scryfall":"acquired"}}')
+            (set_root / "scryfall/trk-cards.json").write_text("[]")
+            with patch.object(set_catalog, "fetch", side_effect=fake_fetch), \
+                 patch.object(set_catalog, "probe_candidate_url", return_value={"status": "available", "http_status": 206}) as probe:
+                report = set_catalog.discover(root)
+        item = report["sets"][0]
+        self.assertTrue(item["17lands_initial_analysis"])
+        self.assertEqual(item["17lands_status"], "available")
+        self.assertEqual(probe.call_count, 2)
+        self.assertEqual(item["17lands_candidates"]["draft"]["status"], "available")
+        self.assertEqual(item["17lands_candidates"]["game"]["status"], "available")
+        self.assertEqual(item["17lands_candidates"]["game"]["http_status"], 206)
 
     def test_candidate_archive_url_uses_public_filename_convention(self):
         self.assertEqual(
