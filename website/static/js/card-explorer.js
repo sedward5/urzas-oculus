@@ -61,7 +61,7 @@
     const rarity = String(card.rarity || "").toLowerCase();
     const set = String(card.set || primarySetCode).toLowerCase();
     if (!/^[a-z0-9]{2,6}$/.test(set)) return `<span class="explorer-rarity-label" data-rarity="${esc(rarity)}">${esc(rarity || "—")}</span>`;
-    return `<img class="explorer-rarity-symbol" data-rarity="${esc(rarity)}" src="https://svgs.scryfall.io/sets/${set}.svg" alt="${esc(rarity || "rarity")} set symbol" title="${esc(rarity || "rarity")}" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'explorer-rarity-label',textContent:this.title}))">`;
+    return `<img class="explorer-rarity-symbol" data-rarity="${esc(rarity)}" src="https://svgs.scryfall.io/sets/${set}.svg" alt="${esc(rarity || "rarity")} set symbol" title="${esc(rarity || "rarity")}" loading="lazy" decoding="async">`;
   };
   const esc = value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const percent = value => value == null ? null : (Number(value) * 100).toFixed(1) + "%";
@@ -164,6 +164,14 @@
       const oracle = (card.oracle_text || faces[0]?.oracle_text || "").replace(/\n/g, " ").slice(0, 150);
       return `<article class="explorer-card"><div class="explorer-card-image">${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(card.name)} card">` : ""}</div><div class="explorer-card-body"><h2>${esc(card.name)}</h2><div class="explorer-card-meta"><span class="explorer-mana-cost" aria-label="Mana cost">${manaSymbols(manaCost(card)) || '<span class="explorer-no-cost">—</span>'}</span><span class="explorer-card-rarity" aria-label="Rarity">${raritySymbol(card)}</span>${sourceLabel}</div><p class="explorer-oracle">${esc(oracle)}</p></div><div class="score-columns">${sourcePanel(card,"oculus")}${sourcePanel(card,"lands")}</div></article>`;
     }).join("");
+    grid.querySelectorAll(".explorer-rarity-symbol").forEach(symbol => {
+      symbol.addEventListener("error", () => {
+        const fallback = document.createElement("span");
+        fallback.className = "explorer-rarity-label";
+        fallback.textContent = symbol.title || "rarity";
+        symbol.replaceWith(fallback);
+      }, { once: true });
+    });
   }
   ids.forEach(element => { element.addEventListener("input", render); element.addEventListener("change", render); });
   render();
