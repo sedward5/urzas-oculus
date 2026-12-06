@@ -51,7 +51,7 @@ Context sensitivity and archetype fit remain separate. They do not contribute to
 
 For the retrospective, we calculate that same index for every paired card. We then rank the cards within each set by Oculus Index and by raw 17Lands Game-in-Hand win rate.
 
-We use midranks for tied values. Both rankings use the same paired-card population. This avoids comparing an Oculus ranking over one pool with a 17Lands ranking over another. The per-card GIH count is a copy-weighted observation count, not a count of independent games. Low-count cards therefore deserve extra caution. The combined artifact also includes an Oculus-smoothed GIH estimate using a prior weight of 40 toward the set baseline. That is our own diagnostic, not a 17Lands-published metric. Raw GIH is the primary comparison here.
+We use midranks for tied values. Both rankings use the same paired-card population. This avoids comparing an Oculus ranking over one pool with a 17Lands ranking over another. The per-card GIH count is a copy-weighted observation count, not a count of independent games. Low-count cards therefore deserve extra caution. The combined artifact also includes an Oculus-smoothed GIH estimate using a prior weight of 40 toward the set baseline. That is our own diagnostic, not a 17Lands-published metric. For example, Gleaming Splendor's raw GIH is 39.05%, while the smoothed estimate is 40.54%. Raw GIH is the primary comparison here.
 
 The primary statistic is Spearman rank correlation. It measures whether cards ranked higher by Oculus also tend to rank higher by 17Lands.
 
@@ -166,7 +166,7 @@ But the current engine does not reliably ask:
 - Does the opponent receive a meaningful benefit?
 - Is the condition realistic in this format?
 
-Heritage Reclamation illustrates the problem. Its detected roles produce an Oculus Index of 3.8, but its GIH result is 50.13% and its maindeck play rate is 13.3%.
+Heritage Reclamation illustrates the problem. Its detected roles produce an Oculus Index of 3.8, but its raw GIH result is 50.10% and its maindeck play rate is 13.3%.
 
 That does not prove the card is bad. It does show that recognizing several jobs is not the same as evaluating how well the card performs them.
 
