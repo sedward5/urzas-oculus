@@ -1,0 +1,108 @@
+{{ define "main" }}
+{{ $setCode := .Params.set_code | upper }}
+{{ $raw := readFile .Params.cards_data_path | transform.Unmarshal }}
+{{ $primaryRecords := $raw }}
+{{ if reflect.IsMap $raw }}
+  {{ $primaryRecords = index $raw "cards" }}
+  {{ if not $primaryRecords }}{{ $primaryRecords = index $raw "data" }}{{ end }}
+{{ end }}
+{{ if not (reflect.IsSlice $primaryRecords) }}
+  {{ errorf "Deck Scan %s catalog must contain a card array; got %T" $setCode $primaryRecords }}
+{{ end }}
+{{ $cards := slice }}
+{{ range $primaryRecords }}{{ $cards = $cards | append . }}{{ end }}
+
+{{/* Match Card Explorer's expanded environment when a reviewed environment exists. */}}
+{{ $environmentPath := printf "static/data/draft-environments/%s/current.json" $setCode }}
+{{ $environment := dict }}
+{{ $environmentSets := slice }}
+{{ if fileExists $environmentPath }}
+  {{ $environment = readFile $environmentPath | transform.Unmarshal }}
+  {{ if ne $environment.artifactType "urzas-oculus-draft-environment" }}{{ errorf "Unsupported draft-environment artifact at %s" $environmentPath }}{{ end }}
+  {{ if ne ($environment.primarySetCode | upper) $setCode }}{{ errorf "Draft-environment primary set does not match Deck Scan set %s" $setCode }}{{ end }}
+  {{ range $environment.sets }}
+    {{ $code := .code | upper }}
+    {{ if ne $code $setCode }}
+      {{ $membership := index $environment.cardMembership $code }}
+      {{ $includedIDs := slice }}
+      {{ with $membership }}{{ $includedIDs = .includedPrintingIDs | default (slice) }}{{ end }}
+      {{ $catalogPath := printf "static/data/sets/%s/scryfall/%s-cards.json" $code ($code | lower) }}
+      {{ if and (gt (len $includedIDs) 0) (not (fileExists $catalogPath)) }}{{ errorf "Expanded Deck Scan is missing companion catalog %s" $catalogPath }}{{ end }}
+      {{ if fileExists $catalogPath }}
+        {{ $companionRaw := readFile $catalogPath | transform.Unmarshal }}
+        {{ $companionRecords := $companionRaw }}
+        {{ if reflect.IsMap $companionRaw }}{{ $companionRecords = index $companionRaw "cards" }}{{ if not $companionRecords }}{{ $companionRecords = index $companionRaw "data" }}{{ end }}{{ end }}
+        {{ if not (reflect.IsSlice $companionRecords) }}{{ errorf "Companion Deck Scan catalog %s must contain a card array; got %T" $catalogPath $companionRecords }}{{ end }}
+        {{ range $companionRecords }}{{ if and .id (in $includedIDs .id) }}{{ $cards = $cards | append . }}{{ end }}{{ end }}
+      {{ end }}
+      {{ $environmentSets = $environmentSets | append (dict "code" $code "name" .name) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* Keep observed data tied to the selected format. Companion sets contribute predictive scores only. */}}
+{{ $scores := dict }}
+{{ $primaryEnvironmentScoreSet := dict }}
+{{ with index site.Data.card_scores_environment.sets $setCode }}{{ $primaryEnvironmentScoreSet = . }}{{ end }}
+{{ $scoreSetCodes := slice $setCode }}
+{{ range $environmentSets }}{{ $scoreSetCodes = $scoreSetCodes | append .code }}{{ end }}
+{{ range $scoreSetCodes }}
+  {{ $code := . }}
+  {{ with index site.Data.card_scores.sets $code }}
+    {{ if eq $code $setCode }}
+      {{ range .cards }}{{ $scores = merge $scores (dict .printingID .) }}{{ end }}
+      {{ range $printingID, $observed := .reconciledObserved }}
+        {{ $existing := index $scores $printingID | default dict }}
+        {{ $scores = merge $scores (dict $printingID (merge $existing (dict "observed" $observed))) }}
+      {{ end }}
+    {{ else }}
+      {{ range .cards }}
+        {{ $predictiveOnly := merge . (dict "observed" (dict)) }}
+        {{ $environmentObserved := index (index $primaryEnvironmentScoreSet "environmentReconciledObserved" | default dict) .printingID }}
+        {{ if $environmentObserved }}{{ $predictiveOnly = merge (dict "observed" $environmentObserved) $predictiveOnly }}{{ end }}
+        {{ $scores = merge $scores (dict .printingID $predictiveOnly) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ range $printingID, $observed := $primaryEnvironmentScoreSet.environmentReconciledObserved }}
+  {{ $existing := index $scores $printingID | default dict }}
+  {{ $scores = merge $scores (dict $printingID (merge $existing (dict "observed" $observed))) }}
+{{ end }}
+
+<article class="page-content card-explorer-page deck-scan-page">
+  <div class="eyebrow"><span class="eyebrow-line"></span> {{ $setCode }} · DECK SCAN</div>
+  <h1>{{ .Title }}</h1>
+  <p class="page-lede">{{ .Description }}</p>
+  <p><a class="text-link" href="{{ .Params.card_explorer_url }}">← Back to {{ .Params.set_name }} Card Explorer</a></p>
+  <section class="deck-scan-intro">
+    <p>Paste a deck export from MTG Arena. Deck Scan matches each printing to this draft environment and shows the published Oculus and 17Lands metrics available for it. Cards without a match remain visible and are marked unavailable.</p>
+    <p>Your list stays in this browser. Scanning creates a shareable permalink; no deck is uploaded or saved on a server.</p>
+  </section>
+  <section id="deck-scan-entry" class="deck-scan-entry">
+    <label for="deck-scan-input">Arena deck export</label>
+    <textarea id="deck-scan-input" rows="14" spellcheck="false" placeholder="Deck&#10;1 Card Name (SET) 123&#10;2 Another Card (SET) 45&#10;&#10;Sideboard&#10;1 Sideboard Card (SET) 67"></textarea>
+    <div class="deck-scan-actions">
+      <button id="deck-scan-submit" type="button" class="button-primary">Scan deck</button>
+      <span id="deck-scan-input-status" class="score-sample" role="status"></span>
+    </div>
+  </section>
+  <section id="deck-scan-results" class="deck-scan-results" hidden>
+    <div class="deck-scan-result-heading">
+      <div><h2>Main deck</h2><p id="deck-scan-main-count" class="score-sample"></p></div>
+      <div class="deck-scan-result-actions"><button id="deck-scan-copy" type="button">Copy permalink</button><button id="deck-scan-edit" type="button">Edit list</button></div>
+    </div>
+    <p id="deck-scan-link-status" class="score-sample" role="status"></p>
+    <div id="deck-scan-main" class="deck-scan-columns"></div>
+    <section class="deck-scan-sideboard-section">
+      <h2>Sideboard</h2><p id="deck-scan-side-count" class="score-sample"></p>
+      <div id="deck-scan-sideboard" class="deck-scan-columns"></div>
+    </section>
+    <p id="deck-scan-unmatched" class="deck-scan-unmatched" hidden></p>
+  </section>
+</article>
+<script id="deck-scan-data" type="application/json">{{ $cards | jsonify | safeJS }}</script>
+<script id="deck-scan-scores" type="application/json">{{ $scores | jsonify | safeJS }}</script>
+<script id="deck-scan-config" type="application/json">{{ dict "setCode" $setCode "setName" .Params.set_name | jsonify | safeJS }}</script>
+<script src="/js/deck-scan.js" defer></script>
+{{ end }}

@@ -9,7 +9,7 @@
 <article class="page-content archetype-set-page">
   <div class="eyebrow"><span class="eyebrow-line"></span> {{ .Params.set_code }} · PRELIMINARY LIMITED INTELLIGENCE</div>
   <h1>{{ .Title }}</h1>
-  {{ with site.GetPage (printf "/cards/%s" (lower $.Params.set_code)) }}<p><a class="text-link" href="{{ .RelPermalink }}">Browse all {{ $.Title }} cards ↗</a></p>{{ end }}
+  {{ with site.GetPage (printf "/cards/%s" (lower $.Params.set_code)) }}<p><a class="text-link" href="{{ .RelPermalink }}">Browse all {{ $.Title }} cards ↗</a> · <a class="text-link" href="/cards/{{ lower $.Params.set_code }}/deck-scan/">Scan a deck ↗</a></p>{{ end }}
   <p class="page-lede">{{ .Description }}</p>
   <figure class="archetype-overview">
     <img src="{{ $overview.url }}" alt="{{ $overview.alt }}" fetchpriority="high" loading="eager">

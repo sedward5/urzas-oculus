@@ -112,7 +112,7 @@
   <div class="eyebrow"><span class="eyebrow-line"></span> {{ $setCode }} · CARD EXPLORER</div>
   <h1>{{ .Title }}</h1>
   <p class="page-lede">{{ .Description }}</p>
-  <p><a class="text-link" href="{{ .Params.archetype_url }}">← Back to {{ .Title | replaceRE " Card Explorer$" "" }} set page</a></p>
+  <p><a class="text-link" href="{{ .Params.archetype_url }}">← Back to {{ .Title | replaceRE " Card Explorer$" "" }} set page</a> · <a class="text-link" href="/cards/{{ lower $setCode }}/deck-scan/">Scan a deck ↗</a></p>
   <section class="metrics-explainer">
     <h2>Two independent kinds of evidence</h2>
     <p><strong>Oculus Pick Index</strong> is an experimental blend of baseline power (50%), role value (30%), and synergy potential (20%). Its letter grade ranks cards within the displayed card pool; it does not account for your draft pool. The underlying dimensions and confidence labels remain visible.</p>
