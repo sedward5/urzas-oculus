@@ -1635,7 +1635,6 @@
   },
   "validation_audit": {
     "source_file": "website/static/data/sets/HOB/scryfall/hob-cards.json",
-    "source_retrieved_at": "2026-11-24T22:08:22.622314+00:00",
     "card_count": 193,
     "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
     "archetypes": {
@@ -1655,11 +1654,16 @@
           "status": "matched"
         },
         "second-card-enabler": {
-          "matched_card_count": 3,
+          "matched_card_count": 23,
           "sample_card_names": [
-            "Lakeshore Apothecary",
-            "Master's Councillors",
-            "Bard the Bowman"
+            "Belladonna Took",
+            "Gleaming Splendor",
+            "Kíli the Resourceful",
+            "Bilbo, Luckwearer // Burglar's Plot",
+            "Bilbo Baggins, Burglar // Take a Glance",
+            "Elrond, Moon-Reader",
+            "Fateful Discovery",
+            "Old Fat Spider Can't See Me"
           ],
           "status": "matched"
         },
@@ -1710,16 +1714,22 @@
           "status": "matched"
         },
         "sacrifice-payoff": {
-          "matched_card_count": 1,
+          "matched_card_count": 4,
           "sample_card_names": [
-            "The Sackville-Bagginses"
+            "Lake-town Lookout",
+            "Front Porch Sentries",
+            "Rhovanion Rampager",
+            "Fearsome Goblin Pair"
           ],
           "status": "matched"
         },
         "sacrifice-conversion": {
-          "matched_card_count": 1,
+          "matched_card_count": 4,
           "sample_card_names": [
-            "The Sackville-Bagginses"
+            "The Sackville-Bagginses",
+            "Stir Up Trouble",
+            "Snowslope Hunter",
+            "Bolg of the North"
           ],
           "status": "matched"
         }
@@ -1810,16 +1820,15 @@
           "status": "matched"
         },
         "storied-threshold-payoff": {
-          "matched_card_count": 9,
+          "matched_card_count": 7,
           "sample_card_names": [
             "Dáin, Lord of the Iron Hills",
             "Fíli the Pathfinder",
             "Kíli the Resourceful",
             "Ori, Keeper of Songs",
-            "Balin, Loremaster",
-            "Bombur, Gentle Dreamer",
             "Óin the Brave",
-            "Bifur, Melodic Rider"
+            "Bifur, Melodic Rider",
+            "Thorin Oakenshield"
           ],
           "status": "matched"
         },
@@ -1858,6 +1867,13 @@
             "Dancing from Dark to Dawn",
             "Silvan Reveler",
             "Thranduil, Sindarin Liege // Silvan Rally"
+          ],
+          "status": "matched"
+        },
+        "elf-entry-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Woodland Weavemaster"
           ],
           "status": "matched"
         }
