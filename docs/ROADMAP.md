@@ -2,11 +2,13 @@
 
 ## Next methodology milestone: archetype-specific synergy
 
-- [x] Create initial per-archetype synergy policy artifacts for HOB, ECL, TDM, TRK, SOS, and TLA.
-- [x] Render policy guidance on reviewed and preliminary archetype pages; expose policy readiness in Ops.
-- [x] Make the Integrate gate and Build Set Page workflow require a reviewed policy artifact matching the set's reviewed archetype names.
-- [ ] Human-review each initial policy against its exact Wizards guide, Oracle text, and format-specific constraints; change `review_status` to `reviewed` only after approval.
-- [ ] After the six policies are reviewed, design Scoring Model 0.2.0 to consume structured archetype-specific interactions without confusing mechanic mentions, costs, conditions, and mutually exclusive modes.
+- [x] Create executable schema v2 policies for all 45 archetypes across HOB, ECL, TDM, TRK, SOS, and TLA.
+- [x] Add a portable JSON selector grammar and deterministic Python reference evaluator; run it against all 1,610 acquired Scryfall cards.
+- [x] Audit every selector, remove unmatched speculative rules, preserve match samples, and report archetypes with enablers but no explicit payoffs.
+- [x] Explore Scryfall watermark distributions; keep watermark evidence diagnostic-only with zero scoring effect.
+- [x] Add reminder-text stripping, global best-mode modal aggregation, cost annotations, Ops prompt, schema tests, and the reviewed-catalog policy references.
+- [ ] Human-review all six policy artifacts, including match samples, role weights, modal behavior, and watermark interpretations; change `review_status` only after approval.
+- [ ] After approval, design Scoring Model 0.2.0 to consume the deterministic policies and calibrate weights against 17Lands without treating the current policy score as validated production output.
 
 See [Archetype synergy specifications](ARCHETYPE_SYNERGY.md). Policy artifacts are not live scoring rules and do not modify published predictions.
 
