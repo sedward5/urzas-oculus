@@ -299,11 +299,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "enabler_only",
+        "coverage_status": "enabler_and_payoff",
         "matched_roles": [
-          "enabler"
+          "enabler",
+          "payoff"
         ],
-        "note": "No distinct payoff selector matched the acquired card catalog. The policy intentionally preserves only evidenced enablers/support; do not invent a payoff or award positive credit for costs and thresholds."
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and are not proof of deck-level density."
       }
     },
     {
@@ -1226,11 +1227,13 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "enabler_only",
+        "coverage_status": "enabler_and_payoff",
         "matched_roles": [
-          "enabler"
+          "bridge",
+          "enabler",
+          "payoff"
         ],
-        "note": "No distinct payoff selector matched the acquired card catalog. The policy intentionally preserves only evidenced enablers/support; do not invent a payoff or award positive credit for costs and thresholds."
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and are not proof of deck-level density."
       }
     },
     {
@@ -3239,7 +3242,6 @@
   },
   "validation_audit": {
     "source_file": "website/static/data/sets/TDM/scryfall/tdm-cards.json",
-    "source_retrieved_at": "2026-12-02T17:29:17.447927+00:00",
     "card_count": 276,
     "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
     "archetypes": {
@@ -3259,7 +3261,7 @@
           "status": "matched"
         },
         "counter-enabler": {
-          "matched_card_count": 26,
+          "matched_card_count": 29,
           "sample_card_names": [
             "Duty Beyond Death",
             "Elspeth, Storm Slayer",
@@ -3276,6 +3278,13 @@
           "matched_card_count": 1,
           "sample_card_names": [
             "Great Arashin City"
+          ],
+          "status": "matched"
+        },
+        "counter-trigger-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Stalwart Successor"
           ],
           "status": "matched"
         }
@@ -3384,6 +3393,28 @@
             "Shock Brigade"
           ],
           "status": "matched"
+        },
+        "mobilize-death-payoff": {
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Venerated Stormsinger",
+            "Host of the Hereafter"
+          ],
+          "status": "matched"
+        },
+        "token-sacrifice-draw-bridge": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Hardened Tactician"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-for-removal-bridge": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Worthy Cost"
+          ],
+          "status": "matched"
         }
       },
       "temur-harmonize": {
@@ -3402,16 +3433,16 @@
           "status": "matched"
         },
         "large-creature-enabler": {
-          "matched_card_count": 39,
+          "matched_card_count": 82,
           "sample_card_names": [
+            "Arashin Sunshield",
+            "Clarion Conqueror",
+            "Dragonback Lancer",
+            "Furious Forebear",
+            "Loxodon Battle Priest",
+            "Riling Dawnbreaker // Signaling Roar",
             "Salt Road Packbeast",
-            "Ambling Stormshell",
-            "Constrictor Sage",
-            "Dirgur Island Dragon // Skimming Strike",
-            "Marang River Regent // Coil and Catch",
-            "Adorned Crocodile",
-            "Gurmag Rakshasa",
-            "Hundred-Battle Veteran"
+            "Wayspeaker Bodyguard"
           ],
           "status": "matched"
         },
@@ -3426,6 +3457,13 @@
             "Devoted Duelist",
             "Equilibrium Adept",
             "Jeskai Devotee"
+          ],
+          "status": "matched"
+        },
+        "harmonize-token-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Mammoth Bellow"
           ],
           "status": "matched"
         }
@@ -3516,6 +3554,21 @@
             "Sunpearl Kirin",
             "Dirgur Island Dragon // Skimming Strike",
             "Unending Whisper"
+          ],
+          "status": "matched"
+        },
+        "three-color-spell-mana-enabler": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Narset's Rebuke"
+          ],
+          "status": "matched"
+        },
+        "prowess-payoff": {
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Meticulous Artisan",
+            "Jeskai Brushmaster"
           ],
           "status": "matched"
         }
