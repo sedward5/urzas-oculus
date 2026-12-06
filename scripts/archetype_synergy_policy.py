@@ -14,6 +14,7 @@ from typing import Any
 
 ENGINE = "urzas-oculus-archetype-synergy-policy"
 ENGINE_VERSION = "1.1.0"
+SUPPORTED_ENGINE_VERSIONS = {"1.0.0", ENGINE_VERSION}
 ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness", "is_player_modal"}
 ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals", "matches"}
 ALLOWED_ROLES = {"enabler", "payoff", "bridge", "support"}
@@ -82,7 +83,7 @@ def validate_policy(policy: dict) -> list[str]:
     if policy.get("policy_contract", {}).get("engine") != ENGINE:
         errors.append("policy_contract.engine is missing or unsupported")
     contract = policy.get("policy_contract") or {}
-    if contract.get("engine_version") != ENGINE_VERSION:
+    if contract.get("engine_version") not in SUPPORTED_ENGINE_VERSIONS:
         errors.append("policy_contract.engine_version is missing or unsupported")
     if contract.get("text_normalization", {}).get("strip_parenthetical_reminder_text") is not True:
         errors.append("policy_contract must require parenthetical reminder-text stripping")

@@ -152,7 +152,7 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
         dilemma = next(a for a in result["archetypes"] if a["archetype_name"] == "Dilemma Control")
         self.assertNotIn("enabler", dilemma["matched_signals"])
 
-        officer = next(a for a in policy["archetypes"] if a["archetype_name"] == "Command 8+ Total Power")
+        officer = next(a for a in policy["archetypes"] if a["name"] == "Command 8+ Total Power")
         officer_signal = next(s for s in officer["scoring_policy"]["signals"] if s["id"] == "officer-enabler")
         from scripts.archetype_synergy_policy import selector_matches
         self.assertTrue(selector_matches(officer_signal["selector"], {
