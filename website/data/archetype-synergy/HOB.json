@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "set_code": "HOB",
+  "set_name": "Magic: The Gathering | The Hobbit",
+  "source_url": "https://magic.wizards.com/en/news/feature/the-hobbit-prerelease-guide",
+  "spec_version": "0.1.0",
+  "review_status": "needs_review",
+  "status_note": "Initial archetype-specific policy draft. Not an implemented scoring rule or approved card relationship catalog.",
+  "evaluation_contract": {
+    "purpose": "Define archetype-specific evidence interpretation for synergy potential. This is a policy artifact, not a card list or a live scoring implementation.",
+    "positive_credit": "Award positive synergy only when a card is a plausible enabler, payoff, or bridge in a documented interaction. Identify the role and the interaction; do not count mechanic mentions.",
+    "downside": "Record costs, restrictions, timing, color/curve pressure, resource consumption, and fragility separately. A mechanic that is a cost or condition is not positive synergy by default.",
+    "modality": "Evaluate each mode as an alternative. Credit flexibility once when it materially broadens useful coverage; never sum mutually exclusive modes as simultaneous roles.",
+    "evidence": "Ground archetype definitions in the cited Wizards guide and card-level assignments in exact Oracle text plus retained source evidence. Mark uncertainty; do not infer card relationships from color identity or archetype labels.",
+    "missing_data": "Missing evidence is unknown, never zero and never a negative relationship.",
+    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review."
+  },
+  "archetypes": [
+    {
+      "name": "Humans",
+      "strategy_basis": "Recruit, draw your second card, and create Human Soldier tokens.",
+      "positive_enablers": "Recruit/loot effects that draw then discard; repeatable second-card draw; token creation that supplies Human Soldiers.",
+      "positive_payoffs": "Payoffs explicitly triggered by drawing a second card; effects that reward or multiply Human tokens; cards that turn the token board into pressure or value.",
+      "downside_and_constraints": "Do not reward generic card draw unless it can reliably reach the second-card threshold. Discard is a cost unless the discarded card creates value or can be reused. Count a recruit action once; do not separately award draw, discard, and token as unrelated full payoffs.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Goblins",
+      "strategy_basis": "Amass, then sacrifice creatures and artifacts for value.",
+      "positive_enablers": "Amass or other repeatable token production; expendable creatures/artifacts; low-cost fodder.",
+      "positive_payoffs": "Payoffs that trigger on sacrifice, death, or artifact departure; outlets that convert spare bodies/artifacts into cards, damage, mana, or board advantage.",
+      "downside_and_constraints": "A sacrifice outlet is not automatically a payoff. Sacrificing a valuable permanent is a cost unless the card replaces or exceeds it. Amass contributes only when the resulting Army is useful or interacts with the payoff.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Wolves",
+      "strategy_basis": "Use ferocious and creatures with power 4 or greater.",
+      "positive_enablers": "Efficient ways to reach four power; temporary or permanent power boosts; creatures that naturally meet the threshold.",
+      "positive_payoffs": "Ferocious payoffs and effects explicitly improved by a creature with power 4 or greater; combat rewards that convert the large body into advantage.",
+      "downside_and_constraints": "A printed 4-power creature is an enabler only if it is playable on curve and survives long enough to matter. Temporary boosts count only for windows where the payoff can trigger. Do not treat generic high power as synergy without a connected payoff.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Dwarves",
+      "strategy_basis": "Build around legendary cards, artifacts, and Sagas.",
+      "positive_enablers": "Legendary permanents, artifact production, artifact recursion, and Sagas that create useful board or resource effects.",
+      "positive_payoffs": "Payoffs that count or reward legendary permanents, artifacts, or Saga casts/chapters; effects that reuse or sacrifice artifacts profitably.",
+      "downside_and_constraints": "Artifact or legendary type alone is not a synergy payoff. Track Sagas by relevant chapter timing and final sacrifice/transform effects. Avoid double-counting one permanent as several independent enablers when the payoff checks only one shared property.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Elves",
+      "strategy_basis": "Develop mana and take advantage of landfall.",
+      "positive_enablers": "Extra land plays, land search/ramp, land return/replay, and reliable land drops.",
+      "positive_payoffs": "Landfall triggers, payoffs for playing multiple lands, and cards whose value scales with available mana or repeated land entry.",
+      "downside_and_constraints": "Mana acceleration is support, not landfall synergy by itself. Count a landfall enabler only when the card increases land-entry frequency or makes the payoff more valuable. Consider color and timing requirements.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    }
+  ]
+}
