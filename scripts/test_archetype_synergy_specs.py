@@ -23,6 +23,7 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                 spec = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(spec.get("schema_version"), 2)
                 self.assertEqual(spec.get("policy_bundle_version"), "1.0.0")
+                self.assertEqual(spec["policy_contract"]["engine_version"], "1.1.0")
                 self.assertEqual(validate_policy(spec), [])
                 self.assertEqual(spec["policy_contract"]["watermark_policy"]["scoring_effect"], 0)
                 self.assertEqual(spec.get("set_code"), code)
@@ -89,6 +90,30 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                 self.assertEqual(archetype["synergy_policy_status"], "needs_review")
                 self.assertEqual(archetype["synergy_policy_ref"],
                                  f"website/data/archetype-synergy/{code}.json#{archetype['id']}")
+
+    def test_trk_review_uses_actual_set_interactions_and_removes_dead_legs(self):
+        spec = json.loads((SPECS / "TRK.json").read_text(encoding="utf-8"))
+        by_name = {entry["name"]: entry for entry in spec["archetypes"]}
+        spacecraft = by_name["Spacecraft and Artificers"]["scoring_policy"]["signals"]
+        self.assertIn("charge-counter-enabler", {signal["id"] for signal in spacecraft})
+        self.assertNotIn("station-payoff", {signal["id"] for signal in spacecraft})
+        dilemma = by_name["Dilemma Control"]["scoring_policy"]["signals"]
+        self.assertIn("modal-choice-enabler", {signal["id"] for signal in dilemma})
+        self.assertNotIn("modal-answer-support", {signal["id"] for signal in dilemma})
+        borg = by_name["Borg Artifact Creatures"]["scoring_policy"]["signals"]
+        self.assertIn("artifact-creature-token-enabler", {signal["id"] for signal in borg})
+        self.assertNotIn("artifact-token-enabler", {signal["id"] for signal in borg})
+        scientists = by_name["Scientists and Noncreatures"]["scoring_policy"]["signals"]
+        self.assertIn("noncreature-spell-payoff", {signal["id"] for signal in scientists})
+        self.assertNotIn("scientist-payoff", {signal["id"] for signal in scientists})
+        graveyard = by_name["Archaeology Graveyard"]["scoring_policy"]["signals"]
+        self.assertIn("leaves-graveyard-payoff", {signal["id"] for signal in graveyard})
+        self.assertIn("graveyard-cast-enabler", {signal["id"] for signal in graveyard})
+        power = by_name["Command 8+ Total Power"]["scoring_policy"]["signals"]
+        self.assertIn("high-power-creature-enabler", {signal["id"] for signal in power})
+        worlds = by_name["Strange New Worlds"]["scoring_policy"]["signals"]
+        self.assertIn("planet-token-enabler", {signal["id"] for signal in worlds})
+        self.assertIn("nonbasic-land-enabler", {signal["id"] for signal in worlds})
 
     def test_policy_contract_does_not_treat_mechanic_mentions_as_synergy(self):
         for path in sorted(SPECS.glob("*.json")):

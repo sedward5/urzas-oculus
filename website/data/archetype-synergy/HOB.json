@@ -1540,25 +1540,28 @@
   ],
   "policy_contract": {
     "engine": "urzas-oculus-archetype-synergy-policy",
-    "engine_version": "1.0.0",
+    "engine_version": "1.1.0",
     "supported_fields": [
       "oracle_text",
       "type_line",
       "keywords",
       "mana_value",
       "power",
-      "toughness"
+      "toughness",
+      "is_player_modal"
     ],
     "selector_grammar": [
       "all",
       "any",
-      "field/op/value"
+      "field/op/value",
+      "is_player_modal derived from Oracle modal instructions and bulleted mode lists"
     ],
     "operators": {
       "contains": "case-insensitive substring; for arrays, exact case-insensitive member",
       "gte": "numeric greater-than-or-equal",
       "lte": "numeric less-than-or-equal",
-      "equals": "case-insensitive exact scalar match"
+      "equals": "case-insensitive exact scalar match, including derived booleans",
+      "matches": "case-insensitive regular expression against scalar text fields; supports multiline matching"
     },
     "scoring": {
       "base_score": 1,

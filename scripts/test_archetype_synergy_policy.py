@@ -134,6 +134,32 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
         self.assertEqual(result["matched_signals"]["enabler"], ["make-token"])
         self.assertEqual(result["matched_signals"]["payoff"], ["token-payoff"])
 
+    def test_player_modal_enabler_excludes_target_choices_and_regex_handles_plural_tokens(self):
+        policy = self.load_policy("TRK")
+        modal = {
+            "name": "Modal Choice", "type_line": "Sorcery",
+            "oracle_text": "Choose one —\n• Draw a card.\n• Destroy target creature.",
+        }
+        result = evaluate_card(modal, policy)
+        dilemma = next(a for a in result["archetypes"] if a["archetype_name"] == "Dilemma Control")
+        self.assertIn("modal-choice-enabler", dilemma["matched_signals"]["enabler"])
+
+        target_only = {
+            "name": "Target Choice", "type_line": "Sorcery",
+            "oracle_text": "Choose up to one target creature. It gets +1/+1 until end of turn.",
+        }
+        result = evaluate_card(target_only, policy)
+        dilemma = next(a for a in result["archetypes"] if a["archetype_name"] == "Dilemma Control")
+        self.assertNotIn("enabler", dilemma["matched_signals"])
+
+        officer = next(a for a in policy["archetypes"] if a["archetype_name"] == "Command 8+ Total Power")
+        officer_signal = next(s for s in officer["scoring_policy"]["signals"] if s["id"] == "officer-enabler")
+        from scripts.archetype_synergy_policy import selector_matches
+        self.assertTrue(selector_matches(officer_signal["selector"], {
+            "type_line": "Sorcery",
+            "oracle_text": "Create two 1/1 red Officer creature tokens.",
+        }))
+
     def test_watermark_alone_never_creates_synergy(self):
         policy = self.load_policy("SOS")
         card = {"id": "watermark-only", "name": "Unknown", "watermark": "silverquill",

@@ -13,9 +13,9 @@ from pathlib import Path
 from typing import Any
 
 ENGINE = "urzas-oculus-archetype-synergy-policy"
-ENGINE_VERSION = "1.0.0"
-ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness"}
-ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals"}
+ENGINE_VERSION = "1.1.0"
+ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness", "is_player_modal"}
+ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals", "matches"}
 ALLOWED_ROLES = {"enabler", "payoff", "bridge", "support"}
 
 
@@ -28,6 +28,8 @@ def _get(card: dict, field: str):
         "power": ("power",),
         "toughness": ("toughness",),
     }
+    if field == "is_player_modal":
+        return _is_player_modal(card)
     for key in aliases[field]:
         if key in card and card[key] is not None:
             return card[key]
@@ -45,6 +47,9 @@ def _condition_matches(condition: dict, card: dict, text: str) -> bool:
         return str(expected).casefold() in str(actual).casefold()
     if op == "equals":
         return str(actual).casefold() == str(expected).casefold()
+    if op == "matches":
+        values = actual if isinstance(actual, list) else [actual]
+        return any(re.search(str(expected), str(value), re.IGNORECASE | re.DOTALL) for value in values)
     if op in {"gte", "lte"}:
         try:
             left, right = float(actual), float(expected)
@@ -164,6 +169,11 @@ def _validate_selector(selector: Any):
             raise ValueError(f"unsupported operator {selector.get('op')}")
         if "value" not in selector:
             raise ValueError("selector value is required")
+        if selector["op"] == "matches":
+            try:
+                re.compile(str(selector["value"]), re.IGNORECASE | re.DOTALL)
+            except re.error as error:
+                raise ValueError(f"invalid selector regular expression: {error}") from error
         return
     if "all" in selector or "any" in selector:
         key = "all" if "all" in selector else "any"
@@ -183,6 +193,26 @@ def _strip_reminder_text(value: str) -> str:
         previous = cleaned
         cleaned = re.sub(r"\([^()]*\)", " ", cleaned)
     return re.sub(r"[ \t]+", " ", cleaned)
+
+
+def _is_player_modal(card: dict) -> bool:
+    """True only when Oracle text has a real bulleted modal choice made by the player."""
+    faces = card.get("card_faces") or card.get("cardFaces") or []
+    texts = [face.get("oracle_text") or face.get("oracleText") or "" for face in faces] if faces else [_get(card, "oracle_text") or ""]
+    for raw in texts:
+        lines = _strip_reminder_text(str(raw)).splitlines()
+        first_bullet = next((index for index, line in enumerate(lines) if line.lstrip().startswith("•")), None)
+        if first_bullet is None:
+            continue
+        bullets = sum(1 for line in lines[first_bullet:] if line.lstrip().startswith("•"))
+        if bullets < 2:
+            continue
+        header = "\n".join(lines[:first_bullet])
+        if re.search(r"\b(?:target )?opponent chooses\b", header, re.IGNORECASE):
+            continue
+        if re.search(r"\bchoose\s+(?:one|two|three|one or more|up to (?:one|two|three)|any number)\b", header, re.IGNORECASE):
+            return True
+    return False
 
 
 def _oracle_modes(card: dict, modal_policy: dict) -> list[str]:
