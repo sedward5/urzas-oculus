@@ -48,7 +48,7 @@
             "selector": {
               "field": "oracle_text",
               "op": "contains",
-              "value": "draw your second card each turn"
+              "value": "draw a card"
             },
             "rationale": "Repeated second-card draw directly enables the archetype's threshold."
           },
@@ -341,7 +341,7 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you sacrifice"
+                  "value": "whenever you sacrifice a creature"
                 },
                 {
                   "field": "oracle_text",
@@ -351,7 +351,12 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever an artifact is put into a graveyard from the battlefield"
+                  "value": "when this creature dies"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever this creature dies"
                 }
               ]
             },
@@ -373,7 +378,22 @@
                     {
                       "field": "oracle_text",
                       "op": "contains",
+                      "value": "sacrifice another creature"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
                       "value": "sacrifice an artifact"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice another artifact"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice an artifact or creature"
                     },
                     {
                       "field": "oracle_text",
@@ -408,6 +428,16 @@
                       "field": "oracle_text",
                       "op": "contains",
                       "value": "put a +1/+1 counter"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "exile the top card"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "destroy target"
                     }
                   ]
                 }
@@ -995,9 +1025,9 @@
             "role": "payoff",
             "points": 2,
             "selector": {
-              "field": "keywords",
+              "field": "oracle_text",
               "op": "contains",
-              "value": "Storied"
+              "value": "as long as you have an enduring story"
             },
             "rationale": "The Storied keyword is the set's explicit threshold ability: it checks the combined artifact, legendary, and Saga package."
           },
@@ -1288,6 +1318,26 @@
               ]
             },
             "rationale": "Explicitly rewards land entry."
+          },
+          {
+            "id": "elf-entry-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever another elf you control enters"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever an elf enters the battlefield under your control"
+                }
+              ]
+            },
+            "rationale": "Rewards the Elf-centric branch of the published Elves plan, alongside the landfall engine."
           }
         ],
         "role_caps": {
