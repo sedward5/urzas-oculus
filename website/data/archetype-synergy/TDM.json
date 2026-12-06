@@ -22,7 +22,8 @@
       "positive_enablers": "Endure/Spirit token creation, counter placement, counter movement, and ways to preserve or multiply modified creatures.",
       "positive_payoffs": "Payoffs for creatures with counters, modified creatures, Spirit tokens, or counters entering/moving; combat/value effects that scale with a growing board.",
       "downside_and_constraints": "Endure may create a token or place a counter; treat those as linked modes of one action, not two independent enablers. Counter placement is not positive if it is only a cost or temporary burden.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Jeskai Flurry",
@@ -30,7 +31,8 @@
       "positive_enablers": "Cheap spells, cost reduction, spell recursion, instant-speed plays, and cards that replace themselves to sustain spell sequences.",
       "positive_payoffs": "Flurry triggers and other payoffs that reward a second spell or multiple spells in one turn.",
       "downside_and_constraints": "Count distinct casts in the same turn, not spell count across a game. A single modal spell is one cast. Include mana and card costs; a high-cost spell may be a payoff but a poor enabler.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Sultai Renew",
@@ -38,7 +40,8 @@
       "positive_enablers": "Self-mill, discard, sacrifice, and effects that put cards into or move cards within the graveyard.",
       "positive_payoffs": "Renew and other payoffs that improve when cards leave the graveyard or use graveyard resources; recursion and creature growth tied to those movements.",
       "downside_and_constraints": "Distinguish cards entering the graveyard from leaving it. Exiling a card can fuel a payoff but may consume a recursion target. Don't award generic graveyard text without a directional interaction.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Mardu Mobilize",
@@ -46,7 +49,8 @@
       "positive_enablers": "Token makers, attack triggers, repeatable creature production, and effects that create multiple bodies.",
       "positive_payoffs": "Payoffs for attacking with multiple creatures, token count, go-wide combat, or sacrificing tokens for value.",
       "downside_and_constraints": "Token production alone is not enough to call a card a payoff. Consider token size, summoning sickness, color, and whether the card requires attacking or sacrificing the tokens.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Temur Harmonize",
@@ -54,7 +58,8 @@
       "positive_enablers": "Large creatures, cost reduction, spell copying/recursion, and ways to cast spells from alternate zones.",
       "positive_payoffs": "Harmonize/copy payoffs that duplicate or reward spell casts, especially when large creatures or high-power board states enable them.",
       "downside_and_constraints": "A large creature is support only if it satisfies a documented condition or enables the spell plan. A copied spell is not necessarily a second cast; respect rules semantics and exact trigger wording.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Sacrifice",
@@ -62,7 +67,8 @@
       "positive_enablers": "Disposable creatures/tokens, artifact fodder, death triggers, and repeatable sacrifice outlets.",
       "positive_payoffs": "Payoffs for sacrificing or creatures dying; outlets that turn expendable permanents into cards, damage, mana, or board advantage.",
       "downside_and_constraints": "Keep this secondary theme distinct from the Mardu token plan. Token makers can be enablers, but only if sacrifice is a real conversion. An outlet without fodder or payoff is not sufficient.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Two Spells",
@@ -70,7 +76,8 @@
       "positive_enablers": "Low-cost spells, cost reduction, card replacement, and instant-speed sequencing.",
       "positive_payoffs": "Payoffs that explicitly check a second spell or multiple casts in a turn.",
       "downside_and_constraints": "A spell with multiple modes remains one cast. Do not award the same card as two separate casts. Track whether the hand and mana can support the threshold.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Counters",
@@ -78,7 +85,8 @@
       "positive_enablers": "Counter placement, counter movement, proliferate-like effects where present, and creatures that naturally carry counters.",
       "positive_payoffs": "Payoffs that scale with counters, trigger on placement/removal, or reward modified creatures.",
       "downside_and_constraints": "Do not conflate +1/+1 counters with other counter types unless the card explicitly checks any counter. Negative counters are costs or interaction unless a payoff converts them.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Go Wide Tokens",
@@ -86,7 +94,8 @@
       "positive_enablers": "Token production, token copying, and efficient ways to maintain multiple creatures.",
       "positive_payoffs": "Payoffs for attacking with multiple creatures, creature count, token count, or wide-board combat.",
       "downside_and_constraints": "Distinguish a token maker from a payoff. Include board-wipe exposure, token size, and whether the payoff needs attackers rather than merely creatures.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Leaves the Graveyard",
@@ -94,7 +103,8 @@
       "positive_enablers": "Recursion, reanimation, casting from graveyard, returning cards to hand/battlefield, and selective graveyard exile.",
       "positive_payoffs": "Payoffs triggered when cards leave the graveyard or that scale with cards leaving it.",
       "downside_and_constraints": "This is directional: cards entering the graveyard do not satisfy the theme unless they later leave. Exile may be an irreversible cost; value it only when it enables a payoff.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     }
   ]
 }
