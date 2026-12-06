@@ -17,6 +17,9 @@ class OpsInventoryTests(unittest.TestCase):
             spec_path = spec_dir / "ABC.json"
             spec_path.write_text(json.dumps({
                 "schema_version": 1, "set_code": "ABC", "review_status": "needs_review",
+                "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
+                    "downside": "record costs", "modality": "alternatives are separate",
+                    "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
                 "archetypes": [{"name": "Example", "strategy_basis": "plan",
                     "positive_enablers": "enabler", "positive_payoffs": "payoff",
                     "interaction": "enabler supplies the state checked by payoff",
@@ -151,6 +154,9 @@ class OpsInventoryTests(unittest.TestCase):
             synergy.mkdir(parents=True)
             (synergy / "SOS.json").write_text(json.dumps({
                 "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
+                "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
+                    "downside": "record costs", "modality": "alternatives are separate",
+                    "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
                 "archetypes": [{"name": "Silverquill", "strategy_basis": "target creatures",
                     "positive_enablers": "targeting spells", "positive_payoffs": "repartee triggers",
                     "interaction": "the spell targets a creature and triggers repartee",
