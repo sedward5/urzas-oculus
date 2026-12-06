@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Executable contract tests for archetype synergy policies."""
+import json
+import unittest
+from pathlib import Path
+
+from scripts.archetype_synergy_policy import ENGINE, evaluate_card, validate_policy
+
+ROOT = Path(__file__).resolve().parents[1]
+SPECS = ROOT / "website/data/archetype-synergy"
+SET_CODES = ("HOB", "ECL", "TDM", "TRK", "SOS", "TLA")
+
+
+class ArchetypeSynergyPolicyTests(unittest.TestCase):
+    def load_policy(self, code):
+        return json.loads((SPECS / f"{code}.json").read_text(encoding="utf-8"))
+
+    def test_all_acquired_set_policies_are_executable(self):
+        for code in SET_CODES:
+            with self.subTest(set_code=code):
+                policy = self.load_policy(code)
+                self.assertEqual(validate_policy(policy), [])
+                self.assertEqual(policy["policy_contract"]["engine"], ENGINE)
+                self.assertTrue(all(a["scoring_policy"]["signals"] for a in policy["archetypes"]))
+
+    def test_card_matches_are_deterministic_and_watermark_is_non_scoring(self):
+        policy = self.load_policy("TDM")
+        card = {
+            "id": "fixture-1", "name": "Flurry Adept", "watermark": "jeskai",
+            "keywords": ["Flurry"], "type_line": "Creature — Human Monk",
+            "oracle_text": "Flurry — Whenever you cast your second spell each turn, draw a card.",
+            "mana_value": 2, "power": "2", "toughness": "2",
+        }
+        first = evaluate_card(card, policy)
+        second = evaluate_card(card, policy)
+        self.assertEqual(first, second)
+        flurry = next(a for a in first["archetypes"] if a["archetype_name"] == "Jeskai Flurry")
+        self.assertEqual(flurry["score"], 3)
+        self.assertEqual(flurry["matched_signals"]["payoff"], ["flurry-payoff"])
+        self.assertEqual(flurry["watermark_hint"], "jeskai")
+        self.assertEqual(flurry["watermark_scoring_effect"], 0)
+        card["watermark"] = "sultai"
+        changed = evaluate_card(card, policy)
+        flurry_changed = next(a for a in changed["archetypes"] if a["archetype_name"] == "Jeskai Flurry")
+        self.assertEqual(flurry["score"], flurry_changed["score"])
+
+    def test_modal_modes_do_not_combine_enabler_and_payoff_from_different_modes(self):
+        policy = {
+            "schema_version": 2, "set_code": "TST",
+            "policy_contract": {"engine": ENGINE, "engine_version": "1.0.0"},
+            "archetypes": [{
+                "name": "Modal Test", "archetype_id": "modal-test",
+                "scoring_policy": {
+                    "engine": ENGINE, "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
+                    "score_bands": [
+                        {"min_points": 0, "max_points": 0, "score": 1},
+                        {"min_points": 1, "max_points": 1, "score": 2},
+                        {"min_points": 2, "max_points": 2, "score": 3},
+                        {"min_points": 3, "max_points": 4, "score": 4},
+                        {"min_points": 5, "max_points": 99, "score": 5},
+                    ],
+                    "modal_policy": {"detect_any": ["choose one"], "aggregation": "select_one_best_mode_globally"},
+                    "signals": [
+                        {"id": "make-token", "role": "enabler", "points": 2,
+                         "selector": {"field": "oracle_text", "op": "contains", "value": "create a token"},
+                         "rationale": "Makes a token."},
+                        {"id": "token-payoff", "role": "payoff", "points": 2,
+                         "selector": {"field": "oracle_text", "op": "contains", "value": "whenever a token enters"},
+                         "rationale": "Rewards a token entering."},
+                    ],
+                    "cost_annotations": [],
+                },
+            }],
+        }
+        card = {"name": "Choose One", "type_line": "Instant",
+                "oracle_text": "Choose one —\n• Create a token.\n• Whenever a token enters, draw a card."}
+        result = evaluate_card(card, policy)["archetypes"][0]
+        self.assertEqual(result["modal_mode_count"], 2)
+        self.assertEqual(result["points"], 2)
+        self.assertEqual(result["score"], 3)
+        self.assertNotIn("enabler", result["matched_signals"])
+        self.assertIn("payoff", result["matched_signals"])
+
+    def test_watermark_alone_never_creates_synergy(self):
+        policy = self.load_policy("SOS")
+        card = {"id": "watermark-only", "name": "Unknown", "watermark": "silverquill",
+                "type_line": "Creature", "oracle_text": "Flying", "keywords": ["Flying"]}
+        result = evaluate_card(card, policy)
+        silverquill = next(a for a in result["archetypes"] if a["archetype_name"] == "Silverquill Repartee Aggro")
+        self.assertEqual(silverquill["score"], 1)
+        self.assertEqual(silverquill["points"], 0)
+        self.assertEqual(silverquill["watermark_scoring_effect"], 0)
+
+    def test_real_acquired_card_catalogs_can_be_scored_without_an_llm(self):
+        for code in SET_CODES:
+            with self.subTest(set_code=code):
+                policy = self.load_policy(code)
+                path = ROOT / f"website/static/data/sets/{code}/scryfall/{code.lower()}-cards.json"
+                cards = json.loads(path.read_text(encoding="utf-8"))["cards"]
+                self.assertGreater(len(cards), 0)
+                outputs = [evaluate_card(card, policy) for card in cards]
+                self.assertEqual(len(outputs), len(cards))
+                self.assertTrue(all(len(row["archetypes"]) == len(policy["archetypes"]) for row in outputs))
+                self.assertTrue(all(a["watermark_scoring_effect"] == 0
+                                    for row in outputs for a in row["archetypes"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
