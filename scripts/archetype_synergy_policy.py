@@ -137,10 +137,20 @@ def _validate_selector(selector: Any):
     raise ValueError("selector requires field, all, or any")
 
 
+def _strip_reminder_text(value: str) -> str:
+    """Remove parenthetical reminder text so reminder examples are not scored as rules."""
+    previous = None
+    cleaned = value
+    while previous != cleaned:
+        previous = cleaned
+        cleaned = re.sub(r"\\([^()]*\\)", " ", cleaned)
+    return re.sub(r"[ \\t]+", " ", cleaned)
+
+
 def _oracle_modes(card: dict, modal_policy: dict) -> list[str]:
-    text = str(_get(card, "oracle_text") or "")
+    text = _strip_reminder_text(str(_get(card, "oracle_text") or ""))
     faces = card.get("card_faces") or card.get("cardFaces") or []
-    face_texts = [str(face.get("oracle_text") or face.get("oracleText") or "") for face in faces]
+    face_texts = [_strip_reminder_text(str(face.get("oracle_text") or face.get("oracleText") or "")) for face in faces]
     if face_texts:
         text = "\n".join([text, *face_texts]).strip()
     # Oracle bullet modes are separate alternatives. Keep the lead-in attached
@@ -211,7 +221,7 @@ def evaluate_card(card: dict, policy: dict) -> dict:
         total_points = min(6, sum(role_points.values()))
         bands = scoring["score_bands"]
         score = _score_from_points(total_points, bands)
-        full_text = str(_get(card, "oracle_text") or "")
+        full_text = _strip_reminder_text(str(_get(card, "oracle_text") or ""))
         faces = card.get("card_faces") or card.get("cardFaces") or []
         full_text += "\n" + "\n".join(str(face.get("oracle_text") or face.get("oracleText") or "") for face in faces)
         annotations = []
