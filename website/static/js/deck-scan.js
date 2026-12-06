@@ -70,10 +70,8 @@
   const oculusRanks = percentileMap(cards.map(card=>({id:card.id,value:predictiveValue(getScore(card))})));
   const landsRanks = percentileMap(cards.map(card=>({id:card.id,value:observedValue(getScore(card))})));
   const grade = rank => rank==null?"—":rank>=97?"A+":rank>=90?"A":rank>=80?"A−":rank>=70?"B+":rank>=60?"B":rank>=50?"B−":rank>=40?"C+":rank>=30?"C":rank>=20?"C−":"D";
-  const pct = value => value==null?"—":(Number(value)*100).toFixed(1)+"%";
   const cardMetric = card => {
     if (!card) return '<span class="deck-scan-missing">No card data in this draft environment</span>';
-    const score=getScore(card);
     const pg=grade(oculusRanks.get(card.id)), lg=grade(landsRanks.get(card.id));
     const oculusIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.2 9.8 20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.2L12 3.5Z M19 2l.8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     const landsIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M5 17V5m1 10 4-4 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7" r="1.5" fill="currentColor"/></svg>';
