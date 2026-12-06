@@ -16,7 +16,7 @@ class OpsInventoryTests(unittest.TestCase):
             spec_dir.mkdir(parents=True)
             spec_path = spec_dir / "ABC.json"
             spec_path.write_text(json.dumps({
-                "schema_version": 2, "set_code": "ABC", "review_status": "needs_review",
+                "schema_version": 2, "policy_bundle_version": "1.0.0", "set_code": "ABC", "review_status": "needs_review",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
