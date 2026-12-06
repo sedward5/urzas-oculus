@@ -1,7 +1,7 @@
 ---
 title: "What 17Lands Taught Us About Urza’s Oculus"
 description: "A five-set retrospective compares Oculus predictions with 17Lands and identifies ranking errors, data gaps, and opportunities to improve Limited card evaluation."
-date: 2026-12-06T10:00:00Z
+date: 2026-12-06T02:00:00Z
 slug: "what-17lands-taught-us-about-urzas-oculus"
 categories: ["Methodology"]
 tags: ["Limited", "Predictive Metrics", "17Lands", "Card Evaluation", "Engineering"]
