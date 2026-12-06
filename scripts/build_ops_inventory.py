@@ -429,6 +429,31 @@ def draft_environment_status(root, item, discovery_analysis=None):
     }
 
 
+def archetype_synergy_spec_status(root, code):
+    """Validate the set-specific synergy policy artifact and its human review state."""
+    path = Path(root) / "website" / "data" / "archetype-synergy" / f"{code.upper()}.json"
+    if not path.is_file():
+        return {"status": "missing", "review_status": "missing", "path": None,
+                "archetype_count": 0, "note": "No set-specific archetype synergy specification exists."}
+    spec = read_json(path)
+    entries = spec.get("archetypes")
+    names = [entry.get("name") for entry in entries if isinstance(entry, dict) and entry.get("name")] if isinstance(entries, list) else []
+    valid = (spec.get("schema_version") == 1 and spec.get("set_code", "").upper() == code.upper()
+             and bool(names) and len(names) == len(set(names))
+             and all(entry.get("strategy_basis") and entry.get("positive_enablers")
+                     and entry.get("positive_payoffs") and entry.get("downside_and_constraints")
+                     and entry.get("modality_rule") for entry in entries if isinstance(entry, dict)))
+    if not valid:
+        return {"status": "invalid", "review_status": spec.get("review_status", "unknown"),
+                "path": str(path.relative_to(Path(root))), "archetype_count": len(names),
+                "note": "The synergy specification is incomplete or has an invalid schema."}
+    review_status = spec.get("review_status", "needs_review")
+    status = "reviewed" if review_status == "reviewed" else "needs_review"
+    return {"status": status, "review_status": review_status,
+            "path": str(path.relative_to(Path(root))), "archetype_count": len(names),
+            "note": spec.get("status_note") or "Set-specific synergy policy is present."}
+
+
 def recommended_next_step(item):
     """Return one honest, prioritized maintainer action for the set."""
     code = item.get("code", "").upper()
@@ -446,8 +471,8 @@ def recommended_next_step(item):
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
     reviewed_content = item.get("reviewed_content") or {}
     if reviewed_content.get("status") != "reviewed":
-        return {"label": "Integrate reviewed set content",
-                "detail": "Add this set to the reviewed archetype and card catalogs, update the builder taxonomy, and merge that code PR before generating pages.",
+        return {"label": "Integrate archetype synergy",
+                "detail": "Review the set-specific synergy specification, archetype taxonomy, source-backed card relationships, and builder mapping. Merge the reviewed integration PR before generating pages.",
                 "url": "/ops/", "link_label": "Open Step 3 instructions"}
     if page.get("status") == "missing":
         return {"label": "Build set page", "detail": "Generate the archetype page and matching Card Explorer route from the acquired source catalog.",
@@ -528,11 +553,14 @@ def build_inventory(root, discovered=None, runs=None):
             "card_record_count": scryfall_records or None,
             "manifest_status": manifest.get("status", {})
         }
+        synergy_spec = archetype_synergy_spec_status(root, code)
+        item["synergy_spec"] = synergy_spec
         item["reviewed_content"] = {
             "archetypes": "reviewed" if code in archetypes else "missing",
             "card_relationships": "reviewed" if code in reviewed_cards else "missing",
             "builder_taxonomy": "present" if code in SET_TAXONOMY else "missing",
-            "status": "reviewed" if code in archetypes and code in reviewed_cards and code in SET_TAXONOMY else "missing"
+            "synergy_spec": synergy_spec["status"],
+            "status": "reviewed" if code in archetypes and code in reviewed_cards and code in SET_TAXONOMY and synergy_spec["status"] == "reviewed" else "missing"
         }
         item["archetype_page"] = {
             "status": page_status,
