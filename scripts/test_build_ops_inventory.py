@@ -545,14 +545,26 @@ class OpsInventoryTests(unittest.TestCase):
             synergy_dir = root / "website/data/archetype-synergy"
             synergy_dir.mkdir(parents=True)
             (synergy_dir / "SOS.json").write_text(json.dumps({
-                "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
+                "schema_version": 2, "set_code": "SOS", "review_status": "reviewed",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
-                "archetypes": [{"name": "Example", "strategy_basis": "plan",
-                    "positive_enablers": "enabler", "positive_payoffs": "payoff",
+                "policy_contract": {"engine": "urzas-oculus-archetype-synergy-policy", "engine_version": "1.0.0",
+                    "text_normalization": {"strip_parenthetical_reminder_text": True}, "watermark_policy": {"scoring_effect": 0}},
+                "validation_audit": {"source_file": "fixture.json", "card_count": 10,
+                    "archetypes": {"example": {"example": {"matched_card_count": 1}}}},
+                "archetypes": [{"name": "Example", "archetype_id": "example",
+                    "policy_assessment": {"coverage_status": "enabler_only"},
+                    "strategy_basis": "plan", "positive_enablers": "enabler", "positive_payoffs": "payoff",
                     "interaction": "enabler supplies state checked by payoff",
-                    "downside_and_constraints": "cost", "modality_rule": "alternatives"}],
+                    "downside_and_constraints": "cost", "modality_rule": "alternatives",
+                    "scoring_policy": {"engine": "urzas-oculus-archetype-synergy-policy",
+                        "signals": [{"id": "example", "role": "enabler", "points": 1,
+                            "selector": {"field": "oracle_text", "op": "contains", "value": "target"},
+                            "rationale": "test"}],
+                        "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
+                        "score_bands": [{"min_points": 0, "max_points": 0, "score": 1}],
+                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
             }))
             report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
@@ -643,14 +655,26 @@ class OpsInventoryTests(unittest.TestCase):
             synergy_dir = root / "website/data/archetype-synergy"
             synergy_dir.mkdir(parents=True)
             (synergy_dir / "SOS.json").write_text(json.dumps({
-                "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
+                "schema_version": 2, "set_code": "SOS", "review_status": "reviewed",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
-                "archetypes": [{"name": "Silverquill", "strategy_basis": "target creatures",
-                    "positive_enablers": "targeting spells", "positive_payoffs": "repartee triggers",
+                "policy_contract": {"engine": "urzas-oculus-archetype-synergy-policy", "engine_version": "1.0.0",
+                    "text_normalization": {"strip_parenthetical_reminder_text": True}, "watermark_policy": {"scoring_effect": 0}},
+                "validation_audit": {"source_file": "fixture.json", "card_count": 10,
+                    "archetypes": {"silverquill": {"example": {"matched_card_count": 1}}}},
+                "archetypes": [{"name": "Silverquill", "archetype_id": "silverquill",
+                    "policy_assessment": {"coverage_status": "enabler_only"},
+                    "strategy_basis": "target creatures", "positive_enablers": "targeting spells", "positive_payoffs": "repartee triggers",
                     "interaction": "the spell targets a creature and triggers repartee",
-                    "downside_and_constraints": "target restrictions", "modality_rule": "alternatives"}],
+                    "downside_and_constraints": "target restrictions", "modality_rule": "alternatives",
+                    "scoring_policy": {"engine": "urzas-oculus-archetype-synergy-policy",
+                        "signals": [{"id": "example", "role": "enabler", "points": 1,
+                            "selector": {"field": "oracle_text", "op": "contains", "value": "target"},
+                            "rationale": "test"}],
+                        "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
+                        "score_bands": [{"min_points": 0, "max_points": 0, "score": 1}],
+                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
             }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
