@@ -22,6 +22,7 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"Missing {path.relative_to(ROOT)}")
                 spec = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(spec.get("schema_version"), 2)
+                self.assertEqual(spec.get("policy_bundle_version"), "1.0.0")
                 self.assertEqual(validate_policy(spec), [])
                 self.assertEqual(spec["policy_contract"]["watermark_policy"]["scoring_effect"], 0)
                 self.assertEqual(spec.get("set_code"), code)
