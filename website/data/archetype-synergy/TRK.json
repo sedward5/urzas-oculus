@@ -615,6 +615,42 @@
               ]
             },
             "rationale": "Converts the temporary token into value."
+          },
+          {
+            "id": "klingon-body-enabler",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "field": "type_line",
+              "op": "contains",
+              "value": "klingon"
+            },
+            "rationale": "Klingon creature subtype is an explicit tribe signal for this lane; it is not a payoff by itself."
+          },
+          {
+            "id": "death-trigger-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever a creature you control dies"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever another creature you control dies"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever you sacrifice a creature"
+                }
+              ]
+            },
+            "rationale": "Rewards the sacrifice/death half of the lane."
           }
         ],
         "role_caps": {
@@ -1861,6 +1897,36 @@
               ]
             },
             "rationale": "Rewards graveyard contents or surveil."
+          },
+          {
+            "id": "artifact-creature-graveyard-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "artifact cards in your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "creature cards in your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "return target artifact card from your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "return target creature card from your graveyard"
+                }
+              ]
+            },
+            "rationale": "Rewards or reuses the exact creature/artifact card types named by the archetype."
           }
         ],
         "role_caps": {
