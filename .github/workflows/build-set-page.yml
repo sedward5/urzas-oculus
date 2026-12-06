@@ -36,6 +36,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os
+from scripts.archetype_synergy_policy import validate_policy
           from pathlib import Path
           from scripts.build_set_page import SET_TAXONOMY
           code = os.environ["SET_CODE"].upper()
@@ -59,16 +60,23 @@ jobs:
           archetypes = json.loads(Path("scripts/data/reviewed_archetypes.json").read_text(encoding="utf-8")).get("sets", {}).get(code, {}).get("archetypes", [])
           spec_names = {entry.get("name") for entry in synergy.get("archetypes", []) if isinstance(entry, dict)}
           catalog_names = {entry.get("display_name") for entry in archetypes}
-          if synergy.get("schema_version") != 1 or synergy.get("set_code", "").upper() != code:
-              raise SystemExit(f"Step 3 is incomplete: {synergy_path} has an invalid schema or set identity.")
+          catalog_ids = {entry.get("id") for entry in archetypes}
+          spec_ids = {entry.get("archetype_id") for entry in synergy.get("archetypes", []) if isinstance(entry, dict)}
+          if synergy.get("schema_version") != 2 or synergy.get("set_code", "").upper() != code:
+              raise SystemExit(f"Step 3 is incomplete: {synergy_path} must use executable schema_version 2 and matching set identity.")
+          errors = validate_policy(synergy)
+          if errors:
+              raise SystemExit(f"Step 3 is incomplete: {synergy_path} contains invalid deterministic selectors: " + "; ".join(errors))
           if synergy.get("review_status") != "reviewed":
               raise SystemExit(f"Step 3 is incomplete: {synergy_path} must be human-reviewed (review_status: reviewed).")
-          if not catalog_names or spec_names != catalog_names:
-              raise SystemExit(f"Step 3 is incomplete: synergy archetype names must exactly match the reviewed archetype catalog. Catalog={sorted(catalog_names)} Spec={sorted(spec_names)}")
-          print(f"Step 3 complete for {code}: reviewed catalogs, builder taxonomy, and {len(spec_names)} reviewed archetype synergy policies are present.")
+          if not catalog_names or spec_names != catalog_names or spec_ids != catalog_ids:
+              raise SystemExit(f"Step 3 is incomplete: synergy archetype names and IDs must exactly match the reviewed catalog. Catalog={sorted(catalog_names)} Spec={sorted(spec_names)}")
+          if synergy.get("policy_contract", {}).get("watermark_policy", {}).get("scoring_effect") != 0:
+              raise SystemExit("Step 3 is incomplete: watermark metadata must have zero scoring effect.")
+          print(f"Step 3 complete for {code}: reviewed catalogs, builder taxonomy, and {len(spec_names)} executable reviewed synergy policies are present.")
           PY
       - name: Validate builder
-        run: python3 -m unittest scripts.test_build_set_page scripts.test_validate_card_explorer_output
+        run: python3 -m unittest scripts.test_build_set_page scripts.test_validate_card_explorer_output scripts.test_archetype_synergy_specs scripts.test_archetype_synergy_policy
       - name: Generate preliminary set page
         env:
           SET_CODE: ${{ inputs.set_code }}
