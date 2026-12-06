@@ -3045,7 +3045,6 @@
   },
   "validation_audit": {
     "source_file": "website/static/data/sets/TRK/scryfall/trk-cards.json",
-    "source_retrieved_at": "2026-11-23T22:42:37.611041+00:00",
     "card_count": 311,
     "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
     "archetypes": {
@@ -3301,13 +3300,14 @@
       },
       "scientists-and-noncreatures": {
         "scientist-payoff": {
-          "matched_card_count": 5,
+          "matched_card_count": 6,
           "sample_card_names": [
             "Anthropological Mission",
             "Cetacean Ops",
             "Romulan Bird-of-Prey",
             "Academy Instructor",
-            "Tal Shiar Analyst"
+            "Tal Shiar Analyst",
+            "Gray and Adira, Forever Joined"
           ],
           "status": "matched"
         },
