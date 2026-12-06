@@ -190,16 +190,21 @@ def evaluate_card(card: dict, policy: dict) -> dict:
         caps = scoring.get("role_caps", {})
         role_matches = {}
         role_points = {}
+        selected_modes = per_mode
+        if len(per_mode) > 1:
+            # A modal spell is one card with mutually exclusive alternatives.
+            # Select one strongest mode globally; never combine an enabler
+            # from one mode with a payoff from another.
+            selected_modes = [max(
+                per_mode,
+                key=lambda mode: sum(
+                    min(caps.get(role, 0), sum(item["points"] for item in mode[role]))
+                    for role in ALLOWED_ROLES
+                ),
+            )]
         for role in sorted(ALLOWED_ROLES):
-            if len(per_mode) == 1:
-                matches = per_mode[0][role]
-                points = min(caps.get(role, 0), sum(item["points"] for item in matches))
-            else:
-                # Each mode is mutually exclusive. Select the strongest one
-                # for this role instead of summing incompatible modes.
-                best = max(per_mode, key=lambda mode: sum(x["points"] for x in mode[role]))
-                matches = best[role]
-                points = min(caps.get(role, 0), sum(item["points"] for item in matches))
+            matches = selected_modes[0][role]
+            points = min(caps.get(role, 0), sum(item["points"] for item in matches))
             if matches:
                 role_matches[role] = [item["id"] for item in matches]
             role_points[role] = points
@@ -244,7 +249,7 @@ def main():
     args = parser.parse_args()
     policy = json.loads(args.policy.read_text(encoding="utf-8"))
     cards_payload = json.loads(args.cards.read_text(encoding="utf-8"))
-    cards = cards_payload.get("cards", cards_payload if isinstance(cards_payload, list) else [])
+    cards = cards_payload if isinstance(cards_payload, list) else cards_payload.get("cards", [])
     output = [evaluate_card(card, policy) for card in cards]
     encoded = json.dumps(output, indent=2, ensure_ascii=False) + "\n"
     if args.output:
