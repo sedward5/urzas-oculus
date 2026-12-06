@@ -109,26 +109,6 @@
               ]
             },
             "rationale": "Explicitly rewards stationing or Spacecraft."
-          },
-          {
-            "id": "artifact-reuse-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "artifact enters the battlefield"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target artifact card from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Rewards artifact entry or recursion."
           }
         ],
         "role_caps": {
@@ -276,6 +256,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "artifact-reuse-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -337,26 +328,6 @@
               ]
             },
             "rationale": "Modal answers preserve options but are not synergy by themselves."
-          },
-          {
-            "id": "opponent-choice-enabler",
-            "role": "enabler",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "target opponent chooses"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "each opponent chooses"
-                }
-              ]
-            },
-            "rationale": "Presents an opponent choice that may trigger dilemma payoffs."
           }
         ],
         "role_caps": {
@@ -504,6 +475,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "opponent-choice-enabler",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -521,17 +503,6 @@
         "status": "draft",
         "engine": "urzas-oculus-archetype-synergy-policy",
         "signals": [
-          {
-            "id": "mobilize-enabler",
-            "role": "enabler",
-            "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Mobilize"
-            },
-            "rationale": "Mobilize makes attacking Warrior tokens that are sacrificed later."
-          },
           {
             "id": "warrior-token-enabler",
             "role": "enabler",
@@ -798,6 +769,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "mobilize-enabler",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -865,17 +847,6 @@
               ]
             },
             "rationale": "Explicitly rewards land entry."
-          },
-          {
-            "id": "landfall-doubler",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "if a land entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time"
-            },
-            "rationale": "Multiplies landfall triggers; requires a reliable landfall source."
           }
         ],
         "role_caps": {
@@ -1023,6 +994,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "landfall-doubler",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -1276,6 +1258,12 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -1367,26 +1355,6 @@
               ]
             },
             "rationale": "Explicitly rewards artifact creatures, not artifacts generally."
-          },
-          {
-            "id": "artifact-sacrifice-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you sacrifice an artifact"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever an artifact you control is put into a graveyard"
-                }
-              ]
-            },
-            "rationale": "Rewards artifact departure or sacrifice."
           }
         ],
         "role_caps": {
@@ -1534,6 +1502,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "artifact-sacrifice-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -1795,6 +1774,12 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -1872,31 +1857,6 @@
               ]
             },
             "rationale": "Reuses the specific creature/artifact resources."
-          },
-          {
-            "id": "graveyard-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creature cards in your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "artifact cards in your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you surveil"
-                }
-              ]
-            },
-            "rationale": "Rewards graveyard contents or surveil."
           },
           {
             "id": "artifact-creature-graveyard-payoff",
@@ -2074,6 +2034,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "graveyard-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -2327,6 +2298,12 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -2354,31 +2331,6 @@
               "value": "Explore"
             },
             "rationale": "Explore helps find lands and supports the land exploration plan."
-          },
-          {
-            "id": "land-name-diversity-enabler",
-            "role": "enabler",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "different names among lands you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "lands you control with different names"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "land cards with different names"
-                }
-              ]
-            },
-            "rationale": "Adds or finds distinct land names."
           },
           {
             "id": "land-search-enabler",
@@ -2571,6 +2523,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "land-name-diversity-enabler",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     }
   ],
