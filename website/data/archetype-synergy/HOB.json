@@ -99,6 +99,26 @@
               ]
             },
             "rationale": "Explicitly rewards a Human board; generic creature-count text is not enough."
+          },
+          {
+            "id": "recruit-token-board-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "all": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "recruit"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "creatures you control get +"
+                }
+              ]
+            },
+            "rationale": "Connects Recruit token production to a board-wide reward."
           }
         ],
         "role_caps": {
@@ -852,6 +872,42 @@
               ]
             },
             "rationale": "Explicitly checks legendary permanents or Sagas."
+          },
+          {
+            "id": "storied-threshold-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "three or more artifacts, legendaries, and/or sagas"
+            },
+            "rationale": "The Storied threshold explicitly checks the combined artifact/legendary/Saga package."
+          },
+          {
+            "id": "storied-board-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "any": [
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "artifact"
+                },
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "saga"
+                },
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "legendary"
+                }
+              ]
+            },
+            "rationale": "Supplies one of the exact permanent types counted by Storied; the type alone is only supporting evidence."
           }
         ],
         "role_caps": {
