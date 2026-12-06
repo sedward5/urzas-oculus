@@ -166,9 +166,11 @@ But the current engine does not reliably ask:
 - Does the opponent receive a meaningful benefit?
 - Is the condition realistic in this format?
 
-Heritage Reclamation illustrates the problem. Its detected roles produce an Oculus Index of 3.8, but its raw GIH result is 50.10% and its maindeck play rate is 13.3%.
+Heritage Reclamation illustrates the problem. Its detected roles include artifact hate, card advantage, interaction, modal, and removal. The role-value dimension is 4. Its raw GIH is 50.10%, and its maindeck play rate is 13.3%.
 
-That does not prove the card is bad. It does show that recognizing several jobs is not the same as evaluating how well the card performs them.
+Glorious Decay makes the problem even clearer. It receives an Oculus Index of 4.1 and a role-value score of 5. The detected roles include card advantage, evasion, removal, and modal. Its raw GIH is 51.01%, with a 6.3% maindeck play rate.
+
+These cards show why role labels cannot simply be counted as independent capabilities. A modal card may offer alternatives, not all of those effects at once. That does not prove either card is bad. It shows that recognizing several jobs is not the same as evaluating how well the card performs them.
 
 ## What the individual dimensions tell us
 
