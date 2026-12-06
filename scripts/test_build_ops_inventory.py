@@ -9,6 +9,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_ops_inventory
 
 class OpsInventoryTests(unittest.TestCase):
+    def test_synergy_spec_requires_complete_schema_and_human_review(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec_dir = root / "website/data/archetype-synergy"
+            spec_dir.mkdir(parents=True)
+            spec_path = spec_dir / "ABC.json"
+            spec_path.write_text(json.dumps({
+                "schema_version": 1, "set_code": "ABC", "review_status": "needs_review",
+                "archetypes": [{"name": "Example", "strategy_basis": "plan",
+                    "positive_enablers": "enabler", "positive_payoffs": "payoff",
+                    "downside_and_constraints": "cost", "modality_rule": "alternatives"}],
+            }))
+            status = build_ops_inventory.archetype_synergy_spec_status(root, "ABC")
+            self.assertEqual(status["status"], "needs_review")
+            self.assertEqual(status["archetype_count"], 1)
+            spec = json.loads(spec_path.read_text())
+            spec["review_status"] = "reviewed"
+            spec_path.write_text(json.dumps(spec))
+            self.assertEqual(build_ops_inventory.archetype_synergy_spec_status(root, "ABC")["status"], "reviewed")
+            spec["archetypes"][0]["positive_payoffs"] = ""
+            spec_path.write_text(json.dumps(spec))
+            self.assertEqual(build_ops_inventory.archetype_synergy_spec_status(root, "ABC")["status"], "invalid")
+
     def test_enriches_set_status_from_local_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -122,6 +145,14 @@ class OpsInventoryTests(unittest.TestCase):
                     "draft": {"url": "https://example.test/draft.csv.gz", "bytes": 100, "sha256": "a", "gzip_valid": True},
                     "game": {"url": "https://example.test/game.csv.gz", "bytes": 100, "sha256": "b", "gzip_valid": True}
                 }
+            }))
+            synergy = root / "website/data/archetype-synergy"
+            synergy.mkdir(parents=True)
+            (synergy / "SOS.json").write_text(json.dumps({
+                "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
+                "archetypes": [{"name": "Silverquill", "strategy_basis": "target creatures",
+                    "positive_enablers": "targeting spells", "positive_payoffs": "repartee triggers",
+                    "downside_and_constraints": "target restrictions", "modality_rule": "alternatives"}],
             }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
