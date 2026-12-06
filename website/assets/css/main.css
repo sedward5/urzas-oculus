@@ -379,3 +379,15 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .synergy-watermark-review p,.synergy-watermark-review strong{font-size:.72rem;color:var(--muted)}
 .synergy-review-footer{margin-top:1rem;color:var(--muted);font-size:.63rem;overflow-wrap:anywhere}
 @media(max-width:600px){.synergy-hypothesis-grid{grid-template-columns:1fr}.synergy-formula{grid-template-columns:1fr}.synergy-formula>b{transform:rotate(90deg);justify-self:center}.synergy-cap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.synergy-signal>summary{flex-wrap:wrap}}
+
+/* Compact selector-first archetype review */
+.synergy-signal{padding:.75rem;border:1px solid rgba(216,226,239,.12);border-radius:9px;background:rgba(16,29,50,.4)}
+.synergy-signal-heading{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-size:.76rem}
+.synergy-signal-heading strong{overflow-wrap:anywhere;color:var(--mist)}
+.synergy-signal-heading .synergy-count{margin-left:auto}
+.synergy-signal-rationale{margin:.45rem 0;color:var(--muted);font-size:.74rem;line-height:1.5}
+.synergy-query-label{margin:.65rem 0 .25rem;color:var(--pale-brass);font-size:.65rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.synergy-match-details{margin-top:.55rem}
+.synergy-match-details>summary{cursor:pointer;color:var(--cyan);font-size:.7rem}
+.synergy-match-details .synergy-muted{margin:.35rem 0 0}
+.synergy-signals{gap:.65rem}
