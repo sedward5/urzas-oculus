@@ -106,6 +106,8 @@ def validate_policy(policy: dict) -> list[str]:
             errors.append(f"{name}: score_bands must be a non-empty array")
         if scoring.get("modal_policy", {}).get("aggregation") != "best_legal_mode_selection":
             errors.append(f"{name}: modal aggregation must select the best legal mode selection")
+        if not scoring.get("modal_policy", {}).get("selection_rules"):
+            errors.append(f"{name}: modal selection_rules are required")
         assessment = archetype.get("policy_assessment") or {}
         if assessment.get("coverage_status") not in {"enabler_only", "support_only", "payoff_only", "enabler_and_payoff"}:
             errors.append(f"{name}: policy_assessment coverage_status is missing or invalid")
@@ -194,7 +196,7 @@ def _oracle_modes(card: dict, modal_policy: dict) -> list[str]:
 
 
 def _modal_selection_bounds(card: dict, modal_policy: dict, mode_count: int) -> tuple[int, int]:
-    """Return the legal minimum/maximum number of bullet modes the card may choose."""
+    """Return legal mode-selection bounds from the policy's ordered header rules."""
     text = _strip_reminder_text(str(_get(card, "oracle_text") or ""))
     faces = card.get("card_faces") or card.get("cardFaces") or []
     text += "\n" + "\n".join(
@@ -202,14 +204,15 @@ def _modal_selection_bounds(card: dict, modal_policy: dict, mode_count: int) -> 
         for face in faces
     )
     header = text.split("•", 1)[0].casefold()
-    if "choose one or more" in header or "choose any number" in header:
-        return 1, mode_count
-    if "choose up to two" in header:
-        return 0, min(2, mode_count)
-    if "choose two" in header:
-        return min(2, mode_count), min(2, mode_count)
-    if "choose one" in header:
-        return 1, min(1, mode_count)
+    for rule in modal_policy.get("selection_rules", []):
+        if "header_contains" in rule and rule["header_contains"].casefold() in header:
+            minimum = int(rule.get("min_modes", 1))
+            maximum = rule.get("max_modes", 1)
+            maximum = mode_count if maximum == "all" else int(maximum)
+            return min(minimum, mode_count), min(maximum, mode_count)
+        if "default" in rule:
+            default = rule["default"]
+            return min(int(default.get("min_modes", 1)), mode_count), min(int(default.get("max_modes", 1)), mode_count)
     return 1, min(1, mode_count)
 
 
