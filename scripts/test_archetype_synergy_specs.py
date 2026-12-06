@@ -43,7 +43,7 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                     policy = entry["scoring_policy"]
                     self.assertEqual(policy["engine"], spec["policy_contract"]["engine"])
                     self.assertTrue(policy["signals"])
-                    self.assertEqual(policy["modal_policy"]["aggregation"], "select_one_best_mode_globally")
+                    self.assertEqual(policy["modal_policy"]["aggregation"], "best_legal_mode_selection")
                     signal_ids = [signal["id"] for signal in policy["signals"]]
                     self.assertEqual(len(signal_ids), len(set(signal_ids)))
                     self.assertIn(entry["policy_assessment"]["coverage_status"],
