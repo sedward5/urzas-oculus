@@ -254,10 +254,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -499,10 +501,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff",
+          "support"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -760,10 +765,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "bridge",
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1005,10 +1013,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1230,15 +1240,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "ally-count-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1523,10 +1530,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "bridge",
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1787,10 +1797,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff",
+          "support"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2008,10 +2021,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2256,15 +2271,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "combat-punish-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2516,10 +2528,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     }
   ],
@@ -2908,11 +2922,6 @@
             "Earth King's Lieutenant"
           ],
           "status": "matched"
-        },
-        "ally-count-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "white-black-sacrifice": {
@@ -3094,11 +3103,6 @@
             "Cruel Administrator"
           ],
           "status": "matched"
-        },
-        "combat-punish-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "green-blue-ramp-and-lessons": {
