@@ -294,18 +294,32 @@
         "engine": "urzas-oculus-archetype-synergy-policy",
         "signals": [
           {
-            "id": "amass-fodder",
+            "id": "negative-counter-enabler",
             "role": "enabler",
             "points": 2,
             "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Amass"
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "put a -1/-1 counter on"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "gets -1/-1 until end of turn"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "remove a -1/-1 counter"
+                }
+              ]
             },
-            "rationale": "Amass creates an Army body that can become sacrifice fodder; token creation and sacrifice remain one linked line."
+            "rationale": "Places or manipulates the exact -1/-1 counter resource."
           },
           {
-            "id": "disposable-token",
+            "id": "fodder-enabler",
             "role": "enabler",
             "points": 1,
             "selector": {
@@ -318,19 +332,19 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "create a 2/2"
+                  "value": "create a token"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "create a token"
+                  "value": "sacrifice a creature"
                 }
               ]
             },
-            "rationale": "Token production supplies possible fodder, but receives only supporting credit without a sacrifice conversion."
+            "rationale": "Supplies disposable bodies; sacrifice costs are separately annotated."
           },
           {
-            "id": "sacrifice-payoff",
+            "id": "counter-death-payoff",
             "role": "payoff",
             "points": 2,
             "selector": {
@@ -338,24 +352,24 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you sacrifice"
+                  "value": "whenever a creature with a -1/-1 counter"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever one or more -1/-1 counters"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
                   "value": "whenever a creature you control dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever an artifact is put into a graveyard from the battlefield"
                 }
               ]
             },
-            "rationale": "Explicitly converts sacrifice, death, or artifact departure into value."
+            "rationale": "Rewards the relevant counter state or the death of a counter-bearing creature."
           },
           {
-            "id": "sacrifice-conversion",
+            "id": "counter-conversion",
             "role": "bridge",
             "points": 2,
             "selector": {
@@ -363,7 +377,7 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "sacrifice"
+                  "value": "-1/-1 counter"
                 },
                 {
                   "any": [
@@ -375,28 +389,23 @@
                     {
                       "field": "oracle_text",
                       "op": "contains",
-                      "value": "deals damage"
+                      "value": "destroy target"
                     },
                     {
                       "field": "oracle_text",
                       "op": "contains",
-                      "value": "add {"
+                      "value": "each opponent loses"
                     },
                     {
                       "field": "oracle_text",
                       "op": "contains",
                       "value": "create a token"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "put a +1/+1 counter"
                     }
                   ]
                 }
               ]
             },
-            "rationale": "The same card provides a sacrifice outlet and a concrete conversion."
+            "rationale": "Converts the counter mechanic into a tangible advantage."
           }
         ],
         "role_caps": {
