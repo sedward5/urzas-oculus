@@ -137,7 +137,7 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
 
 
-    def test_archetype_synergy_review_precedes_metrics_publication_for_sos(self):
+    def test_routes_sos_to_metrics_publication_after_pipeline_support_is_added(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             set_root = root / "website/static/data/sets/SOS"
@@ -196,10 +196,10 @@ class OpsInventoryTests(unittest.TestCase):
             (card_pages / "sos.md").write_text("---\nset_code: \"SOS\"\n---\n")
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
-            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
-            self.assertIn("Review the executable per-archetype selector rules", item["next_step"]["detail"])
-            self.assertEqual(item["next_step"]["url"], "/ops/")
-            self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
+            self.assertEqual(item["next_step"]["label"], "Publish canonical card metrics")
+            self.assertIn("import retained public archives", item["next_step"]["detail"])
+            self.assertIn("publish-card-metrics.yml", item["next_step"]["url"])
+            self.assertEqual(item["next_step"]["link_label"], "Open metrics workflow")
 
 
     def test_confirmed_environment_with_only_covered_candidates_is_not_review_required(self):
@@ -634,7 +634,7 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["17lands_expectation"]["game_expected_at"], "2026-05-15")
             self.assertEqual(item["17lands_expectation"]["last_checked_at"], "2026-12-05T01:00:00Z")
 
-    def test_archetype_synergy_review_precedes_companion_set_expansion(self):
+    def test_environment_expansion_becomes_next_step_after_set_pipeline_is_complete(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             set_root = root / "website/static/data/sets/SOS"
@@ -706,9 +706,8 @@ class OpsInventoryTests(unittest.TestCase):
             with patch.dict(build_ops_inventory.SET_TAXONOMY, {"SOS": {"WU": "WU"}}):
                 item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["draft_environment"]["status"], "review_required")
-            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
-            self.assertEqual(item["next_step"]["url"], "/ops/")
-            self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
+            self.assertEqual(item["next_step"]["label"], "Review companion set codes")
+            self.assertIn("expand-draft-environment.yml", item["next_step"]["url"])
 
     def test_confirmed_companion_membership_resolves_stale_reconciliation_gaps(self):
         with tempfile.TemporaryDirectory() as directory:
