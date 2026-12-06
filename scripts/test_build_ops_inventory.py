@@ -16,14 +16,21 @@ class OpsInventoryTests(unittest.TestCase):
             spec_dir.mkdir(parents=True)
             spec_path = spec_dir / "ABC.json"
             spec_path.write_text(json.dumps({
-                "schema_version": 1, "set_code": "ABC", "review_status": "needs_review",
+                "schema_version": 2, "set_code": "ABC", "review_status": "needs_review",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
-                "archetypes": [{"name": "Example", "strategy_basis": "plan",
+                "policy_contract": {"engine": "urzas-oculus-archetype-synergy-policy",
+                    "engine_version": "1.0.0", "watermark_policy": {"scoring_effect": 0}},
+                "archetypes": [{"name": "Example", "archetype_id": "example", "strategy_basis": "plan",
                     "positive_enablers": "enabler", "positive_payoffs": "payoff",
                     "interaction": "enabler supplies the state checked by payoff",
-                    "downside_and_constraints": "cost", "modality_rule": "alternatives"}],
+                    "downside_and_constraints": "cost", "modality_rule": "alternatives",
+                    "scoring_policy": {"engine": "urzas-oculus-archetype-synergy-policy",
+                        "signals": [{"id": "example", "role": "enabler", "points": 1,
+                            "selector": {"field": "oracle_text", "op": "contains", "value": "draw"},
+                            "rationale": "test"}],
+                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
             }))
             status = build_ops_inventory.archetype_synergy_spec_status(root, "ABC")
             self.assertEqual(status["status"], "needs_review")
@@ -153,14 +160,21 @@ class OpsInventoryTests(unittest.TestCase):
             synergy = root / "website/data/archetype-synergy"
             synergy.mkdir(parents=True)
             (synergy / "SOS.json").write_text(json.dumps({
-                "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
+                "schema_version": 2, "set_code": "SOS", "review_status": "reviewed",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
-                "archetypes": [{"name": "Silverquill", "strategy_basis": "target creatures",
+                "policy_contract": {"engine": "urzas-oculus-archetype-synergy-policy",
+                    "engine_version": "1.0.0", "watermark_policy": {"scoring_effect": 0}},
+                "archetypes": [{"name": "Silverquill", "archetype_id": "silverquill", "strategy_basis": "target creatures",
                     "positive_enablers": "targeting spells", "positive_payoffs": "repartee triggers",
                     "interaction": "the spell targets a creature and triggers repartee",
-                    "downside_and_constraints": "target restrictions", "modality_rule": "alternatives"}],
+                    "downside_and_constraints": "target restrictions", "modality_rule": "alternatives",
+                    "scoring_policy": {"engine": "urzas-oculus-archetype-synergy-policy",
+                        "signals": [{"id": "example", "role": "enabler", "points": 1,
+                            "selector": {"field": "oracle_text", "op": "contains", "value": "target"},
+                            "rationale": "test"}],
+                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
             }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
