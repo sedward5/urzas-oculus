@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic evaluator for set-specific archetype synergy policy JSON.
+"""Deterministic evaluator for global detections mapped to set-specific archetype policies.
 
 The policy is authored/reviewed with LLM assistance, but execution uses only
 normalized Scryfall facts. No network, model, or runtime LLM is required.
@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Any
 
 ENGINE = "urzas-oculus-archetype-synergy-policy"
-ENGINE_VERSION = "1.1.0"
-SUPPORTED_ENGINE_VERSIONS = {"1.0.0", ENGINE_VERSION}
+ENGINE_VERSION = "1.2.0"
+SUPPORTED_ENGINE_VERSIONS = {"1.0.0", "1.1.0", ENGINE_VERSION}
 ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness", "is_player_modal"}
 ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals", "matches"}
 ALLOWED_ROLES = {"enabler", "payoff", "bridge", "support"}
@@ -74,7 +74,22 @@ def selector_matches(selector: dict, card: dict, text: str | None = None) -> boo
     raise ValueError(f"Selector must contain field, all, or any: {selector}")
 
 
-def validate_policy(policy: dict) -> list[str]:
+def load_detection_registry(path: Path | None = None) -> dict:
+    """Load the shared, versioned detector definitions used by all set policies."""
+    path = path or Path(__file__).resolve().parents[1] / "website/data/global-synergy-detections.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _signal_selector(signal: dict, detections: dict | None) -> dict:
+    """Resolve a global detector reference; retain inline selectors for test fixtures."""
+    if signal.get("detection_ref"):
+        if not detections or signal["detection_ref"] not in detections.get("detections", {}):
+            raise ValueError(f"unknown global detection reference: {signal['detection_ref']}")
+        return detections["detections"][signal["detection_ref"]]["selector"]
+    return signal.get("selector")
+
+
+def validate_policy(policy: dict, detections: dict | None = None) -> list[str]:
     errors = []
     if policy.get("schema_version") != 2:
         errors.append("schema_version must be 2")
@@ -142,14 +157,16 @@ def validate_policy(policy: dict) -> list[str]:
                 errors.append(f"{name}: missing or duplicate signal id {sid}")
             signal_ids.add(sid)
             evidence_audit = audit_signals.get(sid) or {}
-            if not isinstance(evidence_audit.get("matched_card_count"), int) or evidence_audit.get("matched_card_count", 0) <= 0:
-                errors.append(f"{name}/{sid}: selector has no positive match in the acquired card audit")
+            if not isinstance(evidence_audit.get("matched_card_count"), int) or evidence_audit.get("matched_card_count", -1) < 0:
+                errors.append(f"{name}/{sid}: audit must preserve a non-negative match count (zero is valid evidence)")
             if signal.get("role") not in ALLOWED_ROLES:
                 errors.append(f"{name}/{sid}: unsupported role")
             if not isinstance(signal.get("points"), int) or signal["points"] <= 0:
                 errors.append(f"{name}/{sid}: points must be a positive integer")
             try:
-                _validate_selector(signal.get("selector"))
+                _validate_selector(_signal_selector(signal, detections))
+                if signal.get("detection_ref") and not detections:
+                    raise ValueError("global detection registry is unavailable")
             except (TypeError, ValueError, KeyError) as error:
                 errors.append(f"{name}/{sid}: {error}")
         for annotation in scoring.get("cost_annotations", []):
@@ -267,9 +284,14 @@ def _score_from_points(points: int, bands: list[dict]) -> int:
     raise ValueError(f"No score band covers {points} points")
 
 
-def evaluate_card(card: dict, policy: dict) -> dict:
+def evaluate_card(card: dict, policy: dict, detections: dict | None = None) -> dict:
     """Return deterministic per-card/per-archetype policy matches and score."""
-    errors = validate_policy(policy)
+    if detections is None:
+        try:
+            detections = load_detection_registry()
+        except (OSError, ValueError):
+            detections = None
+    errors = validate_policy(policy, detections)
     if errors:
         raise ValueError("Invalid synergy policy: " + "; ".join(errors))
     result = []
@@ -281,7 +303,7 @@ def evaluate_card(card: dict, policy: dict) -> dict:
         for mode_text in modes:
             by_role = {role: [] for role in ALLOWED_ROLES}
             for signal in scoring["signals"]:
-                if selector_matches(signal["selector"], card, mode_text):
+                if selector_matches(_signal_selector(signal, detections), card, mode_text):
                     by_role[signal["role"]].append({
                         "id": signal["id"], "points": signal["points"],
                         "rationale": signal["rationale"],
@@ -356,11 +378,13 @@ def main():
     parser.add_argument("--policy", type=Path, required=True)
     parser.add_argument("--cards", type=Path, required=True, help="Scryfall catalog JSON with a cards array")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--detections", type=Path, help="Shared global detection registry (defaults to website/data/global-synergy-detections.json)")
     args = parser.parse_args()
     policy = json.loads(args.policy.read_text(encoding="utf-8"))
+    detections = load_detection_registry(args.detections)
     cards_payload = json.loads(args.cards.read_text(encoding="utf-8"))
     cards = cards_payload if isinstance(cards_payload, list) else cards_payload.get("cards", [])
-    output = [evaluate_card(card, policy) for card in cards]
+    output = [evaluate_card(card, policy, detections) for card in cards]
     encoded = json.dumps(output, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.write_text(encoded, encoding="utf-8")
