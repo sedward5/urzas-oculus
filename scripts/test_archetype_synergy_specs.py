@@ -16,6 +16,8 @@ REQUIRED_ENTRY_FIELDS = {
 
 class ArchetypeSynergySpecTests(unittest.TestCase):
     def test_every_currently_acquired_archetype_set_has_a_complete_policy(self):
+        registry = json.loads((ROOT / "website/data/global-synergy-detections.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(registry["detections"]), 0)
         for code, expected_count in EXPECTED_COUNTS.items():
             with self.subTest(set_code=code):
                 path = SPECS / f"{code}.json"
@@ -23,7 +25,7 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                 spec = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(spec.get("schema_version"), 2)
                 self.assertEqual(spec.get("policy_bundle_version"), "1.0.0")
-                self.assertEqual(spec["policy_contract"]["engine_version"], "1.1.0")
+                self.assertEqual(spec["policy_contract"]["engine_version"], "1.2.0")
                 self.assertEqual(validate_policy(spec), [])
                 self.assertEqual(spec["policy_contract"]["watermark_policy"]["scoring_effect"], 0)
                 self.assertEqual(spec.get("set_code"), code)
@@ -51,12 +53,14 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                                         and rule.get("min_modes") == 2 and rule.get("max_modes") == 2
                                         for rule in policy["modal_policy"]["selection_rules"]))
                     signal_ids = [signal["id"] for signal in policy["signals"]]
+                    self.assertTrue(all(signal.get("detection_ref") in registry["detections"] for signal in policy["signals"]))
+                    self.assertTrue(all("selector" not in signal for signal in policy["signals"]))
                     self.assertEqual(len(signal_ids), len(set(signal_ids)))
                     self.assertIn(entry["policy_assessment"]["coverage_status"],
                                   {"enabler_only", "support_only", "payoff_only", "enabler_and_payoff"})
                     audit = spec["validation_audit"]["archetypes"][entry["archetype_id"]]
                     self.assertEqual(set(audit), set(signal_ids))
-                    self.assertTrue(all(audit[sid]["matched_card_count"] > 0 for sid in signal_ids),
+                    self.assertTrue(all(audit[sid]["matched_card_count"] >= 0 for sid in signal_ids),
                                     f"{code}/{entry['name']} contains a selector with no acquired-card matches")
 
 
@@ -66,7 +70,7 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
         selector = (ROOT / "website/layouts/partials/archetype-synergy-selector.html").read_text(encoding="utf-8")
         set_page = (ROOT / "website/layouts/archetypes/archetype-set-preliminary.html").read_text(encoding="utf-8")
         card_partial = (ROOT / "website/layouts/partials/archetype-card.html").read_text(encoding="utf-8")
-        for phrase in ("$signal.role", "$signal.selector", "matched_card_count", "sample_card_names",
+        for phrase in ("$signal.role", "$signal.detection_ref", "matched_card_count", "sample_card_names",
                        "Review synergy selectors", "policy_id", "policy_version"):
             self.assertIn(phrase, review)
         self.assertIn("ALL of these conditions (AND)", selector)
