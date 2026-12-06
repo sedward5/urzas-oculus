@@ -78,7 +78,7 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
             }],
         }
         card = {"name": "Choose One", "type_line": "Instant",
-                "oracle_text": "Choose one —\n• Create a token.\n• Whenever a token enters, draw a card."}
+                "oracle_text": "Choose one —\n• Whenever a token enters, draw a card.\n• Create a token."}
         result = evaluate_card(card, policy)["archetypes"][0]
         self.assertEqual(result["modal_mode_count"], 2)
         self.assertEqual(result["points"], 2)
