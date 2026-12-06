@@ -34,59 +34,29 @@
             "id": "endure-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Endure"
-            },
-            "rationale": "Endure is the archetype's defining linked choice: +1/+1 counters or Spirit token."
+            "rationale": "Endure is the archetype's defining linked choice: +1/+1 counters or Spirit token.",
+            "detection_ref": "det-5c9e5bd1"
           },
           {
             "id": "counter-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a +1/+1 counter"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "distribute three +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "distribute +1/+1 counters"
-                }
-              ]
-            },
-            "rationale": "Adds the exact positive counter resource."
+            "rationale": "Adds the exact positive counter resource.",
+            "detection_ref": "det-21685cb9"
           },
           {
             "id": "spirit-token-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "create a 1/1 white spirit creature token"
-            },
-            "rationale": "Creates the exact Spirit token mode of Endure."
+            "rationale": "Creates the exact Spirit token mode of Endure.",
+            "detection_ref": "det-abdc8d2a"
           },
           {
             "id": "counter-trigger-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "whenever one or more counters are put on a creature you control"
-            },
-            "rationale": "Stalwart Successor explicitly rewards counters being placed on your creatures; this is the direct payoff for Endure and counter-distribution enablers."
+            "rationale": "Stalwart Successor explicitly rewards counters being placed on your creatures; this is the direct payoff for Endure and counter-distribution enablers.",
+            "detection_ref": "det-ac41e797"
           }
         ],
         "role_caps": {
@@ -326,70 +296,22 @@
             "id": "flurry-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Flurry"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast your second spell each turn"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards the second spell cast in a turn."
+            "rationale": "Explicitly rewards the second spell cast in a turn.",
+            "detection_ref": "det-8ed43594"
           },
           {
             "id": "cheap-spell-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "instant"
-                    },
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "sorcery"
-                    }
-                  ]
-                },
-                {
-                  "field": "mana_value",
-                  "op": "lte",
-                  "value": 2
-                }
-              ]
-            },
-            "rationale": "Low-cost spells help reach the second-cast threshold."
+            "rationale": "Low-cost spells help reach the second-cast threshold.",
+            "detection_ref": "det-641aae2a"
           },
           {
             "id": "spell-recursion-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target instant or sorcery card from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "cast target instant or sorcery card from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Reuses spells to sustain multiple-cast turns."
+            "rationale": "Reuses spells to sustain multiple-cast turns.",
+            "detection_ref": "det-d7ea0adc"
           }
         ],
         "role_caps": {
@@ -629,62 +551,22 @@
             "id": "renew-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Renew"
-            },
-            "rationale": "Renew converts a graveyard card into a repeatable resource at an exile cost."
+            "rationale": "Renew converts a graveyard card into a repeatable resource at an exile cost.",
+            "detection_ref": "det-15f035f3"
           },
           {
             "id": "graveyard-loading-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Mill"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "mill "
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "discard a card"
-                }
-              ]
-            },
-            "rationale": "Stocks the graveyard for Renew and other graveyard effects."
+            "rationale": "Stocks the graveyard for Renew and other graveyard effects.",
+            "detection_ref": "det-77f8532b"
           },
           {
             "id": "graveyard-leave-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more cards leave your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a card leaves your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "when one or more cards leave your graveyard"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards the directional event of cards leaving the graveyard."
+            "rationale": "Explicitly rewards the directional event of cards leaving the graveyard.",
+            "detection_ref": "det-7bb100b3"
           }
         ],
         "role_caps": {
@@ -924,97 +806,36 @@
             "id": "mobilize-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Mobilize"
-            },
-            "rationale": "Mobilize creates tapped and attacking Warrior tokens, linking attacks to token production."
+            "rationale": "Mobilize creates tapped and attacking Warrior tokens, linking attacks to token production.",
+            "detection_ref": "det-7cbc9d97"
           },
           {
             "id": "token-maker-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Mobilize"
-                },
-                {
-                  "all": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "warrior creature token"
-                    }
-                  ]
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a tapped and attacking"
-                }
-              ]
-            },
-            "rationale": "Creates additional bodies for the go-wide plan."
+            "rationale": "Creates additional bodies for the go-wide plan.",
+            "detection_ref": "det-55ef3e01"
           },
           {
             "id": "mobilize-death-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "whenever this creature or another creature you control dies"
-            },
-            "rationale": "Venerated Stormsinger rewards the deaths of Mobilize tokens and other creatures."
+            "rationale": "Venerated Stormsinger rewards the deaths of Mobilize tokens and other creatures.",
+            "detection_ref": "det-e978dec9"
           },
           {
             "id": "token-sacrifice-draw-bridge",
             "role": "bridge",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice a token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "draw a card"
-                }
-              ]
-            },
-            "rationale": "Hardened Tactician converts expendable Mobilize tokens into cards."
+            "rationale": "Hardened Tactician converts expendable Mobilize tokens into cards.",
+            "detection_ref": "det-9412983c"
           },
           {
             "id": "sacrifice-for-removal-bridge",
             "role": "bridge",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice a creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "exile target creature or planeswalker"
-                }
-              ]
-            },
-            "rationale": "Worthy Cost converts a disposable creature into removal; its additional cost is recorded, not treated as a free benefit."
+            "rationale": "Worthy Cost converts a disposable creature into removal; its additional cost is recorded, not treated as a free benefit.",
+            "detection_ref": "det-134ac112"
           }
         ],
         "role_caps": {
@@ -1255,77 +1076,29 @@
             "id": "harmonize-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Harmonize"
-            },
-            "rationale": "Harmonize recasts a spell from the graveyard and allows a creature's power to reduce its cost."
+            "rationale": "Harmonize recasts a spell from the graveyard and allows a creature's power to reduce its cost.",
+            "detection_ref": "det-0d68e76d"
           },
           {
             "id": "large-creature-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "creature"
-                },
-                {
-                  "field": "power",
-                  "op": "gte",
-                  "value": 3
-                }
-              ]
-            },
-            "rationale": "A large creature can reduce Harmonize cost; power alone is only support without Harmonize."
+            "rationale": "A large creature can reduce Harmonize cost; power alone is only support without Harmonize.",
+            "detection_ref": "det-e1be566f"
           },
           {
             "id": "spell-copy-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "copy that spell"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "copy target instant or sorcery spell"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast your second spell"
-                }
-              ]
-            },
-            "rationale": "Rewards repeated or copied spell sequences."
+            "rationale": "Rewards repeated or copied spell sequences.",
+            "detection_ref": "det-3145b7f4"
           },
           {
             "id": "harmonize-token-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Harmonize"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a"
-                }
-              ]
-            },
-            "rationale": "Harmonize cards such as Mammoth Bellow turn graveyard access and creature-powered cost reduction into a board presence."
+            "rationale": "Harmonize cards such as Mammoth Bellow turn graveyard access and creature-powered cost reduction into a board presence.",
+            "detection_ref": "det-30425090"
           }
         ],
         "role_caps": {
@@ -1565,110 +1338,29 @@
             "id": "sacrifice-fodder",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "all": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "token"
-                    }
-                  ]
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "when this creature dies"
-                }
-              ]
-            },
-            "rationale": "Supplies disposable permanents or death value."
+            "rationale": "Supplies disposable permanents or death value.",
+            "detection_ref": "det-2078bcf2"
           },
           {
             "id": "sacrifice-outlet",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "sacrifice a creature"
-            },
-            "rationale": "Provides an outlet; without fodder and conversion it is not a complete synergy package."
+            "rationale": "Provides an outlet; without fodder and conversion it is not a complete synergy package.",
+            "detection_ref": "det-6832613f"
           },
           {
             "id": "sacrifice-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you sacrifice"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another permanent you control is sacrificed"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards the sacrifice or death event."
+            "rationale": "Explicitly rewards the sacrifice or death event.",
+            "detection_ref": "det-4f801a33"
           },
           {
             "id": "sacrifice-conversion",
             "role": "bridge",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "draw a card"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "deals damage"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "add {"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create a token"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "put a +1/+1 counter"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Converts fodder into a concrete resource."
+            "rationale": "Converts fodder into a concrete resource.",
+            "detection_ref": "det-f2b2daf9"
           }
         ],
         "role_caps": {
@@ -1894,102 +1586,36 @@
             "id": "second-spell-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast your second spell each turn"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast your second spell"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Flurry"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks a second spell in a turn."
+            "rationale": "Explicitly checks a second spell in a turn.",
+            "detection_ref": "det-6d0a0170"
           },
           {
             "id": "cheap-spell-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "instant"
-                    },
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "sorcery"
-                    }
-                  ]
-                },
-                {
-                  "field": "mana_value",
-                  "op": "lte",
-                  "value": 2
-                }
-              ]
-            },
-            "rationale": "Low-cost spells enable a second cast."
+            "rationale": "Low-cost spells enable a second cast.",
+            "detection_ref": "det-641aae2a"
           },
           {
             "id": "spell-replacement",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "draw a card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "scry 2"
-                }
-              ]
-            },
-            "rationale": "Can replace itself or preserve resources while sequencing; this is support unless tied to spell-cast text."
+            "rationale": "Can replace itself or preserve resources while sequencing; this is support unless tied to spell-cast text.",
+            "detection_ref": "det-55802e7a"
           },
           {
             "id": "three-color-spell-mana-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "add {u}{r}{w}"
-            },
-            "rationale": "Narset's Rebuke produces three colors of mana after resolving, enabling a second spell in the same turn."
+            "rationale": "Narset's Rebuke produces three colors of mana after resolving, enabling a second spell in the same turn.",
+            "detection_ref": "det-6b82c493"
           },
           {
             "id": "prowess-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Prowess"
-            },
-            "rationale": "Jeskai Brushmaster converts each noncreature spell into a combat benefit, rewarding the two-spell sequence."
+            "rationale": "Jeskai Brushmaster converts each noncreature spell into a combat benefit, rewarding the two-spell sequence.",
+            "detection_ref": "det-1fc02eeb"
           }
         ],
         "role_caps": {
@@ -2214,76 +1840,22 @@
             "id": "counter-placement-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a +1/+1 counter on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a -1/-1 counter on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a stun counter on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a counter on target"
-                }
-              ]
-            },
-            "rationale": "Places counters; exact counter types are retained for narrow payoff matching."
+            "rationale": "Places counters; exact counter types are retained for narrow payoff matching.",
+            "detection_ref": "det-6cb73d16"
           },
           {
             "id": "counter-movement-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "move a counter"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "double the number of +1/+1 counters"
-                }
-              ]
-            },
-            "rationale": "Moves or multiplies counters."
+            "rationale": "Moves or multiplies counters.",
+            "detection_ref": "det-9de9576d"
           },
           {
             "id": "counter-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more counters are put"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each counter on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "permanent you control with a counter"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards counters; narrow counter wording is not generalized."
+            "rationale": "Explicitly rewards counters; narrow counter wording is not generalized.",
+            "detection_ref": "det-8512b73c"
           }
         ],
         "role_caps": {
@@ -2508,56 +2080,15 @@
             "id": "token-maker",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create two"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create X 1/1"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Mobilize"
-                }
-              ]
-            },
-            "rationale": "Creates multiple bodies for the go-wide plan."
+            "rationale": "Creates multiple bodies for the go-wide plan.",
+            "detection_ref": "det-3fcfbb79"
           },
           {
             "id": "wide-attack-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you attack with two or more creatures"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each attacking creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control get +"
-                }
-              ]
-            },
-            "rationale": "Rewards attacking with or growing a wide board."
+            "rationale": "Rewards attacking with or growing a wide board.",
+            "detection_ref": "det-c4d63075"
           }
         ],
         "role_caps": {
@@ -2782,90 +2313,22 @@
             "id": "graveyard-exit-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Renew"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Harmonize"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Flashback"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "cast this spell from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target card from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Moves a card out of the graveyard through casting, recursion, or a defined ability."
+            "rationale": "Moves a card out of the graveyard through casting, recursion, or a defined ability.",
+            "detection_ref": "det-383c39df"
           },
           {
             "id": "graveyard-exit-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more cards leave your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a card leaves your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a spell from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards cards leaving the graveyard."
+            "rationale": "Explicitly rewards cards leaving the graveyard.",
+            "detection_ref": "det-94ee7882"
           },
           {
             "id": "graveyard-zone-bridge",
             "role": "bridge",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "graveyard"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "exile this card from your graveyard"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "return this card from your graveyard"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Connects graveyard movement to an additional payoff; exile is annotated as a cost."
+            "rationale": "Connects graveyard movement to an additional payoff; exile is annotated as a cost.",
+            "detection_ref": "det-d046ef43"
           }
         ],
         "role_caps": {
@@ -3075,7 +2538,7 @@
   ],
   "policy_contract": {
     "engine": "urzas-oculus-archetype-synergy-policy",
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "supported_fields": [
       "oracle_text",
       "type_line",
@@ -3163,7 +2626,9 @@
     "text_normalization": {
       "strip_parenthetical_reminder_text": true,
       "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
-    }
+    },
+    "detection_registry": "website/data/global-synergy-detections.json",
+    "detection_registry_version": "1.0.0"
   },
   "watermark_audit": {
     "coverage": 117,
