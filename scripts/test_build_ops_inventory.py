@@ -186,7 +186,7 @@ class OpsInventoryTests(unittest.TestCase):
                             "rationale": "test"}],
                         "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
                         "score_bands": [{"min_points": 0, "max_points": 99, "score": 1}],
-                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
+                        "modal_policy": {"aggregation": "best_legal_mode_selection", "selection_rules": [{"default": {"min_modes": 1, "max_modes": 1}}]}}}],
             }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
@@ -564,7 +564,7 @@ class OpsInventoryTests(unittest.TestCase):
                             "rationale": "test"}],
                         "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
                         "score_bands": [{"min_points": 0, "max_points": 0, "score": 1}],
-                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
+                        "modal_policy": {"aggregation": "best_legal_mode_selection", "selection_rules": [{"default": {"min_modes": 1, "max_modes": 1}}]}}}],
             }))
             report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
@@ -674,7 +674,7 @@ class OpsInventoryTests(unittest.TestCase):
                             "rationale": "test"}],
                         "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
                         "score_bands": [{"min_points": 0, "max_points": 0, "score": 1}],
-                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
+                        "modal_policy": {"aggregation": "best_legal_mode_selection", "selection_rules": [{"default": {"min_modes": 1, "max_modes": 1}}]}}}],
             }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
