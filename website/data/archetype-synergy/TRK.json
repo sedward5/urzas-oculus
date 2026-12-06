@@ -34,66 +34,22 @@
             "id": "spacecraft-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "spacecraft"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Station"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "station "
-                }
-              ]
-            },
-            "rationale": "Spacecraft and station actions are central to the archetype."
+            "rationale": "Spacecraft and station actions are central to the archetype.",
+            "detection_ref": "det-c8e32f21"
           },
           {
             "id": "etb-creature-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "creature"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "when this creature enters"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "whenever this creature enters"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Useful ETB bodies can be stationed; the ETB alone is supporting evidence."
+            "rationale": "Useful ETB bodies can be stationed; the ETB alone is supporting evidence.",
+            "detection_ref": "det-9f844113"
           },
           {
             "id": "charge-counter-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "(?:put|enter with|add).{0,60}charge counters?"
-            },
-            "rationale": "Charge counters help Spacecraft progress toward their station thresholds; this includes broad counter support, not only Spacecraft text."
+            "rationale": "Charge counters help Spacecraft progress toward their station thresholds; this includes broad counter support, not only Spacecraft text.",
+            "detection_ref": "det-3aa2b860"
           }
         ],
         "role_caps": {
@@ -311,23 +267,15 @@
             "id": "dilemma-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "(?:you face a dilemma|you faced a dilemma|dilemma you've faced)"
-            },
-            "rationale": "Rewards the player who chooses modes for a spell or ability; an opponent's choice does not trigger your dilemma."
+            "rationale": "Rewards the player who chooses modes for a spell or ability; an opponent's choice does not trigger your dilemma.",
+            "detection_ref": "det-c010bd01"
           },
           {
             "id": "modal-choice-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "is_player_modal",
-              "op": "equals",
-              "value": true
-            },
-            "rationale": "A genuine bulleted mode list creates a dilemma for the player choosing those modes; target selection alone is not modal."
+            "rationale": "A genuine bulleted mode list creates a dilemma for the player choosing those modes; target selection alone is not modal.",
+            "detection_ref": "det-8d67071e"
           }
         ],
         "role_caps": {
@@ -546,98 +494,36 @@
             "id": "klingon-warrior-token-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "create\\s+(?:a|one|two|three|four|five|six|seven|eight|nine|ten|\\d+|x)\\s+[^\\n.]{0,60}\\bKlingon Warrior creature tokens?\\b"
-            },
-            "rationale": "Creates Klingon Warrior bodies; the query targets the actual token subtype rather than any Warrior card that happens to create a different token."
+            "rationale": "Creates Klingon Warrior bodies; the query targets the actual token subtype rather than any Warrior card that happens to create a different token.",
+            "detection_ref": "det-4a9be0c1"
           },
           {
             "id": "attack-death-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another creature you control dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another creature dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "when this creature dies"
-                }
-              ]
-            },
-            "rationale": "Rewards the death events generated by attacking and sacrificing disposable bodies."
+            "rationale": "Rewards the death events generated by attacking and sacrificing disposable bodies.",
+            "detection_ref": "det-fa5f7016"
           },
           {
             "id": "sacrifice-conversion",
             "role": "bridge",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "draw a card"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "deals damage"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "each opponent loses"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Converts a creature or other permanent sacrificed for the lane into additional value."
+            "rationale": "Converts a creature or other permanent sacrificed for the lane into additional value.",
+            "detection_ref": "det-37fa42f2"
           },
           {
             "id": "klingon-body-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "type_line",
-              "op": "contains",
-              "value": "klingon"
-            },
-            "rationale": "Klingon creature bodies support the tribal side of the lane."
+            "rationale": "Klingon creature bodies support the tribal side of the lane.",
+            "detection_ref": "det-794ea415"
           },
           {
             "id": "klingon-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "(?:target Klingon|each Klingon you control|Klingons you control|for each Klingon)"
-            },
-            "rationale": "Explicitly rewards or improves Klingons; token-creation text is not treated as a payoff."
+            "rationale": "Explicitly rewards or improves Klingons; token-creation text is not treated as a payoff.",
+            "detection_ref": "det-22251675"
           }
         ],
         "role_caps": {
@@ -857,52 +743,22 @@
             "id": "explore-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Explore"
-            },
-            "rationale": "Explore provides selection and can put a land into hand or a +1/+1 counter on the creature."
+            "rationale": "Explore provides selection and can put a land into hand or a +1/+1 counter on the creature.",
+            "detection_ref": "det-fd679ffd"
           },
           {
             "id": "extra-land-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "you may play an additional land"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "play an additional land"
-                }
-              ]
-            },
-            "rationale": "Increases land-entry frequency."
+            "rationale": "Increases land-entry frequency.",
+            "detection_ref": "det-70e43625"
           },
           {
             "id": "landfall-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Landfall"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a land you control enters"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards land entry."
+            "rationale": "Explicitly rewards land entry.",
+            "detection_ref": "det-a13d713c"
           }
         ],
         "role_caps": {
@@ -1120,67 +976,22 @@
             "id": "broad-counter-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a counter on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put one or more counters on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "charge counter"
-                }
-              ]
-            },
-            "rationale": "Places counters of relevant types; charge counters are included as broad counter support."
+            "rationale": "Places counters of relevant types; charge counters are included as broad counter support.",
+            "detection_ref": "det-aaa0dd20"
           },
           {
             "id": "broad-counter-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more counters are put"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "permanent with a counter on it"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with counters on them"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each counter on"
-                }
-              ]
-            },
-            "rationale": "Rewards permanents or creatures for having counters, or rewards counters being placed."
+            "rationale": "Rewards permanents or creatures for having counters, or rewards counters being placed.",
+            "detection_ref": "det-abbccb5d"
           },
           {
             "id": "plus-counter-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "with a +1/+1 counter on it would be destroyed"
-            },
-            "rationale": "Checks for a creature that already has a +1/+1 counter rather than treating every counter-placement effect as a payoff."
+            "rationale": "Checks for a creature that already has a +1/+1 counter rather than treating every counter-placement effect as a payoff.",
+            "detection_ref": "det-775343df"
           }
         ],
         "role_caps": {
@@ -1399,57 +1210,22 @@
             "id": "artifact-creature-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "artifact"
-                },
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "creature"
-                }
-              ]
-            },
-            "rationale": "Artifact creatures supply the core board type."
+            "rationale": "Artifact creatures supply the core board type.",
+            "detection_ref": "det-2c613ce1"
           },
           {
             "id": "artifact-creature-token-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "create\\s+(?:a|one|two|three|four|five|six|seven|eight|nine|ten|\\d+|x)\\s+[^\\n.]{0,60}\\bartifact creature tokens?\\b"
-            },
-            "rationale": "Creates artifact creature tokens that add bodies to the artifact-creature board."
+            "rationale": "Creates artifact creature tokens that add bodies to the artifact-creature board.",
+            "detection_ref": "det-a04c23f5"
           },
           {
             "id": "artifact-creature-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "artifact creatures you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each artifact creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever an artifact creature enters"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards artifact creatures, not artifacts generally."
+            "rationale": "Explicitly rewards artifact creatures, not artifacts generally.",
+            "detection_ref": "det-6f38d39e"
           }
         ],
         "role_caps": {
@@ -1668,52 +1444,22 @@
             "id": "noncreature-spell-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "(?:whenever (?:you|a player) cast(?:s)? a noncreature spell|if you've cast a noncreature spell this turn|whenever you cast an instant or sorcery)"
-            },
-            "rationale": "Rewards noncreature spell casts. The set has Scientist creatures, but no separate Scientist-tribal payoff selector with acquired-card matches."
+            "rationale": "Rewards noncreature spell casts. The set has Scientist creatures, but no separate Scientist-tribal payoff selector with acquired-card matches.",
+            "detection_ref": "det-2309b62c"
           },
           {
             "id": "cheap-noncreature-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "matches",
-                  "value": "^(?!.*\\bCreature\\b)(?=.*\\b(?:Instant|Sorcery|Artifact|Enchantment)\\b).*$"
-                },
-                {
-                  "field": "mana_value",
-                  "op": "lte",
-                  "value": 2
-                }
-              ]
-            },
-            "rationale": "Cheap noncreature spells and artifacts/enchantments help trigger noncreature-spell payoffs; Spacecraft are already artifacts."
+            "rationale": "Cheap noncreature spells and artifacts/enchantments help trigger noncreature-spell payoffs; Spacecraft are already artifacts.",
+            "detection_ref": "det-bf7298f2"
           },
           {
             "id": "noncreature-spell-support",
             "role": "support",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "matches",
-                  "value": "^(?!.*\\bCreature\\b)(?=.*\\b(?:Instant|Sorcery|Artifact|Enchantment)\\b).*$"
-                },
-                {
-                  "field": "mana_value",
-                  "op": "lte",
-                  "value": 3
-                }
-              ]
-            },
-            "rationale": "Additional low-cost noncreature spells provide trigger density; creature artifacts are excluded."
+            "rationale": "Additional low-cost noncreature spells provide trigger density; creature artifacts are excluded.",
+            "detection_ref": "det-dd7b0823"
           }
         ],
         "role_caps": {
@@ -1933,114 +1679,43 @@
             "id": "surveil-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Surveil"
-            },
-            "rationale": "Surveil selects cards and may stock the graveyard."
+            "rationale": "Surveil selects cards and may stock the graveyard.",
+            "detection_ref": "det-ebfca814"
           },
           {
             "id": "self-mill-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Mill"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "mill "
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put the top card of your library into your graveyard"
-                }
-              ]
-            },
-            "rationale": "Stocks the graveyard with relevant card types."
+            "rationale": "Stocks the graveyard with relevant card types.",
+            "detection_ref": "det-9dfdd9a8"
           },
           {
             "id": "creature-artifact-recursion",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target creature card from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target artifact card from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "cast target artifact card from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Reuses the specific creature/artifact resources."
+            "rationale": "Reuses the specific creature/artifact resources.",
+            "detection_ref": "det-b85189a9"
           },
           {
             "id": "graveyard-cast-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Beam me up"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "you may cast this card from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "cast an artifact creature spell from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "each card in your graveyard has beam me up"
-                }
-              ]
-            },
-            "rationale": "Beam Me Up and explicit graveyard-casting effects let cards be used again from the graveyard."
+            "rationale": "Beam Me Up and explicit graveyard-casting effects let cards be used again from the graveyard.",
+            "detection_ref": "det-bb85d2b3"
           },
           {
             "id": "graveyard-activation-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "exile this card from your graveyard"
-            },
-            "rationale": "Activated abilities that exile their source from the graveyard turn it into a resource."
+            "rationale": "Activated abilities that exile their source from the graveyard turn it into a resource.",
+            "detection_ref": "det-e8ac92ab"
           },
           {
             "id": "leaves-graveyard-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "whenever (?:one or more cards leave|a card leaves) your graveyard"
-            },
-            "rationale": "Rewards cards leaving your graveyard, including recursion, Beam Me Up, and graveyard activations."
+            "rationale": "Rewards cards leaving your graveyard, including recursion, Beam Me Up, and graveyard activations.",
+            "detection_ref": "det-09094653"
           }
         ],
         "role_caps": {
@@ -2259,106 +1934,36 @@
             "id": "officer-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "officer"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "matches",
-                  "value": "create\\s+(?:a|one|two|three|four|five|six|seven|eight|nine|ten|\\d+|x)\\s+[^\\n.]{0,60}\\bOfficer creature tokens?\\b"
-                }
-              ]
-            },
-            "rationale": "Includes Officer creatures and token makers, including effects that create multiple Officers."
+            "rationale": "Includes Officer creatures and token makers, including effects that create multiple Officers.",
+            "detection_ref": "det-ea35c895"
           },
           {
             "id": "team-power-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control get +"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a +1/+1 counter on each creature you control"
-                }
-              ]
-            },
-            "rationale": "Raises aggregate team power."
+            "rationale": "Raises aggregate team power.",
+            "detection_ref": "det-e294f2d0"
           },
           {
             "id": "high-power-creature-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "creature"
-                },
-                {
-                  "field": "power",
-                  "op": "gte",
-                  "value": 4
-                }
-              ]
-            },
-            "rationale": "Creatures with printed power four or greater provide substantial bodies toward the eight-power threshold; downside text is not required."
+            "rationale": "Creatures with printed power four or greater provide substantial bodies toward the eight-power threshold; downside text is not required.",
+            "detection_ref": "det-2b30e420"
           },
           {
             "id": "eight-power-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "total power 8 or greater"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "total power of 8 or greater"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control have total power"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks the eight-total-power threshold."
+            "rationale": "Explicitly checks the eight-total-power threshold.",
+            "detection_ref": "det-7cc7c834"
           },
           {
             "id": "officer-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "officers you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each officer"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards Officer presence."
+            "rationale": "Explicitly rewards Officer presence.",
+            "detection_ref": "det-246fb13c"
           }
         ],
         "role_caps": {
@@ -2577,84 +2182,36 @@
             "id": "explore-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Explore"
-            },
-            "rationale": "Explore provides selection and can put a land into hand or a +1/+1 counter on the creature."
+            "rationale": "Explore provides selection and can put a land into hand or a +1/+1 counter on the creature.",
+            "detection_ref": "det-fd679ffd"
           },
           {
             "id": "land-search-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "search your library for a land card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "search your library for a basic land card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "search your library for a planet card"
-                }
-              ]
-            },
-            "rationale": "Finds lands and Planet cards for land-name diversity."
+            "rationale": "Finds lands and Planet cards for land-name diversity.",
+            "detection_ref": "det-e88bac70"
           },
           {
             "id": "planet-token-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "matches",
-              "value": "create.{0,80}Planet land token"
-            },
-            "rationale": "Creates a Planet land token, including lands that sacrifice themselves to make a new Planet."
+            "rationale": "Creates a Planet land token, including lands that sacrifice themselves to make a new Planet.",
+            "detection_ref": "det-b5e8efea"
           },
           {
             "id": "nonbasic-land-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "type_line",
-              "op": "matches",
-              "value": "^(?!Basic Land).*\\bLand\\b"
-            },
-            "rationale": "Nonbasic lands add distinct names to the Strange New Worlds count; basic lands are not counted as a separate signal."
+            "rationale": "Nonbasic lands add distinct names to the Strange New Worlds count; basic lands are not counted as a separate signal.",
+            "detection_ref": "det-e66602aa"
           },
           {
             "id": "land-name-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each differently named land"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "if you control lands with different names"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "number of differently named lands"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks land-name diversity."
+            "rationale": "Explicitly checks land-name diversity.",
+            "detection_ref": "det-34cda1a9"
           }
         ],
         "role_caps": {
@@ -2857,7 +2414,7 @@
   ],
   "policy_contract": {
     "engine": "urzas-oculus-archetype-synergy-policy",
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "supported_fields": [
       "oracle_text",
       "type_line",
@@ -2945,7 +2502,9 @@
     "text_normalization": {
       "strip_parenthetical_reminder_text": true,
       "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
-    }
+    },
+    "detection_registry": "website/data/global-synergy-detections.json",
+    "detection_registry_version": "1.0.0"
   },
   "watermark_audit": {
     "coverage": 0,
