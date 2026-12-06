@@ -109,7 +109,7 @@
   function encodeItems(items) {
     return items.map(item => item.card
       ? item.card.id+"~"+item.quantity
-      : "x~"+encodeURIComponent(item.name)+"~"+item.set+"~"+encodeURIComponent(item.collector)+"~"+item.quantity
+      : "x~"+encodeURIComponent(item.name).replace(/~/g,"%7E")+"~"+item.set+"~"+encodeURIComponent(item.collector).replace(/~/g,"%7E")+"~"+item.quantity
     ).join(",");
   }
   function decodeItems(value) {
@@ -137,13 +137,13 @@
     const meta=card
       ? '<div class="explorer-card-meta"><span class="explorer-mana-cost">'+(manaSymbols(manaCost(card))||'<span class="explorer-no-cost">—</span>')+'</span><span class="explorer-card-rarity">'+raritySymbol(card)+'</span></div>'
       : '<div class="explorer-card-meta"><span class="deck-scan-printing">'+esc(item.set)+' · '+esc(item.collector)+'</span></div>';
-    return '<article class="deck-scan-card"><div class="deck-scan-card-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+' card" loading="lazy">':'<div class="deck-scan-no-image">No image</div>')+'</div><div class="deck-scan-card-body"><div class="deck-scan-card-title"><strong>'+esc(name)+'</strong><span class="deck-scan-quantity">'+item.quantity+'x</span></div>'+meta+'<div class="deck-scan-mv">MV '+esc(mv)+'</div>'+cardMetric(card)+'</div></article>';
+    return '<article class="deck-scan-card"><div class="deck-scan-card-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+' card" loading="lazy">':'<div class="deck-scan-no-image">No image</div>')+'</div><div class="deck-scan-card-body"><div class="deck-scan-card-title"><strong>'+esc(name)+'</strong><span class="deck-scan-quantity">'+item.quantity+'x</span></div>'+meta+'<div class="deck-scan-mv">'+(mv==='—'?'':('Mana value '+esc(mv)))+'</div>'+cardMetric(card)+'</div></article>';
   }
   function renderColumns(target,items) {
     if(!items.length){target.innerHTML='<p class="deck-scan-empty">No cards in this section.</p>';return;}
     const groups=new Map();
     for(const item of items) {
-      const mv=item.card&&Number.isFinite(Number(item.card.mana_value))?Math.max(0,Math.floor(Number(item.card.mana_value))):null;
+      const mv=item.card&&Number.isFinite(Number(item.card.mana_value))?Math.max(0,Number(item.card.mana_value)):null;
       const key=mv==null?"?":String(mv);
       if(!groups.has(key))groups.set(key,[]);
       groups.get(key).push(item);
