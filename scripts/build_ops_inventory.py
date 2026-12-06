@@ -438,11 +438,16 @@ def archetype_synergy_spec_status(root, code):
     spec = read_json(path)
     entries = spec.get("archetypes")
     names = [entry.get("name") for entry in entries if isinstance(entry, dict) and entry.get("name")] if isinstance(entries, list) else []
+    contract = spec.get("evaluation_contract") or {}
+    contract_fields = ("purpose", "positive_credit", "downside", "modality", "evidence", "missing_data", "scope")
     valid = (spec.get("schema_version") == 1 and spec.get("set_code", "").upper() == code.upper()
-             and bool(names) and len(names) == len(set(names))
+             and isinstance(entries, list) and bool(names) and len(names) == len(entries)
+             and len(names) == len(set(names))
+             and all(contract.get(field) for field in contract_fields)
              and all(entry.get("strategy_basis") and entry.get("positive_enablers")
-                     and entry.get("positive_payoffs") and entry.get("downside_and_constraints") and entry.get("interaction")
-                     and entry.get("modality_rule") for entry in entries if isinstance(entry, dict)))
+                     and entry.get("positive_payoffs") and entry.get("downside_and_constraints")
+                     and entry.get("interaction") and entry.get("modality_rule")
+                     for entry in entries if isinstance(entry, dict)))
     if not valid:
         return {"status": "invalid", "review_status": spec.get("review_status", "unknown"),
                 "path": str(path.relative_to(Path(root))), "archetype_count": len(names),
