@@ -22,7 +22,8 @@
       "positive_enablers": "Creatures with useful enters abilities, cheap bodies that can station, artifact/Spacecraft support, and protection or repair effects.",
       "positive_payoffs": "Payoffs for stationing, Spacecraft becoming creatures, artifact synergies, and ETB creatures whose value is reused or amplified.",
       "downside_and_constraints": "A Spacecraft is not automatically a creature or payoff at every point. Account for stationing requirements, time to come online, and whether the body can safely attack. ETB value is not multiplied unless an effect repeats it.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Dilemma Control",
@@ -30,7 +31,8 @@
       "positive_enablers": "Flexible modal interaction, ways to present or trigger dilemmas, and cheap reactive spells that preserve options.",
       "positive_payoffs": "Payoffs for dilemmas, opponent choices, or choosing/casting modal spells; control effects that convert flexible answers into card or tempo advantage.",
       "downside_and_constraints": "Modal flexibility is alternative value: evaluate each mode separately, then credit coverage/flexibility once. Never sum mutually exclusive modes as simultaneous roles. A narrow answer remains narrow.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Klingons and Dies",
@@ -38,7 +40,8 @@
       "positive_enablers": "Hasty token production, Warrior token makers, disposable creatures, and sacrifice outlets.",
       "positive_payoffs": "Payoffs for attacking, Warrior/Klingon presence, sacrificing, or creatures dying; outlets that convert tokens into value.",
       "downside_and_constraints": "Do not double-count the same token as both an attacker and sacrificed resource unless the sequence is plausible. Haste matters only for the turn created; sacrifice costs need fodder.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Away Team Landfall",
@@ -46,7 +49,8 @@
       "positive_enablers": "Explore effects, extra land plays, land search/replay, and ways to create multiple land entries.",
       "positive_payoffs": "Landfall payoffs and cards that multiply landfall triggers; explore effects only when they materially help land drops or landfall sequencing.",
       "downside_and_constraints": "Explore is not itself a land drop. Track whether a land is actually played or enters. A trigger doubler is valuable only with reliable landfall density.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Doctors and Counters",
@@ -54,7 +58,8 @@
       "positive_enablers": "Counter placement of relevant types, counter movement, Spacecraft charge-counter production, and creatures that carry counters.",
       "positive_payoffs": "Payoffs that check counters broadly, +1/+1 counters, or charge counters; effects that convert counter accumulation into stats or value.",
       "downside_and_constraints": "Respect exact counter type wording. A card that checks +1/+1 counters does not automatically interact with charge counters. Spacecraft charge counters may be an enabler for broad-counter payoffs but not for narrow ones.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Borg Artifact Creatures",
@@ -62,7 +67,8 @@
       "positive_enablers": "Artifact creature density, artifact token production, artifact growth/counter effects, and expendable artifacts.",
       "positive_payoffs": "Payoffs for artifact creatures, artifacts entering/leaving, artifact sacrifice, or growing artifact-creature power.",
       "downside_and_constraints": "Artifacts that are not creatures may support artifact-count payoffs but not artifact-creature payoffs. Sacrifice is a cost unless the card replaces the artifact or triggers a benefit.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Scientists and Noncreatures",
@@ -70,7 +76,8 @@
       "positive_enablers": "Cheap noncreature spells, instants/sorceries, and Spacecraft casts that satisfy the exact trigger condition.",
       "positive_payoffs": "Scientist payoffs and effects triggered by casting noncreature spells; cards that reward multiple such casts.",
       "downside_and_constraints": "A permanent becoming a creature later does not change what it was when cast. Count the cast type at the relevant event. A single spell triggers one cast event even if it has multiple effects.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Archaeology Graveyard",
@@ -78,7 +85,8 @@
       "positive_enablers": "Self-mill, surveil, discard, sacrifice of creatures/artifacts, and effects that put relevant card types into the graveyard.",
       "positive_payoffs": "Recursion and payoffs for creature/artifact cards in graveyard; cards that reward surveil or reuse from graveyard.",
       "downside_and_constraints": "Surveil is selection plus optional graveyard setup, not unconditional card advantage. Track the card type needed by each payoff. Exiling a card can conflict with later recursion.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Command 8+ Total Power",
@@ -86,7 +94,8 @@
       "positive_enablers": "Officer/token production, efficient bodies, power boosts, and effects that add multiple bodies or pump the team.",
       "positive_payoffs": "Payoffs that check eight or more total power, Officer presence, or successful attacks after clearing blockers.",
       "downside_and_constraints": "Power threshold is aggregate, not a single creature's power. Temporary pumps count only at the check. A removal spell is support if it clears a blocker, not a direct threshold enabler.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Strange New Worlds",
@@ -94,7 +103,8 @@
       "positive_enablers": "Explore, access to distinct land names, land search, and off-color Planet/Anomaly lands that satisfy the exact land-name condition.",
       "positive_payoffs": "Payoffs that count differently named lands or trigger from the relevant land-name diversity condition.",
       "downside_and_constraints": "Do not treat basic land count or generic landfall as equivalent to distinct land names. Off-color lands may enable a condition but can impose mana costs; model fixing and deck-building tension.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     }
   ]
 }
