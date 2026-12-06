@@ -1545,5 +1545,242 @@
         ]
       }
     }
+  },
+  "validation_audit": {
+    "source_file": "website/static/data/sets/SOS/scryfall/sos-cards.json",
+    "source_retrieved_at": "2026-12-04T00:35:01.809678+00:00",
+    "card_count": 271,
+    "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
+    "archetypes": {
+      "silverquill-repartee-aggro": {
+        "repartee-payoff": {
+          "matched_card_count": 12,
+          "sample_card_names": [
+            "Graduation Day",
+            "Informed Inkwright",
+            "Inkshape Demonstrator",
+            "Rehearsed Debater",
+            "Stirring Hopesinger",
+            "Forum Necroscribe",
+            "Lecturing Scornmage",
+            "Melancholic Poet"
+          ],
+          "status": "matched"
+        },
+        "targeted-spell-enabler": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Honorbound Page // Forum's Favor",
+            "Interjection",
+            "Practiced Offense",
+            "Quill-Blade Laureate // Twofold Intent",
+            "Encouraging Aviator // Jump",
+            "Dissection Practice",
+            "Last Gasp",
+            "Ancestral Anger"
+          ],
+          "status": "matched"
+        },
+        "prepared-spell-support": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "prismari-opus-spellcasting": {
+        "opus-payoff": {
+          "matched_card_count": 28,
+          "sample_card_names": [
+            "Graduation Day",
+            "Informed Inkwright",
+            "Inkshape Demonstrator",
+            "Rehearsed Debater",
+            "Stirring Hopesinger",
+            "Deluge Virtuoso",
+            "Exhibition Tidecaller",
+            "Muse Seeker"
+          ],
+          "status": "matched"
+        },
+        "cheap-spell-enabler": {
+          "matched_card_count": 59,
+          "sample_card_names": [
+            "Daydream",
+            "Dig Site Inventory",
+            "Elite Interceptor // Rejoinder",
+            "Erode",
+            "Group Project",
+            "Harsh Annotation",
+            "Interjection",
+            "Joined Researchers // Secret Rendezvous"
+          ],
+          "status": "matched"
+        },
+        "big-spell-enabler": {
+          "matched_card_count": 26,
+          "sample_card_names": [
+            "Together as One",
+            "Ajani's Response",
+            "Restoration Seminar",
+            "Echocasting Symposium",
+            "Emeritus of Ideation // Ancestral Recall",
+            "Homesickness",
+            "Muse's Encouragement",
+            "Wisdom of Ages"
+          ],
+          "status": "matched"
+        },
+        "cost-reduction-enabler": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "witherbloom-lifegain-swarm": {
+        "pest-token-enabler": {
+          "matched_card_count": 4,
+          "sample_card_names": [
+            "Moseo, Vein's New Dean",
+            "Send in the Pest",
+            "Essenceknit Scholar",
+            "Lluwen, Exchange Student // Pest Friend"
+          ],
+          "status": "matched"
+        },
+        "lifegain-enabler": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Shattered Acolyte",
+            "Stirring Hopesinger",
+            "Leech Collector // Bloodletting",
+            "Scheming Silvertongue // Sign in Blood",
+            "Comforting Counsel",
+            "Blech, Loafing Pest",
+            "Pest Mascot",
+            "Professor Dellian Fel"
+          ],
+          "status": "matched"
+        },
+        "infusion-payoff": {
+          "matched_card_count": 17,
+          "sample_card_names": [
+            "Foolish Fate",
+            "Leech Collector // Bloodletting",
+            "Moseo, Vein's New Dean",
+            "Poisoner's Apprentice",
+            "Tragedy Feaster",
+            "Ulna Alley Shopkeep",
+            "Withering Curse",
+            "Comforting Counsel"
+          ],
+          "status": "matched"
+        },
+        "pest-sacrifice-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Cauldron of Essence"
+          ],
+          "status": "matched"
+        }
+      },
+      "lorehold-flashback-excavation": {
+        "flashback-enabler": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Antiquities on the Loose",
+            "Daydream",
+            "Dig Site Inventory",
+            "Group Project",
+            "Practiced Offense",
+            "Duel Tactics",
+            "Tome Blast",
+            "Molten Note"
+          ],
+          "status": "matched"
+        },
+        "graveyard-loading-enabler": {
+          "matched_card_count": 17,
+          "sample_card_names": [
+            "Exhibition Tidecaller",
+            "Muse Seeker",
+            "Forum Necroscribe",
+            "Ral Zarek, Guest Lecturer",
+            "Tragedy Feaster",
+            "Charging Strifeknight",
+            "Rubble Rouser",
+            "Seize the Spoils"
+          ],
+          "status": "matched"
+        },
+        "graveyard-leave-payoff": {
+          "matched_card_count": 6,
+          "sample_card_names": [
+            "Owlin Historian",
+            "Garrison Excavator",
+            "Ark of Hunger",
+            "Hardened Academic",
+            "Kirol, History Buff // Pack a Punch",
+            "Spirit Mascot"
+          ],
+          "status": "matched"
+        },
+        "lesson-flashback-support": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "quandrix-incremental-value": {
+        "increment-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Pensive Professor",
+            "Tester of the Tangential",
+            "Textbook Tabulator",
+            "Ambitious Augmenter",
+            "Hungry Graffalon",
+            "Topiary Lecturer",
+            "Berta, Wise Extrapolator",
+            "Cuboid Colony"
+          ],
+          "status": "matched"
+        },
+        "low-power-enabler": {
+          "matched_card_count": 72,
+          "sample_card_names": [
+            "Rancorous Archaic",
+            "Elite Interceptor // Rejoinder",
+            "Ennis, Debate Moderator",
+            "Informed Inkwright",
+            "Joined Researchers // Secret Rendezvous",
+            "Owlin Historian",
+            "Quill-Blade Laureate // Twofold Intent",
+            "Shattered Acolyte"
+          ],
+          "status": "matched"
+        },
+        "spell-sequence-enabler": {
+          "matched_card_count": 77,
+          "sample_card_names": [
+            "Together as One",
+            "Ajani's Response",
+            "Antiquities on the Loose",
+            "Emeritus of Truce // Swords to Plowshares",
+            "Honorbound Page // Forum's Favor",
+            "Practiced Offense",
+            "Restoration Seminar",
+            "Spiritcall Enthusiast // Scrollboost"
+          ],
+          "status": "matched"
+        },
+        "counter-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Emil, Vastlands Roamer"
+          ],
+          "status": "matched"
+        }
+      }
+    }
   }
 }
