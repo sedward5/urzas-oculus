@@ -19,6 +19,7 @@ class OpsInventoryTests(unittest.TestCase):
                 "schema_version": 1, "set_code": "ABC", "review_status": "needs_review",
                 "archetypes": [{"name": "Example", "strategy_basis": "plan",
                     "positive_enablers": "enabler", "positive_payoffs": "payoff",
+                    "interaction": "enabler supplies the state checked by payoff",
                     "downside_and_constraints": "cost", "modality_rule": "alternatives"}],
             }))
             status = build_ops_inventory.archetype_synergy_spec_status(root, "ABC")
