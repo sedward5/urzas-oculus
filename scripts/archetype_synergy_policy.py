@@ -197,7 +197,7 @@ def _modal_selection_bounds(card: dict, modal_policy: dict, mode_count: int) -> 
     """Return the legal minimum/maximum number of bullet modes the card may choose."""
     text = _strip_reminder_text(str(_get(card, "oracle_text") or ""))
     faces = card.get("card_faces") or card.get("cardFaces") or []
-    text += "\\n" + "\\n".join(
+    text += "\n" + "\n".join(
         _strip_reminder_text(str(face.get("oracle_text") or face.get("oracleText") or ""))
         for face in faces
     )
