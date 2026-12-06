@@ -14,7 +14,7 @@ The executable policy for a set lives at:
 
 `website/data/archetype-synergy/{SET}.json`
 
-The set artifact uses `schema_version: 2`. Every archetype entry has:
+The set artifact uses `schema_version: 2` and `policy_bundle_version: 1.0.0`. Every archetype entry has:
 
 - Stable `archetype_id` matching the reviewed archetype catalog.
 - The published strategy basis and human-readable enablers, payoffs, interaction, costs, and modal guidance.
