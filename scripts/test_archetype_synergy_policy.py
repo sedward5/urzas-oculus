@@ -46,7 +46,7 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
 
     def test_modal_modes_do_not_combine_enabler_and_payoff_from_different_modes(self):
         policy = {
-            "schema_version": 2, "set_code": "TST",
+            "schema_version": 2, "policy_bundle_version": "1.0.0", "set_code": "TST",
             "policy_contract": {"engine": ENGINE, "engine_version": "1.0.0",
                 "text_normalization": {"strip_parenthetical_reminder_text": True},
                 "watermark_policy": {"scoring_effect": 0}},
@@ -90,7 +90,7 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
 
     def test_choose_two_can_combine_exactly_two_compatible_modes(self):
         policy = {
-            "schema_version": 2, "set_code": "TST",
+            "schema_version": 2, "policy_bundle_version": "1.0.0", "set_code": "TST",
             "policy_contract": {"engine": ENGINE, "engine_version": "1.0.0",
                 "text_normalization": {"strip_parenthetical_reminder_text": True},
                 "watermark_policy": {"scoring_effect": 0}},
