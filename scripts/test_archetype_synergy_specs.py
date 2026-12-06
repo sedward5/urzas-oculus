@@ -2,6 +2,7 @@
 """Validate the set-specific archetype synergy policy artifacts."""
 import json
 import unittest
+from scripts.archetype_synergy_policy import validate_policy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,7 +10,7 @@ SPECS = ROOT / "website" / "data" / "archetype-synergy"
 EXPECTED_COUNTS = {"HOB": 5, "ECL": 5, "TDM": 10, "TRK": 10, "SOS": 5, "TLA": 10}
 REQUIRED_ENTRY_FIELDS = {
     "name", "strategy_basis", "positive_enablers", "positive_payoffs",
-    "interaction", "downside_and_constraints", "modality_rule",
+    "interaction", "downside_and_constraints", "modality_rule", "archetype_id", "scoring_policy", "watermark_audit",
 }
 
 
@@ -20,7 +21,9 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                 path = SPECS / f"{code}.json"
                 self.assertTrue(path.is_file(), f"Missing {path.relative_to(ROOT)}")
                 spec = json.loads(path.read_text(encoding="utf-8"))
-                self.assertEqual(spec.get("schema_version"), 1)
+                self.assertEqual(spec.get("schema_version"), 2)
+                self.assertEqual(validate_policy(spec), [])
+                self.assertEqual(spec["policy_contract"]["watermark_policy"]["scoring_effect"], 0)
                 self.assertEqual(spec.get("set_code"), code)
                 self.assertTrue(spec.get("source_url"))
                 self.assertIn(spec.get("review_status"), {"needs_review", "reviewed"})
@@ -36,7 +39,13 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                 for entry in entries:
                     self.assertTrue(REQUIRED_ENTRY_FIELDS.issubset(entry), f"{code}/{entry.get('name')} is incomplete")
                     for field in REQUIRED_ENTRY_FIELDS:
-                        self.assertTrue(str(entry[field]).strip(), f"{code}/{entry.get('name')} has empty {field}")
+                        self.assertTrue(entry[field], f"{code}/{entry.get('name')} has empty {field}")
+                    policy = entry["scoring_policy"]
+                    self.assertEqual(policy["engine"], spec["policy_contract"]["engine"])
+                    self.assertTrue(policy["signals"])
+                    self.assertEqual(policy["modal_policy"]["aggregation"], "select_one_best_mode_globally")
+                    signal_ids = [signal["id"] for signal in policy["signals"]]
+                    self.assertEqual(len(signal_ids), len(set(signal_ids)))
 
     def test_policy_contract_does_not_treat_mechanic_mentions_as_synergy(self):
         for path in sorted(SPECS.glob("*.json")):
