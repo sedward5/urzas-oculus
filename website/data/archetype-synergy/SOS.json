@@ -134,10 +134,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -245,7 +245,21 @@
           "silverquill"
         ],
         "scoring_effect": 0,
-        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score."
+        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score.",
+        "sample_card_names": [
+          "Eager Glyphmage",
+          "Ennis, Debate Moderator",
+          "Graduation Day",
+          "Harsh Annotation",
+          "Informed Inkwright",
+          "Inkshape Demonstrator",
+          "Rehearsed Debater",
+          "Stirring Hopesinger",
+          "Eternal Student",
+          "Forum Necroscribe",
+          "Lecturing Scornmage",
+          "Melancholic Poet"
+        ]
       }
     },
     {
@@ -399,10 +413,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -510,7 +524,21 @@
           "prismari"
         ],
         "scoring_effect": 0,
-        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score."
+        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score.",
+        "sample_card_names": [
+          "Deluge Virtuoso",
+          "Exhibition Tidecaller",
+          "Muse Seeker",
+          "Muse's Encouragement",
+          "Orysa, Tide Choreographer",
+          "Artistic Process",
+          "Expressive Firedancer",
+          "Molten-Core Maestro",
+          "Tackle Artist",
+          "Thunderdrum Soloist",
+          "Abstract Paintmage",
+          "Colorstorm Stallion"
+        ]
       }
     },
     {
@@ -670,10 +698,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -781,7 +809,21 @@
           "witherbloom"
         ],
         "scoring_effect": 0,
-        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score."
+        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score.",
+        "sample_card_names": [
+          "Arnyn, Deathbloom Botanist",
+          "Foolish Fate",
+          "Moseo, Vein's New Dean",
+          "Poisoner's Apprentice",
+          "Send in the Pest",
+          "Tragedy Feaster",
+          "Ulna Alley Shopkeep",
+          "Withering Curse",
+          "Efflorescence",
+          "Follow the Lumarets",
+          "Lumaret's Favor",
+          "Pestbrood Sloth"
+        ]
       }
     },
     {
@@ -922,10 +964,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1033,7 +1075,21 @@
           "lorehold"
         ],
         "scoring_effect": 0,
-        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score."
+        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score.",
+        "sample_card_names": [
+          "Antiquities on the Loose",
+          "Daydream",
+          "Dig Site Inventory",
+          "Group Project",
+          "Practiced Offense",
+          "Duel Tactics",
+          "Flashback",
+          "Garrison Excavator",
+          "Living History",
+          "Mica, Reader of Ruins",
+          "Tome Blast",
+          "Ark of Hunger"
+        ]
       }
     },
     {
@@ -1187,10 +1243,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1298,7 +1354,21 @@
           "quandrix"
         ],
         "scoring_effect": 0,
-        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score."
+        "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score.",
+        "sample_card_names": [
+          "Fractal Anomaly",
+          "Fractalize",
+          "Pensive Professor",
+          "Tester of the Tangential",
+          "Textbook Tabulator",
+          "Additive Evolution",
+          "Ambitious Augmenter",
+          "Emil, Vastlands Roamer",
+          "Hungry Graffalon",
+          "Topiary Lecturer",
+          "Wild Hypothesis",
+          "Applied Geometry"
+        ]
       }
     }
   ],
@@ -1360,7 +1430,7 @@
         }
       ],
       "role_aggregation": "sum matched points by role up to role cap; total capped at 6",
-      "modal_aggregation": "max points per role across mutually exclusive bullet modes; never sum role points from different modes",
+      "modal_aggregation": "select_one_best_mode_globally; never sum mutually exclusive modes",
       "unknown_data": "if required selector field is absent, that rule does not match; report missing input and do not infer a negative relationship"
     },
     "watermark_policy": {
@@ -1388,7 +1458,7 @@
     ]
   },
   "watermark_audit": {
-    "coverage": 139,
+    "coverage": 140,
     "observed": [
       "lorehold",
       "prismari",
@@ -1397,6 +1467,79 @@
       "witherbloom",
       "echoverse"
     ],
-    "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score."
+    "note": "College watermarks align with the five college archetypes. Echoverse appears as an additional watermark and is not assigned to a college. Watermark is a lead only, never a score. Exact printing watermark is absent from the normalized CardRecord contract and is intentionally excluded from scoring selectors.",
+    "distribution": {
+      "lorehold": {
+        "count": 27,
+        "sample_card_names": [
+          "Antiquities on the Loose",
+          "Daydream",
+          "Dig Site Inventory",
+          "Group Project",
+          "Practiced Offense",
+          "Duel Tactics",
+          "Flashback",
+          "Garrison Excavator"
+        ]
+      },
+      "silverquill": {
+        "count": 28,
+        "sample_card_names": [
+          "Eager Glyphmage",
+          "Ennis, Debate Moderator",
+          "Graduation Day",
+          "Harsh Annotation",
+          "Informed Inkwright",
+          "Inkshape Demonstrator",
+          "Rehearsed Debater",
+          "Stirring Hopesinger"
+        ]
+      },
+      "prismari": {
+        "count": 27,
+        "sample_card_names": [
+          "Deluge Virtuoso",
+          "Exhibition Tidecaller",
+          "Muse Seeker",
+          "Muse's Encouragement",
+          "Orysa, Tide Choreographer",
+          "Artistic Process",
+          "Expressive Firedancer",
+          "Molten-Core Maestro"
+        ]
+      },
+      "quandrix": {
+        "count": 27,
+        "sample_card_names": [
+          "Fractal Anomaly",
+          "Fractalize",
+          "Pensive Professor",
+          "Tester of the Tangential",
+          "Textbook Tabulator",
+          "Additive Evolution",
+          "Ambitious Augmenter",
+          "Emil, Vastlands Roamer"
+        ]
+      },
+      "witherbloom": {
+        "count": 30,
+        "sample_card_names": [
+          "Arnyn, Deathbloom Botanist",
+          "Foolish Fate",
+          "Moseo, Vein's New Dean",
+          "Poisoner's Apprentice",
+          "Send in the Pest",
+          "Tragedy Feaster",
+          "Ulna Alley Shopkeep",
+          "Withering Curse"
+        ]
+      },
+      "echoverse": {
+        "count": 1,
+        "sample_card_names": [
+          "Ral Zarek, Guest Lecturer"
+        ]
+      }
+    }
   }
 }
