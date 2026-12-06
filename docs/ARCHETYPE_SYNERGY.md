@@ -17,6 +17,7 @@ Each archetype entry describes:
 - **Strategy basis:** the published archetype plan, grounded in the official Wizards guide.
 - **Positive enablers:** what makes the plan possible or more consistent.
 - **Positive payoffs:** what explicitly rewards the plan.
+- **Interaction:** the causal connection between the enabler and payoff. Shared keywords without that connection earn no synergy.
 - **Downside and constraints:** costs, conditions, timing, resource use, color/curve pressure, and fragility.
 - **Modal rule:** how to evaluate alternatives without treating mutually exclusive modes as simultaneous capabilities.
 
