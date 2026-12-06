@@ -233,19 +233,11 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "counter-spirit-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          },
-          {
-            "id": "modified-board-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_only",
+        "matched_roles": [
+          "enabler"
+        ],
+        "note": "No distinct payoff selector matched the acquired card catalog. The policy intentionally preserves only evidenced enablers/support; do not invent a payoff or award positive credit for costs and thresholds."
       }
     },
     {
@@ -501,10 +493,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -752,15 +746,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "renew-counter-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -992,23 +983,11 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "attack-wide-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          },
-          {
-            "id": "token-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          },
-          {
-            "id": "mobilize-attack-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_only",
+        "matched_roles": [
+          "enabler"
+        ],
+        "note": "No distinct payoff selector matched the acquired card catalog. The policy intentionally preserves only evidenced enablers/support; do not invent a payoff or award positive credit for costs and thresholds."
       }
     },
     {
@@ -1251,15 +1230,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "graveyard-cast-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1540,10 +1516,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "bridge",
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1794,10 +1773,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2044,10 +2025,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2274,19 +2257,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "token-copy",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          },
-          {
-            "id": "token-count-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2547,10 +2523,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "bridge",
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     }
   ],
@@ -2762,16 +2741,6 @@
             "Great Arashin City"
           ],
           "status": "matched"
-        },
-        "counter-spirit-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
-        },
-        "modified-board-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "jeskai-flurry": {
@@ -2848,11 +2817,6 @@
             "Kishla Skimmer"
           ],
           "status": "matched"
-        },
-        "renew-counter-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "mardu-mobilize": {
@@ -2883,23 +2847,6 @@
             "Shock Brigade"
           ],
           "status": "matched"
-        },
-        "attack-wide-payoff": {
-          "matched_card_count": 1,
-          "sample_card_names": [
-            "Static Snare"
-          ],
-          "status": "matched"
-        },
-        "token-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
-        },
-        "mobilize-attack-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "temur-harmonize": {
@@ -2944,11 +2891,6 @@
             "Jeskai Devotee"
           ],
           "status": "matched"
-        },
-        "graveyard-cast-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "sacrifice": {
@@ -3086,11 +3028,6 @@
           ],
           "status": "matched"
         },
-        "token-copy": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
-        },
         "wide-attack-payoff": {
           "matched_card_count": 5,
           "sample_card_names": [
@@ -3101,11 +3038,6 @@
             "Frostcliff Siege"
           ],
           "status": "matched"
-        },
-        "token-count-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "leaves-the-graveyard": {
