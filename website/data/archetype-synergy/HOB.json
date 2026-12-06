@@ -1390,5 +1390,263 @@
     "observed": [],
     "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead. Exact printing watermark is absent from the normalized CardRecord contract and is intentionally excluded from scoring selectors.",
     "distribution": {}
+  },
+  "validation_audit": {
+    "source_file": "website/static/data/sets/HOB/scryfall/hob-cards.json",
+    "source_retrieved_at": "2026-11-24T22:08:22.622314+00:00",
+    "card_count": 193,
+    "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
+    "archetypes": {
+      "humans": {
+        "recruit-action": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Celebrate the Mountain-king",
+            "Esgaroth Garrison",
+            "Lake-town Lookout",
+            "The Mountain-king's Return",
+            "The Queen of Dale",
+            "Great Gilded Boat",
+            "Long Lake Nuisance",
+            "Sound the Trumpets"
+          ],
+          "status": "matched"
+        },
+        "second-card-enabler": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Lakeshore Apothecary",
+            "Master's Councillors",
+            "Bard the Bowman"
+          ],
+          "status": "matched"
+        },
+        "human-token-maker": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "second-card-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Lakeshore Apothecary",
+            "Master's Councillors",
+            "Bard the Bowman"
+          ],
+          "status": "matched"
+        },
+        "human-token-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "recruit-token-board-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Bard's Company"
+          ],
+          "status": "matched"
+        }
+      },
+      "goblins": {
+        "amass-fodder": {
+          "matched_card_count": 14,
+          "sample_card_names": [
+            "Along the Crooked Way",
+            "Azog, Moria's Ruin",
+            "Down, Down to Goblin-town",
+            "Gathering of Darkness",
+            "Great Ugly-Looking Goblin // Clap! Snap!",
+            "Rage into the Valley",
+            "Rhovanion Rampager",
+            "Bothersome Noisemaker"
+          ],
+          "status": "matched"
+        },
+        "disposable-token": {
+          "matched_card_count": 8,
+          "sample_card_names": [
+            "Dwarven Shortsword",
+            "Fíli the Pathfinder",
+            "Head of the Hunt",
+            "Dancing from Dark to Dawn",
+            "Down in the Valley",
+            "Chief Warg's Company",
+            "Thranduil, Sindarin Liege // Silvan Rally",
+            "The Lonely Mountain"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "The Sackville-Bagginses"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-conversion": {
+          "matched_card_count": 8,
+          "sample_card_names": [
+            "The Sackville-Bagginses",
+            "Bolg of the North",
+            "Bolg's Company",
+            "Elvenking's Halls",
+            "Goblin-town",
+            "Iron Hills",
+            "Lake-town",
+            "Mirkwood"
+          ],
+          "status": "matched"
+        }
+      },
+      "wolves": {
+        "ferocious-enabler": {
+          "matched_card_count": 33,
+          "sample_card_names": [
+            "Gandalf, Wandering Wizard",
+            "Great Gilded Boat",
+            "Lake-town Mariners // Gone Fishing",
+            "The Lord of the Eagles",
+            "Dreaded Bat-Cloud",
+            "Gollum, Silent Slinker // Meager Meal",
+            "Great Ugly-Looking Goblin // Clap! Snap!",
+            "Head of the Hunt"
+          ],
+          "status": "matched"
+        },
+        "ferocious-payoff": {
+          "matched_card_count": 6,
+          "sample_card_names": [
+            "Nighthowl Pursuer",
+            "Ravening Warg",
+            "Nasty Little Rabbit",
+            "Wargling",
+            "Wilderland Scrounger",
+            "The Chief Warg"
+          ],
+          "status": "matched"
+        },
+        "large-body-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "dwarves": {
+        "artifact-enabler": {
+          "matched_card_count": 18,
+          "sample_card_names": [
+            "Dwarven Shortsword",
+            "Great Gilded Boat",
+            "Wizard's Staff",
+            "Crude Bent Blade",
+            "Getaway Barrel",
+            "Ragged Short Spear",
+            "Goblin Plate Mail",
+            "The Arkenstone // Seek the Heart"
+          ],
+          "status": "matched"
+        },
+        "saga-enabler": {
+          "matched_card_count": 8,
+          "sample_card_names": [
+            "The Mountain-king's Return",
+            "Roads Go Ever, Ever On",
+            "Old Fat Spider Can't See Me",
+            "Roll-Roll-Roll-Roll",
+            "Down, Down to Goblin-town",
+            "Burn, Burn, Tree and Fern",
+            "The Misty Mountains Cold",
+            "Down in the Valley"
+          ],
+          "status": "matched"
+        },
+        "legendary-enabler": {
+          "matched_card_count": 55,
+          "sample_card_names": [
+            "Belladonna Took",
+            "Bofur, Reliable Guardian // Concerted Care",
+            "Dáin, Lord of the Iron Hills",
+            "Fíli the Pathfinder",
+            "Kíli the Resourceful",
+            "Ori, Keeper of Songs",
+            "The Queen of Dale",
+            "Bilbo, Luckwearer // Burglar's Plot"
+          ],
+          "status": "matched"
+        },
+        "artifact-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Fateful Discovery"
+          ],
+          "status": "matched"
+        },
+        "legendary-saga-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Key to the Side-Door"
+          ],
+          "status": "matched"
+        },
+        "storied-threshold-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Dáin, Lord of the Iron Hills",
+            "Fíli the Pathfinder",
+            "Kíli the Resourceful",
+            "Ori, Keeper of Songs",
+            "Balin, Loremaster",
+            "Bombur, Gentle Dreamer",
+            "Óin the Brave",
+            "Bifur, Melodic Rider"
+          ],
+          "status": "matched"
+        },
+        "storied-board-enabler": {
+          "matched_card_count": 74,
+          "sample_card_names": [
+            "Belladonna Took",
+            "Bofur, Reliable Guardian // Concerted Care",
+            "Dáin, Lord of the Iron Hills",
+            "Dwarven Shortsword",
+            "Fíli the Pathfinder",
+            "Kíli the Resourceful",
+            "The Mountain-king's Return",
+            "Ori, Keeper of Songs"
+          ],
+          "status": "matched"
+        }
+      },
+      "elves": {
+        "land-entry-enabler": {
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Beorn, Reluctant Host // Till and Tend",
+            "Thranduil's Company"
+          ],
+          "status": "matched"
+        },
+        "landfall-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Elven Raft-Steerer",
+            "Mirkwood Meditator",
+            "Attercop",
+            "Beorn's Hospitality",
+            "Boughside Wanderers",
+            "Dancing from Dark to Dawn",
+            "Silvan Reveler",
+            "Thranduil, Sindarin Liege // Silvan Rally"
+          ],
+          "status": "matched"
+        },
+        "multiple-land-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      }
+    }
   }
 }
