@@ -34,112 +34,36 @@
             "id": "tap-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "tap target creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "tap target permanent"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "untap target creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "untap target permanent"
-                }
-              ]
-            },
-            "rationale": "Supplies a tap or untap action that can connect to the archetype's tempo triggers."
+            "rationale": "Supplies a tap or untap action that can connect to the archetype's tempo triggers.",
+            "detection_ref": "det-7db3f53d"
           },
           {
             "id": "cheap-spell-support",
             "role": "support",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "instant"
-                },
-                {
-                  "field": "mana_value",
-                  "op": "lte",
-                  "value": 2
-                }
-              ]
-            },
-            "rationale": "Cheap instants support sequencing and tempo but do not receive payoff credit on cost alone."
+            "rationale": "Cheap instants support sequencing and tempo but do not receive payoff credit on cost alone.",
+            "detection_ref": "det-4e63ce8d"
           },
           {
             "id": "tap-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever this creature becomes tapped"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a merfolk you control becomes tapped"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you tap a merfolk"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more merfolk become tapped"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards tapping or untapping."
+            "rationale": "Explicitly rewards tapping or untapping.",
+            "detection_ref": "det-9b40ffaf"
           },
           {
             "id": "tempo-conversion",
             "role": "payoff",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast an instant or sorcery"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast your second spell"
-                }
-              ]
-            },
-            "rationale": "Rewards cheap-spell sequencing when the spell is cast."
+            "rationale": "Rewards cheap-spell sequencing when the spell is cast.",
+            "detection_ref": "det-39d360ca"
           },
           {
             "id": "convoke-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Convoke"
-            },
-            "rationale": "Convoke spells tap your Merfolk without requiring an attack, triggering their tapped abilities."
+            "rationale": "Convoke spells tap your Merfolk without requiring an attack, triggering their tapped abilities.",
+            "detection_ref": "det-27dba165"
           }
         ],
         "role_caps": {
@@ -359,168 +283,36 @@
             "id": "negative-counter-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Blight"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put -1/-1 counters on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a -1/-1 counter on"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "gets -1/-1 until end of turn"
-                }
-              ]
-            },
-            "rationale": "Places or manipulates the exact -1/-1 counter resource."
+            "rationale": "Places or manipulates the exact -1/-1 counter resource.",
+            "detection_ref": "det-7dbaa412"
           },
           {
             "id": "fodder-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a 1/1"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice a creature"
-                }
-              ]
-            },
-            "rationale": "Supplies disposable bodies; sacrifice costs are separately annotated."
+            "rationale": "Supplies disposable bodies; sacrifice costs are separately annotated.",
+            "detection_ref": "det-1a07076b"
           },
           {
             "id": "counter-conversion",
             "role": "bridge",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "-1/-1 counter"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "draw a card"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "destroy target"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "each opponent loses"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create a token"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Converts the counter mechanic into a tangible advantage."
+            "rationale": "Converts the counter mechanic into a tangible advantage.",
+            "detection_ref": "det-ce022c94"
           },
           {
             "id": "counter-removal-conversion",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "remove a counter from this creature"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "draw a card"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "tap target creature"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "return target creature"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create a token"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Converts the -1/-1 counters placed on the creature into a useful repeatable effect."
+            "rationale": "Converts the -1/-1 counters placed on the creature into a useful repeatable effect.",
+            "detection_ref": "det-ec4a96ed"
           },
           {
             "id": "goblin-death-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "goblin"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "when this creature dies"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "whenever this creature dies"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "whenever another creature dies"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "The guide specifically calls out Goblins that trigger when they die; this selector requires both Goblin identity and the death trigger."
+            "rationale": "The guide specifically calls out Goblins that trigger when they die; this selector requires both Goblin identity and the death trigger.",
+            "detection_ref": "det-8e6f81b9"
           }
         ],
         "role_caps": {
@@ -740,121 +532,36 @@
             "id": "ability-sharing-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control have"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "other creatures you control have"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "each creature you control has"
-                }
-              ]
-            },
-            "rationale": "Grants or shares abilities across the creature board."
+            "rationale": "Grants or shares abilities across the creature board.",
+            "detection_ref": "det-df53f45e"
           },
           {
             "id": "creature-copy-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token that's a copy"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token copy"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "becomes a copy of target creature"
-                }
-              ]
-            },
-            "rationale": "Copies a creature and its ability package."
+            "rationale": "Copies a creature and its ability package.",
+            "detection_ref": "det-b3eaa301"
           },
           {
             "id": "shared-board-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each creature you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each creature with flying"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control get +"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another creature you control enters"
-                }
-              ]
-            },
-            "rationale": "Rewards a shared ability or critical-mass creature board."
+            "rationale": "Rewards a shared ability or critical-mass creature board.",
+            "detection_ref": "det-f49f57f2"
           },
           {
             "id": "kithkin-specific-payoff",
             "role": "payoff",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "kithkin you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "other kithkin"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks Kithkin rather than relying on color identity."
+            "rationale": "Explicitly checks Kithkin rather than relying on color identity.",
+            "detection_ref": "det-e5496b1b"
           },
           {
             "id": "kithkin-token-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "kithkin creature token"
-                }
-              ]
-            },
-            "rationale": "Clachan Festival and other Kithkin token makers establish the wide board that the archetype's shared abilities reward."
+            "rationale": "Clachan Festival and other Kithkin token makers establish the wide board that the archetype's shared abilities reward.",
+            "detection_ref": "det-31c9838e"
           }
         ],
         "role_caps": {
@@ -1073,72 +780,22 @@
             "id": "big-spell-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "mana_value",
-              "op": "gte",
-              "value": 4
-            },
-            "rationale": "A large instant may advance the big-spell plan, but high mana value alone is only supporting evidence."
+            "rationale": "A large instant may advance the big-spell plan, but high mana value alone is only supporting evidence.",
+            "detection_ref": "det-e60410ec"
           },
           {
             "id": "mana-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "add two mana"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "spend this mana only to cast elemental spells"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "add {r}"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "add {u}"
-                }
-              ]
-            },
-            "rationale": "Provides mana to reach large-spell thresholds; ordinary ramp is support rather than synergy."
+            "rationale": "Provides mana to reach large-spell thresholds; ordinary ramp is support rather than synergy.",
+            "detection_ref": "det-52bf4467"
           },
           {
             "id": "large-spell-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a spell with mana value 5 or greater"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast an instant or sorcery spell"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "copy that spell"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a 5/5"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards casting large spells or Elementals."
+            "rationale": "Explicitly rewards casting large spells or Elementals.",
+            "detection_ref": "det-c228fd30"
           }
         ],
         "role_caps": {
@@ -1357,111 +1014,22 @@
             "id": "graveyard-loading-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Mill"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Surveil"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "mill "
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "discard a card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put the top card of your library into your graveyard"
-                }
-              ]
-            },
-            "rationale": "Moves cards into the graveyard; discard is only useful when the discarded card can be used there."
+            "rationale": "Moves cards into the graveyard; discard is only useful when the discarded card can be used there.",
+            "detection_ref": "det-a72866f7"
           },
           {
             "id": "graveyard-reuse-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target creature card from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "cast this spell from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "you may play cards from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target card from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Makes graveyard cards usable resources."
+            "rationale": "Makes graveyard cards usable resources.",
+            "detection_ref": "det-8f7ea85a"
           },
           {
             "id": "graveyard-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each creature card in your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more cards leave your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature card is put into your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creature cards in your graveyard get"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "elf cards in your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "if there is an elf card in your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "number of elf cards in your graveyard"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards graveyard contents or movement."
+            "rationale": "Explicitly rewards graveyard contents or movement.",
+            "detection_ref": "det-bc4a11fc"
           }
         ],
         "role_caps": {
@@ -1664,25 +1232,28 @@
   ],
   "policy_contract": {
     "engine": "urzas-oculus-archetype-synergy-policy",
-    "engine_version": "1.0.0",
+    "engine_version": "1.2.0",
     "supported_fields": [
       "oracle_text",
       "type_line",
       "keywords",
       "mana_value",
       "power",
-      "toughness"
+      "toughness",
+      "is_player_modal"
     ],
     "selector_grammar": [
       "all",
       "any",
-      "field/op/value"
+      "field/op/value",
+      "is_player_modal derived from Oracle modal instructions and bulleted mode lists"
     ],
     "operators": {
       "contains": "case-insensitive substring; for arrays, exact case-insensitive member",
       "gte": "numeric greater-than-or-equal",
       "lte": "numeric less-than-or-equal",
-      "equals": "case-insensitive exact scalar match"
+      "equals": "case-insensitive exact scalar match, including derived booleans",
+      "matches": "case-insensitive regular expression against scalar text fields; supports multiline matching"
     },
     "scoring": {
       "base_score": 1,
@@ -1749,7 +1320,9 @@
     "text_normalization": {
       "strip_parenthetical_reminder_text": true,
       "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
-    }
+    },
+    "detection_registry": "website/data/global-synergy-detections.json",
+    "detection_registry_version": "1.0.0"
   },
   "watermark_audit": {
     "coverage": 0,

@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.archetype_synergy_policy import ENGINE, evaluate_card, validate_policy
+from scripts.archetype_synergy_policy import ENGINE, evaluate_card, validate_policy, load_detection_registry, selector_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "website/data/archetype-synergy"
@@ -133,6 +133,40 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
         self.assertEqual(result["score"], 4)
         self.assertEqual(result["matched_signals"]["enabler"], ["make-token"])
         self.assertEqual(result["matched_signals"]["payoff"], ["token-payoff"])
+
+    def test_player_modal_enabler_excludes_target_choices_and_regex_handles_plural_tokens(self):
+        policy = self.load_policy("TRK")
+        modal = {
+            "name": "Modal Choice", "type_line": "Sorcery",
+            "oracle_text": "Choose one —\n• Draw a card.\n• Destroy target creature.",
+        }
+        result = evaluate_card(modal, policy)
+        dilemma = next(a for a in result["archetypes"] if a["archetype_name"] == "Dilemma Control")
+        self.assertIn("modal-choice-enabler", dilemma["matched_signals"]["enabler"])
+
+        target_only = {
+            "name": "Target Choice", "type_line": "Sorcery",
+            "oracle_text": "Choose up to one target creature. It gets +1/+1 until end of turn.",
+        }
+        result = evaluate_card(target_only, policy)
+        dilemma = next(a for a in result["archetypes"] if a["archetype_name"] == "Dilemma Control")
+        self.assertNotIn("enabler", dilemma["matched_signals"])
+
+        officer = next(a for a in policy["archetypes"] if a["name"] == "Command 8+ Total Power")
+        officer_signal = next(s for s in officer["scoring_policy"]["signals"] if s["id"] == "officer-enabler")
+        selector = load_detection_registry()["detections"][officer_signal["detection_ref"]]["selector"]
+        self.assertTrue(selector_matches(selector, {
+            "type_line": "Sorcery",
+            "oracle_text": "Create two 1/1 red Officer creature tokens.",
+        }))
+
+    def test_zero_match_global_detector_is_valid_and_retained(self):
+        policy = self.load_policy("TRK")
+        archetype = policy["archetypes"][0]
+        signal = archetype["scoring_policy"]["signals"][0]
+        policy["validation_audit"]["archetypes"][archetype["archetype_id"]][signal["id"]]["matched_card_count"] = 0
+        self.assertEqual(validate_policy(policy), [])
+        self.assertIn(signal["detection_ref"], load_detection_registry()["detections"])
 
     def test_watermark_alone_never_creates_synergy(self):
         policy = self.load_policy("SOS")

@@ -2,14 +2,17 @@
 {{ $audit := .audit }}
 {{ $set := .set }}
 {{ $policy := $a.scoring_policy }}
+{{ $registry := index site.Data "global-synergy-detections" }}
+{{ $detections := $registry.detections }}
 <details class="synergy-review">
   <summary class="synergy-review-summary">Review synergy selectors</summary>
   <div class="synergy-review-body">
     <p class="synergy-review-kicker">POLICY STATUS · {{ upper $set.review_status }}</p>
-    <p class="synergy-muted">These are the exact deterministic queries used to identify synergy candidates in this archetype. The role labels describe what each signal contributes. Matches are selector hits in the acquired set catalog, not a claim that every card is a strong Limited pick.</p>
+    <p class="synergy-muted">These are shared global detector definitions mapped to this archetype with set-specific roles and weights. Match counts are measured against this set’s acquired catalog. Zero matches are retained as review evidence, not automatically treated as invalid rules.</p>
     <div class="synergy-signals">
       {{ range $policy.signals }}
         {{ $signal := . }}
+        {{ $detector := index $detections $signal.detection_ref }}
         {{ $signalAudit := index (index $audit $a.archetype_id) $signal.id }}
         <section class="synergy-signal">
           <div class="synergy-signal-heading">
@@ -19,7 +22,7 @@
           </div>
           {{ with $signal.rationale }}<p class="synergy-signal-rationale">{{ . }}</p>{{ end }}
           <div class="synergy-query-label">Selector query</div>
-          {{ partial "archetype-synergy-selector.html" (dict "selector" $signal.selector) }}
+          {{ partial "archetype-synergy-selector.html" (dict "selector" $detector.selector) }}
           {{ with $signalAudit }}
             <details class="synergy-match-details">
               <summary>Example matched cards</summary>

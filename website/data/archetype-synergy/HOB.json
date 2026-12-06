@@ -34,54 +34,29 @@
             "id": "recruit-action",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Recruit"
-            },
-            "rationale": "Recruit draws then discards and may create a Human Soldier; it directly advances the lane's linked resource-and-token plan."
+            "rationale": "Recruit draws then discards and may create a Human Soldier; it directly advances the lane's linked resource-and-token plan.",
+            "detection_ref": "det-9a6796e4"
           },
           {
             "id": "second-card-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "draw a card"
-            },
-            "rationale": "Repeated second-card draw directly enables the archetype's threshold."
+            "rationale": "Repeated second-card draw directly enables the archetype's threshold.",
+            "detection_ref": "det-06a90163"
           },
           {
             "id": "second-card-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "whenever you draw your second card each turn"
-            },
-            "rationale": "Explicitly rewards the archetype's second-card condition."
+            "rationale": "Explicitly rewards the archetype's second-card condition.",
+            "detection_ref": "det-aa408184"
           },
           {
             "id": "recruit-token-board-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "recruit"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control get +"
-                }
-              ]
-            },
-            "rationale": "Connects Recruit token production to a board-wide reward."
+            "rationale": "Connects Recruit token production to a board-wide reward.",
+            "detection_ref": "det-6bdbf8a5"
           }
         ],
         "role_caps": {
@@ -300,150 +275,29 @@
             "id": "amass-fodder",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Amass"
-            },
-            "rationale": "Amass creates an Army body that can become sacrifice fodder; token creation and sacrifice remain one linked line."
+            "rationale": "Amass creates an Army body that can become sacrifice fodder; token creation and sacrifice remain one linked line.",
+            "detection_ref": "det-c2bf51d5"
           },
           {
             "id": "disposable-token",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a 1/1"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a 2/2"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token"
-                }
-              ]
-            },
-            "rationale": "Token production supplies possible fodder, but receives only supporting credit without a sacrifice conversion."
+            "rationale": "Token production supplies possible fodder, but receives only supporting credit without a sacrifice conversion.",
+            "detection_ref": "det-9e0c82fc"
           },
           {
             "id": "sacrifice-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you sacrifice a creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "when this creature dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever this creature dies"
-                }
-              ]
-            },
-            "rationale": "Explicitly converts sacrifice, death, or artifact departure into value."
+            "rationale": "Explicitly converts sacrifice, death, or artifact departure into value.",
+            "detection_ref": "det-394a3d7c"
           },
           {
             "id": "sacrifice-conversion",
             "role": "bridge",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "sacrifice a creature"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "sacrifice another creature"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "sacrifice an artifact"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "sacrifice another artifact"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "sacrifice an artifact or creature"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "sacrifice a token"
-                    }
-                  ]
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "draw a card"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "deals damage"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "add {"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create a token"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "put a +1/+1 counter"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "exile the top card"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "destroy target"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "The same card provides a sacrifice outlet and a concrete conversion."
+            "rationale": "The same card provides a sacrifice outlet and a concrete conversion.",
+            "detection_ref": "det-e7740d26"
           }
         ],
         "role_caps": {
@@ -663,56 +517,15 @@
             "id": "ferocious-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "power",
-                  "op": "gte",
-                  "value": 4
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with power 4 or greater"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "gets +4/+0"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "gets +4/+4"
-                }
-              ]
-            },
-            "rationale": "A body or boost can meet the four-power threshold; curve and timing remain constraints."
+            "rationale": "A body or boost can meet the four-power threshold; curve and timing remain constraints.",
+            "detection_ref": "det-b23a0153"
           },
           {
             "id": "ferocious-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "ferocious —"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "if you control a creature with power 4 or greater"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "as long as you control a creature with power 4 or greater"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks the four-power threshold."
+            "rationale": "Explicitly checks the four-power threshold.",
+            "detection_ref": "det-60a2295e"
           }
         ],
         "role_caps": {
@@ -931,130 +744,50 @@
             "id": "artifact-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "type_line",
-              "op": "contains",
-              "value": "artifact"
-            },
-            "rationale": "Artifact permanents supply the artifact half of the strategy; type alone is supporting evidence, not a payoff."
+            "rationale": "Artifact permanents supply the artifact half of the strategy; type alone is supporting evidence, not a payoff.",
+            "detection_ref": "det-27a46847"
           },
           {
             "id": "saga-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "type_line",
-              "op": "contains",
-              "value": "saga"
-            },
-            "rationale": "Saga permanents support the lane when their chapters produce material or resources."
+            "rationale": "Saga permanents support the lane when their chapters produce material or resources.",
+            "detection_ref": "det-73aa98ad"
           },
           {
             "id": "legendary-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "type_line",
-              "op": "contains",
-              "value": "legendary"
-            },
-            "rationale": "Legendary permanents supply the named card-type theme; type alone is not a payoff."
+            "rationale": "Legendary permanents supply the named card-type theme; type alone is not a payoff.",
+            "detection_ref": "det-7ca86690"
           },
           {
             "id": "artifact-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever an artifact enters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you sacrifice an artifact"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each artifact you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "artifact you control"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards artifacts or their use."
+            "rationale": "Explicitly rewards artifacts or their use.",
+            "detection_ref": "det-61ff9f36"
           },
           {
             "id": "legendary-saga-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "legendary permanent"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "legendary creatures you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "saga you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a saga"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks legendary permanents or Sagas."
+            "rationale": "Explicitly checks legendary permanents or Sagas.",
+            "detection_ref": "det-d3fea7ce"
           },
           {
             "id": "storied-threshold-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "as long as you have an enduring story"
-            },
-            "rationale": "The Storied keyword is the set's explicit threshold ability: it checks the combined artifact, legendary, and Saga package."
+            "rationale": "The Storied keyword is the set's explicit threshold ability: it checks the combined artifact, legendary, and Saga package.",
+            "detection_ref": "det-c03ac079"
           },
           {
             "id": "storied-board-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "artifact"
-                },
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "saga"
-                },
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "legendary"
-                }
-              ]
-            },
-            "rationale": "Supplies one of the exact permanent types counted by Storied; the type alone is only supporting evidence."
+            "rationale": "Supplies one of the exact permanent types counted by Storied; the type alone is only supporting evidence.",
+            "detection_ref": "det-32bcd3b6"
           }
         ],
         "role_caps": {
@@ -1273,71 +1006,22 @@
             "id": "land-entry-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "you may play an additional land"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a land card from your hand onto the battlefield"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "search your library for a land card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "return target land card from your graveyard to your hand"
-                }
-              ]
-            },
-            "rationale": "Increases land access or land-entry frequency; ordinary mana production alone is not landfall synergy."
+            "rationale": "Increases land access or land-entry frequency; ordinary mana production alone is not landfall synergy.",
+            "detection_ref": "det-99b9e2c4"
           },
           {
             "id": "landfall-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Landfall"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a land enters the battlefield under your control"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards land entry."
+            "rationale": "Explicitly rewards land entry.",
+            "detection_ref": "det-f078eb53"
           },
           {
             "id": "elf-entry-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another elf you control enters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever an elf enters the battlefield under your control"
-                }
-              ]
-            },
-            "rationale": "Rewards the Elf-centric branch of the published Elves plan, alongside the landfall engine."
+            "rationale": "Rewards the Elf-centric branch of the published Elves plan, alongside the landfall engine.",
+            "detection_ref": "det-f192505c"
           }
         ],
         "role_caps": {
@@ -1540,25 +1224,28 @@
   ],
   "policy_contract": {
     "engine": "urzas-oculus-archetype-synergy-policy",
-    "engine_version": "1.0.0",
+    "engine_version": "1.2.0",
     "supported_fields": [
       "oracle_text",
       "type_line",
       "keywords",
       "mana_value",
       "power",
-      "toughness"
+      "toughness",
+      "is_player_modal"
     ],
     "selector_grammar": [
       "all",
       "any",
-      "field/op/value"
+      "field/op/value",
+      "is_player_modal derived from Oracle modal instructions and bulleted mode lists"
     ],
     "operators": {
       "contains": "case-insensitive substring; for arrays, exact case-insensitive member",
       "gte": "numeric greater-than-or-equal",
       "lte": "numeric less-than-or-equal",
-      "equals": "case-insensitive exact scalar match"
+      "equals": "case-insensitive exact scalar match, including derived booleans",
+      "matches": "case-insensitive regular expression against scalar text fields; supports multiline matching"
     },
     "scoring": {
       "base_score": 1,
@@ -1625,7 +1312,9 @@
     "text_normalization": {
       "strip_parenthetical_reminder_text": true,
       "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
-    }
+    },
+    "detection_registry": "website/data/global-synergy-detections.json",
+    "detection_registry_version": "1.0.0"
   },
   "watermark_audit": {
     "coverage": 0,

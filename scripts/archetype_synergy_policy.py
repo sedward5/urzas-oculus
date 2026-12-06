@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic evaluator for set-specific archetype synergy policy JSON.
+"""Deterministic evaluator for global detections mapped to set-specific archetype policies.
 
 The policy is authored/reviewed with LLM assistance, but execution uses only
 normalized Scryfall facts. No network, model, or runtime LLM is required.
@@ -13,9 +13,10 @@ from pathlib import Path
 from typing import Any
 
 ENGINE = "urzas-oculus-archetype-synergy-policy"
-ENGINE_VERSION = "1.0.0"
-ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness"}
-ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals"}
+ENGINE_VERSION = "1.2.0"
+SUPPORTED_ENGINE_VERSIONS = {"1.0.0", "1.1.0", ENGINE_VERSION}
+ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness", "is_player_modal"}
+ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals", "matches"}
 ALLOWED_ROLES = {"enabler", "payoff", "bridge", "support"}
 
 
@@ -28,6 +29,8 @@ def _get(card: dict, field: str):
         "power": ("power",),
         "toughness": ("toughness",),
     }
+    if field == "is_player_modal":
+        return _is_player_modal(card)
     for key in aliases[field]:
         if key in card and card[key] is not None:
             return card[key]
@@ -45,6 +48,9 @@ def _condition_matches(condition: dict, card: dict, text: str) -> bool:
         return str(expected).casefold() in str(actual).casefold()
     if op == "equals":
         return str(actual).casefold() == str(expected).casefold()
+    if op == "matches":
+        values = actual if isinstance(actual, list) else [actual]
+        return any(re.search(str(expected), str(value), re.IGNORECASE | re.DOTALL) for value in values)
     if op in {"gte", "lte"}:
         try:
             left, right = float(actual), float(expected)
@@ -68,8 +74,28 @@ def selector_matches(selector: dict, card: dict, text: str | None = None) -> boo
     raise ValueError(f"Selector must contain field, all, or any: {selector}")
 
 
-def validate_policy(policy: dict) -> list[str]:
+def load_detection_registry(path: Path | None = None) -> dict:
+    """Load the shared, versioned detector definitions used by all set policies."""
+    path = path or Path(__file__).resolve().parents[1] / "website/data/global-synergy-detections.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _signal_selector(signal: dict, detections: dict | None) -> dict:
+    """Resolve a global detector reference; retain inline selectors for test fixtures."""
+    if signal.get("detection_ref"):
+        if not detections or signal["detection_ref"] not in detections.get("detections", {}):
+            raise ValueError(f"unknown global detection reference: {signal['detection_ref']}")
+        return detections["detections"][signal["detection_ref"]]["selector"]
+    return signal.get("selector")
+
+
+def validate_policy(policy: dict, detections: dict | None = None) -> list[str]:
     errors = []
+    if detections is None:
+        try:
+            detections = load_detection_registry()
+        except (OSError, ValueError):
+            detections = None
     if policy.get("schema_version") != 2:
         errors.append("schema_version must be 2")
     if policy.get("policy_bundle_version") != "1.0.0":
@@ -77,7 +103,7 @@ def validate_policy(policy: dict) -> list[str]:
     if policy.get("policy_contract", {}).get("engine") != ENGINE:
         errors.append("policy_contract.engine is missing or unsupported")
     contract = policy.get("policy_contract") or {}
-    if contract.get("engine_version") != ENGINE_VERSION:
+    if contract.get("engine_version") not in SUPPORTED_ENGINE_VERSIONS:
         errors.append("policy_contract.engine_version is missing or unsupported")
     if contract.get("text_normalization", {}).get("strip_parenthetical_reminder_text") is not True:
         errors.append("policy_contract must require parenthetical reminder-text stripping")
@@ -136,14 +162,16 @@ def validate_policy(policy: dict) -> list[str]:
                 errors.append(f"{name}: missing or duplicate signal id {sid}")
             signal_ids.add(sid)
             evidence_audit = audit_signals.get(sid) or {}
-            if not isinstance(evidence_audit.get("matched_card_count"), int) or evidence_audit.get("matched_card_count", 0) <= 0:
-                errors.append(f"{name}/{sid}: selector has no positive match in the acquired card audit")
+            if not isinstance(evidence_audit.get("matched_card_count"), int) or evidence_audit.get("matched_card_count", -1) < 0:
+                errors.append(f"{name}/{sid}: audit must preserve a non-negative match count (zero is valid evidence)")
             if signal.get("role") not in ALLOWED_ROLES:
                 errors.append(f"{name}/{sid}: unsupported role")
             if not isinstance(signal.get("points"), int) or signal["points"] <= 0:
                 errors.append(f"{name}/{sid}: points must be a positive integer")
             try:
-                _validate_selector(signal.get("selector"))
+                _validate_selector(_signal_selector(signal, detections))
+                if signal.get("detection_ref") and not detections:
+                    raise ValueError("global detection registry is unavailable")
             except (TypeError, ValueError, KeyError) as error:
                 errors.append(f"{name}/{sid}: {error}")
         for annotation in scoring.get("cost_annotations", []):
@@ -164,6 +192,11 @@ def _validate_selector(selector: Any):
             raise ValueError(f"unsupported operator {selector.get('op')}")
         if "value" not in selector:
             raise ValueError("selector value is required")
+        if selector["op"] == "matches":
+            try:
+                re.compile(str(selector["value"]), re.IGNORECASE | re.DOTALL)
+            except re.error as error:
+                raise ValueError(f"invalid selector regular expression: {error}") from error
         return
     if "all" in selector or "any" in selector:
         key = "all" if "all" in selector else "any"
@@ -183,6 +216,26 @@ def _strip_reminder_text(value: str) -> str:
         previous = cleaned
         cleaned = re.sub(r"\([^()]*\)", " ", cleaned)
     return re.sub(r"[ \t]+", " ", cleaned)
+
+
+def _is_player_modal(card: dict) -> bool:
+    """True only when Oracle text has a real bulleted modal choice made by the player."""
+    faces = card.get("card_faces") or card.get("cardFaces") or []
+    texts = [face.get("oracle_text") or face.get("oracleText") or "" for face in faces] if faces else [_get(card, "oracle_text") or ""]
+    for raw in texts:
+        lines = _strip_reminder_text(str(raw)).splitlines()
+        first_bullet = next((index for index, line in enumerate(lines) if line.lstrip().startswith("•")), None)
+        if first_bullet is None:
+            continue
+        bullets = sum(1 for line in lines[first_bullet:] if line.lstrip().startswith("•"))
+        if bullets < 2:
+            continue
+        header = "\n".join(lines[:first_bullet])
+        if re.search(r"\b(?:target )?opponent chooses\b", header, re.IGNORECASE):
+            continue
+        if re.search(r"\bchoose\s+(?:one|two|three|one or more|up to (?:one|two|three)|any number)\b", header, re.IGNORECASE):
+            return True
+    return False
 
 
 def _oracle_modes(card: dict, modal_policy: dict) -> list[str]:
@@ -236,9 +289,14 @@ def _score_from_points(points: int, bands: list[dict]) -> int:
     raise ValueError(f"No score band covers {points} points")
 
 
-def evaluate_card(card: dict, policy: dict) -> dict:
+def evaluate_card(card: dict, policy: dict, detections: dict | None = None) -> dict:
     """Return deterministic per-card/per-archetype policy matches and score."""
-    errors = validate_policy(policy)
+    if detections is None:
+        try:
+            detections = load_detection_registry()
+        except (OSError, ValueError):
+            detections = None
+    errors = validate_policy(policy, detections)
     if errors:
         raise ValueError("Invalid synergy policy: " + "; ".join(errors))
     result = []
@@ -250,7 +308,7 @@ def evaluate_card(card: dict, policy: dict) -> dict:
         for mode_text in modes:
             by_role = {role: [] for role in ALLOWED_ROLES}
             for signal in scoring["signals"]:
-                if selector_matches(signal["selector"], card, mode_text):
+                if selector_matches(_signal_selector(signal, detections), card, mode_text):
                     by_role[signal["role"]].append({
                         "id": signal["id"], "points": signal["points"],
                         "rationale": signal["rationale"],
@@ -325,11 +383,13 @@ def main():
     parser.add_argument("--policy", type=Path, required=True)
     parser.add_argument("--cards", type=Path, required=True, help="Scryfall catalog JSON with a cards array")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--detections", type=Path, help="Shared global detection registry (defaults to website/data/global-synergy-detections.json)")
     args = parser.parse_args()
     policy = json.loads(args.policy.read_text(encoding="utf-8"))
+    detections = load_detection_registry(args.detections)
     cards_payload = json.loads(args.cards.read_text(encoding="utf-8"))
     cards = cards_payload if isinstance(cards_payload, list) else cards_payload.get("cards", [])
-    output = [evaluate_card(card, policy) for card in cards]
+    output = [evaluate_card(card, policy, detections) for card in cards]
     encoded = json.dumps(output, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.write_text(encoded, encoding="utf-8")
