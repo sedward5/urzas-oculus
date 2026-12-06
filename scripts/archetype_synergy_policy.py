@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -103,8 +104,8 @@ def validate_policy(policy: dict) -> list[str]:
             errors.append(f"{name}: role_caps must define non-negative integer caps for every role")
         if not isinstance(scoring.get("score_bands"), list) or not scoring.get("score_bands"):
             errors.append(f"{name}: score_bands must be a non-empty array")
-        if scoring.get("modal_policy", {}).get("aggregation") != "select_one_best_mode_globally":
-            errors.append(f"{name}: modal aggregation must select one best mode globally")
+        if scoring.get("modal_policy", {}).get("aggregation") != "best_legal_mode_selection":
+            errors.append(f"{name}: modal aggregation must select the best legal mode selection")
         assessment = archetype.get("policy_assessment") or {}
         if assessment.get("coverage_status") not in {"enabler_only", "support_only", "payoff_only", "enabler_and_payoff"}:
             errors.append(f"{name}: policy_assessment coverage_status is missing or invalid")
@@ -192,6 +193,26 @@ def _oracle_modes(card: dict, modal_policy: dict) -> list[str]:
     return modes or [text]
 
 
+def _modal_selection_bounds(card: dict, modal_policy: dict, mode_count: int) -> tuple[int, int]:
+    """Return the legal minimum/maximum number of bullet modes the card may choose."""
+    text = _strip_reminder_text(str(_get(card, "oracle_text") or ""))
+    faces = card.get("card_faces") or card.get("cardFaces") or []
+    text += "\\n" + "\\n".join(
+        _strip_reminder_text(str(face.get("oracle_text") or face.get("oracleText") or ""))
+        for face in faces
+    )
+    header = text.split("•", 1)[0].casefold()
+    if "choose one or more" in header or "choose any number" in header:
+        return 1, mode_count
+    if "choose up to two" in header:
+        return 0, min(2, mode_count)
+    if "choose two" in header:
+        return min(2, mode_count), min(2, mode_count)
+    if "choose one" in header:
+        return 1, min(1, mode_count)
+    return 1, min(1, mode_count)
+
+
 def _score_from_points(points: int, bands: list[dict]) -> int:
     for band in bands:
         if band["min_points"] <= points <= band["max_points"]:
@@ -220,27 +241,36 @@ def evaluate_card(card: dict, policy: dict) -> dict:
                     })
             per_mode.append(by_role)
         caps = scoring.get("role_caps", {})
+        min_modes, max_modes = _modal_selection_bounds(card, scoring.get("modal_policy", {}), len(per_mode))
+        best_selection = None
+        best_total = -1
+        best_indices = None
+        for selection_size in range(min_modes, max_modes + 1):
+            for indices in combinations(range(len(per_mode)), selection_size):
+                combined = {role: {} for role in ALLOWED_ROLES}
+                for index in indices:
+                    for role in ALLOWED_ROLES:
+                        for signal in per_mode[index][role]:
+                            combined[role][signal["id"]] = signal
+                role_points_candidate = {
+                    role: min(caps.get(role, 0), sum(signal["points"] for signal in combined[role].values()))
+                    for role in ALLOWED_ROLES
+                }
+                total_candidate = min(6, sum(role_points_candidate.values()))
+                if total_candidate > best_total or (
+                    total_candidate == best_total and (best_indices is None or indices < best_indices)
+                ):
+                    best_total, best_indices = total_candidate, indices
+                    best_selection = combined
         role_matches = {}
         role_points = {}
-        selected_modes = per_mode
-        if len(per_mode) > 1:
-            # A modal spell is one card with mutually exclusive alternatives.
-            # Select one strongest mode globally; never combine an enabler
-            # from one mode with a payoff from another.
-            selected_modes = [max(
-                per_mode,
-                key=lambda mode: sum(
-                    min(caps.get(role, 0), sum(item["points"] for item in mode[role]))
-                    for role in ALLOWED_ROLES
-                ),
-            )]
         for role in sorted(ALLOWED_ROLES):
-            matches = selected_modes[0][role]
+            matches = list((best_selection or {}).get(role, {}).values())
             points = min(caps.get(role, 0), sum(item["points"] for item in matches))
             if matches:
                 role_matches[role] = [item["id"] for item in matches]
             role_points[role] = points
-        total_points = min(6, sum(role_points.values()))
+        total_points = max(0, best_total)
         bands = scoring["score_bands"]
         score = _score_from_points(total_points, bands)
         full_text = _strip_reminder_text(str(_get(card, "oracle_text") or ""))
@@ -258,7 +288,7 @@ def evaluate_card(card: dict, policy: dict) -> dict:
             "role_points": role_points,
             "matched_signals": role_matches,
             "cost_annotations": annotations,
-            "modal_mode_count": len(modes) if len(modes) > 1 else 0,
+            "modal_mode_count": len(modes) if len(modes) > 1 else 0,\n            "selected_modal_mode_indices": list(best_indices or []),
             "watermark_hint": watermark,
             "watermark_scoring_effect": 0,
         })
