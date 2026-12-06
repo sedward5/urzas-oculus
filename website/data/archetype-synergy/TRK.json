@@ -172,10 +172,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -274,7 +274,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -399,10 +400,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -501,7 +502,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -656,10 +658,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -758,7 +760,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -880,10 +883,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -982,7 +985,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -1132,10 +1136,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1234,7 +1238,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -1389,10 +1394,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1491,7 +1496,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -1580,9 +1586,23 @@
             "selector": {
               "all": [
                 {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "noncreature"
+                  "any": [
+                    {
+                      "field": "type_line",
+                      "op": "contains",
+                      "value": "instant"
+                    },
+                    {
+                      "field": "type_line",
+                      "op": "contains",
+                      "value": "sorcery"
+                    },
+                    {
+                      "field": "type_line",
+                      "op": "contains",
+                      "value": "spacecraft"
+                    }
+                  ]
                 },
                 {
                   "field": "mana_value",
@@ -1635,10 +1655,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1737,7 +1757,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -1883,10 +1904,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1985,7 +2006,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -2135,10 +2157,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -2237,7 +2259,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     },
     {
@@ -2378,10 +2401,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -2480,7 +2503,8 @@
         "observed_in_set": [],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+        "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead.",
+        "sample_card_names": []
       }
     }
   ],
@@ -2542,7 +2566,7 @@
         }
       ],
       "role_aggregation": "sum matched points by role up to role cap; total capped at 6",
-      "modal_aggregation": "max points per role across mutually exclusive bullet modes; never sum role points from different modes",
+      "modal_aggregation": "select_one_best_mode_globally; never sum mutually exclusive modes",
       "unknown_data": "if required selector field is absent, that rule does not match; report missing input and do not infer a negative relationship"
     },
     "watermark_policy": {
@@ -2572,6 +2596,7 @@
   "watermark_audit": {
     "coverage": 0,
     "observed": [],
-    "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead."
+    "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead. Exact printing watermark is absent from the normalized CardRecord contract and is intentionally excluded from scoring selectors.",
+    "distribution": {}
   }
 }
