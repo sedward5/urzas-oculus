@@ -80,17 +80,6 @@
               ]
             },
             "rationale": "Supplies a creature-targeting spell for Repartee."
-          },
-          {
-            "id": "prepared-spell-support",
-            "role": "support",
-            "points": 1,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Prepare"
-            },
-            "rationale": "Prepared spells provide an alternate spell option; the preparation and cast are not two simultaneous spells."
           }
         ],
         "role_caps": {
@@ -260,6 +249,17 @@
           "Lecturing Scornmage",
           "Melancholic Poet"
         ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "prepared-spell-support",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -359,17 +359,6 @@
               ]
             },
             "rationale": "Large spells meet the Opus threshold but are not synergy payoffs by themselves."
-          },
-          {
-            "id": "cost-reduction-enabler",
-            "role": "enabler",
-            "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "instant and sorcery spells you cast cost"
-            },
-            "rationale": "Makes the spell sequence more achievable."
           }
         ],
         "role_caps": {
@@ -538,6 +527,17 @@
           "Thunderdrum Soloist",
           "Abstract Paintmage",
           "Colorstorm Stallion"
+        ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "cost-reduction-enabler",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
         ]
       }
     },
@@ -824,6 +824,12 @@
           "Lumaret's Favor",
           "Pestbrood Sloth"
         ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -901,26 +907,6 @@
               ]
             },
             "rationale": "Rewards the directional exit from the graveyard."
-          },
-          {
-            "id": "lesson-flashback-support",
-            "role": "support",
-            "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "lesson"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Flashback"
-                }
-              ]
-            },
-            "rationale": "A Lesson with Flashback supplies both the card type and graveyard-cast route."
           }
         ],
         "role_caps": {
@@ -1089,6 +1075,17 @@
           "Mica, Reader of Ruins",
           "Tome Blast",
           "Ark of Hunger"
+        ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "lesson-flashback-support",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
         ]
       }
     },
@@ -1369,6 +1366,12 @@
           "Wild Hypothesis",
           "Applied Geometry"
         ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     }
   ],
