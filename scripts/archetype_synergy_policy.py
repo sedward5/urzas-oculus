@@ -143,8 +143,8 @@ def _strip_reminder_text(value: str) -> str:
     cleaned = value
     while previous != cleaned:
         previous = cleaned
-        cleaned = re.sub(r"\\([^()]*\\)", " ", cleaned)
-    return re.sub(r"[ \\t]+", " ", cleaned)
+        cleaned = re.sub(r"\([^()]*\)", " ", cleaned)
+    return re.sub(r"[ \t]+", " ", cleaned)
 
 
 def _oracle_modes(card: dict, modal_policy: dict) -> list[str]:
