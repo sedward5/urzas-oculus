@@ -129,6 +129,17 @@
               ]
             },
             "rationale": "Rewards cheap-spell sequencing when the spell is cast."
+          },
+          {
+            "id": "convoke-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "field": "keywords",
+              "op": "contains",
+              "value": "Convoke"
+            },
+            "rationale": "Convoke spells tap your Merfolk without requiring an attack, triggering their tapped abilities."
           }
         ],
         "role_caps": {
@@ -351,6 +362,16 @@
             "selector": {
               "any": [
                 {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Blight"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "put -1/-1 counters on"
+                },
+                {
                   "field": "oracle_text",
                   "op": "contains",
                   "value": "put a -1/-1 counter on"
@@ -359,11 +380,6 @@
                   "field": "oracle_text",
                   "op": "contains",
                   "value": "gets -1/-1 until end of turn"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "remove a -1/-1 counter"
                 }
               ]
             },
@@ -471,6 +487,40 @@
               ]
             },
             "rationale": "Converts the -1/-1 counters placed on the creature into a useful repeatable effect."
+          },
+          {
+            "id": "goblin-death-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "all": [
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "goblin"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "when this creature dies"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "whenever this creature dies"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "whenever another creature dies"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rationale": "The guide specifically calls out Goblins that trigger when they die; this selector requires both Goblin identity and the death trigger."
           }
         ],
         "role_caps": {
@@ -785,6 +835,26 @@
               ]
             },
             "rationale": "Explicitly checks Kithkin rather than relying on color identity."
+          },
+          {
+            "id": "kithkin-token-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "all": [
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "kithkin"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create"
+                }
+              ]
+            },
+            "rationale": "Clachan Festival and other Kithkin token makers establish the wide board that the archetype's shared abilities reward."
           }
         ],
         "role_caps": {
@@ -1004,18 +1074,9 @@
             "role": "enabler",
             "points": 1,
             "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "instant"
-                },
-                {
-                  "field": "mana_value",
-                  "op": "gte",
-                  "value": 4
-                }
-              ]
+              "field": "mana_value",
+              "op": "gte",
+              "value": 4
             },
             "rationale": "A large instant may advance the big-spell plan, but high mana value alone is only supporting evidence."
           },
@@ -1028,7 +1089,12 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "add {u}"
+                  "value": "add two mana"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "spend this mana only to cast elemental spells"
                 },
                 {
                   "field": "oracle_text",
@@ -1038,7 +1104,7 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "add one mana of any color"
+                  "value": "add {u}"
                 }
               ]
             },
@@ -1058,12 +1124,17 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you cast an elemental spell"
+                  "value": "whenever you cast an instant or sorcery spell"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you cast a spell with mana value 4 or greater"
+                  "value": "copy that spell"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create a 5/5"
                 }
               ]
             },
@@ -1294,6 +1365,11 @@
                   "value": "Mill"
                 },
                 {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Surveil"
+                },
+                {
                   "field": "oracle_text",
                   "op": "contains",
                   "value": "mill "
@@ -1377,6 +1453,11 @@
                   "field": "oracle_text",
                   "op": "contains",
                   "value": "if there is an elf card in your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "number of elf cards in your graveyard"
                 }
               ]
             },
