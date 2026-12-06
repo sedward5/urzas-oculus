@@ -43,7 +43,7 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
             with self.subTest(path=path.name):
                 spec = json.loads(path.read_text(encoding="utf-8"))
                 contract = spec["evaluation_contract"]
-                self.assertIn("not", contract["positive_credit"].lower())
+                self.assertIn("only when", contract["positive_credit"].lower())
                 self.assertIn("unknown", contract["missing_data"].lower())
                 self.assertIn("alternative", contract["modality"].lower())
 
