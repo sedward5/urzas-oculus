@@ -51,9 +51,9 @@
   {{ with index site.Data.card_scores.sets $code }}
     {{ if eq $code $setCode }}
       {{ range .cards }}{{ $scores = merge $scores (dict .printingID .) }}{{ end }}
-      {{ range .reconciledObserved }}
-        {{ $printingID := .cardID | default "" }}
-        {{ if $printingID }}{{ $existing := index $scores $printingID | default dict }}{{ $scores = merge $scores (dict $printingID (merge $existing (dict "observed" .))) }}{{ end }}
+      {{ range $printingID, $observed := .reconciledObserved }}
+        {{ $existing := index $scores $printingID | default dict }}
+        {{ $scores = merge $scores (dict $printingID (merge $existing (dict "observed" $observed))) }}
       {{ end }}
     {{ else }}
       {{ range .cards }}
