@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.archetype_synergy_policy import ENGINE, evaluate_card, validate_policy
+from scripts.archetype_synergy_policy import ENGINE, evaluate_card, validate_policy, load_detection_registry, selector_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "website/data/archetype-synergy"
@@ -154,11 +154,19 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
 
         officer = next(a for a in policy["archetypes"] if a["name"] == "Command 8+ Total Power")
         officer_signal = next(s for s in officer["scoring_policy"]["signals"] if s["id"] == "officer-enabler")
-        from scripts.archetype_synergy_policy import selector_matches
-        self.assertTrue(selector_matches(officer_signal["selector"], {
+        selector = load_detection_registry()["detections"][officer_signal["detection_ref"]]["selector"]
+        self.assertTrue(selector_matches(selector, {
             "type_line": "Sorcery",
             "oracle_text": "Create two 1/1 red Officer creature tokens.",
         }))
+
+    def test_zero_match_global_detector_is_valid_and_retained(self):
+        policy = self.load_policy("TRK")
+        archetype = policy["archetypes"][0]
+        signal = archetype["scoring_policy"]["signals"][0]
+        policy["validation_audit"]["archetypes"][archetype["archetype_id"]][signal["id"]]["matched_card_count"] = 0
+        self.assertEqual(validate_policy(policy), [])
+        self.assertIn(signal["detection_ref"], load_detection_registry()["detections"])
 
     def test_watermark_alone_never_creates_synergy(self):
         policy = self.load_policy("SOS")
