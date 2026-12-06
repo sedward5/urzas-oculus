@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-ENGINE = "urza's-oculus-archetype-synergy-policy"
+ENGINE = "urzas-oculus-archetype-synergy-policy"
 ENGINE_VERSION = "1.0.0"
 ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness"}
 ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals"}
