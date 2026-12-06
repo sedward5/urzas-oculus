@@ -3,7 +3,6 @@
   "set_code": "ECL",
   "set_name": "Lorwyn Eclipsed",
   "source_url": "https://magic.wizards.com/en/news/feature/lorwyn-eclipsed-prerelease-guide",
-  "spec_version": "0.2.0",
   "review_status": "needs_review",
   "status_note": "Executable deterministic policy draft. Rules classify individual cards from Scryfall fields; review_status remains needs_review until human review. Watermarks are diagnostic only and never score.",
   "evaluation_contract": {
@@ -1901,5 +1900,6 @@
         }
       }
     }
-  }
+  },
+  "policy_bundle_version": "1.0.0"
 }
