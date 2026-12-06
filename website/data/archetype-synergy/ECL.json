@@ -181,29 +181,29 @@
         "cost_annotations": [
           {
             "id": "sacrifice-cost",
-            "tag": "sacrifice_cost",
+            "tag": "sacrifice_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "sacrifice"
             },
             "score_delta": 0,
-            "note": "Sacrifice in a cost or condition is not positive synergy by itself."
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "discard-cost",
-            "tag": "discard_cost",
+            "tag": "discard_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "discard"
             },
             "score_delta": 0,
-            "note": "Discard is a cost unless another rule shows a connected graveyard or draw payoff."
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "graveyard-exile-cost",
-            "tag": "graveyard_exile_cost",
+            "tag": "graveyard_exile_language",
             "selector": {
               "any": [
                 {
@@ -219,18 +219,27 @@
               ]
             },
             "score_delta": 0,
-            "note": "Exile spends a graveyard resource; do not count the exit as positive without a payoff."
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
           },
           {
             "id": "temporary-mana-window",
             "tag": "temporary_mana_window",
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "this mana lasts until end of combat"
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
             },
             "score_delta": 0,
-            "note": "Temporary mana has a narrow timing window and is not generic ramp."
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
           },
           {
             "id": "high-mana-value",
@@ -241,7 +250,7 @@
               "value": 5
             },
             "score_delta": 0,
-            "note": "High mana value is a condition/cost, not synergy by itself."
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
           },
           {
             "id": "modal-choice",
@@ -266,7 +275,7 @@
               ]
             },
             "score_delta": 0,
-            "note": "Modes are alternatives and cannot be summed as simultaneous capabilities."
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
           }
         ],
         "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
@@ -481,29 +490,29 @@
         "cost_annotations": [
           {
             "id": "sacrifice-cost",
-            "tag": "sacrifice_cost",
+            "tag": "sacrifice_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "sacrifice"
             },
             "score_delta": 0,
-            "note": "Sacrifice in a cost or condition is not positive synergy by itself."
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "discard-cost",
-            "tag": "discard_cost",
+            "tag": "discard_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "discard"
             },
             "score_delta": 0,
-            "note": "Discard is a cost unless another rule shows a connected graveyard or draw payoff."
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "graveyard-exile-cost",
-            "tag": "graveyard_exile_cost",
+            "tag": "graveyard_exile_language",
             "selector": {
               "any": [
                 {
@@ -519,18 +528,27 @@
               ]
             },
             "score_delta": 0,
-            "note": "Exile spends a graveyard resource; do not count the exit as positive without a payoff."
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
           },
           {
             "id": "temporary-mana-window",
             "tag": "temporary_mana_window",
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "this mana lasts until end of combat"
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
             },
             "score_delta": 0,
-            "note": "Temporary mana has a narrow timing window and is not generic ramp."
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
           },
           {
             "id": "high-mana-value",
@@ -541,7 +559,7 @@
               "value": 5
             },
             "score_delta": 0,
-            "note": "High mana value is a condition/cost, not synergy by itself."
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
           },
           {
             "id": "modal-choice",
@@ -566,7 +584,7 @@
               ]
             },
             "score_delta": 0,
-            "note": "Modes are alternatives and cannot be summed as simultaneous capabilities."
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
           }
         ],
         "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
@@ -753,29 +771,29 @@
         "cost_annotations": [
           {
             "id": "sacrifice-cost",
-            "tag": "sacrifice_cost",
+            "tag": "sacrifice_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "sacrifice"
             },
             "score_delta": 0,
-            "note": "Sacrifice in a cost or condition is not positive synergy by itself."
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "discard-cost",
-            "tag": "discard_cost",
+            "tag": "discard_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "discard"
             },
             "score_delta": 0,
-            "note": "Discard is a cost unless another rule shows a connected graveyard or draw payoff."
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "graveyard-exile-cost",
-            "tag": "graveyard_exile_cost",
+            "tag": "graveyard_exile_language",
             "selector": {
               "any": [
                 {
@@ -791,18 +809,27 @@
               ]
             },
             "score_delta": 0,
-            "note": "Exile spends a graveyard resource; do not count the exit as positive without a payoff."
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
           },
           {
             "id": "temporary-mana-window",
             "tag": "temporary_mana_window",
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "this mana lasts until end of combat"
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
             },
             "score_delta": 0,
-            "note": "Temporary mana has a narrow timing window and is not generic ramp."
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
           },
           {
             "id": "high-mana-value",
@@ -813,7 +840,7 @@
               "value": 5
             },
             "score_delta": 0,
-            "note": "High mana value is a condition/cost, not synergy by itself."
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
           },
           {
             "id": "modal-choice",
@@ -838,7 +865,7 @@
               ]
             },
             "score_delta": 0,
-            "note": "Modes are alternatives and cannot be summed as simultaneous capabilities."
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
           }
         ],
         "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
@@ -994,29 +1021,29 @@
         "cost_annotations": [
           {
             "id": "sacrifice-cost",
-            "tag": "sacrifice_cost",
+            "tag": "sacrifice_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "sacrifice"
             },
             "score_delta": 0,
-            "note": "Sacrifice in a cost or condition is not positive synergy by itself."
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "discard-cost",
-            "tag": "discard_cost",
+            "tag": "discard_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "discard"
             },
             "score_delta": 0,
-            "note": "Discard is a cost unless another rule shows a connected graveyard or draw payoff."
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "graveyard-exile-cost",
-            "tag": "graveyard_exile_cost",
+            "tag": "graveyard_exile_language",
             "selector": {
               "any": [
                 {
@@ -1032,18 +1059,27 @@
               ]
             },
             "score_delta": 0,
-            "note": "Exile spends a graveyard resource; do not count the exit as positive without a payoff."
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
           },
           {
             "id": "temporary-mana-window",
             "tag": "temporary_mana_window",
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "this mana lasts until end of combat"
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
             },
             "score_delta": 0,
-            "note": "Temporary mana has a narrow timing window and is not generic ramp."
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
           },
           {
             "id": "high-mana-value",
@@ -1054,7 +1090,7 @@
               "value": 5
             },
             "score_delta": 0,
-            "note": "High mana value is a condition/cost, not synergy by itself."
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
           },
           {
             "id": "modal-choice",
@@ -1079,7 +1115,7 @@
               ]
             },
             "score_delta": 0,
-            "note": "Modes are alternatives and cannot be summed as simultaneous capabilities."
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
           }
         ],
         "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
@@ -1265,29 +1301,29 @@
         "cost_annotations": [
           {
             "id": "sacrifice-cost",
-            "tag": "sacrifice_cost",
+            "tag": "sacrifice_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "sacrifice"
             },
             "score_delta": 0,
-            "note": "Sacrifice in a cost or condition is not positive synergy by itself."
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "discard-cost",
-            "tag": "discard_cost",
+            "tag": "discard_language",
             "selector": {
               "field": "oracle_text",
               "op": "contains",
               "value": "discard"
             },
             "score_delta": 0,
-            "note": "Discard is a cost unless another rule shows a connected graveyard or draw payoff."
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
           },
           {
             "id": "graveyard-exile-cost",
-            "tag": "graveyard_exile_cost",
+            "tag": "graveyard_exile_language",
             "selector": {
               "any": [
                 {
@@ -1303,18 +1339,27 @@
               ]
             },
             "score_delta": 0,
-            "note": "Exile spends a graveyard resource; do not count the exit as positive without a payoff."
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
           },
           {
             "id": "temporary-mana-window",
             "tag": "temporary_mana_window",
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "this mana lasts until end of combat"
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
             },
             "score_delta": 0,
-            "note": "Temporary mana has a narrow timing window and is not generic ramp."
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
           },
           {
             "id": "high-mana-value",
@@ -1325,7 +1370,7 @@
               "value": 5
             },
             "score_delta": 0,
-            "note": "High mana value is a condition/cost, not synergy by itself."
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
           },
           {
             "id": "modal-choice",
@@ -1350,7 +1395,7 @@
               ]
             },
             "score_delta": 0,
-            "note": "Modes are alternatives and cannot be summed as simultaneous capabilities."
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
           }
         ],
         "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
@@ -1449,9 +1494,9 @@
       ]
     },
     "cost_annotations": [
-      "sacrifice_cost",
-      "discard_cost",
-      "graveyard_exile_cost",
+      "sacrifice_language",
+      "discard_language",
+      "graveyard_exile_language",
       "temporary_mana_window",
       "high_mana_value",
       "modal_choice"
