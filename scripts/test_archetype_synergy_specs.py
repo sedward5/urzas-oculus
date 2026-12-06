@@ -60,19 +60,21 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
 
 
 
-    def test_set_pages_expose_human_reviewable_policy_queries_and_formula(self):
+    def test_set_pages_expose_selector_first_archetype_review(self):
         review = (ROOT / "website/layouts/partials/archetype-synergy-review.html").read_text(encoding="utf-8")
         selector = (ROOT / "website/layouts/partials/archetype-synergy-selector.html").read_text(encoding="utf-8")
         set_page = (ROOT / "website/layouts/archetypes/archetype-set-preliminary.html").read_text(encoding="utf-8")
         card_partial = (ROOT / "website/layouts/partials/archetype-card.html").read_text(encoding="utf-8")
-        for phrase in ("strategy_basis", "positive_enablers", "positive_payoffs", "matched_card_count",
-                       "sample_card_names", "role_caps", "score_bands", "modal_policy",
-                       "cost_annotations", "watermark_audit"):
+        for phrase in ("$signal.role", "$signal.selector", "matched_card_count", "sample_card_names",
+                       "Review synergy selectors", "policy_id", "policy_version"):
             self.assertIn(phrase, review)
         self.assertIn("ALL of these conditions (AND)", selector)
         self.assertIn("ANY of these conditions (OR)", selector)
         self.assertIn("archetype-synergy-review.html", set_page)
         self.assertIn("archetype-synergy-review.html", card_partial)
+        self.assertNotIn("How the formula produces a score", review)
+        self.assertNotIn("cost_annotations", review)
+        self.assertNotIn("watermark_audit", review)
 
     def test_reviewed_archetype_catalog_references_the_executable_policy(self):
         catalog = json.loads((ROOT / "scripts/data/reviewed_archetypes.json").read_text(encoding="utf-8"))
