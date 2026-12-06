@@ -1,5 +1,15 @@
 # Roadmap and implementation status
 
+## Next methodology milestone: archetype-specific synergy
+
+- [x] Create initial per-archetype synergy policy artifacts for HOB, ECL, TDM, TRK, SOS, and TLA.
+- [x] Render policy guidance on reviewed and preliminary archetype pages; expose policy readiness in Ops.
+- [x] Make the Integrate gate and Build Set Page workflow require a reviewed policy artifact matching the set's reviewed archetype names.
+- [ ] Human-review each initial policy against its exact Wizards guide, Oracle text, and format-specific constraints; change `review_status` to `reviewed` only after approval.
+- [ ] After the six policies are reviewed, design Scoring Model 0.2.0 to consume structured archetype-specific interactions without confusing mechanic mentions, costs, conditions, and mutually exclusive modes.
+
+See [Archetype synergy specifications](ARCHETYPE_SYNERGY.md). Policy artifacts are not live scoring rules and do not modify published predictions.
+
 ## Follow-up after metrics pipeline epic (#103–#107)
 
 - [x] **PR #108 — CI efficiency for AI-assisted development (merged)** — concurrency cancellation, path-aware validation, SwiftPM caching, main-only packaging, and targeted CodeQL are implemented. The seven-path maintainer validation matrix and three-PR performance measurement remain open follow-up tasks. See [CI efficiency policy](CI_EFFICIENCY.md).
