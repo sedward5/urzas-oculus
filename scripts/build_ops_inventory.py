@@ -454,7 +454,7 @@ def archetype_synergy_spec_status(root, code):
                      and entry.get("archetype_id")
                      and entry.get("scoring_policy", {}).get("engine") == policy_contract.get("engine")
                      and bool(entry.get("scoring_policy", {}).get("signals"))
-                     and entry.get("scoring_policy", {}).get("modal_policy", {}).get("aggregation") == "select_one_best_mode_globally"
+                     and entry.get("scoring_policy", {}).get("modal_policy", {}).get("aggregation") == "best_legal_mode_selection"
                      for entry in entries if isinstance(entry, dict)))
     if valid:
         try:
