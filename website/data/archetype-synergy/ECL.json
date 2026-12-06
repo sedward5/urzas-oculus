@@ -22,7 +22,8 @@
       "positive_enablers": "Repeatable tap/untap effects, creatures that can tap another permanent, and efficient instants/sorceries that enable the archetype's tempo plan.",
       "positive_payoffs": "Payoffs triggered by tapping/untapping, rewards for opponents' permanents becoming tapped, or cards that convert cheap spell sequences into tempo.",
       "downside_and_constraints": "A tap effect is not positive synergy if it only restricts your own board without a payoff. Cheap spells are support only when they trigger a relevant payoff or protect the tempo lead.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Goblins",
@@ -30,7 +31,8 @@
       "positive_enablers": "Cards that place -1/-1 counters on your own creatures as a cost or resource; expendable bodies; repeatable counter placement/removal.",
       "positive_payoffs": "Payoffs for creatures dying, receiving counters, or leaving the battlefield; effects that turn -1/-1 counters into removal, board control, or value.",
       "downside_and_constraints": "A -1/-1 counter is usually a drawback unless the card converts it into a benefit. Do not award positive synergy for merely mentioning counters. Track whether counters shrink, kill, or enable a payoff and account for the lost body.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Kithkin",
@@ -38,7 +40,8 @@
       "positive_enablers": "Multiple creatures that share or grant abilities; effects that create copies/tokens of creatures or distribute abilities.",
       "positive_payoffs": "Payoffs that scale with shared creature abilities, board-wide ability access, or a critical mass of Kithkin/creatures.",
       "downside_and_constraints": "A creature type or keyword is not sufficient. Require evidence that the card shares, grants, duplicates, or benefits from an ability. Avoid counting the same granted ability as both an enabler and a separate payoff.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Elementals",
@@ -46,7 +49,8 @@
       "positive_enablers": "Mana acceleration, cost reduction, flexible mana, and spells with high mana value that can be cast on time.",
       "positive_payoffs": "Payoffs that trigger from casting large spells or Elementals, or that scale with the mana value/size of spells cast.",
       "downside_and_constraints": "High mana value is a condition and deck-building cost, not synergy on its own. Ramp counts as support only when it plausibly enables the archetype's large-spell threshold. Include color intensity and curve pressure.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Elves",
@@ -54,7 +58,8 @@
       "positive_enablers": "Self-mill, discard with profitable graveyard setup, sacrifice, and cards that move useful cards into the graveyard.",
       "positive_payoffs": "Payoffs for cards/creatures in the graveyard, recursion, casting from or exiling cards from the graveyard, and effects that improve when graveyard resources accumulate.",
       "downside_and_constraints": "A card entering the graveyard is not inherently beneficial. Distinguish self-mill/discard costs from recursion or graveyard payoffs. Track exile as resource expenditure when the deck also needs those cards for other graveyard effects.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     }
   ]
 }
