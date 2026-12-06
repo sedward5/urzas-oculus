@@ -1759,7 +1759,6 @@
   },
   "validation_audit": {
     "source_file": "website/static/data/sets/ECL/scryfall/ecl-cards.json",
-    "source_retrieved_at": "2026-12-02T17:32:33.739301+00:00",
     "card_count": 273,
     "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
     "archetypes": {
@@ -1807,20 +1806,34 @@
             "Spinerock Tyrant"
           ],
           "status": "matched"
+        },
+        "convoke-enabler": {
+          "matched_card_count": 15,
+          "sample_card_names": [
+            "Appeal to Eirdu",
+            "Protective Response",
+            "Sun-Dappled Celebrant",
+            "Winnowing",
+            "Disruptor of Currents",
+            "Harmonized Crescendo",
+            "Lofty Dreams",
+            "Omni-Changeling"
+          ],
+          "status": "matched"
         }
       },
       "goblins": {
         "negative-counter-enabler": {
-          "matched_card_count": 8,
+          "matched_card_count": 26,
           "sample_card_names": [
-            "Encumbered Reejerey",
-            "Reluctant Dounguard",
+            "Evershrike's Gift",
+            "Pyrrhic Strike",
+            "Spiral into Solitude",
+            "Wild Unraveling",
             "Bile-Vial Boggart",
-            "Creakwood Safewright",
-            "Heirloom Auntie",
-            "Moonshadow",
-            "Nightmare Sower",
-            "Bristlebane Battler"
+            "Blighted Blackthorn",
+            "Boggart Mischief",
+            "Bogslither's Embrace"
           ],
           "status": "matched"
         },
@@ -1854,6 +1867,15 @@
             "Slumbering Walker",
             "Flitterwing Nuisance",
             "Loch Mare"
+          ],
+          "status": "matched"
+        },
+        "goblin-death-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Bile-Vial Boggart",
+            "Mudbutton Cursetosser",
+            "Retched Wretch"
           ],
           "status": "matched"
         }
@@ -1903,58 +1925,67 @@
             "Thoughtweft Lieutenant"
           ],
           "status": "matched"
+        },
+        "kithkin-token-enabler": {
+          "matched_card_count": 8,
+          "sample_card_names": [
+            "Ajani, Outland Chaperone",
+            "Brigid, Clachan's Heart // Brigid, Doun's Mind",
+            "Clachan Festival",
+            "Goldmeadow Nomad",
+            "Kinbinding",
+            "Kithkeeper",
+            "Brigid's Command",
+            "Catharsis"
+          ],
+          "status": "matched"
         }
       },
       "elementals": {
         "big-spell-enabler": {
-          "matched_card_count": 10,
+          "matched_card_count": 101,
           "sample_card_names": [
+            "Rooftop Percher",
             "Appeal to Eirdu",
-            "Glen Elendra's Answer",
-            "Harmonized Crescendo",
-            "Mirrorform",
-            "Rime Chill",
-            "Swat Away",
-            "Unexpected Assistance",
-            "Dose of Dawnglow"
+            "Champion of the Clachan",
+            "Curious Colossus",
+            "Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight",
+            "Gallant Fowlknight",
+            "Kinbinding",
+            "Kithkeeper"
           ],
           "status": "matched"
         },
         "mana-enabler": {
-          "matched_card_count": 6,
+          "matched_card_count": 3,
           "sample_card_names": [
-            "Soulbright Seeker",
-            "Great Forest Druid",
-            "Firdoch Core",
-            "Foraging Wickermaw",
-            "Springleaf Drum",
-            "Eclipsed Realms"
+            "Ashling, Rekindled // Ashling, Rimebound",
+            "Flamebraider",
+            "Soulbright Seeker"
           ],
           "status": "matched"
         },
         "large-spell-payoff": {
-          "matched_card_count": 4,
+          "matched_card_count": 2,
           "sample_card_names": [
-            "Kulrath Mystic",
-            "Tanufel Rimespeaker",
-            "Enraged Flamecaster",
-            "Flaring Cinder"
+            "Goliath Daydreamer",
+            "Spinerock Tyrant"
           ],
           "status": "matched"
         }
       },
       "elves": {
         "graveyard-loading-enabler": {
-          "matched_card_count": 16,
+          "matched_card_count": 25,
           "sample_card_names": [
+            "Shore Lurker",
             "Oko, Lorwyn Liege // Oko, Shadowmoor Scion",
             "Silvergill Peddler",
             "Unexpected Assistance",
+            "Unwelcome Sprite",
+            "Dawnhand Dissident",
             "Dawnhand Eulogist",
-            "Iron-Shield Elf",
-            "Scarblade Scout",
-            "Ashling, Rekindled // Ashling, Rimebound",
-            "Gristle Glutton"
+            "Heirloom Auntie"
           ],
           "status": "matched"
         },
