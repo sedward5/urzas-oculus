@@ -1894,6 +1894,17 @@
               ]
             },
             "rationale": "Combat support is distinct from Lesson synergy."
+          },
+          {
+            "id": "lesson-discard-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "discard a card"
+            },
+            "rationale": "Discard effects such as Abandon Attachments can place a Lesson into the graveyard, where the archetype's Lesson-count payoffs check it. This is supporting setup, not proof the discarded card was a Lesson."
           }
         ],
         "role_caps": {
