@@ -878,11 +878,11 @@
             "role": "payoff",
             "points": 2,
             "selector": {
-              "field": "oracle_text",
+              "field": "keywords",
               "op": "contains",
-              "value": "three or more artifacts, legendaries, and/or sagas"
+              "value": "Storied"
             },
-            "rationale": "The Storied threshold explicitly checks the combined artifact/legendary/Saga package."
+            "rationale": "The Storied keyword is the set's explicit threshold ability: it checks the combined artifact, legendary, and Saga package."
           },
           {
             "id": "storied-board-enabler",
@@ -1379,7 +1379,11 @@
       "temporary_mana_window",
       "high_mana_value",
       "modal_choice"
-    ]
+    ],
+    "text_normalization": {
+      "strip_parenthetical_reminder_text": true,
+      "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
+    }
   },
   "watermark_audit": {
     "coverage": 0,
