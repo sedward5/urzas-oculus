@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "set_code": "SOS",
+  "set_name": "Secrets of Strixhaven",
+  "source_url": "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide",
+  "spec_version": "0.1.0",
+  "review_status": "needs_review",
+  "status_note": "Initial policy draft from acquired guide evidence and preliminary page. Archetype/card relationships remain unreviewed; no card assignments are implied.",
+  "evaluation_contract": {
+    "purpose": "Define archetype-specific evidence interpretation for synergy potential. This is a policy artifact, not a card list or a live scoring implementation.",
+    "positive_credit": "Award positive synergy only when a card is a plausible enabler, payoff, or bridge in a documented interaction. Identify the role and the interaction; do not count mechanic mentions.",
+    "downside": "Record costs, restrictions, timing, color/curve pressure, resource consumption, and fragility separately. A mechanic that is a cost or condition is not positive synergy by default.",
+    "modality": "Evaluate each mode as an alternative. Credit flexibility once when it materially broadens useful coverage; never sum mutually exclusive modes as simultaneous roles.",
+    "evidence": "Ground archetype definitions in the cited Wizards guide and card-level assignments in exact Oracle text plus retained source evidence. Mark uncertainty; do not infer card relationships from color identity or archetype labels.",
+    "missing_data": "Missing evidence is unknown, never zero and never a negative relationship.",
+    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review."
+  },
+  "archetypes": [
+    {
+      "name": "Silverquill Repartee Aggro",
+      "strategy_basis": "Target creatures with spells to trigger repartee; balance creatures to target with combat tricks or removal.",
+      "positive_enablers": "Cheap creatures, prepared spells, targeted buffs/debuffs, and efficient spells that can target either player's creatures.",
+      "positive_payoffs": "Repartee payoffs and effects that reward targeting; prepared spells that provide both a target and a spell option.",
+      "downside_and_constraints": "A spell that targets an opponent's creature may be removal, not a positive buff. Count target events only when the exact target restriction is met. Prepared spells are flexible options, not two simultaneous spells.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Prismari Opus Spellcasting",
+      "strategy_basis": "Cast instants and sorceries; five-or-more-mana spells receive an additional opus reward.",
+      "positive_enablers": "Cheap instants/sorceries, mana production, cost reduction, and scalable spells with useful early/late modes.",
+      "positive_payoffs": "Opus payoffs triggered by instant/sorcery casts and additional rewards for spells with mana value five or greater.",
+      "downside_and_constraints": "High mana value is a threshold and a deck-building liability, not positive synergy by itself. Flexible spells should receive alternative-mode value once; do not count a spell's alternate cost as a second spell.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Witherbloom Lifegain Swarm",
+      "strategy_basis": "Gain life to trigger infusion; Pest tokens can attack and provide repeatable life gain.",
+      "positive_enablers": "Pest token creation, incidental/repeatable life gain, lifelink, and ways to keep creatures attacking.",
+      "positive_payoffs": "Infusion payoffs triggered by life gain; token and sacrifice payoffs that use Pests as expendable resources.",
+      "downside_and_constraints": "Life gain is not inherently card advantage. Token makers and lifegain sources are enablers; infusion cards are payoffs. Account for life-gain frequency and whether the source can connect or survive.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Lorehold Flashback Excavation",
+      "strategy_basis": "Cast flashback spells from hand or graveyard; reward cards leaving the graveyard.",
+      "positive_enablers": "Flashback cards, discard/loot that stocks flashback cards, self-mill, and effects that enable casting from graveyard.",
+      "positive_payoffs": "Payoffs triggered by cards leaving the graveyard or spells cast from graveyard; recursion and repeat-cast value.",
+      "downside_and_constraints": "Discard is only an enabler when the discarded card can be cast or reused. A spell cast from hand and then flashbacked is two separate casts across time, but flashback's exile is a cost and ends reuse.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Quandrix Incremental Value",
+      "strategy_basis": "Use increment to add +1/+1 counters when casting spells with mana value greater than a creature's power or toughness; win through evasion.",
+      "positive_enablers": "Cheap creatures with low power/toughness, spells with greater mana value, counter placement, and evasion.",
+      "positive_payoffs": "Increment payoffs, counter-matter payoffs, and evasion that converts the grown creature into damage.",
+      "downside_and_constraints": "The threshold compares spell mana value to current power or toughness. A generic high-mana spell is not automatically good: evaluate timing, mana, and board state. Evasion is a finisher/support role, not increment synergy itself.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    }
+  ]
+}
