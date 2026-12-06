@@ -54,17 +54,6 @@
             "rationale": "Repeated second-card draw directly enables the archetype's threshold."
           },
           {
-            "id": "human-token-maker",
-            "role": "enabler",
-            "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "create a 1/1 white Human Soldier creature token"
-            },
-            "rationale": "Creates the exact Human Soldier resource used by the lane."
-          },
-          {
             "id": "second-card-payoff",
             "role": "payoff",
             "points": 2,
@@ -74,31 +63,6 @@
               "value": "whenever you draw your second card each turn"
             },
             "rationale": "Explicitly rewards the archetype's second-card condition."
-          },
-          {
-            "id": "human-token-payoff",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "human creatures you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "human tokens you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each human you control"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards a Human board; generic creature-count text is not enough."
           },
           {
             "id": "recruit-token-board-payoff",
@@ -266,6 +230,21 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "human-token-maker",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          },
+          {
+            "id": "human-token-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -351,9 +330,23 @@
             "selector": {
               "all": [
                 {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice"
+                  "any": [
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice a creature"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice an artifact"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice a token"
+                    }
+                  ]
                 },
                 {
                   "any": [
@@ -534,6 +527,12 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -605,17 +604,6 @@
               ]
             },
             "rationale": "Explicitly checks the four-power threshold."
-          },
-          {
-            "id": "large-body-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "whenever a creature you control with power 4 or greater"
-            },
-            "rationale": "Rewards a large-creature board only when the text explicitly checks that threshold."
           }
         ],
         "role_caps": {
@@ -763,6 +751,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "large-body-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -1055,6 +1054,12 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -1121,31 +1126,6 @@
               ]
             },
             "rationale": "Explicitly rewards land entry."
-          },
-          {
-            "id": "multiple-land-payoff",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you play a land"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more lands enter"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "second land each turn"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards repeated land plays or entries."
           }
         ],
         "role_caps": {
@@ -1293,6 +1273,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "multiple-land-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     }
   ],
