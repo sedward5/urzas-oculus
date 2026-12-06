@@ -34,51 +34,15 @@
             "id": "repartee-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Repartee"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a spell that targets a creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you target a creature"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards targeting creatures or Repartee triggers."
+            "rationale": "Explicitly rewards targeting creatures or Repartee triggers.",
+            "detection_ref": "det-21bb5322"
           },
           {
             "id": "targeted-spell-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "target creature gets +"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "target creature gets -"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "target creature gains"
-                }
-              ]
-            },
-            "rationale": "Supplies a creature-targeting spell for Repartee."
+            "rationale": "Supplies a creature-targeting spell for Repartee.",
+            "detection_ref": "det-667ecf5c"
           }
         ],
         "role_caps": {
@@ -319,84 +283,22 @@
             "id": "opus-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Opus"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast an instant or sorcery"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a spell with mana value 5 or greater"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards instant/sorcery casts or the large-spell threshold."
+            "rationale": "Explicitly rewards instant/sorcery casts or the large-spell threshold.",
+            "detection_ref": "det-746387f2"
           },
           {
             "id": "cheap-spell-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "instant"
-                    },
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "sorcery"
-                    }
-                  ]
-                },
-                {
-                  "field": "mana_value",
-                  "op": "lte",
-                  "value": 2
-                }
-              ]
-            },
-            "rationale": "Cheap spells help trigger cast payoffs."
+            "rationale": "Cheap spells help trigger cast payoffs.",
+            "detection_ref": "det-641aae2a"
           },
           {
             "id": "big-spell-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "instant"
-                    },
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "sorcery"
-                    }
-                  ]
-                },
-                {
-                  "field": "mana_value",
-                  "op": "gte",
-                  "value": 5
-                }
-              ]
-            },
-            "rationale": "Large spells meet the Opus threshold but are not synergy payoffs by themselves."
+            "rationale": "Large spells meet the Opus threshold but are not synergy payoffs by themselves.",
+            "detection_ref": "det-3c7d6c60"
           }
         ],
         "role_caps": {
@@ -637,101 +539,29 @@
             "id": "pest-token-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a pest token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a 1/1 black and green pest"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a 1/1 black pest"
-                }
-              ]
-            },
-            "rationale": "Pest tokens supply bodies and often a life-gain death trigger."
+            "rationale": "Pest tokens supply bodies and often a life-gain death trigger.",
+            "detection_ref": "det-27d45894"
           },
           {
             "id": "lifegain-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "you gain life"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "gain that much life"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Lifelink"
-                }
-              ]
-            },
-            "rationale": "Supplies life gain; one-time gain is only support unless it triggers a payoff."
+            "rationale": "Supplies life gain; one-time gain is only support unless it triggers a payoff.",
+            "detection_ref": "det-520e21bb"
           },
           {
             "id": "infusion-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Infusion"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you gain life"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you gain one or more life"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards life gain."
+            "rationale": "Explicitly rewards life gain.",
+            "detection_ref": "det-8592931b"
           },
           {
             "id": "pest-sacrifice-payoff",
             "role": "payoff",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a pest dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you sacrifice a token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control dies"
-                }
-              ]
-            },
-            "rationale": "Converts Pest fodder into value."
+            "rationale": "Converts Pest fodder into value.",
+            "detection_ref": "det-bb4ce8c7"
           }
         ],
         "role_caps": {
@@ -972,62 +802,22 @@
             "id": "flashback-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Flashback"
-            },
-            "rationale": "Flashback lets a spell be cast from the graveyard, then exiles it."
+            "rationale": "Flashback lets a spell be cast from the graveyard, then exiles it.",
+            "detection_ref": "det-8daca75b"
           },
           {
             "id": "graveyard-loading-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Mill"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "discard a card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put the top card of your library into your graveyard"
-                }
-              ]
-            },
-            "rationale": "Stocks flashback cards in the graveyard."
+            "rationale": "Stocks flashback cards in the graveyard.",
+            "detection_ref": "det-9d1f3d59"
           },
           {
             "id": "graveyard-leave-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more cards leave your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a card leaves your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a spell from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Rewards the directional exit from the graveyard."
+            "rationale": "Rewards the directional exit from the graveyard.",
+            "detection_ref": "det-94ee7882"
           }
         ],
         "role_caps": {
@@ -1268,95 +1058,29 @@
             "id": "increment-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Increment"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a spell with mana value greater than"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "mana value greater than this creature's power"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards casting spells above the creature's current power/toughness threshold."
+            "rationale": "Explicitly rewards casting spells above the creature's current power/toughness threshold.",
+            "detection_ref": "det-19a7c42e"
           },
           {
             "id": "low-power-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "creature"
-                },
-                {
-                  "field": "power",
-                  "op": "lte",
-                  "value": 2
-                }
-              ]
-            },
-            "rationale": "A low-power creature can make the Increment comparison easier; stats alone are conditional support."
+            "rationale": "A low-power creature can make the Increment comparison easier; stats alone are conditional support.",
+            "detection_ref": "det-4ba27e33"
           },
           {
             "id": "spell-sequence-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "instant"
-                    },
-                    {
-                      "field": "type_line",
-                      "op": "contains",
-                      "value": "sorcery"
-                    }
-                  ]
-                },
-                {
-                  "field": "mana_value",
-                  "op": "gte",
-                  "value": 3
-                }
-              ]
-            },
-            "rationale": "Higher-mana spells can meet Increment's comparison but carry a tempo cost."
+            "rationale": "Higher-mana spells can meet Increment's comparison but carry a tempo cost.",
+            "detection_ref": "det-d1ea35be"
           },
           {
             "id": "counter-payoff",
             "role": "payoff",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you put one or more +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with +1/+1 counters"
-                }
-              ]
-            },
-            "rationale": "Rewards counter growth after Increment resolves."
+            "rationale": "Rewards counter growth after Increment resolves.",
+            "detection_ref": "det-7eba8f53"
           }
         ],
         "role_caps": {
@@ -1581,7 +1305,7 @@
   ],
   "policy_contract": {
     "engine": "urzas-oculus-archetype-synergy-policy",
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "supported_fields": [
       "oracle_text",
       "type_line",
@@ -1669,7 +1393,9 @@
     "text_normalization": {
       "strip_parenthetical_reminder_text": true,
       "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
-    }
+    },
+    "detection_registry": "website/data/global-synergy-detections.json",
+    "detection_registry_version": "1.0.0"
   },
   "watermark_audit": {
     "coverage": 140,
