@@ -173,7 +173,6 @@ def build_set_rows(root: Path, set_code: str) -> tuple[list[dict[str, Any]], dic
 
     # The combined artifact intentionally joins by printing ID. Preserve every
     # observed metric that still lacks an ID as a separate, explicitly unlinked row.
-    linked_names = {row["card_name"] for row in source_rows if row["comparison_status"] == "paired"}
     for metric in raw_metrics:
         if metric.get("scryfallID"):
             continue
