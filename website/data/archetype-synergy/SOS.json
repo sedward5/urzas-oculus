@@ -1755,7 +1755,6 @@
   },
   "validation_audit": {
     "source_file": "website/static/data/sets/SOS/scryfall/sos-cards.json",
-    "source_retrieved_at": "2026-12-04T00:35:01.809678+00:00",
     "card_count": 271,
     "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
     "archetypes": {
