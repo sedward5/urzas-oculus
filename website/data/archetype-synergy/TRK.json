@@ -1778,17 +1778,22 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "scientist you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
                   "value": "whenever you cast a noncreature spell"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
+                  "value": "if you've cast a noncreature spell this turn"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
                   "value": "whenever you cast an instant or sorcery"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "scientist you control"
                 }
               ]
             },
