@@ -44,6 +44,10 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                     self.assertEqual(policy["engine"], spec["policy_contract"]["engine"])
                     self.assertTrue(policy["signals"])
                     self.assertEqual(policy["modal_policy"]["aggregation"], "best_legal_mode_selection")
+                    self.assertTrue(any("default" in rule for rule in policy["modal_policy"]["selection_rules"]))
+                    self.assertTrue(any(rule.get("header_contains") == "choose two"
+                                        and rule.get("min_modes") == 2 and rule.get("max_modes") == 2
+                                        for rule in policy["modal_policy"]["selection_rules"]))
                     signal_ids = [signal["id"] for signal in policy["signals"]]
                     self.assertEqual(len(signal_ids), len(set(signal_ids)))
                     self.assertIn(entry["policy_assessment"]["coverage_status"],
