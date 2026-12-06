@@ -34,7 +34,7 @@
         <p>{{ .strategy }}</p>
         {{ $synergy := dict }}
         {{ if $synergySet }}{{ range $synergySet.archetypes }}{{ if eq .name $currentArchetype.name }}{{ $synergy = . }}{{ end }}{{ end }}{{ end }}
-        {{ with $synergy }}<section class="archetype-synergy"><h4>How Oculus detects archetype synergy</h4><p class="synergy-review-state">{{ if eq $synergySet.review_status "reviewed" }}Reviewed set policy{{ else }}Proposed policy · review pending{{ end }}</p><dl><dt>Enablers</dt><dd>{{ .positive_enablers }}</dd><dt>Payoffs</dt><dd>{{ .positive_payoffs }}</dd><dt>Costs and constraints</dt><dd>{{ .downside_and_constraints }}</dd><dt>Modal cards</dt><dd>{{ .modality_rule }}</dd></dl></section>{{ end }}
+        {{ with $synergy }}<section class="archetype-synergy"><h4>How Oculus detects archetype synergy</h4><p class="synergy-review-state">{{ if eq $synergySet.review_status "reviewed" }}Reviewed set policy{{ else }}Proposed policy · review pending{{ end }}</p><dl><dt>Enablers</dt><dd>{{ .positive_enablers }}</dd><dt>Payoffs</dt><dd>{{ .positive_payoffs }}</dd><dt>Interaction</dt><dd>{{ .interaction }}</dd><dt>Costs and constraints</dt><dd>{{ .downside_and_constraints }}</dd><dt>Modal cards</dt><dd>{{ .modality_rule }}</dd></dl></section>{{ end }}
         {{ if .cards }}<span class="archetype-kind">Wizards-highlighted cards</span>
         <section class="archetype-role">
           <ul>
