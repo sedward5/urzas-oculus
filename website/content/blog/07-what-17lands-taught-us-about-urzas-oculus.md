@@ -24,7 +24,7 @@ The goal is not to make Oculus imitate 17Lands. The goal is to understand where 
 
 We now have five sets with both predictive and observed metrics:
 
-| Set | Draft environment | Paired cards | 17Lands games | Reviewed archetype relationships | Unlinked 17Lands records |
+| Set | Draft environment | Paired cards | Source game rows | Cards with reviewed archetype relationships | Unlinked 17Lands records |
 |---|---|---:|---:|---:|---:|
 | HOB | The Hobbit | 176 | 323,114 | 26 | 17 |
 | ECL | Lorwyn Eclipsed | 266 | 536,566 | 19 | 27 |
@@ -188,7 +188,7 @@ There is no universally strongest dimension.
 
 ECL's strongest relationship is synergy potential. TDM's is baseline power. SOS actually shows a small inverse relationship between synergy potential and GIH.
 
-That is a warning against assuming that a feature's intuitive meaning guarantees its predictive value.
+That is a warning against assuming that a feature's intuitive meaning guarantees its predictive value. SOS and TLA currently have no reviewed archetype relationships at all, so their synergy assessments rely entirely on the coarse mechanic-text signals.
 
 Context sensitivity is especially important to interpret correctly. A high context score means the card contains more recognized conditional or choice language. It does not mean the card is strong, weak, or appropriately penalized.
 
