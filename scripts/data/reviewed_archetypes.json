@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "review_method": "Manual transcription of the official Wizards of the Coast archetype overview images preserved by the acquisition workflow. Color identities and short strategy summaries were visually reviewed; card associations were not inferred.",
   "sets": {
     "HOB": {
@@ -17,35 +17,50 @@
           "display_name": "Humans",
           "color_identity": "WU",
           "archetype_type": "two_color",
-          "strategy_text": "Recruit, draw your second card, and create Human Soldier tokens."
+          "strategy_text": "Recruit, draw your second card, and create Human Soldier tokens.",
+          "synergy_policy_ref": "website/data/archetype-synergy/HOB.json#humans",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "goblins",
           "display_name": "Goblins",
           "color_identity": "BR",
           "archetype_type": "two_color",
-          "strategy_text": "Amass, then sacrifice creatures and artifacts for value."
+          "strategy_text": "Amass, then sacrifice creatures and artifacts for value.",
+          "synergy_policy_ref": "website/data/archetype-synergy/HOB.json#goblins",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "wolves",
           "display_name": "Wolves",
           "color_identity": "BG",
           "archetype_type": "two_color",
-          "strategy_text": "Use ferocious and creatures with power 4 or greater."
+          "strategy_text": "Use ferocious and creatures with power 4 or greater.",
+          "synergy_policy_ref": "website/data/archetype-synergy/HOB.json#wolves",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "dwarves",
           "display_name": "Dwarves",
           "color_identity": "WR",
           "archetype_type": "two_color",
-          "strategy_text": "Build around legendary cards, artifacts, and Sagas."
+          "strategy_text": "Build around legendary cards, artifacts, and Sagas.",
+          "synergy_policy_ref": "website/data/archetype-synergy/HOB.json#dwarves",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "elves",
           "display_name": "Elves",
           "color_identity": "UG",
           "archetype_type": "two_color",
-          "strategy_text": "Develop mana and take advantage of landfall."
+          "strategy_text": "Develop mana and take advantage of landfall.",
+          "synergy_policy_ref": "website/data/archetype-synergy/HOB.json#elves",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         }
       ],
       "overview_image": {
@@ -76,35 +91,50 @@
           "display_name": "Merfolk",
           "color_identity": "WU",
           "archetype_type": "two_color",
-          "strategy_text": "Use tapping synergies and cheap spells."
+          "strategy_text": "Use tapping synergies and cheap spells.",
+          "synergy_policy_ref": "website/data/archetype-synergy/ECL.json#merfolk",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "goblins",
           "display_name": "Goblins",
           "color_identity": "BR",
           "archetype_type": "two_color",
-          "strategy_text": "Use -1/-1 counters and disposable creatures."
+          "strategy_text": "Use -1/-1 counters and disposable creatures.",
+          "synergy_policy_ref": "website/data/archetype-synergy/ECL.json#goblins",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "kithkin",
           "display_name": "Kithkin",
           "color_identity": "WG",
           "archetype_type": "two_color",
-          "strategy_text": "Build around shared consciousness and shared abilities."
+          "strategy_text": "Build around shared consciousness and shared abilities.",
+          "synergy_policy_ref": "website/data/archetype-synergy/ECL.json#kithkin",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "elementals",
           "display_name": "Elementals",
           "color_identity": "UR",
           "archetype_type": "two_color",
-          "strategy_text": "Cast big spells and unleash elemental power."
+          "strategy_text": "Cast big spells and unleash elemental power.",
+          "synergy_policy_ref": "website/data/archetype-synergy/ECL.json#elementals",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "elves",
           "display_name": "Elves",
           "color_identity": "BG",
           "archetype_type": "two_color",
-          "strategy_text": "Use the graveyard as a resource."
+          "strategy_text": "Use the graveyard as a resource.",
+          "synergy_policy_ref": "website/data/archetype-synergy/ECL.json#elves",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         }
       ],
       "overview_image": {
@@ -136,70 +166,100 @@
           "display_name": "Abzan Endure",
           "color_identity": "WBG",
           "archetype_type": "three_color_clan",
-          "strategy_text": "Use +1/+1 counters and Spirit tokens."
+          "strategy_text": "Use +1/+1 counters and Spirit tokens.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#abzan-endure",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "jeskai-flurry",
           "display_name": "Jeskai Flurry",
           "color_identity": "WUR",
           "archetype_type": "three_color_clan",
-          "strategy_text": "Cast two or more spells in a turn."
+          "strategy_text": "Cast two or more spells in a turn.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#jeskai-flurry",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "sultai-renew",
           "display_name": "Sultai Renew",
           "color_identity": "UBG",
           "archetype_type": "three_color_clan",
-          "strategy_text": "Use graveyard value to strengthen creatures."
+          "strategy_text": "Use graveyard value to strengthen creatures.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#sultai-renew",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "mardu-mobilize",
           "display_name": "Mardu Mobilize",
           "color_identity": "WBR",
           "archetype_type": "three_color_clan",
-          "strategy_text": "Create additional tokens."
+          "strategy_text": "Create additional tokens.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#mardu-mobilize",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "temur-harmonize",
           "display_name": "Temur Harmonize",
           "color_identity": "UGR",
           "archetype_type": "three_color_clan",
-          "strategy_text": "Cast spells twice, enabled by large creatures."
+          "strategy_text": "Cast spells twice, enabled by large creatures.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#temur-harmonize",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "sacrifice",
           "display_name": "Sacrifice",
           "color_identity": "BR",
           "archetype_type": "two_color_theme",
-          "strategy_text": "Secondary two-color theme: sacrifice."
+          "strategy_text": "Secondary two-color theme: sacrifice.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#sacrifice",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "two-spells",
           "display_name": "Two Spells",
           "color_identity": "UR",
           "archetype_type": "two_color_theme",
-          "strategy_text": "Secondary two-color theme: cast two spells."
+          "strategy_text": "Secondary two-color theme: cast two spells.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#two-spells",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "counters",
           "display_name": "Counters",
           "color_identity": "BG",
           "archetype_type": "two_color_theme",
-          "strategy_text": "Secondary two-color theme: counters."
+          "strategy_text": "Secondary two-color theme: counters.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#counters",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "go-wide-tokens",
           "display_name": "Go Wide Tokens",
           "color_identity": "WR",
           "archetype_type": "two_color_theme",
-          "strategy_text": "Secondary two-color theme: go-wide tokens."
+          "strategy_text": "Secondary two-color theme: go-wide tokens.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#go-wide-tokens",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         },
         {
           "id": "leaves-the-graveyard",
           "display_name": "Leaves the Graveyard",
           "color_identity": "GU",
           "archetype_type": "two_color_theme",
-          "strategy_text": "Secondary two-color theme: cards leaving the graveyard."
+          "strategy_text": "Secondary two-color theme: cards leaving the graveyard.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TDM.json#leaves-the-graveyard",
+          "synergy_policy_status": "needs_review",
+          "synergy_policy_version": "0.1.0"
         }
       ],
       "overview_image": {
@@ -215,5 +275,13 @@
         "attribution": "© Wizards of the Coast"
       }
     }
+  },
+  "synergy_policy_schema": {
+    "version": 2,
+    "required_for_integrate": true,
+    "executable_policy_location": "website/data/archetype-synergy/{SET}.json",
+    "reference_field": "synergy_policy_ref",
+    "status_field": "synergy_policy_status",
+    "requirement": "Every published archetype must reference exactly one validated deterministic scoring policy. Documentation-only prose is insufficient."
   }
 }

@@ -245,7 +245,8 @@
         "archetypes": "missing",
         "card_relationships": "missing",
         "builder_taxonomy": "missing",
-        "status": "missing"
+        "status": "missing",
+        "synergy_spec": "needs_review"
       },
       "archetype_page": {
         "status": "published",
@@ -328,6 +329,13 @@
         "status": "not_checked",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "synergy_spec": {
+        "status": "needs_review",
+        "review_status": "needs_review",
+        "path": "website/data/archetype-synergy/TRK.json",
+        "archetype_count": 10,
+        "note": "Initial set-specific synergy policy draft. Human review is required before this integration gate can pass."
       }
     },
     {
@@ -626,7 +634,8 @@
         "archetypes": "reviewed",
         "card_relationships": "reviewed",
         "builder_taxonomy": "missing",
-        "status": "missing"
+        "status": "missing",
+        "synergy_spec": "needs_review"
       },
       "archetype_page": {
         "status": "published",
@@ -726,6 +735,13 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "synergy_spec": {
+        "status": "needs_review",
+        "review_status": "needs_review",
+        "path": "website/data/archetype-synergy/HOB.json",
+        "archetype_count": 5,
+        "note": "Initial set-specific synergy policy draft. Human review is required before this integration gate can pass."
       }
     },
     {
@@ -925,7 +941,8 @@
         "archetypes": "missing",
         "card_relationships": "missing",
         "builder_taxonomy": "present",
-        "status": "missing"
+        "status": "missing",
+        "synergy_spec": "needs_review"
       },
       "archetype_page": {
         "status": "published",
@@ -1073,6 +1090,13 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "synergy_spec": {
+        "status": "needs_review",
+        "review_status": "needs_review",
+        "path": "website/data/archetype-synergy/SOS.json",
+        "archetype_count": 5,
+        "note": "Initial set-specific synergy policy draft. Human review is required before this integration gate can pass."
       }
     },
     {
@@ -1272,7 +1296,8 @@
         "archetypes": "reviewed",
         "card_relationships": "reviewed",
         "builder_taxonomy": "missing",
-        "status": "missing"
+        "status": "missing",
+        "synergy_spec": "needs_review"
       },
       "archetype_page": {
         "status": "published",
@@ -1372,6 +1397,13 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "synergy_spec": {
+        "status": "needs_review",
+        "review_status": "needs_review",
+        "path": "website/data/archetype-synergy/ECL.json",
+        "archetype_count": 5,
+        "note": "Initial set-specific synergy policy draft. Human review is required before this integration gate can pass."
       }
     },
     {
@@ -1472,7 +1504,8 @@
         "archetypes": "missing",
         "card_relationships": "missing",
         "builder_taxonomy": "present",
-        "status": "missing"
+        "status": "missing",
+        "synergy_spec": "needs_review"
       },
       "archetype_page": {
         "status": "published",
@@ -1572,6 +1605,13 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "synergy_spec": {
+        "status": "needs_review",
+        "review_status": "needs_review",
+        "path": "website/data/archetype-synergy/TLA.json",
+        "archetype_count": 10,
+        "note": "Initial set-specific synergy policy draft. Human review is required before this integration gate can pass."
       }
     },
     {
@@ -1969,7 +2009,8 @@
         "archetypes": "reviewed",
         "card_relationships": "reviewed",
         "builder_taxonomy": "missing",
-        "status": "missing"
+        "status": "missing",
+        "synergy_spec": "needs_review"
       },
       "archetype_page": {
         "status": "published",
@@ -2102,6 +2143,13 @@
         "status": "not_generated",
         "artifact_count": 0,
         "artifacts": []
+      },
+      "synergy_spec": {
+        "status": "needs_review",
+        "review_status": "needs_review",
+        "path": "website/data/archetype-synergy/TDM.json",
+        "archetype_count": 10,
+        "note": "Initial set-specific synergy policy draft. Human review is required before this integration gate can pass."
       }
     },
     {

@@ -1,0 +1,1884 @@
+{
+  "schema_version": 2,
+  "set_code": "HOB",
+  "set_name": "Magic: The Gathering | The Hobbit",
+  "source_url": "https://magic.wizards.com/en/news/feature/the-hobbit-prerelease-guide",
+  "review_status": "needs_review",
+  "status_note": "Executable deterministic policy draft. Rules classify individual cards from Scryfall fields; review_status remains needs_review until human review. Watermarks are diagnostic only and never score.",
+  "evaluation_contract": {
+    "purpose": "Define archetype-specific evidence interpretation for synergy potential. This is a policy artifact, not a card list or a live scoring implementation.",
+    "positive_credit": "Award positive synergy only when a card is a plausible enabler, payoff, or bridge in a documented interaction. Identify the role and the interaction; do not count mechanic mentions.",
+    "downside": "Record costs, restrictions, timing, color/curve pressure, resource consumption, and fragility separately. A mechanic that is a cost or condition is not positive synergy by default.",
+    "modality": "Evaluate each mode as an alternative. Credit flexibility once when it materially broadens useful coverage; never sum mutually exclusive modes as simultaneous roles.",
+    "evidence": "Ground archetype definitions in the cited Wizards guide and card-level assignments in exact Oracle text plus retained source evidence. Mark uncertainty; do not infer card relationships from color identity or archetype labels.",
+    "missing_data": "Missing evidence is unknown, never zero and never a negative relationship.",
+    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review."
+  },
+  "archetypes": [
+    {
+      "name": "Humans",
+      "strategy_basis": "Recruit, draw your second card, and create Human Soldier tokens.",
+      "positive_enablers": "Recruit/loot effects that draw then discard; repeatable second-card draw; token creation that supplies Human Soldiers.",
+      "positive_payoffs": "Payoffs explicitly triggered by drawing a second card; effects that reward or multiply Human tokens; cards that turn the token board into pressure or value.",
+      "downside_and_constraints": "Do not reward generic card draw unless it can reliably reach the second-card threshold. Discard is a cost unless the discarded card creates value or can be reused. Count a recruit action once; do not separately award draw, discard, and token as unrelated full payoffs.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy.",
+      "archetype_id": "humans",
+      "scoring_policy": {
+        "policy_id": "hob.humans",
+        "policy_version": "0.1.0",
+        "status": "draft",
+        "engine": "urzas-oculus-archetype-synergy-policy",
+        "signals": [
+          {
+            "id": "recruit-action",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "field": "keywords",
+              "op": "contains",
+              "value": "Recruit"
+            },
+            "rationale": "Recruit draws then discards and may create a Human Soldier; it directly advances the lane's linked resource-and-token plan."
+          },
+          {
+            "id": "second-card-enabler",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "draw a card"
+            },
+            "rationale": "Repeated second-card draw directly enables the archetype's threshold."
+          },
+          {
+            "id": "second-card-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "whenever you draw your second card each turn"
+            },
+            "rationale": "Explicitly rewards the archetype's second-card condition."
+          },
+          {
+            "id": "recruit-token-board-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "all": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "recruit"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "creatures you control get +"
+                }
+              ]
+            },
+            "rationale": "Connects Recruit token production to a board-wide reward."
+          }
+        ],
+        "role_caps": {
+          "enabler": 2,
+          "payoff": 2,
+          "bridge": 1,
+          "support": 1
+        },
+        "score_bands": [
+          {
+            "min_points": 0,
+            "max_points": 0,
+            "score": 1
+          },
+          {
+            "min_points": 1,
+            "max_points": 1,
+            "score": 2
+          },
+          {
+            "min_points": 2,
+            "max_points": 2,
+            "score": 3
+          },
+          {
+            "min_points": 3,
+            "max_points": 4,
+            "score": 4
+          },
+          {
+            "min_points": 5,
+            "max_points": 99,
+            "score": 5
+          }
+        ],
+        "modal_policy": {
+          "detect_any": [
+            "choose one",
+            "choose two",
+            "choose one or more",
+            "•"
+          ],
+          "mode_split": "bullet-prefixed Oracle text lines when present",
+          "aggregation": "best_legal_mode_selection",
+          "mutually_exclusive_modes_sum": false,
+          "automatic_flexibility_bonus": 0,
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 0,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
+        },
+        "cost_annotations": [
+          {
+            "id": "sacrifice-cost",
+            "tag": "sacrifice_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "sacrifice"
+            },
+            "score_delta": 0,
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "discard-cost",
+            "tag": "discard_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "discard"
+            },
+            "score_delta": 0,
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "graveyard-exile-cost",
+            "tag": "graveyard_exile_language",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile this card from your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile target card from your graveyard"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
+          },
+          {
+            "id": "temporary-mana-window",
+            "tag": "temporary_mana_window",
+            "selector": {
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
+          },
+          {
+            "id": "high-mana-value",
+            "tag": "high_mana_value",
+            "selector": {
+              "field": "mana_value",
+              "op": "gte",
+              "value": 5
+            },
+            "score_delta": 0,
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
+          },
+          {
+            "id": "modal-choice",
+            "tag": "modal_choice",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose two"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one or more"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
+          }
+        ],
+        "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
+      },
+      "watermark_audit": {
+        "observed_in_set": [],
+        "applicable_watermarks": [],
+        "scoring_effect": 0,
+        "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
+        "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and are not proof of deck-level density."
+      }
+    },
+    {
+      "name": "Goblins",
+      "strategy_basis": "Amass, then sacrifice creatures and artifacts for value.",
+      "positive_enablers": "Amass or other repeatable token production; expendable creatures/artifacts; low-cost fodder.",
+      "positive_payoffs": "Payoffs that trigger on sacrifice, death, or artifact departure; outlets that convert spare bodies/artifacts into cards, damage, mana, or board advantage.",
+      "downside_and_constraints": "A sacrifice outlet is not automatically a payoff. Sacrificing a valuable permanent is a cost unless the card replaces or exceeds it. Amass contributes only when the resulting Army is useful or interacts with the payoff.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy.",
+      "archetype_id": "goblins",
+      "scoring_policy": {
+        "policy_id": "hob.goblins",
+        "policy_version": "0.1.0",
+        "status": "draft",
+        "engine": "urzas-oculus-archetype-synergy-policy",
+        "signals": [
+          {
+            "id": "amass-fodder",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "field": "keywords",
+              "op": "contains",
+              "value": "Amass"
+            },
+            "rationale": "Amass creates an Army body that can become sacrifice fodder; token creation and sacrifice remain one linked line."
+          },
+          {
+            "id": "disposable-token",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create a 1/1"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create a 2/2"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create a token"
+                }
+              ]
+            },
+            "rationale": "Token production supplies possible fodder, but receives only supporting credit without a sacrifice conversion."
+          },
+          {
+            "id": "sacrifice-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever you sacrifice a creature"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever a creature you control dies"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "when this creature dies"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever this creature dies"
+                }
+              ]
+            },
+            "rationale": "Explicitly converts sacrifice, death, or artifact departure into value."
+          },
+          {
+            "id": "sacrifice-conversion",
+            "role": "bridge",
+            "points": 2,
+            "selector": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice a creature"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice another creature"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice an artifact"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice another artifact"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice an artifact or creature"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "sacrifice a token"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "draw a card"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "deals damage"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "add {"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "create a token"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "put a +1/+1 counter"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "exile the top card"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "destroy target"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rationale": "The same card provides a sacrifice outlet and a concrete conversion."
+          }
+        ],
+        "role_caps": {
+          "enabler": 2,
+          "payoff": 2,
+          "bridge": 1,
+          "support": 1
+        },
+        "score_bands": [
+          {
+            "min_points": 0,
+            "max_points": 0,
+            "score": 1
+          },
+          {
+            "min_points": 1,
+            "max_points": 1,
+            "score": 2
+          },
+          {
+            "min_points": 2,
+            "max_points": 2,
+            "score": 3
+          },
+          {
+            "min_points": 3,
+            "max_points": 4,
+            "score": 4
+          },
+          {
+            "min_points": 5,
+            "max_points": 99,
+            "score": 5
+          }
+        ],
+        "modal_policy": {
+          "detect_any": [
+            "choose one",
+            "choose two",
+            "choose one or more",
+            "•"
+          ],
+          "mode_split": "bullet-prefixed Oracle text lines when present",
+          "aggregation": "best_legal_mode_selection",
+          "mutually_exclusive_modes_sum": false,
+          "automatic_flexibility_bonus": 0,
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 0,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
+        },
+        "cost_annotations": [
+          {
+            "id": "sacrifice-cost",
+            "tag": "sacrifice_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "sacrifice"
+            },
+            "score_delta": 0,
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "discard-cost",
+            "tag": "discard_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "discard"
+            },
+            "score_delta": 0,
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "graveyard-exile-cost",
+            "tag": "graveyard_exile_language",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile this card from your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile target card from your graveyard"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
+          },
+          {
+            "id": "temporary-mana-window",
+            "tag": "temporary_mana_window",
+            "selector": {
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
+          },
+          {
+            "id": "high-mana-value",
+            "tag": "high_mana_value",
+            "selector": {
+              "field": "mana_value",
+              "op": "gte",
+              "value": 5
+            },
+            "score_delta": 0,
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
+          },
+          {
+            "id": "modal-choice",
+            "tag": "modal_choice",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose two"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one or more"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
+          }
+        ],
+        "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
+      },
+      "watermark_audit": {
+        "observed_in_set": [],
+        "applicable_watermarks": [],
+        "scoring_effect": 0,
+        "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
+        "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "bridge",
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and are not proof of deck-level density."
+      }
+    },
+    {
+      "name": "Wolves",
+      "strategy_basis": "Use ferocious and creatures with power 4 or greater.",
+      "positive_enablers": "Efficient ways to reach four power; temporary or permanent power boosts; creatures that naturally meet the threshold.",
+      "positive_payoffs": "Ferocious payoffs and effects explicitly improved by a creature with power 4 or greater; combat rewards that convert the large body into advantage.",
+      "downside_and_constraints": "A printed 4-power creature is an enabler only if it is playable on curve and survives long enough to matter. Temporary boosts count only for windows where the payoff can trigger. Do not treat generic high power as synergy without a connected payoff.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy.",
+      "archetype_id": "wolves",
+      "scoring_policy": {
+        "policy_id": "hob.wolves",
+        "policy_version": "0.1.0",
+        "status": "draft",
+        "engine": "urzas-oculus-archetype-synergy-policy",
+        "signals": [
+          {
+            "id": "ferocious-enabler",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "power",
+                  "op": "gte",
+                  "value": 4
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "creatures you control with power 4 or greater"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "gets +4/+0"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "gets +4/+4"
+                }
+              ]
+            },
+            "rationale": "A body or boost can meet the four-power threshold; curve and timing remain constraints."
+          },
+          {
+            "id": "ferocious-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "ferocious —"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "if you control a creature with power 4 or greater"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "as long as you control a creature with power 4 or greater"
+                }
+              ]
+            },
+            "rationale": "Explicitly checks the four-power threshold."
+          }
+        ],
+        "role_caps": {
+          "enabler": 2,
+          "payoff": 2,
+          "bridge": 1,
+          "support": 1
+        },
+        "score_bands": [
+          {
+            "min_points": 0,
+            "max_points": 0,
+            "score": 1
+          },
+          {
+            "min_points": 1,
+            "max_points": 1,
+            "score": 2
+          },
+          {
+            "min_points": 2,
+            "max_points": 2,
+            "score": 3
+          },
+          {
+            "min_points": 3,
+            "max_points": 4,
+            "score": 4
+          },
+          {
+            "min_points": 5,
+            "max_points": 99,
+            "score": 5
+          }
+        ],
+        "modal_policy": {
+          "detect_any": [
+            "choose one",
+            "choose two",
+            "choose one or more",
+            "•"
+          ],
+          "mode_split": "bullet-prefixed Oracle text lines when present",
+          "aggregation": "best_legal_mode_selection",
+          "mutually_exclusive_modes_sum": false,
+          "automatic_flexibility_bonus": 0,
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 0,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
+        },
+        "cost_annotations": [
+          {
+            "id": "sacrifice-cost",
+            "tag": "sacrifice_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "sacrifice"
+            },
+            "score_delta": 0,
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "discard-cost",
+            "tag": "discard_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "discard"
+            },
+            "score_delta": 0,
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "graveyard-exile-cost",
+            "tag": "graveyard_exile_language",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile this card from your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile target card from your graveyard"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
+          },
+          {
+            "id": "temporary-mana-window",
+            "tag": "temporary_mana_window",
+            "selector": {
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
+          },
+          {
+            "id": "high-mana-value",
+            "tag": "high_mana_value",
+            "selector": {
+              "field": "mana_value",
+              "op": "gte",
+              "value": 5
+            },
+            "score_delta": 0,
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
+          },
+          {
+            "id": "modal-choice",
+            "tag": "modal_choice",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose two"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one or more"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
+          }
+        ],
+        "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
+      },
+      "watermark_audit": {
+        "observed_in_set": [],
+        "applicable_watermarks": [],
+        "scoring_effect": 0,
+        "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
+        "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and are not proof of deck-level density."
+      }
+    },
+    {
+      "name": "Dwarves",
+      "strategy_basis": "Build around legendary cards, artifacts, and Sagas.",
+      "positive_enablers": "Legendary permanents, artifact production, artifact recursion, and Sagas that create useful board or resource effects.",
+      "positive_payoffs": "Payoffs that count or reward legendary permanents, artifacts, or Saga casts/chapters; effects that reuse or sacrifice artifacts profitably.",
+      "downside_and_constraints": "Artifact or legendary type alone is not a synergy payoff. Track Sagas by relevant chapter timing and final sacrifice/transform effects. Avoid double-counting one permanent as several independent enablers when the payoff checks only one shared property.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy.",
+      "archetype_id": "dwarves",
+      "scoring_policy": {
+        "policy_id": "hob.dwarves",
+        "policy_version": "0.1.0",
+        "status": "draft",
+        "engine": "urzas-oculus-archetype-synergy-policy",
+        "signals": [
+          {
+            "id": "artifact-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "field": "type_line",
+              "op": "contains",
+              "value": "artifact"
+            },
+            "rationale": "Artifact permanents supply the artifact half of the strategy; type alone is supporting evidence, not a payoff."
+          },
+          {
+            "id": "saga-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "field": "type_line",
+              "op": "contains",
+              "value": "saga"
+            },
+            "rationale": "Saga permanents support the lane when their chapters produce material or resources."
+          },
+          {
+            "id": "legendary-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "field": "type_line",
+              "op": "contains",
+              "value": "legendary"
+            },
+            "rationale": "Legendary permanents supply the named card-type theme; type alone is not a payoff."
+          },
+          {
+            "id": "artifact-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever an artifact enters"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever you sacrifice an artifact"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "for each artifact you control"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "artifact you control"
+                }
+              ]
+            },
+            "rationale": "Explicitly rewards artifacts or their use."
+          },
+          {
+            "id": "legendary-saga-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "legendary permanent"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "legendary creatures you control"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "saga you control"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever you cast a saga"
+                }
+              ]
+            },
+            "rationale": "Explicitly checks legendary permanents or Sagas."
+          },
+          {
+            "id": "storied-threshold-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "as long as you have an enduring story"
+            },
+            "rationale": "The Storied keyword is the set's explicit threshold ability: it checks the combined artifact, legendary, and Saga package."
+          },
+          {
+            "id": "storied-board-enabler",
+            "role": "enabler",
+            "points": 1,
+            "selector": {
+              "any": [
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "artifact"
+                },
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "saga"
+                },
+                {
+                  "field": "type_line",
+                  "op": "contains",
+                  "value": "legendary"
+                }
+              ]
+            },
+            "rationale": "Supplies one of the exact permanent types counted by Storied; the type alone is only supporting evidence."
+          }
+        ],
+        "role_caps": {
+          "enabler": 2,
+          "payoff": 2,
+          "bridge": 1,
+          "support": 1
+        },
+        "score_bands": [
+          {
+            "min_points": 0,
+            "max_points": 0,
+            "score": 1
+          },
+          {
+            "min_points": 1,
+            "max_points": 1,
+            "score": 2
+          },
+          {
+            "min_points": 2,
+            "max_points": 2,
+            "score": 3
+          },
+          {
+            "min_points": 3,
+            "max_points": 4,
+            "score": 4
+          },
+          {
+            "min_points": 5,
+            "max_points": 99,
+            "score": 5
+          }
+        ],
+        "modal_policy": {
+          "detect_any": [
+            "choose one",
+            "choose two",
+            "choose one or more",
+            "•"
+          ],
+          "mode_split": "bullet-prefixed Oracle text lines when present",
+          "aggregation": "best_legal_mode_selection",
+          "mutually_exclusive_modes_sum": false,
+          "automatic_flexibility_bonus": 0,
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 0,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
+        },
+        "cost_annotations": [
+          {
+            "id": "sacrifice-cost",
+            "tag": "sacrifice_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "sacrifice"
+            },
+            "score_delta": 0,
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "discard-cost",
+            "tag": "discard_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "discard"
+            },
+            "score_delta": 0,
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "graveyard-exile-cost",
+            "tag": "graveyard_exile_language",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile this card from your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile target card from your graveyard"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
+          },
+          {
+            "id": "temporary-mana-window",
+            "tag": "temporary_mana_window",
+            "selector": {
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
+          },
+          {
+            "id": "high-mana-value",
+            "tag": "high_mana_value",
+            "selector": {
+              "field": "mana_value",
+              "op": "gte",
+              "value": 5
+            },
+            "score_delta": 0,
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
+          },
+          {
+            "id": "modal-choice",
+            "tag": "modal_choice",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose two"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one or more"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
+          }
+        ],
+        "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
+      },
+      "watermark_audit": {
+        "observed_in_set": [],
+        "applicable_watermarks": [],
+        "scoring_effect": 0,
+        "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
+        "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and are not proof of deck-level density."
+      }
+    },
+    {
+      "name": "Elves",
+      "strategy_basis": "Develop mana and take advantage of landfall.",
+      "positive_enablers": "Extra land plays, land search/ramp, land return/replay, and reliable land drops.",
+      "positive_payoffs": "Landfall triggers, payoffs for playing multiple lands, and cards whose value scales with available mana or repeated land entry.",
+      "downside_and_constraints": "Mana acceleration is support, not landfall synergy by itself. Count a landfall enabler only when the card increases land-entry frequency or makes the payoff more valuable. Consider color and timing requirements.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy.",
+      "archetype_id": "elves",
+      "scoring_policy": {
+        "policy_id": "hob.elves",
+        "policy_version": "0.1.0",
+        "status": "draft",
+        "engine": "urzas-oculus-archetype-synergy-policy",
+        "signals": [
+          {
+            "id": "land-entry-enabler",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "you may play an additional land"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "put a land card from your hand onto the battlefield"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "search your library for a land card"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "return target land card from your graveyard to your hand"
+                }
+              ]
+            },
+            "rationale": "Increases land access or land-entry frequency; ordinary mana production alone is not landfall synergy."
+          },
+          {
+            "id": "landfall-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Landfall"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever a land enters the battlefield under your control"
+                }
+              ]
+            },
+            "rationale": "Explicitly rewards land entry."
+          },
+          {
+            "id": "elf-entry-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever another elf you control enters"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever an elf enters the battlefield under your control"
+                }
+              ]
+            },
+            "rationale": "Rewards the Elf-centric branch of the published Elves plan, alongside the landfall engine."
+          }
+        ],
+        "role_caps": {
+          "enabler": 2,
+          "payoff": 2,
+          "bridge": 1,
+          "support": 1
+        },
+        "score_bands": [
+          {
+            "min_points": 0,
+            "max_points": 0,
+            "score": 1
+          },
+          {
+            "min_points": 1,
+            "max_points": 1,
+            "score": 2
+          },
+          {
+            "min_points": 2,
+            "max_points": 2,
+            "score": 3
+          },
+          {
+            "min_points": 3,
+            "max_points": 4,
+            "score": 4
+          },
+          {
+            "min_points": 5,
+            "max_points": 99,
+            "score": 5
+          }
+        ],
+        "modal_policy": {
+          "detect_any": [
+            "choose one",
+            "choose two",
+            "choose one or more",
+            "•"
+          ],
+          "mode_split": "bullet-prefixed Oracle text lines when present",
+          "aggregation": "best_legal_mode_selection",
+          "mutually_exclusive_modes_sum": false,
+          "automatic_flexibility_bonus": 0,
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 0,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
+        },
+        "cost_annotations": [
+          {
+            "id": "sacrifice-cost",
+            "tag": "sacrifice_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "sacrifice"
+            },
+            "score_delta": 0,
+            "note": "Contains sacrifice language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "discard-cost",
+            "tag": "discard_language",
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "discard"
+            },
+            "score_delta": 0,
+            "note": "Contains discard language. This is an annotation only; inspect whether the wording is a cost, trigger, or effect. It never awards or subtracts synergy points."
+          },
+          {
+            "id": "graveyard-exile-cost",
+            "tag": "graveyard_exile_language",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile this card from your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile target card from your graveyard"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Contains graveyard-exile language. This is an annotation only; determine whether the exile is a cost or payoff."
+          },
+          {
+            "id": "temporary-mana-window",
+            "tag": "temporary_mana_window",
+            "selector": {
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Firebending"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "this mana lasts until end of combat"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Firebending produces temporary red mana with a combat-limited window. Do not treat it as generic ramp."
+          },
+          {
+            "id": "high-mana-value",
+            "tag": "high_mana_value",
+            "selector": {
+              "field": "mana_value",
+              "op": "gte",
+              "value": 5
+            },
+            "score_delta": 0,
+            "note": "High mana value may constrain curve and timing; it is not synergy by itself."
+          },
+          {
+            "id": "modal-choice",
+            "tag": "modal_choice",
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose two"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "choose one or more"
+                }
+              ]
+            },
+            "score_delta": 0,
+            "note": "Modal alternatives are mutually exclusive; the evaluator selects one strongest mode and never sums incompatible modes."
+          }
+        ],
+        "evidence_basis": "Official archetype strategy plus exact Oracle/type/keyword rules; each rule's rationale documents the causal role. Validate matches against the acquired set catalog before approval."
+      },
+      "watermark_audit": {
+        "observed_in_set": [],
+        "applicable_watermarks": [],
+        "scoring_effect": 0,
+        "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead.",
+        "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and are not proof of deck-level density."
+      }
+    }
+  ],
+  "policy_contract": {
+    "engine": "urzas-oculus-archetype-synergy-policy",
+    "engine_version": "1.0.0",
+    "supported_fields": [
+      "oracle_text",
+      "type_line",
+      "keywords",
+      "mana_value",
+      "power",
+      "toughness"
+    ],
+    "selector_grammar": [
+      "all",
+      "any",
+      "field/op/value"
+    ],
+    "operators": {
+      "contains": "case-insensitive substring; for arrays, exact case-insensitive member",
+      "gte": "numeric greater-than-or-equal",
+      "lte": "numeric less-than-or-equal",
+      "equals": "case-insensitive exact scalar match"
+    },
+    "scoring": {
+      "base_score": 1,
+      "role_caps": {
+        "enabler": 2,
+        "payoff": 2,
+        "bridge": 1,
+        "support": 1
+      },
+      "score_bands": [
+        {
+          "min_points": 0,
+          "max_points": 0,
+          "score": 1
+        },
+        {
+          "min_points": 1,
+          "max_points": 1,
+          "score": 2
+        },
+        {
+          "min_points": 2,
+          "max_points": 2,
+          "score": 3
+        },
+        {
+          "min_points": 3,
+          "max_points": 4,
+          "score": 4
+        },
+        {
+          "min_points": 5,
+          "max_points": 99,
+          "score": 5
+        }
+      ],
+      "role_aggregation": "sum matched points by role up to role cap; total capped at 6",
+      "modal_aggregation": "best_legal_mode_selection; obey Choose One/Choose Two/Choose One or More semantics and never combine more modes than the card permits",
+      "unknown_data": "if required selector field is absent, that rule does not match; report missing input and do not infer a negative relationship"
+    },
+    "watermark_policy": {
+      "source_field": "watermark",
+      "purpose": "research hint only",
+      "scoring_effect": 0,
+      "allowed_uses": [
+        "compare watermark distribution to published archetype taxonomy",
+        "prioritize manual card-text inspection"
+      ],
+      "prohibited_uses": [
+        "positive synergy points",
+        "negative synergy points",
+        "archetype fit by itself",
+        "substitute for Oracle-text evidence"
+      ]
+    },
+    "cost_annotations": [
+      "sacrifice_language",
+      "discard_language",
+      "graveyard_exile_language",
+      "temporary_mana_window",
+      "high_mana_value",
+      "modal_choice"
+    ],
+    "text_normalization": {
+      "strip_parenthetical_reminder_text": true,
+      "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
+    }
+  },
+  "watermark_audit": {
+    "coverage": 0,
+    "observed": [],
+    "note": "No Scryfall watermark field was present on the acquired HOB cards; watermark provides no lead. Exact printing watermark is absent from the normalized CardRecord contract and is intentionally excluded from scoring selectors.",
+    "distribution": {}
+  },
+  "validation_audit": {
+    "source_file": "website/static/data/sets/HOB/scryfall/hob-cards.json",
+    "card_count": 193,
+    "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
+    "archetypes": {
+      "humans": {
+        "recruit-action": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Celebrate the Mountain-king",
+            "Esgaroth Garrison",
+            "Lake-town Lookout",
+            "The Mountain-king's Return",
+            "The Queen of Dale",
+            "Great Gilded Boat",
+            "Long Lake Nuisance",
+            "Sound the Trumpets"
+          ],
+          "status": "matched"
+        },
+        "second-card-enabler": {
+          "matched_card_count": 23,
+          "sample_card_names": [
+            "Belladonna Took",
+            "Gleaming Splendor",
+            "Kíli the Resourceful",
+            "Bilbo, Luckwearer // Burglar's Plot",
+            "Bilbo Baggins, Burglar // Take a Glance",
+            "Elrond, Moon-Reader",
+            "Fateful Discovery",
+            "Old Fat Spider Can't See Me"
+          ],
+          "status": "matched"
+        },
+        "second-card-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Lakeshore Apothecary",
+            "Master's Councillors",
+            "Bard the Bowman"
+          ],
+          "status": "matched"
+        },
+        "recruit-token-board-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Bard's Company"
+          ],
+          "status": "matched"
+        }
+      },
+      "goblins": {
+        "amass-fodder": {
+          "matched_card_count": 14,
+          "sample_card_names": [
+            "Along the Crooked Way",
+            "Azog, Moria's Ruin",
+            "Down, Down to Goblin-town",
+            "Gathering of Darkness",
+            "Great Ugly-Looking Goblin // Clap! Snap!",
+            "Rage into the Valley",
+            "Rhovanion Rampager",
+            "Bothersome Noisemaker"
+          ],
+          "status": "matched"
+        },
+        "disposable-token": {
+          "matched_card_count": 8,
+          "sample_card_names": [
+            "Dwarven Shortsword",
+            "Fíli the Pathfinder",
+            "Head of the Hunt",
+            "Dancing from Dark to Dawn",
+            "Down in the Valley",
+            "Chief Warg's Company",
+            "Thranduil, Sindarin Liege // Silvan Rally",
+            "The Lonely Mountain"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-payoff": {
+          "matched_card_count": 4,
+          "sample_card_names": [
+            "Lake-town Lookout",
+            "Front Porch Sentries",
+            "Rhovanion Rampager",
+            "Fearsome Goblin Pair"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-conversion": {
+          "matched_card_count": 4,
+          "sample_card_names": [
+            "The Sackville-Bagginses",
+            "Stir Up Trouble",
+            "Snowslope Hunter",
+            "Bolg of the North"
+          ],
+          "status": "matched"
+        }
+      },
+      "wolves": {
+        "ferocious-enabler": {
+          "matched_card_count": 33,
+          "sample_card_names": [
+            "Gandalf, Wandering Wizard",
+            "Great Gilded Boat",
+            "Lake-town Mariners // Gone Fishing",
+            "The Lord of the Eagles",
+            "Dreaded Bat-Cloud",
+            "Gollum, Silent Slinker // Meager Meal",
+            "Great Ugly-Looking Goblin // Clap! Snap!",
+            "Head of the Hunt"
+          ],
+          "status": "matched"
+        },
+        "ferocious-payoff": {
+          "matched_card_count": 6,
+          "sample_card_names": [
+            "Nighthowl Pursuer",
+            "Ravening Warg",
+            "Nasty Little Rabbit",
+            "Wargling",
+            "Wilderland Scrounger",
+            "The Chief Warg"
+          ],
+          "status": "matched"
+        }
+      },
+      "dwarves": {
+        "artifact-enabler": {
+          "matched_card_count": 18,
+          "sample_card_names": [
+            "Dwarven Shortsword",
+            "Great Gilded Boat",
+            "Wizard's Staff",
+            "Crude Bent Blade",
+            "Getaway Barrel",
+            "Ragged Short Spear",
+            "Goblin Plate Mail",
+            "The Arkenstone // Seek the Heart"
+          ],
+          "status": "matched"
+        },
+        "saga-enabler": {
+          "matched_card_count": 8,
+          "sample_card_names": [
+            "The Mountain-king's Return",
+            "Roads Go Ever, Ever On",
+            "Old Fat Spider Can't See Me",
+            "Roll-Roll-Roll-Roll",
+            "Down, Down to Goblin-town",
+            "Burn, Burn, Tree and Fern",
+            "The Misty Mountains Cold",
+            "Down in the Valley"
+          ],
+          "status": "matched"
+        },
+        "legendary-enabler": {
+          "matched_card_count": 55,
+          "sample_card_names": [
+            "Belladonna Took",
+            "Bofur, Reliable Guardian // Concerted Care",
+            "Dáin, Lord of the Iron Hills",
+            "Fíli the Pathfinder",
+            "Kíli the Resourceful",
+            "Ori, Keeper of Songs",
+            "The Queen of Dale",
+            "Bilbo, Luckwearer // Burglar's Plot"
+          ],
+          "status": "matched"
+        },
+        "artifact-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Fateful Discovery"
+          ],
+          "status": "matched"
+        },
+        "legendary-saga-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Key to the Side-Door"
+          ],
+          "status": "matched"
+        },
+        "storied-threshold-payoff": {
+          "matched_card_count": 7,
+          "sample_card_names": [
+            "Dáin, Lord of the Iron Hills",
+            "Fíli the Pathfinder",
+            "Kíli the Resourceful",
+            "Ori, Keeper of Songs",
+            "Óin the Brave",
+            "Bifur, Melodic Rider",
+            "Thorin Oakenshield"
+          ],
+          "status": "matched"
+        },
+        "storied-board-enabler": {
+          "matched_card_count": 74,
+          "sample_card_names": [
+            "Belladonna Took",
+            "Bofur, Reliable Guardian // Concerted Care",
+            "Dáin, Lord of the Iron Hills",
+            "Dwarven Shortsword",
+            "Fíli the Pathfinder",
+            "Kíli the Resourceful",
+            "The Mountain-king's Return",
+            "Ori, Keeper of Songs"
+          ],
+          "status": "matched"
+        }
+      },
+      "elves": {
+        "land-entry-enabler": {
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Beorn, Reluctant Host // Till and Tend",
+            "Thranduil's Company"
+          ],
+          "status": "matched"
+        },
+        "landfall-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Elven Raft-Steerer",
+            "Mirkwood Meditator",
+            "Attercop",
+            "Beorn's Hospitality",
+            "Boughside Wanderers",
+            "Dancing from Dark to Dawn",
+            "Silvan Reveler",
+            "Thranduil, Sindarin Liege // Silvan Rally"
+          ],
+          "status": "matched"
+        },
+        "elf-entry-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Woodland Weavemaster"
+          ],
+          "status": "matched"
+        }
+      }
+    }
+  },
+  "policy_bundle_version": "1.0.0"
+}

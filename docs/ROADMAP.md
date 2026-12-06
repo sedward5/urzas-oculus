@@ -1,5 +1,17 @@
 # Roadmap and implementation status
 
+## Next methodology milestone: archetype-specific synergy
+
+- [x] Create executable schema v2 policies for all 45 archetypes across HOB, ECL, TDM, TRK, SOS, and TLA.
+- [x] Add a portable JSON selector grammar and deterministic Python reference evaluator; run it against all 1,610 acquired Scryfall cards.
+- [x] Audit every selector, remove unmatched speculative rules, preserve match samples, and report archetypes with enablers but no explicit payoffs.
+- [x] Explore Scryfall watermark distributions; keep watermark evidence diagnostic-only with zero scoring effect.
+- [x] Add reminder-text stripping, global best-mode modal aggregation, cost annotations, Ops prompt, schema tests, and the reviewed-catalog policy references.
+- [ ] Human-review all six policy artifacts, including match samples, role weights, modal behavior, and watermark interpretations; change `review_status` only after approval.
+- [ ] After approval, design Scoring Model 0.2.0 to consume the deterministic policies and calibrate weights against 17Lands without treating the current policy score as validated production output.
+
+See [Archetype synergy specifications](ARCHETYPE_SYNERGY.md). Policy artifacts are not live scoring rules and do not modify published predictions.
+
 ## Follow-up after metrics pipeline epic (#103–#107)
 
 - [x] **PR #108 — CI efficiency for AI-assisted development (merged)** — concurrency cancellation, path-aware validation, SwiftPM caching, main-only packaging, and targeted CodeQL are implemented. The seven-path maintainer validation matrix and three-PR performance measurement remain open follow-up tasks. See [CI efficiency policy](CI_EFFICIENCY.md).
