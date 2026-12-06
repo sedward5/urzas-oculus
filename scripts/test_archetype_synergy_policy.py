@@ -96,6 +96,19 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
         self.assertEqual(silverquill["points"], 0)
         self.assertEqual(silverquill["watermark_scoring_effect"], 0)
 
+    def test_parenthetical_reminder_text_does_not_create_fake_sacrifice_synergy(self):
+        policy = self.load_policy("TLA")
+        card = {
+            "id": "clue-reminder", "name": "Clue Maker", "type_line": "Creature",
+            "oracle_text": 'When this creature enters, create a Clue token. (It\'s an artifact with "{2}, Sacrifice this token: Draw a card.")',
+            "keywords": [],
+        }
+        result = evaluate_card(card, policy)
+        sacrifice = next(a for a in result["archetypes"] if a["archetype_name"] == "White-Black Sacrifice")
+        self.assertEqual(sacrifice["score"], 1)
+        self.assertEqual(sacrifice["points"], 0)
+        self.assertEqual(sacrifice["cost_annotations"], [])
+
     def test_real_acquired_card_catalogs_can_be_scored_without_an_llm(self):
         for code in SET_CODES:
             with self.subTest(set_code=code):
