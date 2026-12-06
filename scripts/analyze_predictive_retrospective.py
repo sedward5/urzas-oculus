@@ -119,7 +119,7 @@ def build_set_rows(root: Path, set_code: str) -> tuple[list[dict[str, Any]], dic
         predictive = card.get("predictive")
         printing_id = card.get("printingID") or ""
         observed = card.get("observed") or observed_by_id.get(printing_id)
-        gih = number((observed or {}).get("regularizedGIHWinRate"))
+        gih = number((observed or {}).get("rawGIHWinRate"))
         gih_count = number((observed or {}).get("gamesInHandCount"))
         index = None
         if predictive:
@@ -207,7 +207,7 @@ def build_set_rows(root: Path, set_code: str) -> tuple[list[dict[str, Any]], dic
     if paired:
         oculus_percentiles = midrank_percentiles([row["oculus_index_value"] for row in paired])
         gih_percentiles = midrank_percentiles([
-            number(row["observed"].get("regularizedGIHWinRate")) or 0.0 for row in paired
+            number(row["observed"].get("rawGIHWinRate")) or 0.0 for row in paired
         ])
         for row, oculus_pct, gih_pct in zip(paired, oculus_percentiles, gih_percentiles):
             row["oculus_percentile"] = oculus_pct
@@ -258,7 +258,7 @@ def flatten(row: dict[str, Any]) -> dict[str, Any]:
         "role_feature_ids": feature_ids(predictive, "roleValue"),
         "synergy_feature_ids": feature_ids(predictive, "synergyPotential"),
         "context_feature_ids": feature_ids(predictive, "contextSensitivity"),
-        "seventeenlands_regularized_gih_win_rate": compact(observed.get("regularizedGIHWinRate")),
+        "oculus_regularized_gih_win_rate": compact(observed.get("regularizedGIHWinRate")),
         "seventeenlands_raw_gih_win_rate": compact(observed.get("rawGIHWinRate")),
         "games_in_hand_count": observed.get("gamesInHandCount", ""),
         "games_played_count": observed.get("gamesPlayedCount", ""),
