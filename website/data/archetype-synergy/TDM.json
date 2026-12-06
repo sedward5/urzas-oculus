@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "set_code": "TDM",
+  "set_name": "Tarkir: Dragonstorm",
+  "source_url": "https://magic.wizards.com/en/news/feature/tarkir-dragonstorm-prerelease-guide",
+  "spec_version": "0.1.0",
+  "review_status": "needs_review",
+  "status_note": "Initial archetype-specific policy draft. Clan and secondary-theme archetypes remain distinct; no two-color relationship is inferred from clan identity.",
+  "evaluation_contract": {
+    "purpose": "Define archetype-specific evidence interpretation for synergy potential. This is a policy artifact, not a card list or a live scoring implementation.",
+    "positive_credit": "Award positive synergy only when a card is a plausible enabler, payoff, or bridge in a documented interaction. Identify the role and the interaction; do not count mechanic mentions.",
+    "downside": "Record costs, restrictions, timing, color/curve pressure, resource consumption, and fragility separately. A mechanic that is a cost or condition is not positive synergy by default.",
+    "modality": "Evaluate each mode as an alternative. Credit flexibility once when it materially broadens useful coverage; never sum mutually exclusive modes as simultaneous roles.",
+    "evidence": "Ground archetype definitions in the cited Wizards guide and card-level assignments in exact Oracle text plus retained source evidence. Mark uncertainty; do not infer card relationships from color identity or archetype labels.",
+    "missing_data": "Missing evidence is unknown, never zero and never a negative relationship.",
+    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review."
+  },
+  "archetypes": [
+    {
+      "name": "Abzan Endure",
+      "strategy_basis": "Use +1/+1 counters and Spirit tokens.",
+      "positive_enablers": "Endure/Spirit token creation, counter placement, counter movement, and ways to preserve or multiply modified creatures.",
+      "positive_payoffs": "Payoffs for creatures with counters, modified creatures, Spirit tokens, or counters entering/moving; combat/value effects that scale with a growing board.",
+      "downside_and_constraints": "Endure may create a token or place a counter; treat those as linked modes of one action, not two independent enablers. Counter placement is not positive if it is only a cost or temporary burden.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Jeskai Flurry",
+      "strategy_basis": "Cast two or more spells in a turn.",
+      "positive_enablers": "Cheap spells, cost reduction, spell recursion, instant-speed plays, and cards that replace themselves to sustain spell sequences.",
+      "positive_payoffs": "Flurry triggers and other payoffs that reward a second spell or multiple spells in one turn.",
+      "downside_and_constraints": "Count distinct casts in the same turn, not spell count across a game. A single modal spell is one cast. Include mana and card costs; a high-cost spell may be a payoff but a poor enabler.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Sultai Renew",
+      "strategy_basis": "Use graveyard value to strengthen creatures.",
+      "positive_enablers": "Self-mill, discard, sacrifice, and effects that put cards into or move cards within the graveyard.",
+      "positive_payoffs": "Renew and other payoffs that improve when cards leave the graveyard or use graveyard resources; recursion and creature growth tied to those movements.",
+      "downside_and_constraints": "Distinguish cards entering the graveyard from leaving it. Exiling a card can fuel a payoff but may consume a recursion target. Don't award generic graveyard text without a directional interaction.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Mardu Mobilize",
+      "strategy_basis": "Create additional tokens.",
+      "positive_enablers": "Token makers, attack triggers, repeatable creature production, and effects that create multiple bodies.",
+      "positive_payoffs": "Payoffs for attacking with multiple creatures, token count, go-wide combat, or sacrificing tokens for value.",
+      "downside_and_constraints": "Token production alone is not enough to call a card a payoff. Consider token size, summoning sickness, color, and whether the card requires attacking or sacrificing the tokens.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Temur Harmonize",
+      "strategy_basis": "Cast spells twice, enabled by large creatures.",
+      "positive_enablers": "Large creatures, cost reduction, spell copying/recursion, and ways to cast spells from alternate zones.",
+      "positive_payoffs": "Harmonize/copy payoffs that duplicate or reward spell casts, especially when large creatures or high-power board states enable them.",
+      "downside_and_constraints": "A large creature is support only if it satisfies a documented condition or enables the spell plan. A copied spell is not necessarily a second cast; respect rules semantics and exact trigger wording.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Sacrifice",
+      "strategy_basis": "Secondary two-color theme: sacrifice.",
+      "positive_enablers": "Disposable creatures/tokens, artifact fodder, death triggers, and repeatable sacrifice outlets.",
+      "positive_payoffs": "Payoffs for sacrificing or creatures dying; outlets that turn expendable permanents into cards, damage, mana, or board advantage.",
+      "downside_and_constraints": "Keep this secondary theme distinct from the Mardu token plan. Token makers can be enablers, but only if sacrifice is a real conversion. An outlet without fodder or payoff is not sufficient.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Two Spells",
+      "strategy_basis": "Secondary two-color theme: cast two spells.",
+      "positive_enablers": "Low-cost spells, cost reduction, card replacement, and instant-speed sequencing.",
+      "positive_payoffs": "Payoffs that explicitly check a second spell or multiple casts in a turn.",
+      "downside_and_constraints": "A spell with multiple modes remains one cast. Do not award the same card as two separate casts. Track whether the hand and mana can support the threshold.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Counters",
+      "strategy_basis": "Secondary two-color theme: counters.",
+      "positive_enablers": "Counter placement, counter movement, proliferate-like effects where present, and creatures that naturally carry counters.",
+      "positive_payoffs": "Payoffs that scale with counters, trigger on placement/removal, or reward modified creatures.",
+      "downside_and_constraints": "Do not conflate +1/+1 counters with other counter types unless the card explicitly checks any counter. Negative counters are costs or interaction unless a payoff converts them.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Go Wide Tokens",
+      "strategy_basis": "Secondary two-color theme: go-wide tokens.",
+      "positive_enablers": "Token production, token copying, and efficient ways to maintain multiple creatures.",
+      "positive_payoffs": "Payoffs for attacking with multiple creatures, creature count, token count, or wide-board combat.",
+      "downside_and_constraints": "Distinguish a token maker from a payoff. Include board-wipe exposure, token size, and whether the payoff needs attackers rather than merely creatures.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Leaves the Graveyard",
+      "strategy_basis": "Secondary two-color theme: cards leaving the graveyard.",
+      "positive_enablers": "Recursion, reanimation, casting from graveyard, returning cards to hand/battlefield, and selective graveyard exile.",
+      "positive_payoffs": "Payoffs triggered when cards leave the graveyard or that scale with cards leaving it.",
+      "downside_and_constraints": "This is directional: cards entering the graveyard do not satisfy the theme unless they later leave. Exile may be an irreversible cost; value it only when it enables a payoff.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    }
+  ]
+}
