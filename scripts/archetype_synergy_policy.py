@@ -302,7 +302,8 @@ def evaluate_card(card: dict, policy: dict) -> dict:
             "role_points": role_points,
             "matched_signals": role_matches,
             "cost_annotations": annotations,
-            "modal_mode_count": len(modes) if len(modes) > 1 else 0,\n            "selected_modal_mode_indices": list(best_indices or []) if len(modes) > 1 else [],
+            "modal_mode_count": len(modes) if len(modes) > 1 else 0,
+            "selected_modal_mode_indices": list(best_indices or []) if len(modes) > 1 else [],
             "watermark_hint": watermark,
             "watermark_scoring_effect": 0,
         })
