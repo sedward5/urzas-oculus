@@ -56,9 +56,23 @@
             "role": "enabler",
             "points": 1,
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "create a 1/1 white bird creature token with flying"
+              "all": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "token"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "flying"
+                }
+              ]
             },
             "rationale": "Adds another evasive body."
           },
@@ -807,12 +821,12 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "land creatures you control"
+                  "value": "land creature"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever a land becomes a creature"
+                  "value": "only land creatures can attack"
                 }
               ]
             },
@@ -1255,9 +1269,23 @@
             "role": "enabler",
             "points": 1,
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "sacrifice a creature"
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "sacrifice this creature"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "sacrifice a creature"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "sacrifice an artifact or creature"
+                }
+              ]
             },
             "rationale": "Provides an outlet; an outlet alone is not a payoff."
           },
@@ -1797,26 +1825,6 @@
               ]
             },
             "rationale": "Explicitly checks +1/+1 counters."
-          },
-          {
-            "id": "modified-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "modified creatures you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "modified creature"
-                }
-              ]
-            },
-            "rationale": "Rewards modified creatures when the card text explicitly uses the term."
           }
         ],
         "role_caps": {
@@ -2044,17 +2052,17 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you attack with two or more creatures"
+                  "value": "whenever you attack"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "for each attacking creature"
+                  "value": "whenever this creature attacks"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever one or more creatures you control attack"
+                  "value": "whenever one or more creatures attack"
                 }
               ]
             },
@@ -2069,7 +2077,7 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "blocking creatures"
+                  "value": "whenever this creature becomes blocked"
                 },
                 {
                   "field": "oracle_text",
