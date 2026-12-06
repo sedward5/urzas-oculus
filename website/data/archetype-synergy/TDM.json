@@ -2820,5 +2820,433 @@
         ]
       }
     }
+  },
+  "validation_audit": {
+    "source_file": "website/static/data/sets/TDM/scryfall/tdm-cards.json",
+    "source_retrieved_at": "2026-12-02T17:29:17.447927+00:00",
+    "card_count": 276,
+    "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
+    "archetypes": {
+      "abzan-endure": {
+        "endure-enabler": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Anafenza, Unyielding Lineage",
+            "Descendant of Storms",
+            "Fortress Kin-Guard",
+            "Kin-Tree Nurturer",
+            "Krumar Initiate",
+            "Sandskitter Outrider",
+            "Sinkhole Surveyor",
+            "Dusyut Earthcarver"
+          ],
+          "status": "matched"
+        },
+        "counter-enabler": {
+          "matched_card_count": 26,
+          "sample_card_names": [
+            "Duty Beyond Death",
+            "Elspeth, Storm Slayer",
+            "Lightfoot Technique",
+            "Loxodon Battle Priest",
+            "Poised Practitioner",
+            "Smile at Death",
+            "Aegis Sculptor",
+            "Naga Fleshcrafter"
+          ],
+          "status": "matched"
+        },
+        "spirit-token-enabler": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Great Arashin City"
+          ],
+          "status": "matched"
+        },
+        "counter-spirit-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "modified-board-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "jeskai-flurry": {
+        "flurry-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Poised Practitioner",
+            "Wayspeaker Bodyguard",
+            "Taigam, Master Opportunist",
+            "Wingblade Disciple",
+            "Cori-Steel Cutter",
+            "Devoted Duelist",
+            "Equilibrium Adept",
+            "Jeskai Devotee"
+          ],
+          "status": "matched"
+        },
+        "cheap-spell-enabler": {
+          "matched_card_count": 27,
+          "sample_card_names": [
+            "Coordinated Maneuver",
+            "Duty Beyond Death",
+            "Lightfoot Technique",
+            "Osseous Exhale",
+            "Rebellious Strike",
+            "Dispelling Exhale",
+            "Spectral Denial",
+            "Unending Whisper"
+          ],
+          "status": "matched"
+        },
+        "spell-recursion-enabler": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Kishla Trawlers"
+          ],
+          "status": "matched"
+        }
+      },
+      "sultai-renew": {
+        "renew-enabler": {
+          "matched_card_count": 12,
+          "sample_card_names": [
+            "Agent of Kotis",
+            "Constrictor Sage",
+            "Naga Fleshcrafter",
+            "Adorned Crocodile",
+            "Alchemist's Assistant",
+            "Qarsi Revenant",
+            "Rot-Curse Rakshasa",
+            "Champion of Dusan"
+          ],
+          "status": "matched"
+        },
+        "graveyard-loading-enabler": {
+          "matched_card_count": 18,
+          "sample_card_names": [
+            "Focus the Mind",
+            "Marang River Regent // Coil and Catch",
+            "Roiling Dragonstorm",
+            "Stillness in Motion",
+            "Veteran Ice Climber",
+            "Scavenger Regent // Exude Toxin",
+            "Rescue Leopard",
+            "Stormshriek Feral // Flush Out"
+          ],
+          "status": "matched"
+        },
+        "graveyard-leave-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Attuned Hunter",
+            "Kheru Goldkeeper",
+            "Kishla Skimmer"
+          ],
+          "status": "matched"
+        },
+        "renew-counter-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "mardu-mobilize": {
+        "mobilize-enabler": {
+          "matched_card_count": 12,
+          "sample_card_names": [
+            "Dalkovan Packbeasts",
+            "Dragonback Lancer",
+            "Voice of Victory",
+            "Avenger of the Fallen",
+            "Nightblade Brigade",
+            "Venerated Stormsinger",
+            "Shock Brigade",
+            "Stadium Headliner"
+          ],
+          "status": "matched"
+        },
+        "token-maker-enabler": {
+          "matched_card_count": 16,
+          "sample_card_names": [
+            "Dalkovan Packbeasts",
+            "Dragonback Lancer",
+            "Voice of Victory",
+            "Avenger of the Fallen",
+            "Nightblade Brigade",
+            "Salt Road Skirmish",
+            "Venerated Stormsinger",
+            "Shock Brigade"
+          ],
+          "status": "matched"
+        },
+        "attack-wide-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Static Snare"
+          ],
+          "status": "matched"
+        },
+        "token-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "mobilize-attack-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "temur-harmonize": {
+        "harmonize-enabler": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Unending Whisper",
+            "Ureni's Rebuff",
+            "Winternight Stories",
+            "Channeled Dragonfire",
+            "Wild Ride",
+            "Nature's Rhythm",
+            "Roamer's Routine",
+            "Synchronized Charge"
+          ],
+          "status": "matched"
+        },
+        "large-creature-enabler": {
+          "matched_card_count": 39,
+          "sample_card_names": [
+            "Salt Road Packbeast",
+            "Ambling Stormshell",
+            "Constrictor Sage",
+            "Dirgur Island Dragon // Skimming Strike",
+            "Marang River Regent // Coil and Catch",
+            "Adorned Crocodile",
+            "Gurmag Rakshasa",
+            "Hundred-Battle Veteran"
+          ],
+          "status": "matched"
+        },
+        "spell-copy-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Poised Practitioner",
+            "Wayspeaker Bodyguard",
+            "Taigam, Master Opportunist",
+            "Wingblade Disciple",
+            "Cori-Steel Cutter",
+            "Devoted Duelist",
+            "Equilibrium Adept",
+            "Jeskai Devotee"
+          ],
+          "status": "matched"
+        },
+        "graveyard-cast-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "sacrifice": {
+        "sacrifice-fodder": {
+          "matched_card_count": 32,
+          "sample_card_names": [
+            "Elspeth, Storm Slayer",
+            "Rally the Monastery",
+            "Riling Dawnbreaker // Signaling Roar",
+            "Teeming Dragonstorm",
+            "Essence Anchor",
+            "Wingblade Disciple",
+            "Adorned Crocodile",
+            "Salt Road Skirmish"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-outlet": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Duty Beyond Death",
+            "Sidisi, Regent of the Mire",
+            "Worthy Cost"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Furious Forebear"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-conversion": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Duty Beyond Death",
+            "Unburied Earthcarver",
+            "Stadium Headliner",
+            "Sunset Strikemaster",
+            "Barrensteppe Siege",
+            "Felothar, Dawn of the Abzan",
+            "Hardened Tactician",
+            "Dalkovan Encampment"
+          ],
+          "status": "matched"
+        }
+      },
+      "two-spells": {
+        "second-spell-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Poised Practitioner",
+            "Wayspeaker Bodyguard",
+            "Taigam, Master Opportunist",
+            "Wingblade Disciple",
+            "Cori-Steel Cutter",
+            "Devoted Duelist",
+            "Equilibrium Adept",
+            "Jeskai Devotee"
+          ],
+          "status": "matched"
+        },
+        "cheap-spell-enabler": {
+          "matched_card_count": 27,
+          "sample_card_names": [
+            "Coordinated Maneuver",
+            "Duty Beyond Death",
+            "Lightfoot Technique",
+            "Osseous Exhale",
+            "Rebellious Strike",
+            "Dispelling Exhale",
+            "Spectral Denial",
+            "Unending Whisper"
+          ],
+          "status": "matched"
+        },
+        "spell-replacement": {
+          "matched_card_count": 25,
+          "sample_card_names": [
+            "Ugin, Eye of the Storms",
+            "Mardu Devotee",
+            "Rebellious Strike",
+            "Salt Road Packbeast",
+            "Stormbeacon Blade",
+            "Sunpearl Kirin",
+            "Dirgur Island Dragon // Skimming Strike",
+            "Unending Whisper"
+          ],
+          "status": "matched"
+        }
+      },
+      "counters": {
+        "counter-placement-enabler": {
+          "matched_card_count": 27,
+          "sample_card_names": [
+            "Duty Beyond Death",
+            "Elspeth, Storm Slayer",
+            "Lightfoot Technique",
+            "Loxodon Battle Priest",
+            "Poised Practitioner",
+            "Smile at Death",
+            "Aegis Sculptor",
+            "Constrictor Sage"
+          ],
+          "status": "matched"
+        },
+        "counter-movement-enabler": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Sage of the Fang"
+          ],
+          "status": "matched"
+        },
+        "counter-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Stalwart Successor"
+          ],
+          "status": "matched"
+        }
+      },
+      "go-wide-tokens": {
+        "token-maker": {
+          "matched_card_count": 20,
+          "sample_card_names": [
+            "Dalkovan Packbeasts",
+            "Dragonback Lancer",
+            "Rally the Monastery",
+            "Teeming Dragonstorm",
+            "Voice of Victory",
+            "Avenger of the Fallen",
+            "Nightblade Brigade",
+            "Salt Road Skirmish"
+          ],
+          "status": "matched"
+        },
+        "token-copy": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "wide-attack-payoff": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Bearer of Glory",
+            "Static Snare",
+            "War Effort",
+            "All-Out Assault",
+            "Frostcliff Siege"
+          ],
+          "status": "matched"
+        },
+        "token-count-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "leaves-the-graveyard": {
+        "graveyard-exit-enabler": {
+          "matched_card_count": 23,
+          "sample_card_names": [
+            "Agent of Kotis",
+            "Constrictor Sage",
+            "Naga Fleshcrafter",
+            "Unending Whisper",
+            "Ureni's Rebuff",
+            "Winternight Stories",
+            "Adorned Crocodile",
+            "Alchemist's Assistant"
+          ],
+          "status": "matched"
+        },
+        "graveyard-exit-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Attuned Hunter",
+            "Kheru Goldkeeper",
+            "Kishla Skimmer"
+          ],
+          "status": "matched"
+        },
+        "graveyard-zone-bridge": {
+          "matched_card_count": 14,
+          "sample_card_names": [
+            "Furious Forebear",
+            "Agent of Kotis",
+            "Constrictor Sage",
+            "Naga Fleshcrafter",
+            "Abzan Devotee",
+            "Adorned Crocodile",
+            "Alchemist's Assistant",
+            "Qarsi Revenant"
+          ],
+          "status": "matched"
+        }
+      }
+    }
   }
 }
