@@ -119,7 +119,7 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
             self.assertEqual(item["wizards_guide"]["url"], "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide")
             self.assertEqual(item["archetype_image"]["status"], "present")
-            self.assertEqual(item["next_step"]["label"], "Integrate reviewed set content")
+            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
             self.assertEqual(item["next_step"]["url"], "/ops/")
             self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
 
@@ -431,7 +431,7 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["prediction"]["artifacts"],
                 ["website/static/data/metrics/TRK/current.json"])
             self.assertNotEqual(item["next_step"]["label"], "Generate predictive baseline")
-            self.assertEqual(item["next_step"]["label"], "Review metric coverage")
+            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
 
     def test_missing_archetype_page_points_to_build_set_page_workflow(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -455,7 +455,7 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["archetype_page"]["status"], "missing")
-            self.assertEqual(item["next_step"]["label"], "Integrate reviewed set content")
+            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
             self.assertEqual(item["next_step"]["url"], "/ops/")
             self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
 
@@ -496,7 +496,7 @@ class OpsInventoryTests(unittest.TestCase):
             "metrics_publication": {"state": "not_yet_eligible"}
         }
         next_step = build_ops_inventory.recommended_next_step(item)
-        self.assertEqual(next_step["label"], "Integrate reviewed set content")
+        self.assertEqual(next_step["label"], "Integrate archetype synergy")
         self.assertEqual(next_step["link_label"], "Open Step 3 instructions")
 
     def test_reviewed_content_gate_is_visible_before_page_generation(self):
@@ -515,6 +515,18 @@ class OpsInventoryTests(unittest.TestCase):
             }))
             (catalog / "reviewed_cards.json").write_text(json.dumps({
                 "sets": {"SOS": {"cards": []}}
+            }))
+            synergy_dir = root / "website/data/archetype-synergy"
+            synergy_dir.mkdir(parents=True)
+            (synergy_dir / "SOS.json").write_text(json.dumps({
+                "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
+                "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
+                    "downside": "record costs", "modality": "alternatives are separate",
+                    "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
+                "archetypes": [{"name": "Example", "strategy_basis": "plan",
+                    "positive_enablers": "enabler", "positive_payoffs": "payoff",
+                    "interaction": "enabler supplies state checked by payoff",
+                    "downside_and_constraints": "cost", "modality_rule": "alternatives"}],
             }))
             report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
