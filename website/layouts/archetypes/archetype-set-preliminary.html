@@ -2,6 +2,8 @@
 {{ $evidence := readFile .Params.evidence_path | transform.Unmarshal }}
 {{ $scryfall := readFile .Params.scryfall_cards_path | transform.Unmarshal }}
 {{ $overview := index $evidence.overview_images 0 }}
+{{ $setCode := upper .Params.set_code }}
+{{ $synergySet := index (index site.Data "archetype-synergy") $setCode }}
 {{ $cardsByName := dict }}
 {{ range $scryfall.cards }}
   {{ $cardsByName = merge $cardsByName (dict .name .) }}
@@ -23,12 +25,16 @@
   <h2>Draft archetypes</h2>
   <div class="archetype-grid">
     {{ range .Params.archetypes }}
+      {{ $currentArchetype := . }}
       <article class="archetype-card">
         <div class="archetype-card-heading">
           <h3>{{ .name }}</h3>
           <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
         </div>
         <p>{{ .strategy }}</p>
+        {{ $synergy := dict }}
+        {{ if $synergySet }}{{ range $synergySet.archetypes }}{{ if eq .name $currentArchetype.name }}{{ $synergy = . }}{{ end }}{{ end }}{{ end }}
+        {{ with $synergy }}{{ $audit := $synergySet.validation_audit.archetypes }}{{ partial "archetype-synergy-review.html" (dict "archetype" . "audit" $audit "set" $synergySet) }}{{ end }}
         {{ if .cards }}<span class="archetype-kind">Wizards-highlighted cards</span>
         <section class="archetype-role">
           <ul>

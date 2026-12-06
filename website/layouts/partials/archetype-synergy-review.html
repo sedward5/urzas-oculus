@@ -1,0 +1,37 @@
+{{ $a := .archetype }}
+{{ $audit := .audit }}
+{{ $set := .set }}
+{{ $policy := $a.scoring_policy }}
+<details class="synergy-review">
+  <summary class="synergy-review-summary">Review synergy selectors</summary>
+  <div class="synergy-review-body">
+    <p class="synergy-review-kicker">POLICY STATUS · {{ upper $set.review_status }}</p>
+    <p class="synergy-muted">These are the exact deterministic queries used to identify synergy candidates in this archetype. The role labels describe what each signal contributes. Matches are selector hits in the acquired set catalog, not a claim that every card is a strong Limited pick.</p>
+    <div class="synergy-signals">
+      {{ range $policy.signals }}
+        {{ $signal := . }}
+        {{ $signalAudit := index (index $audit $a.archetype_id) $signal.id }}
+        <section class="synergy-signal">
+          <div class="synergy-signal-heading">
+            <span class="synergy-role-pill role-{{ $signal.role }}">{{ $signal.role | title }}</span>
+            <strong>{{ $signal.id }}</strong>
+            {{ with $signalAudit }}<span class="synergy-count">{{ .matched_card_count }} matches</span>{{ end }}
+          </div>
+          {{ with $signal.rationale }}<p class="synergy-signal-rationale">{{ . }}</p>{{ end }}
+          <div class="synergy-query-label">Selector query</div>
+          {{ partial "archetype-synergy-selector.html" (dict "selector" $signal.selector) }}
+          {{ with $signalAudit }}
+            <details class="synergy-match-details">
+              <summary>Example matched cards</summary>
+              <ul class="synergy-match-list">{{ range .sample_card_names }}<li>{{ . }}</li>{{ end }}</ul>
+              <p class="synergy-muted">Sample only. The match count above includes all audited matches.</p>
+            </details>
+          {{ else }}
+            <p class="synergy-muted">No match audit is available for this selector.</p>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+    <p class="synergy-review-footer">Policy {{ $policy.policy_id }} · version {{ $policy.policy_version }}. This panel documents selectors only; scoring methodology is explained separately in the metrics article.</p>
+  </div>
+</details>

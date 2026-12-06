@@ -114,6 +114,7 @@ Third-party datasets, card images, and trademarks are not relicensed by this rep
 - [Data schema](docs/DATA_SCHEMA.md)
 - [17Lands metric semantics audit](docs/17lands-metric-semantics.md)
 - [Reviewed card catalog and methodology](docs/reviewed-card-catalog.md)
+- [Archetype synergy specifications and Integrate gate](docs/ARCHETYPE_SYNERGY.md)
 - [Data analysis and production plan](docs/ANALYSIS_AND_PRODUCTION_PLAN.md)
 - [macOS distribution](docs/DISTRIBUTION.md)
 - [Set discovery and acquisition](docs/SET_DISCOVERY_AND_ACQUISITION.md)
