@@ -112,7 +112,7 @@ The set artifacts preserve the observed distribution and sample card names. For 
 
 ## Audit against the acquired catalogs
 
-The initial policy drafts cover 45 archetypes across six acquired sets and include 153 executable signals. Every retained signal must match at least one card in the pinned acquired Scryfall catalog. The audit stores the source path, catalog size, matched-card count, and example card names for every signal.
+The initial policy drafts cover 45 archetypes across six acquired sets and include 165 executable signals. Every retained signal must match at least one card in the pinned acquired Scryfall catalog. The audit stores the source path, catalog size, matched-card count, and example card names for every signal.
 
 Signals with no matches are removed from the executable policy and recorded under `policy_assessment.excluded_unmatched_rules`. This prevents speculative or currently irrelevant selectors from silently entering scoring.
 
