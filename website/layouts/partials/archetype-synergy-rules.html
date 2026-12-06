@@ -20,6 +20,7 @@
   {{ with .watermark_audit }}
     <div class="synergy-watermark">
       <strong>Watermark research · never scored</strong>
+      {{ with .observed_in_set }}<p>Observed across this set: {{ delimit . ", " }}.</p>{{ end }}
       {{ if .applicable_watermarks }}
         <p>Potential taxonomy lead: {{ delimit .applicable_watermarks ", " }}.</p>
         {{ with .sample_card_names }}<p>Example printings: {{ delimit . ", " }}.</p>{{ end }}
