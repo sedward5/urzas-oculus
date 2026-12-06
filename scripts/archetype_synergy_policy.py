@@ -72,6 +72,8 @@ def validate_policy(policy: dict) -> list[str]:
     errors = []
     if policy.get("schema_version") != 2:
         errors.append("schema_version must be 2")
+    if policy.get("policy_bundle_version") != "1.0.0":
+        errors.append("policy_bundle_version must be 1.0.0")
     if policy.get("policy_contract", {}).get("engine") != ENGINE:
         errors.append("policy_contract.engine is missing or unsupported")
     contract = policy.get("policy_contract") or {}
