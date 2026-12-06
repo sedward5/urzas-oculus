@@ -34,71 +34,22 @@
             "id": "flying-body-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "creature"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Flying"
-                }
-              ]
-            },
-            "rationale": "Supplies an evasive creature for the flying board."
+            "rationale": "Supplies an evasive creature for the flying board.",
+            "detection_ref": "det-1ee4cbe7"
           },
           {
             "id": "flying-token-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "flying"
-                }
-              ]
-            },
-            "rationale": "Adds another evasive body."
+            "rationale": "Adds another evasive body.",
+            "detection_ref": "det-1b7f5f67"
           },
           {
             "id": "flying-board-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with flying get +"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature with flying attacks"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each creature with flying"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards or scales with a flying board."
+            "rationale": "Explicitly rewards or scales with a flying board.",
+            "detection_ref": "det-193b57fc"
           }
         ],
         "role_caps": {
@@ -322,72 +273,29 @@
             "id": "draw-two-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you draw your second card each turn"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "if you've drawn two or more cards this turn"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks the second-card cadence."
+            "rationale": "Explicitly checks the second-card cadence.",
+            "detection_ref": "det-ef66f419"
           },
           {
             "id": "clue-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a clue token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "clue tokens you control"
-                }
-              ]
-            },
-            "rationale": "Clues provide repeatable draw, subject to mana and timing."
+            "rationale": "Clues provide repeatable draw, subject to mana and timing.",
+            "detection_ref": "det-64888091"
           },
           {
             "id": "draw-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "draw a card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "draw two cards"
-                }
-              ]
-            },
-            "rationale": "Provides card draw; a single draw-two event should not be counted as two separate draw triggers."
+            "rationale": "Provides card draw; a single draw-two event should not be counted as two separate draw triggers.",
+            "detection_ref": "det-92ecc1fb"
           },
           {
             "id": "waterbend-resource",
             "role": "support",
             "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "waterbend"
-            },
-            "rationale": "Waterbend can use tapped artifacts and creatures; Clues are only one possible resource and sacrificing a Clue is not also drawing from it."
+            "rationale": "Waterbend can use tapped artifacts and creatures; Clues are only one possible resource and sacrificing a Clue is not also drawing from it.",
+            "detection_ref": "det-fa2df6da"
           }
         ],
         "role_caps": {
@@ -612,88 +520,36 @@
             "id": "firebending-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Firebending"
-            },
-            "rationale": "Firebending creates temporary red mana during combat."
+            "rationale": "Firebending creates temporary red mana during combat.",
+            "detection_ref": "det-8c0a4e07"
           },
           {
             "id": "attack-token-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever this creature attacks, create"
-                },
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Mobilize"
-                }
-              ]
-            },
-            "rationale": "Creates attackers or tokens during combat."
+            "rationale": "Creates attackers or tokens during combat.",
+            "detection_ref": "det-31f319d8"
           },
           {
             "id": "temporary-mana-outlet",
             "role": "bridge",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Firebending"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "cast a spell"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "deals damage"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create a token"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Connects the temporary combat mana to an immediate spell or effect."
+            "rationale": "Connects the temporary combat mana to an immediate spell or effect.",
+            "detection_ref": "det-e60b0f37"
           },
           {
             "id": "firebending-spell-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "whenever you cast a spell while"
-            },
-            "rationale": "Fire Lord Azula explicitly converts the attack window into a copied spell; this is a payoff, unlike Firebending's temporary mana alone."
+            "rationale": "Fire Lord Azula explicitly converts the attack window into a copied spell; this is a payoff, unlike Firebending's temporary mana alone.",
+            "detection_ref": "det-eaa351d8"
           },
           {
             "id": "firebending-sacrifice-payoff",
             "role": "payoff",
             "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "whenever you sacrifice another permanent"
-            },
-            "rationale": "Zhao converts a sacrifice during the aggro plan into a team-wide power increase."
+            "rationale": "Zhao converts a sacrifice during the aggro plan into a team-wide power increase.",
+            "detection_ref": "det-fde7c577"
           }
         ],
         "role_caps": {
@@ -918,72 +774,29 @@
             "id": "earthbend-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Earthbend"
-            },
-            "rationale": "Earthbend animates a land and places +1/+1 counters; those linked effects are not counted twice."
+            "rationale": "Earthbend animates a land and places +1/+1 counters; those linked effects are not counted twice.",
+            "detection_ref": "det-a5a485ed"
           },
           {
             "id": "land-ramp-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "search your library for a basic land card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a land card from your hand onto the battlefield"
-                }
-              ]
-            },
-            "rationale": "Provides land resources to animate; ordinary ramp is support."
+            "rationale": "Provides land resources to animate; ordinary ramp is support.",
+            "detection_ref": "det-8e348ab6"
           },
           {
             "id": "power-threshold-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with power 4 or greater"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "if you control a creature with power 4 or greater"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards the large-creature threshold."
+            "rationale": "Explicitly rewards the large-creature threshold.",
+            "detection_ref": "det-cd5d4cb0"
           },
           {
             "id": "land-creature-payoff",
             "role": "payoff",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "land creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "only land creatures can attack"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards animated lands."
+            "rationale": "Explicitly rewards animated lands.",
+            "detection_ref": "det-281f7eb4"
           }
         ],
         "role_caps": {
@@ -1207,52 +1020,22 @@
             "id": "ally-body-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "type_line",
-              "op": "contains",
-              "value": "ally"
-            },
-            "rationale": "Ally subtype contributes to the archetype's creature density."
+            "rationale": "Ally subtype contributes to the archetype's creature density.",
+            "detection_ref": "det-247db0fb"
           },
           {
             "id": "ally-token-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create"
-                },
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "ally"
-                }
-              ]
-            },
-            "rationale": "Creates Ally tokens specifically; generic tokens do not count."
+            "rationale": "Creates Ally tokens specifically; generic tokens do not count.",
+            "detection_ref": "det-7007ed43"
           },
           {
             "id": "ally-entry-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another ally you control enters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever an ally enters the battlefield under your control"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards Ally entries."
+            "rationale": "Explicitly rewards Ally entries.",
+            "detection_ref": "det-4f784990"
           }
         ],
         "role_caps": {
@@ -1476,115 +1259,29 @@
             "id": "fodder-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "when this creature dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another creature you control dies"
-                }
-              ]
-            },
-            "rationale": "Supplies disposable creatures or death value."
+            "rationale": "Supplies disposable creatures or death value.",
+            "detection_ref": "det-a7434f4d"
           },
           {
             "id": "sacrifice-outlet",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice this creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice a creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice an artifact or creature"
-                }
-              ]
-            },
-            "rationale": "Provides an outlet; an outlet alone is not a payoff."
+            "rationale": "Provides an outlet; an outlet alone is not a payoff.",
+            "detection_ref": "det-6c2036a1"
           },
           {
             "id": "death-sacrifice-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you sacrifice"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control dies"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another creature dies"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards sacrifice or death."
+            "rationale": "Explicitly rewards sacrifice or death.",
+            "detection_ref": "det-1e2f20b0"
           },
           {
             "id": "sacrifice-conversion",
             "role": "bridge",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "sacrifice"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "draw a card"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "deals damage"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "create a token"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "return target creature"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Converts fodder into material value."
+            "rationale": "Converts fodder into material value.",
+            "detection_ref": "det-49bb9bb7"
           }
         ],
         "role_caps": {
@@ -1809,102 +1506,36 @@
             "id": "lesson-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "type_line",
-              "op": "contains",
-              "value": "lesson"
-            },
-            "rationale": "Lesson density is relevant; a Lesson is not automatically a graveyard payoff."
+            "rationale": "Lesson density is relevant; a Lesson is not automatically a graveyard payoff.",
+            "detection_ref": "det-523c241d"
           },
           {
             "id": "lesson-graveyard-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "lesson"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "keywords",
-                      "op": "contains",
-                      "value": "Flashback"
-                    },
-                    {
-                      "field": "oracle_text",
-                      "op": "contains",
-                      "value": "from your graveyard"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Places or reuses Lesson cards through graveyard text."
+            "rationale": "Places or reuses Lesson cards through graveyard text.",
+            "detection_ref": "det-eb4ed347"
           },
           {
             "id": "lesson-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "lesson cards in your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a lesson"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each lesson card"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards Lessons or their graveyard presence."
+            "rationale": "Explicitly rewards Lessons or their graveyard presence.",
+            "detection_ref": "det-d201f6d5"
           },
           {
             "id": "combat-support",
             "role": "support",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "target creature gets +"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creature can't be blocked"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "gains first strike"
-                }
-              ]
-            },
-            "rationale": "Combat support is distinct from Lesson synergy."
+            "rationale": "Combat support is distinct from Lesson synergy.",
+            "detection_ref": "det-950d4247"
           },
           {
             "id": "lesson-discard-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "discard a card"
-            },
-            "rationale": "Discard effects such as Abandon Attachments can place a Lesson into the graveyard, where the archetype's Lesson-count payoffs check it. This is supporting setup, not proof the discarded card was a Lesson."
+            "rationale": "Discard effects such as Abandon Attachments can place a Lesson into the graveyard, where the archetype's Lesson-count payoffs check it. This is supporting setup, not proof the discarded card was a Lesson.",
+            "detection_ref": "det-68e4ff49"
           }
         ],
         "role_caps": {
@@ -2129,48 +1760,22 @@
             "id": "earthbend-counter-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "keywords",
-              "op": "contains",
-              "value": "Earthbend"
-            },
-            "rationale": "Earthbend creates a land creature with +1/+1 counters; its linked land/counter roles are not double-counted."
+            "rationale": "Earthbend creates a land creature with +1/+1 counters; its linked land/counter roles are not double-counted.",
+            "detection_ref": "det-a5a485ed"
           },
           {
             "id": "plus-counter-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "put a +1/+1 counter on"
-            },
-            "rationale": "Places the exact +1/+1 counter resource."
+            "rationale": "Places the exact +1/+1 counter resource.",
+            "detection_ref": "det-adbcc3ec"
           },
           {
             "id": "plus-counter-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you put one or more +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each +1/+1 counter"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks +1/+1 counters."
+            "rationale": "Explicitly checks +1/+1 counters.",
+            "detection_ref": "det-246ff191"
           }
         ],
         "role_caps": {
@@ -2394,75 +1999,22 @@
             "id": "ally-token-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "all": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create"
-                },
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "ally"
-                }
-              ]
-            },
-            "rationale": "Creates Ally tokens specifically."
+            "rationale": "Creates Ally tokens specifically.",
+            "detection_ref": "det-7007ed43"
           },
           {
             "id": "attacker-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "all": [
-                {
-                  "field": "type_line",
-                  "op": "contains",
-                  "value": "creature"
-                },
-                {
-                  "any": [
-                    {
-                      "field": "keywords",
-                      "op": "contains",
-                      "value": "Haste"
-                    },
-                    {
-                      "field": "keywords",
-                      "op": "contains",
-                      "value": "Mobilize"
-                    }
-                  ]
-                }
-              ]
-            },
-            "rationale": "Provides immediate or attack-triggered bodies."
+            "rationale": "Provides immediate or attack-triggered bodies.",
+            "detection_ref": "det-f36ecd31"
           },
           {
             "id": "wide-attack-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you attack"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever this creature attacks"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more creatures attack"
-                }
-              ]
-            },
-            "rationale": "Rewards a wide attack."
+            "rationale": "Rewards a wide attack.",
+            "detection_ref": "det-044acf55"
           }
         ],
         "role_caps": {
@@ -2686,82 +2238,29 @@
             "id": "land-ramp-enabler",
             "role": "enabler",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "search your library for a basic land card"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "put a land card from your hand onto the battlefield"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "you may play an additional land"
-                }
-              ]
-            },
-            "rationale": "Builds mana and land development for the late-game plan."
+            "rationale": "Builds mana and land development for the late-game plan.",
+            "detection_ref": "det-d86051a6"
           },
           {
             "id": "lesson-enabler",
             "role": "enabler",
             "points": 1,
-            "selector": {
-              "field": "type_line",
-              "op": "contains",
-              "value": "lesson"
-            },
-            "rationale": "Lesson density supports the named Lesson plan; type alone is not a payoff."
+            "rationale": "Lesson density supports the named Lesson plan; type alone is not a payoff.",
+            "detection_ref": "det-523c241d"
           },
           {
             "id": "haiku-lesson-payoff",
             "role": "payoff",
             "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "haiku"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "lesson cards in your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you cast a lesson"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards the Lesson/Haiku plan."
+            "rationale": "Explicitly rewards the Lesson/Haiku plan.",
+            "detection_ref": "det-da08bd3d"
           },
           {
             "id": "land-threshold-payoff",
             "role": "payoff",
             "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "number of lands you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a land enters the battlefield under your control"
-                }
-              ]
-            },
-            "rationale": "Rewards land development only when an explicit payoff is present."
+            "rationale": "Rewards land development only when an explicit payoff is present.",
+            "detection_ref": "det-a0b14007"
           }
         ],
         "role_caps": {
@@ -2969,7 +2468,7 @@
   ],
   "policy_contract": {
     "engine": "urzas-oculus-archetype-synergy-policy",
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "supported_fields": [
       "oracle_text",
       "type_line",
@@ -3057,7 +2556,9 @@
     "text_normalization": {
       "strip_parenthetical_reminder_text": true,
       "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
-    }
+    },
+    "detection_registry": "website/data/global-synergy-detections.json",
+    "detection_registry_version": "1.0.0"
   },
   "watermark_audit": {
     "coverage": 126,
