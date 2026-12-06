@@ -2645,5 +2645,481 @@
         ]
       }
     }
+  },
+  "validation_audit": {
+    "source_file": "website/static/data/sets/TLA/scryfall/tla-cards.json",
+    "source_retrieved_at": "2026-12-04T16:49:37.621656+00:00",
+    "card_count": 286,
+    "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
+    "archetypes": {
+      "white-blue-flyers": {
+        "flying-body-enabler": {
+          "matched_card_count": 24,
+          "sample_card_names": [
+            "Aang, the Last Airbender",
+            "Appa, Loyal Sky Bison",
+            "Appa, Steadfast Guardian",
+            "Glider Kids",
+            "The Legend of Yangchen // Avatar Yangchen",
+            "Momo, Friendly Flier",
+            "Momo, Playful Pet",
+            "Benevolent River Spirit"
+          ],
+          "status": "matched"
+        },
+        "flying-token-enabler": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Appa, Steadfast Guardian",
+            "Momo, Playful Pet",
+            "The Mechanist, Aerial Artisan",
+            "Fire Navy Trebuchet",
+            "Phoenix Fleet Airship",
+            "Raven Eagle",
+            "The Legend of Roku // Avatar Roku",
+            "Ran and Shaw"
+          ],
+          "status": "matched"
+        },
+        "flying-board-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Air Nomad Legacy"
+          ],
+          "status": "matched"
+        }
+      },
+      "blue-black-draw-two": {
+        "draw-two-payoff": {
+          "matched_card_count": 6,
+          "sample_card_names": [
+            "Knowledge Seeker",
+            "Otter-Penguin",
+            "Tiger-Seal",
+            "Raven Eagle",
+            "Wolfbat",
+            "Foggy Swamp Spirit Keeper"
+          ],
+          "status": "matched"
+        },
+        "clue-enabler": {
+          "matched_card_count": 18,
+          "sample_card_names": [
+            "Forecasting Fortune Teller",
+            "Knowledge Seeker",
+            "Lost Days",
+            "The Mechanist, Aerial Artisan",
+            "Azula, On the Hunt",
+            "Callous Inspector",
+            "June, Bounty Hunter",
+            "Obsessive Pursuit"
+          ],
+          "status": "matched"
+        },
+        "draw-enabler": {
+          "matched_card_count": 40,
+          "sample_card_names": [
+            "Energybending",
+            "Airbending Lesson",
+            "South Pole Voyager",
+            "Boomerang Basics",
+            "Geyser Leaper",
+            "Gran-Gran",
+            "Katara, Bending Prodigy",
+            "The Legend of Kuruk // Avatar Kuruk"
+          ],
+          "status": "matched"
+        },
+        "waterbend-resource": {
+          "matched_card_count": 25,
+          "sample_card_names": [
+            "Aang's Iceberg",
+            "Water Tribe Rallier",
+            "Benevolent River Spirit",
+            "Crashing Wave",
+            "Flexible Waterbender",
+            "Geyser Leaper",
+            "Giant Koi",
+            "Invasion Submersible"
+          ],
+          "status": "matched"
+        }
+      },
+      "black-red-fire-nation-aggro": {
+        "firebending-enabler": {
+          "matched_card_count": 21,
+          "sample_card_names": [
+            "Azula, On the Hunt",
+            "Boiling Rock Rioter",
+            "The Rise of Sozin // Fire Lord Sozin",
+            "Tundra Tank",
+            "Fire Sages",
+            "Firebending Student",
+            "Jeong Jeong, the Deserter",
+            "The Legend of Roku // Avatar Roku"
+          ],
+          "status": "matched"
+        },
+        "attack-token-enabler": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Cruel Administrator"
+          ],
+          "status": "matched"
+        },
+        "temporary-mana-outlet": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Ran and Shaw",
+            "Fire Lord Azula",
+            "Fire Lord Zuko"
+          ],
+          "status": "matched"
+        },
+        "firebending-spell-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Fire Lord Azula"
+          ],
+          "status": "matched"
+        },
+        "firebending-sacrifice-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Pirate Peddlers",
+            "Sandbender Scavengers",
+            "Zhao, Ruthless Admiral"
+          ],
+          "status": "matched"
+        }
+      },
+      "red-green-earth-rumble-ramp": {
+        "earthbend-enabler": {
+          "matched_card_count": 27,
+          "sample_card_names": [
+            "Sandbenders' Storm",
+            "Dai Li Indoctrination",
+            "Fatal Fissure",
+            "The Cave of Two Lovers",
+            "Badgermole",
+            "Badgermole Cub",
+            "The Boulder, Ready to Rumble",
+            "Bumi, King of Three Trials"
+          ],
+          "status": "matched"
+        },
+        "land-ramp-enabler": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Aang's Journey",
+            "Earthbender Ascension",
+            "Kyoshi Island Plaza",
+            "Shared Roots",
+            "Unlucky Cabbage Merchant"
+          ],
+          "status": "matched"
+        },
+        "power-threshold-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "The Boulder, Ready to Rumble",
+            "The Earth King",
+            "Raucous Audience"
+          ],
+          "status": "matched"
+        },
+        "land-creature-payoff": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Bumi Bash",
+            "Aang, at the Crossroads // Aang, Destined Savior",
+            "Beifong's Bounty Hunters",
+            "Bumi, Unleashed",
+            "Earth Rumble Wrestlers"
+          ],
+          "status": "matched"
+        }
+      },
+      "green-white-allies": {
+        "ally-body-enabler": {
+          "matched_card_count": 77,
+          "sample_card_names": [
+            "Aang, the Last Airbender",
+            "Appa, Loyal Sky Bison",
+            "Appa, Steadfast Guardian",
+            "Avatar Enthusiasts",
+            "Compassionate Healer",
+            "Earth Kingdom Jailer",
+            "Earth Kingdom Protectors",
+            "Glider Kids"
+          ],
+          "status": "matched"
+        },
+        "ally-token-enabler": {
+          "matched_card_count": 16,
+          "sample_card_names": [
+            "Appa, Steadfast Guardian",
+            "Invasion Reinforcements",
+            "Kyoshi Warriors",
+            "Momo, Playful Pet",
+            "Suki, Courageous Rescuer",
+            "Forecasting Fortune Teller",
+            "The Mechanist, Aerial Artisan",
+            "Treetop Freedom Fighters"
+          ],
+          "status": "matched"
+        },
+        "ally-entry-payoff": {
+          "matched_card_count": 4,
+          "sample_card_names": [
+            "Avatar Enthusiasts",
+            "Wartime Protestors",
+            "Haru, Hidden Talent",
+            "Earth King's Lieutenant"
+          ],
+          "status": "matched"
+        },
+        "ally-count-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "white-black-sacrifice": {
+        "fodder-enabler": {
+          "matched_card_count": 14,
+          "sample_card_names": [
+            "Curious Farm Animals",
+            "Ember Island Production",
+            "Knowledge Seeker",
+            "Buzzard-Wasp Colony",
+            "Callous Inspector",
+            "Foggy Swamp Visions",
+            "Joo Dee, One of Many",
+            "Phoenix Fleet Airship"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-outlet": {
+          "matched_card_count": 6,
+          "sample_card_names": [
+            "Curious Farm Animals",
+            "Earth Kingdom Protectors",
+            "Vengeful Villagers",
+            "Buzzard-Wasp Colony",
+            "Deadly Precision",
+            "Joo Dee, One of Many"
+          ],
+          "status": "matched"
+        },
+        "death-sacrifice-payoff": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Pirate Peddlers",
+            "Unlucky Cabbage Merchant",
+            "Sandbender Scavengers",
+            "Tolls of War",
+            "Zhao, Ruthless Admiral"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-conversion": {
+          "matched_card_count": 17,
+          "sample_card_names": [
+            "Beetle-Headed Merchants",
+            "Buzzard-Wasp Colony",
+            "Foggy Swamp Visions",
+            "Joo Dee, One of Many",
+            "Phoenix Fleet Airship",
+            "Professor Zei, Anthropologist",
+            "Sandbender Scavengers",
+            "Airship Engine Room"
+          ],
+          "status": "matched"
+        }
+      },
+      "blue-red-combat-lessons": {
+        "lesson-enabler": {
+          "matched_card_count": 36,
+          "sample_card_names": [
+            "Aang's Journey",
+            "Energybending",
+            "Zuko's Exile",
+            "Airbender's Reversal",
+            "Airbending Lesson",
+            "Enter the Avatar State",
+            "Fancy Footwork",
+            "Yip Yip!"
+          ],
+          "status": "matched"
+        },
+        "lesson-graveyard-enabler": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Solstice Revelations",
+            "Rockalanche",
+            "True Ancestry"
+          ],
+          "status": "matched"
+        },
+        "lesson-payoff": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Aang, the Last Airbender",
+            "Accumulate Wisdom",
+            "Gran-Gran",
+            "Master Pakku",
+            "Serpent of the Pass",
+            "Combustion Technique",
+            "Ran and Shaw",
+            "Bumi, King of Three Trials"
+          ],
+          "status": "matched"
+        },
+        "combat-support": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Giant Koi",
+            "Waterbender Ascension",
+            "Cunning Maneuver",
+            "Foggy Swamp Vinebender",
+            "Pillar Launch"
+          ],
+          "status": "matched"
+        }
+      },
+      "black-green-1-1-counters": {
+        "earthbend-counter-enabler": {
+          "matched_card_count": 27,
+          "sample_card_names": [
+            "Sandbenders' Storm",
+            "Dai Li Indoctrination",
+            "Fatal Fissure",
+            "The Cave of Two Lovers",
+            "Badgermole",
+            "Badgermole Cub",
+            "The Boulder, Ready to Rumble",
+            "Bumi, King of Three Trials"
+          ],
+          "status": "matched"
+        },
+        "plus-counter-enabler": {
+          "matched_card_count": 35,
+          "sample_card_names": [
+            "Avatar Enthusiasts",
+            "Jeong Jeong's Deserters",
+            "Momo, Playful Pet",
+            "Southern Air Temple",
+            "United Front",
+            "Katara, Bending Prodigy",
+            "Knowledge Seeker",
+            "Teo, Spirited Glider"
+          ],
+          "status": "matched"
+        },
+        "plus-counter-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Badgermole",
+            "Earth Kingdom General",
+            "Dai Li Agents"
+          ],
+          "status": "matched"
+        }
+      },
+      "red-white-go-wide-aggro": {
+        "ally-token-enabler": {
+          "matched_card_count": 16,
+          "sample_card_names": [
+            "Appa, Steadfast Guardian",
+            "Invasion Reinforcements",
+            "Kyoshi Warriors",
+            "Momo, Playful Pet",
+            "Suki, Courageous Rescuer",
+            "Forecasting Fortune Teller",
+            "The Mechanist, Aerial Artisan",
+            "Treetop Freedom Fighters"
+          ],
+          "status": "matched"
+        },
+        "attacker-enabler": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Treetop Freedom Fighters",
+            "Wartime Protestors",
+            "Ozai, the Phoenix King"
+          ],
+          "status": "matched"
+        },
+        "wide-attack-payoff": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Vengeful Villagers",
+            "Beetle-Headed Merchants",
+            "Boiling Rock Rioter",
+            "Fire Navy Trebuchet",
+            "Obsessive Pursuit",
+            "Bitter Work",
+            "Cat-Owl",
+            "Cruel Administrator"
+          ],
+          "status": "matched"
+        },
+        "combat-punish-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "green-blue-ramp-and-lessons": {
+        "land-ramp-enabler": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Aang's Journey",
+            "Earthbender Ascension",
+            "Kyoshi Island Plaza",
+            "Shared Roots",
+            "Unlucky Cabbage Merchant"
+          ],
+          "status": "matched"
+        },
+        "lesson-enabler": {
+          "matched_card_count": 36,
+          "sample_card_names": [
+            "Aang's Journey",
+            "Energybending",
+            "Zuko's Exile",
+            "Airbender's Reversal",
+            "Airbending Lesson",
+            "Enter the Avatar State",
+            "Fancy Footwork",
+            "Yip Yip!"
+          ],
+          "status": "matched"
+        },
+        "haiku-lesson-payoff": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Aang, the Last Airbender",
+            "Accumulate Wisdom",
+            "Gran-Gran",
+            "Master Pakku",
+            "Serpent of the Pass",
+            "Combustion Technique",
+            "Ran and Shaw",
+            "Bumi, King of Three Trials"
+          ],
+          "status": "matched"
+        },
+        "land-threshold-payoff": {
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Bumi Bash",
+            "Seismic Sense"
+          ],
+          "status": "matched"
+        }
+      }
+    }
   }
 }
