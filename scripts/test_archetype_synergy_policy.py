@@ -86,6 +86,52 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
         self.assertNotIn("enabler", result["matched_signals"])
         self.assertIn("payoff", result["matched_signals"])
 
+    def test_choose_two_can_combine_exactly_two_compatible_modes(self):
+        policy = {
+            "schema_version": 2, "set_code": "TST",
+            "policy_contract": {"engine": ENGINE, "engine_version": "1.0.0",
+                "text_normalization": {"strip_parenthetical_reminder_text": True},
+                "watermark_policy": {"scoring_effect": 0}},
+            "validation_audit": {"source_file": "fixture.json", "card_count": 1,
+                "archetypes": {"modal-test": {
+                    "make-token": {"matched_card_count": 1},
+                    "token-payoff": {"matched_card_count": 1},
+                }}},
+            "archetypes": [{
+                "name": "Modal Test", "archetype_id": "modal-test",
+                "policy_assessment": {"coverage_status": "enabler_and_payoff"},
+                "scoring_policy": {
+                    "engine": ENGINE, "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
+                    "score_bands": [
+                        {"min_points": 0, "max_points": 0, "score": 1},
+                        {"min_points": 1, "max_points": 1, "score": 2},
+                        {"min_points": 2, "max_points": 2, "score": 3},
+                        {"min_points": 3, "max_points": 4, "score": 4},
+                        {"min_points": 5, "max_points": 99, "score": 5},
+                    ],
+                    "modal_policy": {"aggregation": "best_legal_mode_selection"},
+                    "signals": [
+                        {"id": "make-token", "role": "enabler", "points": 2,
+                         "selector": {"field": "oracle_text", "op": "contains", "value": "create a token"},
+                         "rationale": "Makes a token."},
+                        {"id": "token-payoff", "role": "payoff", "points": 2,
+                         "selector": {"field": "oracle_text", "op": "contains", "value": "whenever a token enters"},
+                         "rationale": "Rewards a token entering."},
+                    ],
+                    "cost_annotations": [],
+                },
+            }],
+        }
+        card = {"name": "Choose Two", "type_line": "Instant",
+                "oracle_text": "Choose two —\\n• Create a token.\\n• Whenever a token enters, draw a card.\\n• Scry 2."}
+        result = evaluate_card(card, policy)["archetypes"][0]
+        self.assertEqual(result["modal_mode_count"], 3)
+        self.assertEqual(result["selected_modal_mode_indices"], [0, 1])
+        self.assertEqual(result["points"], 4)
+        self.assertEqual(result["score"], 4)
+        self.assertEqual(result["matched_signals"]["enabler"], ["make-token"])
+        self.assertEqual(result["matched_signals"]["payoff"], ["token-payoff"])
+
     def test_watermark_alone_never_creates_synergy(self):
         policy = self.load_policy("SOS")
         card = {"id": "watermark-only", "name": "Unknown", "watermark": "silverquill",
