@@ -277,6 +277,12 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired ECL cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -343,31 +349,6 @@
               ]
             },
             "rationale": "Supplies disposable bodies; sacrifice costs are separately annotated."
-          },
-          {
-            "id": "counter-death-payoff",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature with a -1/-1 counter"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more -1/-1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control dies"
-                }
-              ]
-            },
-            "rationale": "Rewards the relevant counter state or the death of a counter-bearing creature."
           },
           {
             "id": "counter-conversion",
@@ -593,6 +574,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired ECL cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "counter-death-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -856,6 +848,12 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired ECL cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -892,31 +890,6 @@
               ]
             },
             "rationale": "A large instant may advance the big-spell plan, but high mana value alone is only supporting evidence."
-          },
-          {
-            "id": "cost-reduction-enabler",
-            "role": "enabler",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "spells you cast cost"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "instant and sorcery spells you cast cost"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "elemental spells you cast cost"
-                }
-              ]
-            },
-            "rationale": "Reduces the cost of the large-spell plan."
           },
           {
             "id": "mana-enabler",
@@ -1114,6 +1087,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired ECL cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "cost-reduction-enabler",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -1230,26 +1214,6 @@
               ]
             },
             "rationale": "Explicitly rewards graveyard contents or movement."
-          },
-          {
-            "id": "graveyard-exile-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "exile a card from your graveyard"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "exile target card from your graveyard"
-                }
-              ]
-            },
-            "rationale": "Uses graveyard exile as a resource only when an explicit benefit is attached."
           }
         ],
         "role_caps": {
@@ -1397,6 +1361,17 @@
         "scoring_effect": 0,
         "note": "No Scryfall watermark field was present on the acquired ECL cards; watermark provides no lead.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "graveyard-exile-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     }
   ],
