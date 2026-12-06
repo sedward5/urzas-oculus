@@ -1,59 +1,169 @@
-# Archetype synergy specifications
+# Archetype synergy policies
 
-## Why this is a separate integration artifact
+## Purpose
 
-The predictive retrospective shows that generic mechanic detection is not a reliable substitute for understanding a draft archetype. ECL's synergy dimension had the strongest within-set relationship with GIH; TDM's strongest dimension was baseline power; SOS showed a small inverse relationship between synergy potential and GIH. SOS and TLA also lacked reviewed card-archetype relationships in that comparison.
+An archetype description is not an executable scoring model. The Integrate step must turn the published archetype plan into a deterministic policy that can run against acquired Scryfall card data without an LLM at draft time.
 
-The current generic signals can identify words such as artifact, graveyard, token, sacrifice, and counter. They cannot reliably tell whether a reference is an enabler, payoff, cost, restriction, or incidental text. They also risk counting mutually exclusive modal modes as simultaneous roles.
+An LLM may research the set, interpret the official guide, draft rules, and explain evidence. The resulting policy is data, not model-generated runtime behavior. Python or Swift evaluates the same selectors deterministically.
 
-For that reason, synergy policy is **set-specific and archetype-first**. A card does not receive synergy credit merely because its text contains a familiar mechanic word.
+This work is a prerequisite for Scoring Model 0.2.0. It does not change the current production scoring model or publish new card metrics.
 
-## Artifact contract
+## Canonical artifacts and schema
 
-Each set has a machine-readable policy at `website/data/archetype-synergy/{SET}.json`. The artifact is loaded by the archetype page and inspected by Ops.
+The executable policy for a set lives at:
 
-Each archetype entry describes:
+`website/data/archetype-synergy/{SET}.json`
 
-- **Strategy basis:** the published archetype plan, grounded in the official Wizards guide.
-- **Positive enablers:** what makes the plan possible or more consistent.
-- **Positive payoffs:** what explicitly rewards the plan.
-- **Interaction:** the causal connection between the enabler and payoff. Shared keywords without that connection earn no synergy.
-- **Downside and constraints:** costs, conditions, timing, resource use, color/curve pressure, and fragility.
-- **Modal rule:** how to evaluate alternatives without treating mutually exclusive modes as simultaneous capabilities.
+The set artifact uses `schema_version: 2`. Every archetype entry has:
 
-The top-level evaluation contract is shared, but the interaction definitions are not. Do not copy a threshold or mechanic rule from one set into another without reviewing that set's archetype guide.
+- Stable `archetype_id` matching the reviewed archetype catalog.
+- The published strategy basis and human-readable enablers, payoffs, interaction, costs, and modal guidance.
+- A `scoring_policy` with executable signals, role caps, score bands, modal handling, cost annotations, and a policy version.
+- A `policy_assessment` describing which roles actually exist in the acquired card pool.
+- A `watermark_audit` that preserves watermark evidence as a research hint only.
 
-## How a card should be evaluated
+The reviewed archetype catalog is schema version 3. Each reviewed archetype references its executable policy with `synergy_policy_ref` and records `synergy_policy_status`. The app resource copy must remain synchronized with the script catalog.
 
-1. Identify the archetype's actual plan from the guide.
-2. Identify what a card does in that plan: enabler, payoff, bridge, or no demonstrated relationship.
-3. Verify the interaction. A keyword or mechanic mention is not enough.
-4. Record the costs and restrictions separately from positive synergy.
-5. For modal cards, evaluate each mode independently. Credit useful flexibility once; do not add every mode's role as if all modes happen together.
-6. Preserve uncertainty. Missing evidence is unknown, not zero and not a negative relationship.
-7. Assign a card-archetype relationship only when exact Oracle text and retained source evidence support it. The policy itself does not create card relationships.
+## Portable selector language
 
-A card may be useful in more than one archetype, and an archetype may have several distinct routes. Do not force a card into a single role or a single archetype.
+Policies use a deliberately small JSON selector language so the same artifact can be implemented in Python and Swift.
 
-## Review state and Integrate gate
+A selector is one of:
 
-New policy artifacts begin with `review_status: "needs_review"`. Ops reports them as pending. The Integrate gate is complete only when:
+```json
+{"field":"oracle_text","op":"contains","value":"whenever you cast your second spell"}
+{"field":"keywords","op":"contains","value":"Flurry"}
+{"field":"mana_value","op":"lte","value":2}
+{"all":[{"field":"type_line","op":"contains","value":"creature"},{"field":"power","op":"gte","value":4}]}
+{"any":[{"field":"keywords","op":"contains","value":"Renew"},{"field":"oracle_text","op":"contains","value":"leave your graveyard"}]}
+```
 
-- the set's archetype taxonomy is reviewed;
-- card identities and source-backed relationships are reviewed;
-- the builder taxonomy is explicit and tested;
-- the synergy policy covers every published archetype and has been human-reviewed;
-- the artifact's `review_status` is changed to `reviewed`.
+Supported fields are `oracle_text`, `type_line`, `keywords`, `mana_value`, `power`, and `toughness`. Supported operators are case-insensitive `contains`, `equals`, `gte`, and `lte`. Arrays use exact case-insensitive member matching for `contains`; strings use case-insensitive substring matching.
 
-The Build Set Page workflow independently validates that the artifact exists, has the correct set identity, is marked reviewed, and exactly matches the reviewed archetype names. This prevents a generated page from bypassing the gate.
+Do not add arbitrary jq, Python, Swift, regex, or LLM expressions to a policy. If the strategy cannot be expressed in this grammar, propose a small cross-language grammar extension and tests before using it.
 
-The first six policy drafts cover HOB, ECL, TDM, TRK, SOS, and TLA. Their initial status is intentionally `needs_review`. The new policy text is not a live scoring change and does not alter existing predictive artifacts.
+### Oracle text normalization
 
-## Future LLM-assisted review prompt
+Parenthetical reminder text is removed before selectors run. Reminder text can contain illustrative actions such as a Clue's sacrifice-and-draw ability. That text belongs to the token definition, not to the card's own synergy. Structured Scryfall keywords remain available as their own field.
 
-Use the prompt in **Ops → Integrate Archetype Synergy**. It directs the agent to inspect the acquisition manifest, guide evidence, Scryfall catalog, current reviewed catalogs, and the 17Lands retrospective. The agent may draft a policy and tests, but must leave the review state pending until a human approves it.
+This is important: a card that creates a Clue is not automatically a sacrifice outlet just because the Clue reminder text says it can be sacrificed.
 
-An LLM may propose interpretations. It must not invent card relationships, mark its own work reviewed, change published scores, or update the live scoring engine as part of this integration step.
+## Deterministic card evaluation
+
+Each signal contains:
+
+- A stable signal ID.
+- A role: `enabler`, `payoff`, `bridge`, or `support`.
+- A positive integer weight.
+- A selector over Scryfall card data.
+- A rationale explaining the specific connection to the archetype plan.
+
+The current policy contract applies these role caps per card:
+
+| Role | Maximum points |
+|---|---:|
+| Enabler | 2 |
+| Payoff | 2 |
+| Bridge | 1 |
+| Support | 1 |
+
+Matched role points are summed, capped at six, and converted to a 1–5 policy score:
+
+| Total points | Policy score |
+|---:|---:|
+| 0 | 1 |
+| 1 | 2 |
+| 2 | 3 |
+| 3–4 | 4 |
+| 5–6 | 5 |
+
+These are initial policy weights for review, not validated production scoring weights. The policy evaluator returns the matched signal IDs and rationales so we can inspect exactly why a card matched.
+
+The role model is intentional. A card that merely mentions a mechanic is not automatically a payoff. Enablers and payoffs must each match a rule grounded in the archetype's plan. A bridge must connect the relevant resource or action to an explicit benefit.
+
+### Costs and constraints
+
+Cost annotations are diagnostic and have zero score delta. They record things such as sacrifice costs, discard costs, graveyard exile, temporary mana windows, high mana value, and modal choices. They do not automatically subtract points, but they must remain visible for later model calibration.
+
+A cost is not a payoff. A card that sacrifices a land to reduce its cost is not a sacrifice payoff unless its text explicitly rewards the sacrifice event.
+
+### Modal alternatives
+
+When Oracle text has multiple bullet modes, each mode is evaluated independently. The evaluator selects the single strongest mode globally. It never combines an enabler from one mode with a payoff from another. There is no automatic flexibility bonus in this version.
+
+A future flexibility bonus requires a separately reviewed, deterministic rule that demonstrates distinct modes provide distinct useful functions. Merely having several modes is not enough.
+
+## Watermark research
+
+Watermarks are captured from raw Scryfall printings during policy exploration. They are not part of the scoring selector grammar and have a hard-coded scoring effect of zero.
+
+The acquired catalogs show:
+
+| Set | Cards with watermark | Observed interpretation |
+|---|---:|---|
+| HOB | 0 | No watermark field in acquired cards |
+| ECL | 0 | No watermark field in acquired cards |
+| TDM | 117 | Five clan marks align directly with the five clan archetypes |
+| TRK | 0 | No watermark field in acquired cards |
+| SOS | 140 | Five college marks align with the five college archetypes; Echoverse is an additional mark |
+| TLA | 126 | Four nation marks are faction labels, not one-to-one color-pair archetypes |
+
+The set artifacts preserve the observed distribution and sample card names. For TDM and SOS, the relevant clan/college watermark can help prioritize which cards to inspect. TLA's nation marks do not map cleanly to the published color-pair archetypes. Watermarks can guide research; they cannot award or remove synergy points.
+
+## Audit against the acquired catalogs
+
+The initial policy drafts cover 45 archetypes across six acquired sets and include 153 executable signals. Every retained signal must match at least one card in the pinned acquired Scryfall catalog. The audit stores the source path, catalog size, matched-card count, and example card names for every signal.
+
+Signals with no matches are removed from the executable policy and recorded under `policy_assessment.excluded_unmatched_rules`. This prevents speculative or currently irrelevant selectors from silently entering scoring.
+
+Two important findings from this audit:
+
+- **TDM Abzan Endure** and **TDM Mardu Mobilize** currently have evidenced enabler coverage but no distinct payoff selector matched the acquired card catalog. Their policies are explicitly marked `enabler_only`. Do not invent payoffs to make the taxonomy look complete.
+- An early Mardu rule incorrectly treated a spell whose cost decreased for each attacking creature as an attack payoff. That selector was removed. A cost condition is not a positive payoff.
+
+These are useful findings, not failures. They expose where a published archetype may be an engine/board-development plan without a separate payoff card in the acquired catalog.
+
+## Reference evaluator
+
+Run a complete set evaluation with:
+
+```bash
+python3 scripts/archetype_synergy_policy.py \
+  --policy website/data/archetype-synergy/TDM.json \
+  --cards website/static/data/sets/TDM/scryfall/tdm-cards.json \
+  --output /tmp/tdm-archetype-synergy.json
+```
+
+The evaluator uses only the local policy JSON and local Scryfall card catalog. It makes no network calls and does not invoke an LLM.
+
+Tests validate every policy selector and execute every acquired card against every archetype:
+
+```bash
+python3 -m unittest scripts.test_archetype_synergy_specs scripts.test_archetype_synergy_policy
+```
+
+## Integrate gate
+
+Integrate is complete only when:
+
+1. The official archetype taxonomy and source guide are reviewed.
+2. Every archetype has a deterministic `scoring_policy`.
+3. Every selector uses the supported portable grammar.
+4. Every retained selector has positive matches in the acquired Scryfall audit.
+5. Watermark evidence is recorded separately and has zero scoring effect.
+6. Costs, conditional thresholds, and modal alternatives are handled explicitly.
+7. The reference evaluator and policy tests pass.
+8. The human reviewer approves the per-archetype interpretations and changes `review_status` to `reviewed`.
+
+Ops validates the executable policy schema and audit. Build Set Page refuses to proceed unless policy IDs and names match the reviewed archetype catalog and the artifact is human-reviewed.
+
+All six current set artifacts remain `needs_review`. The policies are executable drafts, not approved production scoring rules.
+
+## Reusable LLM prompt
+
+Use **Ops → Integrate Archetype Synergy**. The prompt directs the agent to inspect the exact Wizards guide, acquired Scryfall card data, current archetype catalog, the 17Lands retrospective, and the existing policy examples. It requires executable selectors, an audit against every acquired card, watermark exploration, and tests.
+
+The LLM may draft the artifact and audit. It must not mark its own work reviewed, invent card relationships, modify live scoring outputs, or implement Scoring Model 0.2.0 as part of this step.
 
 ## Source context
 
