@@ -23,6 +23,8 @@ on:
       - 'scripts/data/reviewed_archetypes.json'
       - 'website/data/archetype-synergy/**'
       - 'scripts/test_archetype_synergy_specs.py'
+      - 'scripts/archetype_synergy_policy.py'
+      - 'scripts/test_archetype_synergy_policy.py'
       - '.github/workflows/website-ci.yml'
   workflow_dispatch:
 
@@ -51,7 +53,7 @@ jobs:
         run: hugo version
 
       - name: Test deterministic set page builder and Ops routing
-        run: python3 -m unittest scripts.test_build_set_page scripts.test_build_ops_inventory scripts.test_build_card_scores_index scripts.test_set_catalog scripts.test_discover_draft_environment_candidates scripts.test_generate_website_archetype_pages scripts.test_archetype_synergy_specs
+        run: python3 -m unittest scripts.test_build_set_page scripts.test_build_ops_inventory scripts.test_build_card_scores_index scripts.test_set_catalog scripts.test_discover_draft_environment_candidates scripts.test_generate_website_archetype_pages scripts.test_archetype_synergy_specs scripts.test_archetype_synergy_policy
 
       - name: Sync reviewed card catalog
         run: python3 scripts/sync_reviewed_card_catalog.py
