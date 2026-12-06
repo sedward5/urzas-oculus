@@ -1455,7 +1455,11 @@
       "temporary_mana_window",
       "high_mana_value",
       "modal_choice"
-    ]
+    ],
+    "text_normalization": {
+      "strip_parenthetical_reminder_text": true,
+      "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
+    }
   },
   "watermark_audit": {
     "coverage": 140,
