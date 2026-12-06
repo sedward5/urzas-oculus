@@ -103,12 +103,17 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever a creature you control with a counter"
+                  "value": "whenever a creature you control with a +1/+1 counter"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
                   "value": "whenever you put a +1/+1 counter on a creature"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "if a creature you control has a +1/+1 counter"
                 }
               ]
             },
@@ -832,16 +837,30 @@
             "role": "enabler",
             "points": 1,
             "selector": {
-              "all": [
+              "any": [
                 {
-                  "field": "oracle_text",
+                  "field": "keywords",
                   "op": "contains",
-                  "value": "create"
+                  "value": "Mobilize"
+                },
+                {
+                  "all": [
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "create"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "warrior creature token"
+                    }
+                  ]
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "token"
+                  "value": "create a tapped and attacking"
                 }
               ]
             },
@@ -2718,7 +2737,11 @@
       "temporary_mana_window",
       "high_mana_value",
       "modal_choice"
-    ]
+    ],
+    "text_normalization": {
+      "strip_parenthetical_reminder_text": true,
+      "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
+    }
   },
   "watermark_audit": {
     "coverage": 117,
