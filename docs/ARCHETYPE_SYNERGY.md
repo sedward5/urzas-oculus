@@ -89,7 +89,7 @@ A cost is not a payoff. A card that sacrifices a land to reduce its cost is not 
 
 ### Modal alternatives
 
-When Oracle text has multiple bullet modes, each mode is evaluated independently. The evaluator selects the single strongest mode globally. It never combines an enabler from one mode with a payoff from another. There is no automatic flexibility bonus in this version.
+When Oracle text has multiple bullet modes, the evaluator obeys the actual choice instruction. Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It chooses the strongest legal selection and never combines more modes than the card permits. There is no automatic flexibility bonus in this version.
 
 A future flexibility bonus requires a separately reviewed, deterministic rule that demonstrates distinct modes provide distinct useful functions. Merely having several modes is not enough.
 
