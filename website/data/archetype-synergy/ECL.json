@@ -843,14 +843,14 @@
             "selector": {
               "all": [
                 {
-                  "field": "type_line",
+                  "field": "oracle_text",
                   "op": "contains",
-                  "value": "kithkin"
+                  "value": "create"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "create"
+                  "value": "kithkin creature token"
                 }
               ]
             },
