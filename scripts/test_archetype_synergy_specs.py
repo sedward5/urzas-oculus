@@ -9,7 +9,7 @@ SPECS = ROOT / "website" / "data" / "archetype-synergy"
 EXPECTED_COUNTS = {"HOB": 5, "ECL": 5, "TDM": 10, "TRK": 10, "SOS": 5, "TLA": 10}
 REQUIRED_ENTRY_FIELDS = {
     "name", "strategy_basis", "positive_enablers", "positive_payoffs",
-    "downside_and_constraints", "modality_rule",
+    "interaction", "downside_and_constraints", "modality_rule",
 }
 
 
