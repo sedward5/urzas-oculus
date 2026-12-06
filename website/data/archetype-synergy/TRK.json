@@ -258,15 +258,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "artifact-reuse-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -477,15 +474,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "opponent-choice-enabler",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "payoff_only",
+        "matched_roles": [
+          "payoff",
+          "support"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -771,15 +765,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "mobilize-enabler",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "bridge",
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -996,15 +988,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "landfall-doubler",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1260,10 +1249,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1504,15 +1495,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "artifact-sacrifice-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1776,10 +1764,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff",
+          "support"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2036,15 +2027,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "graveyard-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2300,10 +2288,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -2525,15 +2515,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "land-name-diversity-enabler",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     }
   ],
@@ -2674,11 +2661,6 @@
             "Hemmer, Fixing What Is Broken"
           ],
           "status": "matched"
-        },
-        "artifact-reuse-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "dilemma-control": {
@@ -2709,19 +2691,9 @@
             "Kobayashi Maru Scenario"
           ],
           "status": "matched"
-        },
-        "opponent-choice-enabler": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "klingons-and-dies": {
-        "mobilize-enabler": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
-        },
         "warrior-token-enabler": {
           "matched_card_count": 5,
           "sample_card_names": [
@@ -2814,11 +2786,6 @@
             "Cleveland Booker, Empath"
           ],
           "status": "matched"
-        },
-        "landfall-doubler": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "doctors-and-counters": {
@@ -2906,11 +2873,6 @@
             "Hive Mind Coprocessor"
           ],
           "status": "matched"
-        },
-        "artifact-sacrifice-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "scientists-and-noncreatures": {
@@ -2987,11 +2949,6 @@
           ],
           "status": "matched"
         },
-        "graveyard-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
-        },
         "artifact-creature-graveyard-payoff": {
           "matched_card_count": 3,
           "sample_card_names": [
@@ -3061,11 +3018,6 @@
             "Captain Kathryn Janeway"
           ],
           "status": "matched"
-        },
-        "land-name-diversity-enabler": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         },
         "land-search-enabler": {
           "matched_card_count": 5,
