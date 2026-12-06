@@ -29,7 +29,8 @@
     return String(value || "").normalize("NFKD").replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
   }
   const getScore = card => scores?.[card?.id] || {};
-  const manaCost = card => card?.mana_cost || card?.card_faces?.[0]?.mana_cost || "";\n  const manaValue = card => { const value=card?.mana_value ?? card?.cmc; return value==null || !Number.isFinite(Number(value)) ? null : Math.max(0,Number(value)); };
+  const manaCost = card => card?.mana_cost || card?.card_faces?.[0]?.mana_cost || "";
+  const manaValue = card => { const value=card?.mana_value ?? card?.cmc; return value==null || !Number.isFinite(Number(value)) ? null : Math.max(0,Number(value)); };
   const manaSymbols = cost => (String(cost || "").match(/\{[^}]+\}/g) || []).map(symbol => {
     const filename = symbol.slice(1, -1).toUpperCase().replace(/\//g, "");
     return /^[A-Z0-9]+$/.test(filename)
@@ -157,7 +158,7 @@
     for(const item of items) {
       const mv=manaValue(item.card);
       const key=!item.card?"?":String(mv==null?"?":mv);
-      const groupKey=item.card && /\\bLand\\b/i.test(String(item.card.type_line||""))?"lands":key;
+      const groupKey=item.card && /\bLand\b/i.test(String(item.card.type_line||""))?"lands":key;
       if(!groups.has(groupKey))groups.set(groupKey,[]);
       groups.get(groupKey).push(item);
     }
