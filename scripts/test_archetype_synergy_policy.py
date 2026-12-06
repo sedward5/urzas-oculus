@@ -51,7 +51,7 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
                 "text_normalization": {"strip_parenthetical_reminder_text": True},
                 "watermark_policy": {"scoring_effect": 0}},
             "validation_audit": {"source_file": "fixture.json", "card_count": 1,
-                "archetypes": {"modal-test": {"make-token": {"matched_card_count": 1}}}},
+                "archetypes": {"modal-test": {"make-token": {"matched_card_count": 1}, "token-payoff": {"matched_card_count": 1}}}},
             "archetypes": [{
                 "name": "Modal Test", "archetype_id": "modal-test",
                 "policy_assessment": {"coverage_status": "enabler_and_payoff"},
