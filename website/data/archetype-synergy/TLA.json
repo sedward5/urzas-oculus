@@ -3122,7 +3122,6 @@
   },
   "validation_audit": {
     "source_file": "website/static/data/sets/TLA/scryfall/tla-cards.json",
-    "source_retrieved_at": "2026-12-04T16:49:37.621656+00:00",
     "card_count": 286,
     "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
     "archetypes": {
@@ -3453,6 +3452,20 @@
             "Cunning Maneuver",
             "Foggy Swamp Vinebender",
             "Pillar Launch"
+          ],
+          "status": "matched"
+        },
+        "lesson-discard-enabler": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Geyser Leaper",
+            "Gran-Gran",
+            "Teo, Spirited Glider",
+            "Waterbending Lesson",
+            "Yuyan Archers",
+            "Abandon Attachments",
+            "Professor Zei, Anthropologist",
+            "Toph, Hardheaded Teacher"
           ],
           "status": "matched"
         }
