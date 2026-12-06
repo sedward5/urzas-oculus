@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from collections import defaultdict
 from pathlib import Path
 
 try:\n    from scripts.archetype_synergy_policy import load_detection_registry, selector_matches\nexcept ModuleNotFoundError:  # Direct script execution from the repository root.\n    from archetype_synergy_policy import load_detection_registry, selector_matches
