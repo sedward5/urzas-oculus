@@ -185,7 +185,7 @@
             },
             {
               "header_contains": "choose any number",
-              "min_modes": 1,
+              "min_modes": 0,
               "max_modes": "all"
             },
             {
@@ -527,7 +527,7 @@
             },
             {
               "header_contains": "choose any number",
-              "min_modes": 1,
+              "min_modes": 0,
               "max_modes": "all"
             },
             {
@@ -841,7 +841,7 @@
             },
             {
               "header_contains": "choose any number",
-              "min_modes": 1,
+              "min_modes": 0,
               "max_modes": "all"
             },
             {
@@ -1124,7 +1124,7 @@
             },
             {
               "header_contains": "choose any number",
-              "min_modes": 1,
+              "min_modes": 0,
               "max_modes": "all"
             },
             {
@@ -1437,7 +1437,7 @@
             },
             {
               "header_contains": "choose any number",
-              "min_modes": 1,
+              "min_modes": 0,
               "max_modes": "all"
             },
             {
