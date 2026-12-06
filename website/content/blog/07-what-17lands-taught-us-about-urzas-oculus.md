@@ -51,7 +51,7 @@ Context sensitivity and archetype fit remain separate. They do not contribute to
 
 For the retrospective, we calculate that same index for every paired card. We then rank the cards within each set by Oculus Index and by regularized 17Lands Game-in-Hand win rate.
 
-We use midranks for tied values. Both rankings use the same paired-card population. This avoids comparing an Oculus ranking over one pool with a 17Lands ranking over another.
+We use midranks for tied values. Both rankings use the same paired-card population. This avoids comparing an Oculus ranking over one pool with a 17Lands ranking over another. The per-card GIH count is a copy-weighted observation count, not a count of independent games. Low-count cards therefore deserve extra caution.
 
 The primary statistic is Spearman rank correlation. It measures whether cards ranked higher by Oculus also tend to rank higher by 17Lands.
 
@@ -59,7 +59,7 @@ A value near 1 indicates strong agreement. A value near 0 indicates little monot
 
 We also compare Oculus Index with 17Lands Average Taken At (ATA). Lower ATA means a card was selected earlier. This is a separate signal from game performance.
 
-The full flattened comparison is available in the [retrospective CSV](/data/analysis/predictive-retrospective-2026-12.csv). It includes the card-level dimensions, feature IDs, observed metrics, sample counts, provenance, and within-set percentile differences. It also preserves observed records that have not yet been linked to a Scryfall printing.
+The full flattened comparison is available in the [retrospective CSV](/data/analysis/predictive-retrospective-2026-12.csv). It contains 1,546 rows: 1,218 paired cards, 81 predictive-only cards, and 247 observed records without a linked printing ID. It includes card-level dimensions, feature IDs, observed metrics, sample counts, provenance, and within-set percentile differences.
 
 ## The headline: agreement is modest
 
@@ -144,7 +144,7 @@ Gloom Ripper is a good example. Its printed body is a 4/4 for five mana, which f
 
 The current text rules do not recognize that conditional shrink effect as removal. They also do not recognize the complete power/toughness interaction as a meaningful combat role. The creature is left with a curve-filler label.
 
-The observed GIH result is 66.56%, across 11,425 copies.
+The observed GIH result is 66.56%, across 11,425 copies. Wizards' [Lorwyn Eclipsed release notes](https://magic.wizards.com/en/news/feature/lorwyn-eclipsed-release-notes) document the card's Elf-scaled effect.
 
 This is not a reason to simply increase every creature's baseline. It is evidence that our creature model needs to understand more than printed power and toughness.
 
