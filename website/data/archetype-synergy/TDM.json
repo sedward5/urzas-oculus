@@ -63,61 +63,6 @@
               "value": "create a 1/1 white spirit creature token"
             },
             "rationale": "Creates the exact Spirit token mode of Endure."
-          },
-          {
-            "id": "counter-spirit-payoff",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you put one or more +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "spirit tokens you control"
-                }
-              ]
-            },
-            "rationale": "Rewards the counters or Spirit tokens produced by Endure."
-          },
-          {
-            "id": "modified-board-payoff",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control with a +1/+1 counter"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you put a +1/+1 counter on a creature"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "if a creature you control has a +1/+1 counter"
-                }
-              ]
-            },
-            "rationale": "Rewards the modified creature board created by Endure's counter mode."
           }
         ],
         "role_caps": {
@@ -285,6 +230,21 @@
           "Inspirited Vanguard",
           "Warden of the Grove",
           "Armament Dragon"
+        ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "counter-spirit-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          },
+          {
+            "id": "modified-board-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
         ]
       }
     },
@@ -539,6 +499,12 @@
           "Flamehold Grappler",
           "Jeskai Brushmaster"
         ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -616,26 +582,6 @@
               ]
             },
             "rationale": "Explicitly rewards the directional event of cards leaving the graveyard."
-          },
-          {
-            "id": "renew-counter-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you put one or more +1/+1 counters"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "creatures you control with +1/+1 counters"
-                }
-              ]
-            },
-            "rationale": "Rewards the counters placed by Renew."
           }
         ],
         "role_caps": {
@@ -804,6 +750,17 @@
           "Sage of the Fang",
           "Sagu Pummeler"
         ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "renew-counter-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -865,76 +822,6 @@
               ]
             },
             "rationale": "Creates additional bodies for the go-wide plan."
-          },
-          {
-            "id": "attack-wide-payoff",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever you attack with two or more creatures"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more creatures you control attack"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each attacking creature"
-                }
-              ]
-            },
-            "rationale": "Rewards the attack/token sequence."
-          },
-          {
-            "id": "token-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each token you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a token enters under your control"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards token production."
-          },
-          {
-            "id": "mobilize-attack-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a creature you control attacks"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more creatures you control attack"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a token you control attacks"
-                }
-              ]
-            },
-            "rationale": "Rewards the attack event that creates Mobilize tokens; broad attack text is supporting unless paired with a stronger token payoff."
           }
         ],
         "role_caps": {
@@ -1103,6 +990,25 @@
           "Tersa Lightshatter",
           "Zurgo's Vanguard"
         ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "attack-wide-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          },
+          {
+            "id": "token-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          },
+          {
+            "id": "mobilize-attack-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -1175,17 +1081,6 @@
               ]
             },
             "rationale": "Rewards repeated or copied spell sequences."
-          },
-          {
-            "id": "graveyard-cast-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "whenever you cast a spell from your graveyard"
-            },
-            "rationale": "Explicitly rewards the graveyard-cast half of Harmonize."
           }
         ],
         "role_caps": {
@@ -1353,6 +1248,17 @@
           "Synchronized Charge",
           "Dragonback Assault",
           "Dragonclaw Strike"
+        ]
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "graveyard-cast-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
         ]
       }
     },
@@ -1632,6 +1538,12 @@
         "scoring_effect": 0,
         "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -1880,6 +1792,12 @@
         "scoring_effect": 0,
         "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -2124,6 +2042,12 @@
         "scoring_effect": 0,
         "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     },
     {
@@ -2172,31 +2096,6 @@
             "rationale": "Creates multiple bodies for the go-wide plan."
           },
           {
-            "id": "token-copy",
-            "role": "enabler",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "populate"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token that's a copy"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "double the number of tokens"
-                }
-              ]
-            },
-            "rationale": "Multiplies the token board."
-          },
-          {
             "id": "wide-attack-payoff",
             "role": "payoff",
             "points": 2,
@@ -2220,26 +2119,6 @@
               ]
             },
             "rationale": "Rewards attacking with or growing a wide board."
-          },
-          {
-            "id": "token-count-payoff",
-            "role": "payoff",
-            "points": 1,
-            "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "for each token you control"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "number of tokens you control"
-                }
-              ]
-            },
-            "rationale": "Explicitly checks token count."
           }
         ],
         "role_caps": {
@@ -2393,6 +2272,21 @@
         "scoring_effect": 0,
         "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": [
+          {
+            "id": "token-copy",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          },
+          {
+            "id": "token-count-payoff",
+            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
+          }
+        ]
       }
     },
     {
@@ -2651,6 +2545,12 @@
         "scoring_effect": 0,
         "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
         "sample_card_names": []
+      },
+      "policy_assessment": {
+        "coverage_status": "pending_audit",
+        "matched_roles": [],
+        "note": "",
+        "excluded_unmatched_rules": []
       }
     }
   ],
