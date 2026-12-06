@@ -129,10 +129,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -236,7 +236,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -367,10 +368,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -474,7 +475,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -619,10 +621,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -726,7 +728,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -857,10 +860,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -964,7 +967,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -1095,10 +1099,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1202,7 +1206,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -1362,10 +1367,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1469,7 +1474,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -1619,10 +1625,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1726,7 +1732,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -1853,10 +1860,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1960,7 +1967,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -2114,10 +2122,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -2221,7 +2229,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     },
     {
@@ -2362,10 +2371,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -2469,7 +2478,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+        "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them.",
+        "sample_card_names": []
       }
     }
   ],
@@ -2531,7 +2541,7 @@
         }
       ],
       "role_aggregation": "sum matched points by role up to role cap; total capped at 6",
-      "modal_aggregation": "max points per role across mutually exclusive bullet modes; never sum role points from different modes",
+      "modal_aggregation": "select_one_best_mode_globally; never sum mutually exclusive modes",
       "unknown_data": "if required selector field is absent, that rule does not match; report missing input and do not infer a negative relationship"
     },
     "watermark_policy": {
@@ -2566,6 +2576,60 @@
       "firenation",
       "watertribe"
     ],
-    "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them."
+    "note": "Nation watermarks are faction/setting labels, not one-to-one draft archetype identifiers. Preserve as a discovery hint; do not map to color-pair archetypes or score them. Exact printing watermark is absent from the normalized CardRecord contract and is intentionally excluded from scoring selectors.",
+    "distribution": {
+      "airnomads": {
+        "count": 12,
+        "sample_card_names": [
+          "Aang, the Last Airbender",
+          "Airbender Ascension",
+          "Airbender's Reversal",
+          "Airbending Lesson",
+          "Appa, Loyal Sky Bison",
+          "Appa, Steadfast Guardian",
+          "Avatar's Wrath",
+          "Glider Staff"
+        ]
+      },
+      "watertribe": {
+        "count": 33,
+        "sample_card_names": [
+          "Aang's Iceberg",
+          "Compassionate Healer",
+          "Invasion Reinforcements",
+          "Razor Rings",
+          "Water Tribe Rallier",
+          "Benevolent River Spirit",
+          "Crashing Wave",
+          "Flexible Waterbender"
+        ]
+      },
+      "firenation": {
+        "count": 42,
+        "sample_card_names": [
+          "Destined Confrontation",
+          "Azula Always Lies",
+          "Azula, On the Hunt",
+          "Boiling Rock Rioter",
+          "Callous Inspector",
+          "Ozai's Cruelty",
+          "Tundra Tank",
+          "Combustion Man"
+        ]
+      },
+      "earthkingdom": {
+        "count": 39,
+        "sample_card_names": [
+          "Earth Kingdom Jailer",
+          "Earth Kingdom Protectors",
+          "Sandbenders' Storm",
+          "Dai Li Indoctrination",
+          "Fatal Fissure",
+          "Bumi Bash",
+          "Badgermole",
+          "Badgermole Cub"
+        ]
+      }
+    }
   }
 }
