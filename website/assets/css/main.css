@@ -282,3 +282,35 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .deck-scan-sample{font-size:.55rem;line-height:1.3}
 .deck-scan-lands-column>h3{color:var(--cyan)}
 @media(max-width:650px){.deck-scan-columns{grid-auto-columns:142px}.deck-scan-card-image img{max-width:106px}.deck-scan-no-image{max-width:106px}}
+
+
+/* Deck Scan: reuse Card Explorer's hover preview and source icons, without permanent card art. */
+.deck-scan-columns{grid-auto-columns:124px;gap:.45rem}
+.deck-scan-card{gap:.2rem;padding:.38rem}
+.deck-scan-card-heading{min-height:2.5rem;align-items:flex-start}
+.deck-scan-card-heading>strong{display:block;min-width:0;font-size:.67rem;line-height:1.2}
+.deck-scan-card-heading .card-preview{display:inline;max-width:100%;overflow-wrap:anywhere}
+.deck-scan-card-heading .card-preview summary{font-size:inherit;line-height:inherit}
+.deck-scan-card-name{color:var(--mist);overflow-wrap:anywhere}
+.deck-scan-card-cost{min-height:.9rem;margin:0}
+.deck-scan-card-cost .explorer-mana-symbol{width:.72rem;height:.72rem}
+.deck-scan-card-cost .explorer-rarity-symbol{width:.68rem;height:.68rem}
+.deck-scan-card-body{margin-top:.1rem}
+.deck-scan-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.25rem}
+.deck-scan-metric{display:flex;align-items:center;justify-content:center;gap:.25rem;min-width:0;padding:.24rem .2rem}
+.deck-scan-metric-icon{position:relative;display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;flex:0 0 1.05rem;border:0;border-radius:0;background:transparent;color:var(--pale-brass);cursor:help}
+.deck-scan-metric-icon svg{display:block;width:.95rem;height:.95rem}
+.deck-scan-metric.observed .deck-scan-metric-icon{color:var(--cyan)}
+.deck-scan-metric .metric-tooltip{width:min(220px,70vw);left:50%;bottom:calc(100% + .45rem)}
+.deck-scan-metric strong{font-size:.72rem;line-height:1;color:var(--pale-brass)}
+.deck-scan-metric.observed strong{color:var(--cyan)}
+.deck-scan-metric-label,.deck-scan-metric small,.deck-scan-sample{display:none}
+.deck-scan-missing{font-size:.58rem}
+@media(max-width:650px){
+  .deck-scan-columns{grid-auto-columns:116px}
+  .deck-scan-card{padding:.32rem}
+  .deck-scan-card-heading{min-height:2.6rem}
+  .deck-scan-card-heading>strong{font-size:.64rem}
+  .deck-scan-metric{gap:.18rem;padding:.22rem .12rem}
+  .deck-scan-metric strong{font-size:.68rem}
+}
