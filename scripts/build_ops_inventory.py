@@ -494,7 +494,7 @@ def recommended_next_step(item):
     reviewed_content = item.get("reviewed_content") or {}
     if reviewed_content.get("status") != "reviewed":
         return {"label": "Integrate archetype synergy",
-                "detail": "Review the set-specific synergy specification, archetype taxonomy, source-backed card relationships, and builder mapping. Merge the reviewed integration PR before generating pages.",
+                "detail": "Review the executable per-archetype selector rules, Scryfall match audit, role coverage, costs, modal choice semantics, watermark research, archetype taxonomy, card relationships, and builder mapping. Merge the human-reviewed integration PR before generating pages.",
                 "url": "/ops/", "link_label": "Open Step 3 instructions"}
     if page.get("status") == "missing":
         return {"label": "Build set page", "detail": "Generate the archetype page and matching Card Explorer route from the acquired source catalog.",
