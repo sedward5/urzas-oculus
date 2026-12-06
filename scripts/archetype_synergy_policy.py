@@ -108,6 +108,17 @@ def validate_policy(policy: dict) -> list[str]:
             errors.append(f"{name}: modal aggregation must select the best legal mode selection")
         if not scoring.get("modal_policy", {}).get("selection_rules"):
             errors.append(f"{name}: modal selection_rules are required")
+        selection_rules = scoring.get("modal_policy", {}).get("selection_rules") or []
+        if not selection_rules or not any("default" in rule for rule in selection_rules):
+            errors.append(f"{name}: modal selection_rules must include a default rule")
+        for rule in selection_rules:
+            bounds = rule.get("default", rule)
+            minimum = bounds.get("min_modes")
+            maximum = bounds.get("max_modes")
+            if not isinstance(minimum, int) or (not isinstance(maximum, int) and maximum != "all"):
+                errors.append(f"{name}: modal selection rule has invalid mode bounds")
+            elif maximum != "all" and (minimum < 0 or maximum < minimum):
+                errors.append(f"{name}: modal selection rule has inconsistent mode bounds")
         assessment = archetype.get("policy_assessment") or {}
         if assessment.get("coverage_status") not in {"enabler_only", "support_only", "payoff_only", "enabler_and_payoff"}:
             errors.append(f"{name}: policy_assessment coverage_status is missing or invalid")
@@ -291,7 +302,7 @@ def evaluate_card(card: dict, policy: dict) -> dict:
             "role_points": role_points,
             "matched_signals": role_matches,
             "cost_annotations": annotations,
-            "modal_mode_count": len(modes) if len(modes) > 1 else 0,\n            "selected_modal_mode_indices": list(best_indices or []),
+            "modal_mode_count": len(modes) if len(modes) > 1 else 0,\n            "selected_modal_mode_indices": list(best_indices or []) if len(modes) > 1 else [],
             "watermark_hint": watermark,
             "watermark_scoring_effect": 0,
         })
