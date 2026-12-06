@@ -2,6 +2,7 @@
 title: "How Urza’s Oculus Predictive Card Scores Work"
 description: "A practical look at how Oculus evaluates Limited cards, weights its predictive dimensions, and turns scores into relative letter grades."
 date: 2026-12-06T10:00:00Z
+slug: "how-urzas-oculus-predictive-card-scores-work"
 categories: ["Methodology"]
 tags: ["Limited", "Predictive Metrics", "Card Evaluation", "Scryfall"]
 draft: false
