@@ -126,10 +126,43 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "select_one_best_mode_globally",
+          "aggregation": "best_legal_mode_selection",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
         },
         "cost_annotations": [
           {
@@ -425,10 +458,43 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "select_one_best_mode_globally",
+          "aggregation": "best_legal_mode_selection",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
         },
         "cost_annotations": [
           {
@@ -661,10 +727,43 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "select_one_best_mode_globally",
+          "aggregation": "best_legal_mode_selection",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
         },
         "cost_annotations": [
           {
@@ -970,10 +1069,43 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "select_one_best_mode_globally",
+          "aggregation": "best_legal_mode_selection",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
         },
         "cost_annotations": [
           {
@@ -1200,10 +1332,43 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "select_one_best_mode_globally",
+          "aggregation": "best_legal_mode_selection",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
+          "review_note": "The evaluator follows the Oracle choice instruction: Choose One selects one mode; Choose Two selects two; Choose One or More may select multiple. It scores the best legal selection, never a combination the card cannot choose. No automatic flexibility bonus.",
+          "selection_rules": [
+            {
+              "header_contains": "choose one or more",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose any number",
+              "min_modes": 1,
+              "max_modes": "all"
+            },
+            {
+              "header_contains": "choose up to two",
+              "min_modes": 0,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose two",
+              "min_modes": 2,
+              "max_modes": 2
+            },
+            {
+              "header_contains": "choose one",
+              "min_modes": 1,
+              "max_modes": 1
+            },
+            {
+              "default": {
+                "min_modes": 1,
+                "max_modes": 1
+              }
+            }
+          ]
         },
         "cost_annotations": [
           {
@@ -1382,7 +1547,7 @@
         }
       ],
       "role_aggregation": "sum matched points by role up to role cap; total capped at 6",
-      "modal_aggregation": "select_one_best_mode_globally; never sum mutually exclusive modes",
+      "modal_aggregation": "best_legal_mode_selection; obey Choose One/Choose Two/Choose One or More semantics and never combine more modes than the card permits",
       "unknown_data": "if required selector field is absent, that rule does not match; report missing input and do not infer a negative relationship"
     },
     "watermark_policy": {
