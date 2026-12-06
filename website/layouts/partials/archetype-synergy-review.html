@@ -3,96 +3,35 @@
 {{ $set := .set }}
 {{ $policy := $a.scoring_policy }}
 <details class="synergy-review">
-  <summary class="synergy-review-summary">Inspect Oculus detection, queries &amp; scoring</summary>
+  <summary class="synergy-review-summary">Review synergy selectors</summary>
   <div class="synergy-review-body">
-    <div class="synergy-review-intro">
-      <span class="synergy-review-kicker">HUMAN REVIEW REQUIRED · {{ upper $set.review_status }}</span>
-      <h4>What this archetype is trying to do</h4>
-      <p>{{ $a.strategy_basis }}</p>
-      <div class="synergy-hypothesis-grid">
-        <section><h5>Enablers</h5><p>{{ $a.positive_enablers }}</p></section>
-        <section><h5>Payoffs</h5><p>{{ $a.positive_payoffs }}</p></section>
-        <section><h5>Connection test</h5><p>{{ $a.interaction }}</p></section>
-        <section><h5>Costs &amp; constraints</h5><p>{{ $a.downside_and_constraints }}</p></section>
-      </div>
-    </div>
-    <section class="synergy-review-section">
-      <h4>What the policy actually detects</h4>
-      {{ with $a.policy_assessment }}
-        <p class="synergy-coverage"><strong>{{ replace .coverage_status "_" " " | title }}</strong> <span>{{ .note }}</span></p>
-      {{ end }}
-      <p class="synergy-muted">Each query below is executable against normalized Scryfall card data. “Matches” are selector hits in the acquired set catalog, not proof that every hit is a good Limited card or that a deck has enough density.</p>
-      <div class="synergy-signals">
-        {{ range $policy.signals }}
-          {{ $signal := . }}
-          {{ $signalAudit := index (index $audit $a.archetype_id) $signal.id }}
-          <details class="synergy-signal">
-            <summary><span class="synergy-role-pill role-{{ $signal.role }}">{{ $signal.role | title }}</span><strong>{{ $signal.id }}</strong><span class="synergy-points">+{{ $signal.points }} pts</span></summary>
-            <div class="synergy-signal-content">
-              <p>{{ $signal.rationale }}</p>
-              <h5>Selector query</h5>
-              {{ partial "archetype-synergy-selector.html" (dict "selector" $signal.selector) }}
-              {{ with $signalAudit }}
-                <h5>Matched cards <span class="synergy-count">{{ .matched_card_count }} in set</span></h5>
-                <ul class="synergy-match-list">{{ range .sample_card_names }}<li>{{ . }}</li>{{ end }}</ul>
-                <p class="synergy-muted">Showing the audited sample names, not the complete match list.</p>
-              {{ else }}
-                <p class="synergy-muted">No match audit is available for this selector.</p>
-              {{ end }}
-            </div>
-          </details>
-        {{ end }}
-      </div>
-    </section>
-    <section class="synergy-review-section">
-      <h4>How the formula produces a score</h4>
-      <div class="synergy-formula">
-        <div><span>1 · Signal points</span><strong>Sum matched signal points</strong><small>For the best legal selection of Oracle modes</small></div>
-        <b aria-hidden="true">→</b>
-        <div><span>2 · Role caps</span><strong>Limit each role</strong><small>Prevent one category from dominating</small></div>
-        <b aria-hidden="true">→</b>
-        <div><span>3 · Total cap</span><strong>Maximum 6 points</strong><small>Then map the total to a 1–5 score</small></div>
-      </div>
-      <div class="synergy-cap-grid">
-        {{ range $role := slice "enabler" "payoff" "bridge" "support" }}
-          <div><span>{{ $role | title }} cap</span><strong>{{ index $policy.role_caps $role }}</strong></div>
-        {{ end }}
-        <div><span>Total cap</span><strong>6</strong></div>
-      </div>
-      <h5>Point total → synergy score</h5>
-      <div class="synergy-score-bands">
-        {{ range $policy.score_bands }}
-          <div><span>{{ .min_points }}{{ if ne .min_points .max_points }}–{{ .max_points }}{{ end }} points</span><strong>{{ .score }} / 5</strong></div>
-        {{ end }}
-      </div>
-      <p class="synergy-muted">The evaluator combines distinct signals across only legally selectable modes, applies each role cap, caps the total at six, and selects the matching score band. This is a review baseline, not calibrated production scoring.</p>
-    </section>
-    <section class="synergy-review-section">
-      <h4>Modal cards and alternative modes</h4>
-      <p>{{ $a.modality_rule }}</p>
-      <p>{{ $policy.modal_policy.review_note }}</p>
-      <p class="synergy-muted">Selection rules used by the evaluator:</p>
-      <ul class="synergy-rule-list">{{ range $policy.modal_policy.selection_rules }}<li>{{ if .header_contains }}“{{ .header_contains }}”{{ else }}Default{{ end }}: {{ $bounds := . }}{{ with .default }}{{ $bounds = . }}{{ end }}choose {{ $bounds.min_modes }} to {{ $bounds.max_modes }} mode(s)</li>{{ end }}</ul>
-    </section>
-    {{ with $policy.cost_annotations }}
-      <section class="synergy-review-section">
-        <h4>Costs and downside annotations</h4>
-        <p>These queries flag text worth inspecting. Every annotation has a zero-point effect: it neither rewards nor penalizes the card automatically.</p>
-        <ul class="synergy-cost-list">
-          {{ range . }}
-            <li><strong>{{ .tag }}</strong><p>{{ .note }}</p>{{ partial "archetype-synergy-selector.html" (dict "selector" .selector) }}<span class="synergy-zero">Score impact: {{ .score_delta }}</span></li>
+    <p class="synergy-review-kicker">POLICY STATUS · {{ upper $set.review_status }}</p>
+    <p class="synergy-muted">These are the exact deterministic queries used to identify synergy candidates in this archetype. The role labels describe what each signal contributes. Matches are selector hits in the acquired set catalog, not a claim that every card is a strong Limited pick.</p>
+    <div class="synergy-signals">
+      {{ range $policy.signals }}
+        {{ $signal := . }}
+        {{ $signalAudit := index (index $audit $a.archetype_id) $signal.id }}
+        <section class="synergy-signal">
+          <div class="synergy-signal-heading">
+            <span class="synergy-role-pill role-{{ $signal.role }}">{{ $signal.role | title }}</span>
+            <strong>{{ $signal.id }}</strong>
+            {{ with $signalAudit }}<span class="synergy-count">{{ .matched_card_count }} matches</span>{{ end }}
+          </div>
+          {{ with $signal.rationale }}<p class="synergy-signal-rationale">{{ . }}</p>{{ end }}
+          <div class="synergy-query-label">Selector query</div>
+          {{ partial "archetype-synergy-selector.html" (dict "selector" $signal.selector) }}
+          {{ with $signalAudit }}
+            <details class="synergy-match-details">
+              <summary>Example matched cards</summary>
+              <ul class="synergy-match-list">{{ range .sample_card_names }}<li>{{ . }}</li>{{ end }}</ul>
+              <p class="synergy-muted">Sample only. The match count above includes all audited matches.</p>
+            </details>
+          {{ else }}
+            <p class="synergy-muted">No match audit is available for this selector.</p>
           {{ end }}
-        </ul>
-      </section>
-    {{ end }}
-    {{ with $a.watermark_audit }}
-      <section class="synergy-review-section synergy-watermark-review">
-        <h4>Watermark research · diagnostic only</h4>
-        <p>{{ .note }}</p>
-        {{ with .applicable_watermarks }}<p>Potential taxonomy lead: {{ delimit . ", " }}</p>{{ end }}
-        <strong>Scoring effect: {{ .scoring_effect }}</strong>
-      </section>
-    {{ end }}
-    <p class="synergy-review-footer">Policy {{ $policy.policy_id }} · version {{ $policy.policy_version }} · engine {{ $policy.engine }}. Set-wide review status: {{ $set.review_status }}.</p>
+        </section>
+      {{ end }}
+    </div>
+    <p class="synergy-review-footer">Policy {{ $policy.policy_id }} · version {{ $policy.policy_version }}. This panel documents selectors only; scoring methodology is explained separately in the metrics article.</p>
   </div>
 </details>
