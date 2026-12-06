@@ -166,7 +166,7 @@ class OpsInventoryTests(unittest.TestCase):
             synergy = root / "website/data/archetype-synergy"
             synergy.mkdir(parents=True)
             (synergy / "SOS.json").write_text(json.dumps({
-                "schema_version": 2, "set_code": "SOS", "review_status": "reviewed",
+                "schema_version": 2, "policy_bundle_version": "1.0.0", "set_code": "SOS", "review_status": "reviewed",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
@@ -545,7 +545,7 @@ class OpsInventoryTests(unittest.TestCase):
             synergy_dir = root / "website/data/archetype-synergy"
             synergy_dir.mkdir(parents=True)
             (synergy_dir / "SOS.json").write_text(json.dumps({
-                "schema_version": 2, "set_code": "SOS", "review_status": "reviewed",
+                "schema_version": 2, "policy_bundle_version": "1.0.0", "set_code": "SOS", "review_status": "reviewed",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
@@ -655,7 +655,7 @@ class OpsInventoryTests(unittest.TestCase):
             synergy_dir = root / "website/data/archetype-synergy"
             synergy_dir.mkdir(parents=True)
             (synergy_dir / "SOS.json").write_text(json.dumps({
-                "schema_version": 2, "set_code": "SOS", "review_status": "reviewed",
+                "schema_version": 2, "policy_bundle_version": "1.0.0", "set_code": "SOS", "review_status": "reviewed",
                 "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
                     "downside": "record costs", "modality": "alternatives are separate",
                     "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
