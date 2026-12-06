@@ -1,0 +1,8 @@
+{{ $s := .selector }}
+{{ if $s.field }}
+  <div class="synergy-query"><span class="query-field">{{ replace $s.field "_" " " }}</span><span class="query-operator">{{ if eq $s.op "contains" }}contains{{ else if eq $s.op "gte" }}at least{{ else if eq $s.op "lte" }}at most{{ else }}equals{{ end }}</span><code>{{ $s.value }}</code></div>
+{{ else if $s.all }}
+  <div class="synergy-query-group"><strong>ALL of these conditions (AND)</strong>{{ range $s.all }}{{ partial "archetype-synergy-selector.html" (dict "selector" .) }}{{ end }}</div>
+{{ else if $s.any }}
+  <div class="synergy-query-group"><strong>ANY of these conditions (OR)</strong>{{ range $s.any }}{{ partial "archetype-synergy-selector.html" (dict "selector" .) }}{{ end }}</div>
+{{ end }}
