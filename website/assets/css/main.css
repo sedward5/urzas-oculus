@@ -255,3 +255,30 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .deck-scan-unmatched{margin-top:1rem;padding:.7rem .9rem;border:1px solid rgba(196,154,82,.35);border-radius:8px;color:var(--muted);font-size:.8rem}
 .deck-scan-empty{color:var(--muted);font-size:.8rem}
 @media(max-width:650px){.deck-scan-columns{grid-auto-columns:minmax(205px,78vw)}.deck-scan-card{grid-template-columns:58px minmax(0,1fr)}.deck-scan-card-image img,.deck-scan-no-image{width:58px}}
+
+
+/* Deck Scan compact vertical card tiles */
+.deck-scan-columns{grid-auto-columns:150px;gap:.55rem}
+.deck-scan-mv-column{padding:.4rem}
+.deck-scan-mv-column>h3{font-size:.9rem;padding:.3rem}
+.deck-scan-mv-cards{gap:.45rem}
+.deck-scan-card{display:flex;flex-direction:column;gap:.25rem;padding:.45rem;min-width:0}
+.deck-scan-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.2rem;min-height:2.1rem}
+.deck-scan-card-heading strong{font-size:.68rem;line-height:1.2;color:var(--mist);overflow-wrap:anywhere}
+.deck-scan-card-cost{display:flex;align-items:center;justify-content:space-between;gap:.25rem;min-height:1.05rem;margin-bottom:.1rem}
+.deck-scan-card-cost .explorer-mana-cost{display:flex;align-items:center;gap:1px;flex-wrap:wrap;min-width:0}
+.deck-scan-card-cost .explorer-mana-symbol{width:.78rem;height:.78rem}
+.deck-scan-card-cost .explorer-card-rarity{width:.8rem;height:.8rem;flex:0 0 .8rem}
+.deck-scan-card-cost .explorer-rarity-symbol{width:.72rem;height:.72rem}
+.deck-scan-card-image{display:flex;justify-content:center;align-items:flex-start;min-height:0}
+.deck-scan-card-image img{display:block;width:100%;max-width:112px;height:auto;border-radius:5px}
+.deck-scan-no-image{width:100%;max-width:112px;min-height:150px}
+.deck-scan-card-body{width:100%;margin-top:.15rem}
+.deck-scan-metrics{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem}
+.deck-scan-metric{grid-template-columns:1fr auto;align-items:center;padding:.28rem .35rem}
+.deck-scan-metric-label{grid-column:auto;font-size:.57rem}
+.deck-scan-metric strong{font-size:.76rem}
+.deck-scan-metric small{font-size:.58rem}
+.deck-scan-sample{font-size:.55rem;line-height:1.3}
+.deck-scan-lands-column>h3{color:var(--cyan)}
+@media(max-width:650px){.deck-scan-columns{grid-auto-columns:142px}.deck-scan-card-image img{max-width:106px}.deck-scan-no-image{max-width:106px}}

@@ -30,6 +30,7 @@
   }
   const getScore = card => scores?.[card?.id] || {};
   const manaCost = card => card?.mana_cost || card?.card_faces?.[0]?.mana_cost || "";
+  const manaValue = card => { const value=card?.mana_value ?? card?.cmc; return value==null || !Number.isFinite(Number(value)) ? null : Math.max(0,Number(value)); };
   const manaSymbols = cost => (String(cost || "").match(/\{[^}]+\}/g) || []).map(symbol => {
     const filename = symbol.slice(1, -1).toUpperCase().replace(/\//g, "");
     return /^[A-Z0-9]+$/.test(filename)
@@ -146,26 +147,27 @@
     const card=item.card;
     const name=card?.name||item.name;
     const img=image(card);
-    const mv=card?.mana_value==null?"—":String(Number(card.mana_value));
     const meta=card
-      ? '<div class="explorer-card-meta"><span class="explorer-mana-cost">'+(manaSymbols(manaCost(card))||'<span class="explorer-no-cost">—</span>')+'</span><span class="explorer-card-rarity">'+raritySymbol(card)+'</span></div>'
-      : '<div class="explorer-card-meta"><span class="deck-scan-printing">'+esc(item.set)+' · '+esc(item.collector)+'</span></div>';
-    return '<article class="deck-scan-card"><div class="deck-scan-card-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+' card" loading="lazy">':'<div class="deck-scan-no-image">No image</div>')+'</div><div class="deck-scan-card-body"><div class="deck-scan-card-title"><strong>'+esc(name)+'</strong>'+(item.quantity>1?'<span class="deck-scan-quantity">'+item.quantity+'x</span>':'')+'</div>'+meta+cardMetric(card)+'</div></article>';
+      ? '<div class="deck-scan-card-cost"><span class="explorer-mana-cost">'+(manaSymbols(manaCost(card))||'<span class="explorer-no-cost">—</span>')+'</span><span class="explorer-card-rarity">'+raritySymbol(card)+'</span></div>'
+      : '<div class="deck-scan-card-cost"><span class="deck-scan-printing">'+esc(item.set)+' · '+esc(item.collector)+'</span></div>';
+    return '<article class="deck-scan-card"><div class="deck-scan-card-heading"><strong>'+esc(name)+'</strong>'+(item.quantity>1?'<span class="deck-scan-quantity">'+item.quantity+'x</span>':'')+'</div>'+meta+'<div class="deck-scan-card-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+' card" loading="lazy">':'<div class="deck-scan-no-image">No image</div>')+'</div><div class="deck-scan-card-body">'+cardMetric(card)+'</div></article>';
   }
   function renderColumns(target,items) {
     if(!items.length){target.innerHTML='<p class="deck-scan-empty">No cards in this section.</p>';return;}
     const groups=new Map();
     for(const item of items) {
-      const mv=item.card&&Number.isFinite(Number(item.card.mana_value))?Math.max(0,Number(item.card.mana_value)):null;
-      const key=mv==null?"?":String(mv);
-      if(!groups.has(key))groups.set(key,[]);
-      groups.get(key).push(item);
+      const mv=manaValue(item.card);
+      const key=!item.card?"?":String(mv==null?"?":mv);
+      const groupKey=item.card && /\bLand\b/i.test(String(item.card.type_line||""))?"lands":key;
+      if(!groups.has(groupKey))groups.set(groupKey,[]);
+      groups.get(groupKey).push(item);
     }
-    const keys=[...groups.keys()].sort((a,b)=>a==="?"?1:b==="?"?-1:Number(a)-Number(b));
+    const numericKeys=[...groups.keys()].filter(key=>key!=="?"&&key!=="lands").sort((a,b)=>Number(a)-Number(b));
+    const keys=[...numericKeys,...(groups.has("?")?["?"]:[]),...(groups.has("lands")?["lands"]:[])];
     target.innerHTML=keys.map(key=>{
-      const label=key==="?"?"Unmatched":key;
+      const label=key==="?"?"Unmatched":key==="lands"?"Lands":key;
       const sorted=groups.get(key).sort((a,b)=>String(a.card?.name||a.name).localeCompare(String(b.card?.name||b.name)));
-      return '<section class="deck-scan-mv-column"><h3>'+esc(label)+'</h3><div class="deck-scan-mv-cards">'+sorted.map(cardTile).join("")+'</div></section>';
+      return '<section class="deck-scan-mv-column'+(key==="lands"?' deck-scan-lands-column':'')+'"><h3>'+esc(label)+'</h3><div class="deck-scan-mv-cards">'+sorted.map(cardTile).join("")+'</div></section>';
     }).join("");
   }
   function showDeck(decks,updateURL=true) {
