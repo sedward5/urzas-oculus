@@ -36,7 +36,7 @@ class OpsInventoryTests(unittest.TestCase):
                             "rationale": "test"}],
                         "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
                         "score_bands": [{"min_points": 0, "max_points": 99, "score": 1}],
-                        "modal_policy": {"aggregation": "select_one_best_mode_globally"}}}],
+                        "modal_policy": {"aggregation": "best_legal_mode_selection"}}}],
             }))
             status = build_ops_inventory.archetype_synergy_spec_status(root, "ABC")
             self.assertEqual(status["status"], "needs_review")
