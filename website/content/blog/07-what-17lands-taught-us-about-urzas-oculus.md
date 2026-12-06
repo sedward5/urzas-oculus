@@ -49,9 +49,9 @@ The website's Card Explorer adds a presentation-layer index:
 
 Context sensitivity and archetype fit remain separate. They do not contribute to this index.
 
-For the retrospective, we calculate that same index for every paired card. We then rank the cards within each set by Oculus Index and by regularized 17Lands Game-in-Hand win rate.
+For the retrospective, we calculate that same index for every paired card. We then rank the cards within each set by Oculus Index and by raw 17Lands Game-in-Hand win rate.
 
-We use midranks for tied values. Both rankings use the same paired-card population. This avoids comparing an Oculus ranking over one pool with a 17Lands ranking over another. The per-card GIH count is a copy-weighted observation count, not a count of independent games. Low-count cards therefore deserve extra caution.
+We use midranks for tied values. Both rankings use the same paired-card population. This avoids comparing an Oculus ranking over one pool with a 17Lands ranking over another. The per-card GIH count is a copy-weighted observation count, not a count of independent games. Low-count cards therefore deserve extra caution. The combined artifact also includes an Oculus-smoothed GIH estimate using a prior weight of 40 toward the set baseline. That is our own diagnostic, not a 17Lands-published metric. Raw GIH is the primary comparison here.
 
 The primary statistic is Spearman rank correlation. It measures whether cards ranked higher by Oculus also tend to rank higher by 17Lands.
 
@@ -59,7 +59,7 @@ A value near 1 indicates strong agreement. A value near 0 indicates little monot
 
 We also compare Oculus Index with 17Lands Average Taken At (ATA). Lower ATA means a card was selected earlier. This is a separate signal from game performance.
 
-The full flattened comparison is available in the [retrospective CSV](/data/analysis/predictive-retrospective-2026-12.csv). It contains 1,546 rows: 1,218 paired cards, 81 predictive-only cards, and 247 observed records without a linked printing ID. It includes card-level dimensions, feature IDs, observed metrics, sample counts, provenance, and within-set percentile differences.
+The full flattened comparison is available in the [retrospective CSV](/data/analysis/predictive-retrospective-2026-12.csv). It contains 1,546 rows: 1,218 paired cards, 81 predictive-only cards, and 247 observed records without a linked printing ID. It includes card-level dimensions, feature IDs, raw 17Lands GIH, the separate Oculus-smoothed estimate, sample counts, provenance, and within-set percentile differences.
 
 ## The headline: agreement is modest
 
@@ -67,8 +67,8 @@ The full flattened comparison is available in the [retrospective CSV](/data/anal
 |---|---:|---:|
 | HOB | 0.081 | 0.042 |
 | ECL | 0.051 | 0.001 |
-| TDM | **0.205** | **−0.229** |
-| SOS | 0.093 | −0.063 |
+| TDM | **0.206** | **−0.229** |
+| SOS | 0.092 | −0.063 |
 | TLA | 0.070 | 0.051 |
 
 TDM is our strongest result. It is still a modest correlation, not a validation of the model.
@@ -78,7 +78,7 @@ The other four sets show very little overall ranking agreement. None demonstrate
 Across all 1,218 paired cards:
 
 - 154 cards are within five percentile points of their 17Lands rank.
-- 269 cards are within ten percentile points.
+- 270 cards are within ten percentile points.
 - The mean absolute rank difference is 30.9 percentile points.
 
 That means only about one card in eight lands within five percentile points. Fewer than one in four lands within ten.
@@ -93,11 +93,11 @@ There are individual cards where the two rankings nearly line up.
 
 | Set | Card | Oculus Index | 17Lands GIH | Rank difference |
 |---|---|---:|---:|---:|
-| HOB | Silvan Reveler | 2.5 | 53.93% | 0.0 pp |
-| ECL | Surly Farrier | 2.5 | 54.17% | +0.2 pp |
+| HOB | Plunder the Trollshaws | 3.3 | 59.49% | +0.3 pp |
+| ECL | Surly Farrier | 2.5 | 54.16% | +0.2 pp |
 | TDM | Dismal Backwater | 2.8 | 55.96% | +0.4 pp |
-| SOS | Flashback | 2.5 | 54.66% | 0.0 pp |
-| TLA | Avatar's Wrath | 2.5 | 54.50% | −0.4 pp |
+| SOS | Fractal Mascot | 2.5 | 54.66% | 0.0 pp |
+| TLA | Avatar's Wrath | 2.5 | 54.49% | −0.4 pp |
 
 These are close relative rankings, not equal measurements. The index is not a percentage and should never be read as one.
 
@@ -113,16 +113,16 @@ A positive rank difference means Oculus ranks a card higher than 17Lands. A nega
 
 | Set | Card | Oculus Index | 17Lands GIH | GIH copies | Maindeck play rate | Direction |
 |---|---|---:|---:|---:|---:|---|
-| HOB | Gleaming Splendor | 3.5 | 40.54% | 420 | 19.8% | Too high |
-| HOB | Thorin, Mountain-king | 2.0 | 63.27% | 4,152 | 87.1% | Too low |
-| ECL | Impolite Entrance | 3.3 | 44.51% | 1,935 | 9.5% | Too high |
-| ECL | Gloom Ripper | 2.0 | 66.56% | 11,425 | 83.3% | Too low |
-| TDM | Heritage Reclamation | 3.8 | 50.13% | 7,626 | 13.3% | Too high |
+| HOB | Gleaming Splendor | 3.5 | 39.05% | 420 | 19.8% | Too high |
+| HOB | Thorin, Mountain-king | 2.0 | 63.34% | 4,152 | 87.1% | Too low |
+| ECL | Impolite Entrance | 3.3 | 44.29% | 1,935 | 9.5% | Too high |
+| ECL | Gloom Ripper | 2.0 | 66.60% | 11,425 | 83.3% | Too low |
+| TDM | Heritage Reclamation | 3.8 | 50.10% | 7,626 | 13.3% | Too high |
 | TDM | Sibsig Appraiser | 2.0 | 59.46% | 116,821 | 92.8% | Too low |
-| SOS | Glorious Decay | 4.1 | 51.06% | 3,082 | 6.3% | Too high |
-| SOS | Together as One | 2.0 | 65.92% | 19,184 | 87.0% | Too low |
-| TLA | Waterbender Ascension | 3.8 | 45.47% | 4,021 | 51.1% | Too high |
-| TLA | The Earth King | 2.0 | 65.44% | 13,518 | 91.1% | Too low |
+| SOS | Glorious Decay | 4.1 | 51.01% | 3,082 | 6.3% | Too high |
+| SOS | Together as One | 2.0 | 65.95% | 19,184 | 87.0% | Too low |
+| TLA | Waterbender Ascension | 3.8 | 45.36% | 4,021 | 51.1% | Too high |
+| TLA | The Earth King | 2.0 | 65.47% | 13,518 | 91.1% | Too low |
 
 These are candidates for investigation, not declarations that 17Lands is always right. GIH is affected by deck construction, player selection, archetype, and the games in which a card is drawn. The sample count matters too.
 
@@ -144,7 +144,7 @@ Gloom Ripper is a good example. Its printed body is a 4/4 for five mana, which f
 
 The current text rules do not recognize that conditional shrink effect as removal. They also do not recognize the complete power/toughness interaction as a meaningful combat role. The creature is left with a curve-filler label.
 
-The observed GIH result is 66.56%, across 11,425 copies. Wizards' [Lorwyn Eclipsed release notes](https://magic.wizards.com/en/news/feature/lorwyn-eclipsed-release-notes) document the card's Elf-scaled effect.
+The observed raw GIH result is 66.60%, across 11,425 copies. Wizards' [Lorwyn Eclipsed release notes](https://magic.wizards.com/en/news/feature/lorwyn-eclipsed-release-notes) document the card's Elf-scaled effect.
 
 This is not a reason to simply increase every creature's baseline. It is evidence that our creature model needs to understand more than printed power and toughness.
 
@@ -176,13 +176,13 @@ The composite index can hide the source of a mistake. Looking at the dimensions 
 
 | Set | Baseline power | Role value | Synergy potential | Context sensitivity |
 |---|---:|---:|---:|---:|
-| HOB | 0.037 | 0.072 | 0.133 | 0.068 |
+| HOB | 0.038 | 0.072 | 0.134 | 0.066 |
 | ECL | 0.004 | 0.043 | **0.205** | 0.014 |
-| TDM | **0.187** | **0.152** | 0.015 | 0.094 |
-| SOS | 0.079 | 0.084 | −0.051 | 0.047 |
-| TLA | 0.066 | 0.031 | 0.058 | 0.016 |
+| TDM | **0.187** | **0.152** | 0.015 | 0.093 |
+| SOS | 0.078 | 0.083 | −0.051 | 0.047 |
+| TLA | 0.065 | 0.030 | 0.057 | 0.016 |
 
-These are Spearman correlations between each ordinal dimension and regularized GIH, calculated within each set.
+These are Spearman correlations between each ordinal dimension and raw 17Lands GIH, calculated within each set.
 
 There is no universally strongest dimension.
 
@@ -381,4 +381,4 @@ That is how Urza's Oculus should improve: not by becoming better at explaining i
 
 ---
 
-*Model under review: predictive-rules-0.1.0. Observed source: 17Lands public PremierDraft datasets, user group all. Comparison snapshot: December 2–5, 2026. All findings are retrospective and provisional.*
+*Model under review: predictive-rules-0.1.0. Observed source: 17Lands public PremierDraft datasets, user group all. Primary comparison uses raw GIH; the separately reported Oculus-smoothed estimate uses a prior weight of 40. Comparison snapshot: December 2–5, 2026. All findings are retrospective and provisional.*
