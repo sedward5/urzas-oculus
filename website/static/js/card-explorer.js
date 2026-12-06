@@ -50,9 +50,9 @@
   const image = card => card.image_uris?.normal || card.card_faces?.[0]?.image_uris?.normal || card.image_uris?.small || card.card_faces?.[0]?.image_uris?.small || "";
   const manaCost = card => card.mana_cost || card.card_faces?.[0]?.mana_cost || "";
   const manaSymbols = cost => {
-    const symbols = String(cost || "").match(/\\{[^}]+\\}/g) || [];
+    const symbols = String(cost || "").match(/\{[^}]+\}/g) || [];
     return symbols.map(symbol => {
-      const filename = symbol.slice(1, -1).toUpperCase().replace(/\\//g, "");
+      const filename = symbol.slice(1, -1).toUpperCase().replace(/\//g, "");
       if (!/^[A-Z0-9]+$/.test(filename)) return esc(symbol);
       return `<img class="mana-symbol explorer-mana-symbol" src="https://svgs.scryfall.io/card-symbols/${filename}.svg" alt="${esc(symbol)}" title="${esc(symbol)}" loading="lazy" decoding="async">`;
     }).join("");
