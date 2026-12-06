@@ -118,8 +118,9 @@ Signals with no matches are removed from the executable policy and recorded unde
 
 Two important findings from this audit:
 
-- **TDM Abzan Endure** and **TDM Mardu Mobilize** currently have evidenced enabler coverage but no distinct payoff selector matched the acquired card catalog. Their policies are explicitly marked `enabler_only`. Do not invent payoffs to make the taxonomy look complete.
-- An early Mardu rule incorrectly treated a spell whose cost decreased for each attacking creature as an attack payoff. That selector was removed. A cost condition is not a positive payoff.
+- **TRK Dilemma Control** currently has explicit payoff and modal-support matches but no distinct enabler selector matched the acquired card catalog. It is marked `payoff_only`; do not silently promote modal options into enablers.
+- An early TDM Mardu rule incorrectly treated a spell whose cost decreased for each attacking creature as an attack payoff. That selector was removed. A cost condition is not a positive payoff.
+- Reviewing named guide examples improved coverage: Stalwart Successor is now recognized as an Endure counter payoff; Venerated Stormsinger and Hardened Tactician connect Mobilize tokens to death triggers and card draw; Jeskai Brushmaster's Prowess and Narset's Rebuke's mana production are explicit Two Spells signals.
 
 These are useful findings, not failures. They expose where a published archetype may be an engine/board-development plan without a separate payoff card in the acquired catalog.
 
