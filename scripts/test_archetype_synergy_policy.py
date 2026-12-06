@@ -109,7 +109,7 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
                         {"min_points": 3, "max_points": 4, "score": 4},
                         {"min_points": 5, "max_points": 99, "score": 5},
                     ],
-                    "modal_policy": {"aggregation": "best_legal_mode_selection"},
+                    "modal_policy": {"aggregation": "best_legal_mode_selection", "selection_rules": [{"header_contains": "choose one", "min_modes": 1, "max_modes": 1}, {"header_contains": "choose two", "min_modes": 2, "max_modes": 2}, {"default": {"min_modes": 1, "max_modes": 1}}]},
                     "signals": [
                         {"id": "make-token", "role": "enabler", "points": 2,
                          "selector": {"field": "oracle_text", "op": "contains", "value": "create a token"},
