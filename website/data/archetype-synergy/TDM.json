@@ -131,10 +131,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -241,7 +241,21 @@
           "abzan"
         ],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": [
+          "Anafenza, Unyielding Lineage",
+          "Descendant of Storms",
+          "Fortress Kin-Guard",
+          "Abzan Devotee",
+          "Kin-Tree Nurturer",
+          "Krumar Initiate",
+          "Sandskitter Outrider",
+          "Sinkhole Surveyor",
+          "Dusyut Earthcarver",
+          "Inspirited Vanguard",
+          "Warden of the Grove",
+          "Armament Dragon"
+        ]
       }
     },
     {
@@ -370,10 +384,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -480,7 +494,21 @@
           "jeskai"
         ],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": [
+          "Poised Practitioner",
+          "Wayspeaker Bodyguard",
+          "Taigam, Master Opportunist",
+          "Wingblade Disciple",
+          "Cori-Steel Cutter",
+          "Devoted Duelist",
+          "Equilibrium Adept",
+          "Jeskai Devotee",
+          "Narset's Rebuke",
+          "Cori Mountain Stalwart",
+          "Flamehold Grappler",
+          "Jeskai Brushmaster"
+        ]
       }
     },
     {
@@ -621,10 +649,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -731,7 +759,21 @@
           "sultai"
         ],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": [
+          "Agent of Kotis",
+          "Constrictor Sage",
+          "Naga Fleshcrafter",
+          "Adorned Crocodile",
+          "Alchemist's Assistant",
+          "Qarsi Revenant",
+          "Rot-Curse Rakshasa",
+          "The Sibsig Ceremony",
+          "Champion of Dusan",
+          "Lasyd Prowler",
+          "Sage of the Fang",
+          "Sagu Pummeler"
+        ]
       }
     },
     {
@@ -858,10 +900,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -968,7 +1010,21 @@
           "mardu"
         ],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": [
+          "Dalkovan Packbeasts",
+          "Dragonback Lancer",
+          "Mardu Devotee",
+          "Smile at Death",
+          "Voice of Victory",
+          "Avenger of the Fallen",
+          "Nightblade Brigade",
+          "Venerated Stormsinger",
+          "Shock Brigade",
+          "Stadium Headliner",
+          "Tersa Lightshatter",
+          "Zurgo's Vanguard"
+        ]
       }
     },
     {
@@ -1095,10 +1151,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1205,7 +1261,21 @@
           "temur"
         ],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": [
+          "Temur Devotee",
+          "Unending Whisper",
+          "Ureni's Rebuff",
+          "Winternight Stories",
+          "Channeled Dragonfire",
+          "Wild Ride",
+          "Nature's Rhythm",
+          "Roamer's Routine",
+          "Surrak, Elusive Hunter",
+          "Synchronized Charge",
+          "Dragonback Assault",
+          "Dragonclaw Strike"
+        ]
       }
     },
     {
@@ -1370,10 +1440,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1478,7 +1548,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": []
       }
     },
     {
@@ -1617,10 +1688,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1725,7 +1796,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": []
       }
     },
     {
@@ -1860,10 +1932,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -1968,7 +2040,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": []
       }
     },
     {
@@ -2128,10 +2201,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -2236,7 +2309,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": []
       }
     },
     {
@@ -2385,10 +2459,10 @@
             "•"
           ],
           "mode_split": "bullet-prefixed Oracle text lines when present",
-          "aggregation": "max_per_role_across_modes",
+          "aggregation": "select_one_best_mode_globally",
           "mutually_exclusive_modes_sum": false,
           "automatic_flexibility_bonus": 0,
-          "review_note": "Do not add points for mode count. A later reviewed rule may award one bounded flexibility point only when distinct modes independently match useful roles."
+          "review_note": "If Oracle text contains multiple bullet modes, score each mode independently and retain only the single best mode's role matches. Never combine an enabler from one mode with a payoff from another. No automatic flexibility bonus."
         },
         "cost_annotations": [
           {
@@ -2493,7 +2567,8 @@
         ],
         "applicable_watermarks": [],
         "scoring_effect": 0,
-        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+        "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence.",
+        "sample_card_names": []
       }
     }
   ],
@@ -2555,7 +2630,7 @@
         }
       ],
       "role_aggregation": "sum matched points by role up to role cap; total capped at 6",
-      "modal_aggregation": "max points per role across mutually exclusive bullet modes; never sum role points from different modes",
+      "modal_aggregation": "select_one_best_mode_globally; never sum mutually exclusive modes",
       "unknown_data": "if required selector field is absent, that rule does not match; report missing input and do not infer a negative relationship"
     },
     "watermark_policy": {
@@ -2591,6 +2666,73 @@
       "sultai",
       "temur"
     ],
-    "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence."
+    "note": "Clan watermarks align directly with the five three-color clan archetypes. Treat as a taxonomy/visual-review lead only; it is not synergy evidence. Exact printing watermark is absent from the normalized CardRecord contract and is intentionally excluded from scoring selectors.",
+    "distribution": {
+      "abzan": {
+        "count": 23,
+        "sample_card_names": [
+          "Anafenza, Unyielding Lineage",
+          "Descendant of Storms",
+          "Fortress Kin-Guard",
+          "Abzan Devotee",
+          "Kin-Tree Nurturer",
+          "Krumar Initiate",
+          "Sandskitter Outrider",
+          "Sinkhole Surveyor"
+        ]
+      },
+      "mardu": {
+        "count": 24,
+        "sample_card_names": [
+          "Dalkovan Packbeasts",
+          "Dragonback Lancer",
+          "Mardu Devotee",
+          "Smile at Death",
+          "Voice of Victory",
+          "Avenger of the Fallen",
+          "Nightblade Brigade",
+          "Venerated Stormsinger"
+        ]
+      },
+      "jeskai": {
+        "count": 22,
+        "sample_card_names": [
+          "Poised Practitioner",
+          "Wayspeaker Bodyguard",
+          "Taigam, Master Opportunist",
+          "Wingblade Disciple",
+          "Cori-Steel Cutter",
+          "Devoted Duelist",
+          "Equilibrium Adept",
+          "Jeskai Devotee"
+        ]
+      },
+      "sultai": {
+        "count": 25,
+        "sample_card_names": [
+          "Agent of Kotis",
+          "Constrictor Sage",
+          "Naga Fleshcrafter",
+          "Adorned Crocodile",
+          "Alchemist's Assistant",
+          "Qarsi Revenant",
+          "Rot-Curse Rakshasa",
+          "The Sibsig Ceremony"
+        ]
+      },
+      "temur": {
+        "count": 23,
+        "sample_card_names": [
+          "Temur Devotee",
+          "Unending Whisper",
+          "Ureni's Rebuff",
+          "Winternight Stories",
+          "Channeled Dragonfire",
+          "Wild Ride",
+          "Nature's Rhythm",
+          "Roamer's Routine"
+        ]
+      }
+    }
   }
 }
