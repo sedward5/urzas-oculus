@@ -46,6 +46,27 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
                     self.assertEqual(policy["modal_policy"]["aggregation"], "select_one_best_mode_globally")
                     signal_ids = [signal["id"] for signal in policy["signals"]]
                     self.assertEqual(len(signal_ids), len(set(signal_ids)))
+                    self.assertIn(entry["policy_assessment"]["coverage_status"],
+                                  {"enabler_only", "support_only", "payoff_only", "enabler_and_payoff"})
+                    audit = spec["validation_audit"]["archetypes"][entry["archetype_id"]]
+                    self.assertEqual(set(audit), set(signal_ids))
+                    self.assertTrue(all(audit[sid]["matched_card_count"] > 0 for sid in signal_ids),
+                                    f"{code}/{entry['name']} contains a selector with no acquired-card matches")
+
+
+    def test_reviewed_archetype_catalog_references_the_executable_policy(self):
+        catalog = json.loads((ROOT / "scripts/data/reviewed_archetypes.json").read_text(encoding="utf-8"))
+        app_catalog = json.loads((ROOT / "Sources/UrzasOculusApp/Resources/reviewed_archetypes.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["schema_version"], 3)
+        self.assertEqual(app_catalog["schema_version"], 3)
+        for code, set_data in catalog["sets"].items():
+            spec = json.loads((SPECS / f"{code}.json").read_text(encoding="utf-8"))
+            by_id = {entry["archetype_id"]: entry for entry in spec["archetypes"]}
+            for archetype in set_data["archetypes"]:
+                self.assertIn(archetype["id"], by_id)
+                self.assertEqual(archetype["synergy_policy_status"], "needs_review")
+                self.assertEqual(archetype["synergy_policy_ref"],
+                                 f"website/data/archetype-synergy/{code}.json#{archetype['id']}")
 
     def test_policy_contract_does_not_treat_mechanic_mentions_as_synergy(self):
         for path in sorted(SPECS.glob("*.json")):
