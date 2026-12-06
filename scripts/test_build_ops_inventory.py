@@ -36,7 +36,7 @@ class OpsInventoryTests(unittest.TestCase):
                             "rationale": "test"}],
                         "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
                         "score_bands": [{"min_points": 0, "max_points": 99, "score": 1}],
-                        "modal_policy": {"aggregation": "best_legal_mode_selection"}}}],
+                        "modal_policy": {"aggregation": "best_legal_mode_selection", "selection_rules": [{"header_contains": "choose one", "min_modes": 1, "max_modes": 1}, {"header_contains": "choose two", "min_modes": 2, "max_modes": 2}, {"default": {"min_modes": 1, "max_modes": 1}}]}}}],
             }))
             status = build_ops_inventory.archetype_synergy_spec_status(root, "ABC")
             self.assertEqual(status["status"], "needs_review")
