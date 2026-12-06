@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "set_code": "ECL",
+  "set_name": "Lorwyn Eclipsed",
+  "source_url": "https://magic.wizards.com/en/news/feature/lorwyn-eclipsed-prerelease-guide",
+  "spec_version": "0.1.0",
+  "review_status": "needs_review",
+  "status_note": "Initial archetype-specific policy draft. Not an implemented scoring rule or approved card relationship catalog.",
+  "evaluation_contract": {
+    "purpose": "Define archetype-specific evidence interpretation for synergy potential. This is a policy artifact, not a card list or a live scoring implementation.",
+    "positive_credit": "Award positive synergy only when a card is a plausible enabler, payoff, or bridge in a documented interaction. Identify the role and the interaction; do not count mechanic mentions.",
+    "downside": "Record costs, restrictions, timing, color/curve pressure, resource consumption, and fragility separately. A mechanic that is a cost or condition is not positive synergy by default.",
+    "modality": "Evaluate each mode as an alternative. Credit flexibility once when it materially broadens useful coverage; never sum mutually exclusive modes as simultaneous roles.",
+    "evidence": "Ground archetype definitions in the cited Wizards guide and card-level assignments in exact Oracle text plus retained source evidence. Mark uncertainty; do not infer card relationships from color identity or archetype labels.",
+    "missing_data": "Missing evidence is unknown, never zero and never a negative relationship.",
+    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review."
+  },
+  "archetypes": [
+    {
+      "name": "Merfolk",
+      "strategy_basis": "Use tapping synergies and cheap spells.",
+      "positive_enablers": "Repeatable tap/untap effects, creatures that can tap another permanent, and efficient instants/sorceries that enable the archetype's tempo plan.",
+      "positive_payoffs": "Payoffs triggered by tapping/untapping, rewards for opponents' permanents becoming tapped, or cards that convert cheap spell sequences into tempo.",
+      "downside_and_constraints": "A tap effect is not positive synergy if it only restricts your own board without a payoff. Cheap spells are support only when they trigger a relevant payoff or protect the tempo lead.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Goblins",
+      "strategy_basis": "Use -1/-1 counters and disposable creatures.",
+      "positive_enablers": "Cards that place -1/-1 counters on your own creatures as a cost or resource; expendable bodies; repeatable counter placement/removal.",
+      "positive_payoffs": "Payoffs for creatures dying, receiving counters, or leaving the battlefield; effects that turn -1/-1 counters into removal, board control, or value.",
+      "downside_and_constraints": "A -1/-1 counter is usually a drawback unless the card converts it into a benefit. Do not award positive synergy for merely mentioning counters. Track whether counters shrink, kill, or enable a payoff and account for the lost body.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Kithkin",
+      "strategy_basis": "Build around shared consciousness and shared abilities.",
+      "positive_enablers": "Multiple creatures that share or grant abilities; effects that create copies/tokens of creatures or distribute abilities.",
+      "positive_payoffs": "Payoffs that scale with shared creature abilities, board-wide ability access, or a critical mass of Kithkin/creatures.",
+      "downside_and_constraints": "A creature type or keyword is not sufficient. Require evidence that the card shares, grants, duplicates, or benefits from an ability. Avoid counting the same granted ability as both an enabler and a separate payoff.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Elementals",
+      "strategy_basis": "Cast big spells and unleash elemental power.",
+      "positive_enablers": "Mana acceleration, cost reduction, flexible mana, and spells with high mana value that can be cast on time.",
+      "positive_payoffs": "Payoffs that trigger from casting large spells or Elementals, or that scale with the mana value/size of spells cast.",
+      "downside_and_constraints": "High mana value is a condition and deck-building cost, not synergy on its own. Ramp counts as support only when it plausibly enables the archetype's large-spell threshold. Include color intensity and curve pressure.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Elves",
+      "strategy_basis": "Use the graveyard as a resource.",
+      "positive_enablers": "Self-mill, discard with profitable graveyard setup, sacrifice, and cards that move useful cards into the graveyard.",
+      "positive_payoffs": "Payoffs for cards/creatures in the graveyard, recursion, casting from or exiling cards from the graveyard, and effects that improve when graveyard resources accumulate.",
+      "downside_and_constraints": "A card entering the graveyard is not inherently beneficial. Distinguish self-mill/discard costs from recursion or graveyard payoffs. Track exile as resource expenditure when the deck also needs those cards for other graveyard effects.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    }
+  ]
+}
