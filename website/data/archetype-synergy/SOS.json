@@ -251,15 +251,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "prepared-spell-support",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -530,15 +527,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "cost-reduction-enabler",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -826,10 +820,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1078,15 +1074,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "lesson-flashback-support",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1368,10 +1361,12 @@
         ]
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     }
   ],
@@ -1583,11 +1578,6 @@
             "Ancestral Anger"
           ],
           "status": "matched"
-        },
-        "prepared-spell-support": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "prismari-opus-spellcasting": {
@@ -1632,11 +1622,6 @@
             "Wisdom of Ages"
           ],
           "status": "matched"
-        },
-        "cost-reduction-enabler": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "witherbloom-lifegain-swarm": {
@@ -1726,11 +1711,6 @@
             "Spirit Mascot"
           ],
           "status": "matched"
-        },
-        "lesson-flashback-support": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "quandrix-incremental-value": {
