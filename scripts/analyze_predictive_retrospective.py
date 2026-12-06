@@ -26,7 +26,7 @@ FIELDS = [
     "seventeenlands_paired_percentile", "rank_gap_percentile_points",
     "roles", "archetype_fit_ids", "baseline_feature_ids", "role_feature_ids",
     "synergy_feature_ids", "context_feature_ids",
-    "seventeenlands_regularized_gih_win_rate",
+    "oculus_regularized_gih_win_rate",
     "seventeenlands_raw_gih_win_rate", "games_in_hand_count",
     "games_played_count", "play_rate", "average_taken_at", "pick_count",
     "average_last_seen", "seen_count", "observed_snapshot_id",
