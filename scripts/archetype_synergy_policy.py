@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Deterministic evaluator for set-specific archetype synergy policy JSON.
+
+The policy is authored/reviewed with LLM assistance, but execution uses only
+normalized Scryfall facts. No network, model, or runtime LLM is required.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+ENGINE = "urza's-oculus-archetype-synergy-policy"
+ENGINE_VERSION = "1.0.0"
+ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness"}
+ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals"}
+ALLOWED_ROLES = {"enabler", "payoff", "bridge", "support"}
+
+
+def _get(card: dict, field: str):
+    aliases = {
+        "oracle_text": ("oracle_text", "oracleText"),
+        "type_line": ("type_line", "typeLine"),
+        "keywords": ("keywords",),
+        "mana_value": ("mana_value", "manaValue", "cmc"),
+        "power": ("power",),
+        "toughness": ("toughness",),
+    }
+    for key in aliases[field]:
+        if key in card and card[key] is not None:
+            return card[key]
+    return None
+
+
+def _condition_matches(condition: dict, card: dict, text: str) -> bool:
+    field, op, expected = condition["field"], condition["op"], condition["value"]
+    actual = text if field == "oracle_text" else _get(card, field)
+    if actual is None:
+        return False
+    if op == "contains":
+        if isinstance(actual, list):
+            return any(str(item).casefold() == str(expected).casefold() for item in actual)
+        return str(expected).casefold() in str(actual).casefold()
+    if op == "equals":
+        return str(actual).casefold() == str(expected).casefold()
+    if op in {"gte", "lte"}:
+        try:
+            left, right = float(actual), float(expected)
+        except (TypeError, ValueError):
+            return False
+        return left >= right if op == "gte" else left <= right
+    raise ValueError(f"Unsupported selector operator: {op}")
+
+
+def selector_matches(selector: dict, card: dict, text: str | None = None) -> bool:
+    """Evaluate the deliberately small, portable selector grammar."""
+    text = text if text is not None else str(_get(card, "oracle_text") or "")
+    if not isinstance(selector, dict):
+        raise ValueError("Selector must be an object")
+    if "field" in selector:
+        return _condition_matches(selector, card, text)
+    if "all" in selector:
+        return all(selector_matches(item, card, text) for item in selector["all"])
+    if "any" in selector:
+        return any(selector_matches(item, card, text) for item in selector["any"])
+    raise ValueError(f"Selector must contain field, all, or any: {selector}")
+
+
+def validate_policy(policy: dict) -> list[str]:
+    errors = []
+    if policy.get("schema_version") != 2:
+        errors.append("schema_version must be 2")
+    if policy.get("policy_contract", {}).get("engine") != ENGINE:
+        errors.append("policy_contract.engine is missing or unsupported")
+    if policy.get("policy_contract", {}).get("engine_version") != ENGINE_VERSION:
+        errors.append("policy_contract.engine_version is missing or unsupported")
+    archetypes = policy.get("archetypes")
+    if not isinstance(archetypes, list) or not archetypes:
+        return errors + ["archetypes must be a non-empty array"]
+    names, ids = set(), set()
+    for archetype in archetypes:
+        name, aid = archetype.get("name"), archetype.get("archetype_id")
+        if not name or name in names:
+            errors.append(f"missing or duplicate archetype name: {name}")
+        names.add(name)
+        if not aid or aid in ids:
+            errors.append(f"missing or duplicate archetype_id: {aid}")
+        ids.add(aid)
+        scoring = archetype.get("scoring_policy") or {}
+        if scoring.get("engine") != ENGINE:
+            errors.append(f"{name}: unsupported scoring policy engine")
+        signals = scoring.get("signals")
+        if not isinstance(signals, list) or not signals:
+            errors.append(f"{name}: signals must be a non-empty array")
+            continue
+        signal_ids = set()
+        for signal in signals:
+            sid = signal.get("id")
+            if not sid or sid in signal_ids:
+                errors.append(f"{name}: missing or duplicate signal id {sid}")
+            signal_ids.add(sid)
+            if signal.get("role") not in ALLOWED_ROLES:
+                errors.append(f"{name}/{sid}: unsupported role")
+            if not isinstance(signal.get("points"), int) or signal["points"] <= 0:
+                errors.append(f"{name}/{sid}: points must be a positive integer")
+            try:
+                _validate_selector(signal.get("selector"))
+            except (TypeError, ValueError, KeyError) as error:
+                errors.append(f"{name}/{sid}: {error}")
+        for annotation in scoring.get("cost_annotations", []):
+            try:
+                _validate_selector(annotation.get("selector"))
+            except (TypeError, ValueError, KeyError) as error:
+                errors.append(f"{name}/{annotation.get('id')}: {error}")
+    return errors
+
+
+def _validate_selector(selector: Any):
+    if not isinstance(selector, dict):
+        raise ValueError("selector must be an object")
+    if "field" in selector:
+        if selector["field"] not in ALLOWED_FIELDS:
+            raise ValueError(f"unsupported field {selector['field']}")
+        if selector.get("op") not in ALLOWED_OPERATORS:
+            raise ValueError(f"unsupported operator {selector.get('op')}")
+        if "value" not in selector:
+            raise ValueError("selector value is required")
+        return
+    if "all" in selector or "any" in selector:
+        key = "all" if "all" in selector else "any"
+        if not isinstance(selector[key], list) or not selector[key]:
+            raise ValueError(f"{key} must be a non-empty array")
+        for child in selector[key]:
+            _validate_selector(child)
+        return
+    raise ValueError("selector requires field, all, or any")
+
+
+def _oracle_modes(card: dict, modal_policy: dict) -> list[str]:
+    text = str(_get(card, "oracle_text") or "")
+    faces = card.get("card_faces") or card.get("cardFaces") or []
+    face_texts = [str(face.get("oracle_text") or face.get("oracleText") or "") for face in faces]
+    if face_texts:
+        text = "\n".join([text, *face_texts]).strip()
+    # Oracle bullet modes are separate alternatives. Keep the lead-in attached
+    # to the first mode; each bullet begins a new mutually exclusive mode.
+    lines = text.splitlines()
+    bullet_indices = [i for i, line in enumerate(lines) if line.lstrip().startswith(("•", "• "))]
+    if len(bullet_indices) < 2:
+        return [text]
+    modes = []
+    prefix = "\n".join(lines[:bullet_indices[0]]).strip()
+    for index, start in enumerate(bullet_indices):
+        end = bullet_indices[index + 1] if index + 1 < len(bullet_indices) else len(lines)
+        segment = "\n".join(lines[start:end]).strip()
+        if index == 0 and prefix:
+            segment = prefix + "\n" + segment
+        modes.append(segment)
+    return modes or [text]
+
+
+def _score_from_points(points: int, bands: list[dict]) -> int:
+    for band in bands:
+        if band["min_points"] <= points <= band["max_points"]:
+            return band["score"]
+    raise ValueError(f"No score band covers {points} points")
+
+
+def evaluate_card(card: dict, policy: dict) -> dict:
+    """Return deterministic per-card/per-archetype policy matches and score."""
+    errors = validate_policy(policy)
+    if errors:
+        raise ValueError("Invalid synergy policy: " + "; ".join(errors))
+    result = []
+    watermark = card.get("watermark")  # diagnostic only; never passed to selectors
+    for archetype in policy["archetypes"]:
+        scoring = archetype["scoring_policy"]
+        modes = _oracle_modes(card, scoring.get("modal_policy", {}))
+        per_mode: list[dict[str, list[dict]]] = []
+        for mode_text in modes:
+            by_role = {role: [] for role in ALLOWED_ROLES}
+            for signal in scoring["signals"]:
+                if selector_matches(signal["selector"], card, mode_text):
+                    by_role[signal["role"]].append({
+                        "id": signal["id"], "points": signal["points"],
+                        "rationale": signal["rationale"],
+                    })
+            per_mode.append(by_role)
+        caps = scoring.get("role_caps", {})
+        role_matches = {}
+        role_points = {}
+        for role in sorted(ALLOWED_ROLES):
+            if len(per_mode) == 1:
+                matches = per_mode[0][role]
+                points = min(caps.get(role, 0), sum(item["points"] for item in matches))
+            else:
+                # Each mode is mutually exclusive. Select the strongest one
+                # for this role instead of summing incompatible modes.
+                best = max(per_mode, key=lambda mode: sum(x["points"] for x in mode[role]))
+                matches = best[role]
+                points = min(caps.get(role, 0), sum(item["points"] for item in matches))
+            if matches:
+                role_matches[role] = [item["id"] for item in matches]
+            role_points[role] = points
+        total_points = min(6, sum(role_points.values()))
+        bands = scoring["score_bands"]
+        score = _score_from_points(total_points, bands)
+        full_text = str(_get(card, "oracle_text") or "")
+        faces = card.get("card_faces") or card.get("cardFaces") or []
+        full_text += "\n" + "\n".join(str(face.get("oracle_text") or face.get("oracleText") or "") for face in faces)
+        annotations = []
+        for annotation in scoring.get("cost_annotations", []):
+            if selector_matches(annotation["selector"], card, full_text):
+                annotations.append({"id": annotation["id"], "tag": annotation["tag"], "note": annotation["note"]})
+        result.append({
+            "archetype_id": archetype["archetype_id"],
+            "archetype_name": archetype["name"],
+            "score": score,
+            "points": total_points,
+            "role_points": role_points,
+            "matched_signals": role_matches,
+            "cost_annotations": annotations,
+            "modal_mode_count": len(modes) if len(modes) > 1 else 0,
+            "watermark_hint": watermark,
+            "watermark_scoring_effect": 0,
+        })
+    return {
+        "engine": ENGINE,
+        "engine_version": ENGINE_VERSION,
+        "set_code": policy["set_code"],
+        "card_id": card.get("id"),
+        "card_name": card.get("name"),
+        "archetypes": result,
+    }
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--policy", type=Path, required=True)
+    parser.add_argument("--cards", type=Path, required=True, help="Scryfall catalog JSON with a cards array")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    policy = json.loads(args.policy.read_text(encoding="utf-8"))
+    cards_payload = json.loads(args.cards.read_text(encoding="utf-8"))
+    cards = cards_payload.get("cards", cards_payload if isinstance(cards_payload, list) else [])
+    output = [evaluate_card(card, policy) for card in cards]
+    encoded = json.dumps(output, indent=2, ensure_ascii=False) + "\n"
+    if args.output:
+        args.output.write_text(encoded, encoding="utf-8")
+    else:
+        print(encoded)
+
+
+if __name__ == "__main__":
+    main()
