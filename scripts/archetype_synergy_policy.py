@@ -73,8 +73,16 @@ def validate_policy(policy: dict) -> list[str]:
         errors.append("schema_version must be 2")
     if policy.get("policy_contract", {}).get("engine") != ENGINE:
         errors.append("policy_contract.engine is missing or unsupported")
-    if policy.get("policy_contract", {}).get("engine_version") != ENGINE_VERSION:
+    contract = policy.get("policy_contract") or {}
+    if contract.get("engine_version") != ENGINE_VERSION:
         errors.append("policy_contract.engine_version is missing or unsupported")
+    if contract.get("text_normalization", {}).get("strip_parenthetical_reminder_text") is not True:
+        errors.append("policy_contract must require parenthetical reminder-text stripping")
+    if contract.get("watermark_policy", {}).get("scoring_effect") != 0:
+        errors.append("watermark metadata must have zero scoring effect")
+    audit = policy.get("validation_audit") or {}
+    if not audit.get("source_file") or not isinstance(audit.get("card_count"), int) or audit.get("card_count", 0) <= 0:
+        errors.append("validation_audit must identify a non-empty acquired Scryfall card catalog")
     archetypes = policy.get("archetypes")
     if not isinstance(archetypes, list) or not archetypes:
         return errors + ["archetypes must be a non-empty array"]
@@ -90,6 +98,17 @@ def validate_policy(policy: dict) -> list[str]:
         scoring = archetype.get("scoring_policy") or {}
         if scoring.get("engine") != ENGINE:
             errors.append(f"{name}: unsupported scoring policy engine")
+        caps = scoring.get("role_caps") or {}
+        if any(not isinstance(caps.get(role), int) or caps.get(role, -1) < 0 for role in ALLOWED_ROLES):
+            errors.append(f"{name}: role_caps must define non-negative integer caps for every role")
+        if not isinstance(scoring.get("score_bands"), list) or not scoring.get("score_bands"):
+            errors.append(f"{name}: score_bands must be a non-empty array")
+        if scoring.get("modal_policy", {}).get("aggregation") != "select_one_best_mode_globally":
+            errors.append(f"{name}: modal aggregation must select one best mode globally")
+        assessment = archetype.get("policy_assessment") or {}
+        if assessment.get("coverage_status") not in {"enabler_only", "support_only", "payoff_only", "enabler_and_payoff"}:
+            errors.append(f"{name}: policy_assessment coverage_status is missing or invalid")
+        audit_signals = (audit.get("archetypes") or {}).get(aid, {})
         signals = scoring.get("signals")
         if not isinstance(signals, list) or not signals:
             errors.append(f"{name}: signals must be a non-empty array")
@@ -100,6 +119,9 @@ def validate_policy(policy: dict) -> list[str]:
             if not sid or sid in signal_ids:
                 errors.append(f"{name}: missing or duplicate signal id {sid}")
             signal_ids.add(sid)
+            evidence_audit = audit_signals.get(sid) or {}
+            if not isinstance(evidence_audit.get("matched_card_count"), int) or evidence_audit.get("matched_card_count", 0) <= 0:
+                errors.append(f"{name}/{sid}: selector has no positive match in the acquired card audit")
             if signal.get("role") not in ALLOWED_ROLES:
                 errors.append(f"{name}/{sid}: unsupported role")
             if not isinstance(signal.get("points"), int) or signal["points"] <= 0:
