@@ -546,9 +546,9 @@
             "selector": {
               "all": [
                 {
-                  "field": "oracle_text",
+                  "field": "keywords",
                   "op": "contains",
-                  "value": "firebending"
+                  "value": "Firebending"
                 },
                 {
                   "any": [
@@ -560,7 +560,7 @@
                     {
                       "field": "oracle_text",
                       "op": "contains",
-                      "value": "deal damage"
+                      "value": "deals damage"
                     },
                     {
                       "field": "oracle_text",
