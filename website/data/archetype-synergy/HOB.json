@@ -232,19 +232,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "human-token-maker",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          },
-          {
-            "id": "human-token-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -529,10 +522,13 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "bridge",
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -753,15 +749,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "large-body-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1056,10 +1049,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": []
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     },
     {
@@ -1275,15 +1270,12 @@
         "sample_card_names": []
       },
       "policy_assessment": {
-        "coverage_status": "pending_audit",
-        "matched_roles": [],
-        "note": "",
-        "excluded_unmatched_rules": [
-          {
-            "id": "multiple-land-payoff",
-            "reason": "No acquired card matched this selector in the pinned Scryfall catalog; excluded from executable scoring rather than retaining a speculative rule."
-          }
-        ]
+        "coverage_status": "enabler_and_payoff",
+        "matched_roles": [
+          "enabler",
+          "payoff"
+        ],
+        "note": "Both strategy-enabling and explicit payoff evidence are present in the acquired catalog. Card-level rules remain individually capped and must not be interpreted as proof of deck-level density."
       }
     }
   ],
@@ -1412,11 +1404,6 @@
           ],
           "status": "matched"
         },
-        "human-token-maker": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
-        },
         "second-card-payoff": {
           "matched_card_count": 3,
           "sample_card_names": [
@@ -1425,11 +1412,6 @@
             "Bard the Bowman"
           ],
           "status": "matched"
-        },
-        "human-token-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         },
         "recruit-token-board-payoff": {
           "matched_card_count": 1,
@@ -1476,16 +1458,9 @@
           "status": "matched"
         },
         "sacrifice-conversion": {
-          "matched_card_count": 8,
+          "matched_card_count": 1,
           "sample_card_names": [
-            "The Sackville-Bagginses",
-            "Bolg of the North",
-            "Bolg's Company",
-            "Elvenking's Halls",
-            "Goblin-town",
-            "Iron Hills",
-            "Lake-town",
-            "Mirkwood"
+            "The Sackville-Bagginses"
           ],
           "status": "matched"
         }
@@ -1516,11 +1491,6 @@
             "The Chief Warg"
           ],
           "status": "matched"
-        },
-        "large-body-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       },
       "dwarves": {
@@ -1631,11 +1601,6 @@
             "Thranduil, Sindarin Liege // Silvan Rally"
           ],
           "status": "matched"
-        },
-        "multiple-land-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "no_current_matches"
         }
       }
     }
