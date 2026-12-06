@@ -445,7 +445,7 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
   .site-header{height:auto;min-height:72px;flex-wrap:nowrap;padding:.65rem 0;gap:.55rem}
   .brand{font-size:.61rem;gap:.45rem;letter-spacing:.1em;white-space:nowrap}
   .brand img{width:32px;height:32px}
-  .primary-nav{gap:.45rem}
+  .site-header .primary-nav{flex-wrap:nowrap;gap:.45rem}
   .primary-nav summary{font-size:.78rem}
   .primary-nav .nav-download{padding:.55rem .7rem;font-size:.72rem}
   .nav-menu>summary{padding:.52rem .62rem}
