@@ -1,6 +1,6 @@
 # Project state and accumulated decisions
 
-Last reviewed: 2026-12-03
+Last reviewed: 2026-12-06
 
 This is the durable project handoff, consolidating decisions and findings previously spread across PRs, workflow artifacts, and planning discussions. It complements [steering](PROJECT_STEERING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [decision records](DECISIONS.md), and the [Draft Cockpit UX specification](DRAFT_COCKPIT_UX.md).
 
@@ -29,6 +29,7 @@ Do not describe independent foundations as a complete connected workflow.
 - **PR #108 — CI/CD efficiency (merged):** concurrency cancellation, path-aware validation, SwiftPM build caching, main-only packaging/release, and main/weekly CodeQL scans are implemented. The remaining maintainer work is to exercise the documented change-type matrix and collect comparable timing/cache measurements. See [CI efficiency policy](CI_EFFICIENCY.md).
 - **PR #119 — Card Explorer metrics publication fix (merged):** restored Hugo's default data mount, corrected ECL to Lorwyn Eclipsed, and added rendered-output validation for all four sets. The final revision passed macOS CI, Website CI/Hugo, CodeQL, and Cloudflare preview validation.
 - **PR #120 — workflow operations cleanup (in progress):** add an operator runbook and retire the completed one-time replay-quality audit from the Actions menu. See [workflow runbook](WORKFLOWS.md).
+- **PR #166 — archetype-specific synergy policy (open):** adds initial policy artifacts for HOB/ECL/TDM/TRK/SOS/TLA, displays them on archetype pages, and makes a reviewed per-set policy part of the Ops Integrate gate. All six drafts intentionally remain `needs_review`; no scoring rules or published metrics change. See [archetype synergy specifications](ARCHETYPE_SYNERGY.md).
 
 ## Recent implementation updates (November 25–27)
 
