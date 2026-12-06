@@ -52,7 +52,20 @@ jobs:
                   f"Step 3 is incomplete: add an explicit {code} archetype color mapping "
                   "to scripts/build_set_page.py and merge the reviewed-content PR."
               )
-          print(f"Step 3 complete for {code}: reviewed catalogs and builder taxonomy are present.")
+          synergy_path = Path("website/data/archetype-synergy") / f"{code}.json"
+          if not synergy_path.is_file():
+              raise SystemExit(f"Step 3 is incomplete: create {synergy_path} with one policy per published archetype.")
+          synergy = json.loads(synergy_path.read_text(encoding="utf-8"))
+          archetypes = json.loads(Path("scripts/data/reviewed_archetypes.json").read_text(encoding="utf-8")).get("sets", {}).get(code, {}).get("archetypes", [])
+          spec_names = {entry.get("name") for entry in synergy.get("archetypes", []) if isinstance(entry, dict)}
+          catalog_names = {entry.get("display_name") for entry in archetypes}
+          if synergy.get("schema_version") != 1 or synergy.get("set_code", "").upper() != code:
+              raise SystemExit(f"Step 3 is incomplete: {synergy_path} has an invalid schema or set identity.")
+          if synergy.get("review_status") != "reviewed":
+              raise SystemExit(f"Step 3 is incomplete: {synergy_path} must be human-reviewed (review_status: reviewed).")
+          if not catalog_names or spec_names != catalog_names:
+              raise SystemExit(f"Step 3 is incomplete: synergy archetype names must exactly match the reviewed archetype catalog. Catalog={sorted(catalog_names)} Spec={sorted(spec_names)}")
+          print(f"Step 3 complete for {code}: reviewed catalogs, builder taxonomy, and {len(spec_names)} reviewed archetype synergy policies are present.")
           PY
       - name: Validate builder
         run: python3 -m unittest scripts.test_build_set_page scripts.test_validate_card_explorer_output
