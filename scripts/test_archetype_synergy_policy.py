@@ -47,9 +47,14 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
     def test_modal_modes_do_not_combine_enabler_and_payoff_from_different_modes(self):
         policy = {
             "schema_version": 2, "set_code": "TST",
-            "policy_contract": {"engine": ENGINE, "engine_version": "1.0.0"},
+            "policy_contract": {"engine": ENGINE, "engine_version": "1.0.0",
+                "text_normalization": {"strip_parenthetical_reminder_text": True},
+                "watermark_policy": {"scoring_effect": 0}},
+            "validation_audit": {"source_file": "fixture.json", "card_count": 1,
+                "archetypes": {"modal-test": {"make-token": {"matched_card_count": 1}}}},
             "archetypes": [{
                 "name": "Modal Test", "archetype_id": "modal-test",
+                "policy_assessment": {"coverage_status": "enabler_and_payoff"},
                 "scoring_policy": {
                     "engine": ENGINE, "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
                     "score_bands": [
