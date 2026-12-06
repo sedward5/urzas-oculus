@@ -73,13 +73,14 @@
   const pct = value => value==null?"—":(Number(value)*100).toFixed(1)+"%";
   const cardMetric = card => {
     if (!card) return '<span class="deck-scan-missing">No card data in this draft environment</span>';
-    const score=getScore(card), p=predictiveValue(score), o=observedValue(score);
+    const score=getScore(card);
     const pg=grade(oculusRanks.get(card.id)), lg=grade(landsRanks.get(card.id));
-    const pText=p==null?"—":p.toFixed(2)+"/5";
-    const oText=o==null?"—":pct(o)+" GIH";
-    const sample=score.observed?.gamesInHandCount==null?"":Number(score.observed.gamesInHandCount).toLocaleString()+" GIH copies";
-    return '<div class="deck-scan-metrics"><div class="deck-scan-metric"><span class="deck-scan-metric-label">Oculus</span><strong>'+pg+'</strong><small>'+pText+'</small></div><div class="deck-scan-metric observed"><span class="deck-scan-metric-label">17Lands</span><strong>'+lg+'</strong><small>'+oText+'</small></div></div>' +
-      (sample?'<div class="deck-scan-sample">'+sample+'</div>':(p==null&&o==null?'<div class="deck-scan-sample">No published metrics</div>':''));
+    const oculusIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.2 9.8 20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.2L12 3.5Z M19 2l.8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    const landsIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M5 17V5m1 10 4-4 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7" r="1.5" fill="currentColor"/></svg>';
+    return '<div class="deck-scan-metrics">'+
+      '<div class="deck-scan-metric"><span class="deck-scan-metric-icon score-source-icon" aria-label="Oculus Pick Index">'+oculusIcon+'<span class="metric-tooltip" role="tooltip"><strong>Oculus Pick Index</strong>Experimental blend of baseline power (50%), role value (30%), and synergy potential (20%). A+ through D are percentile bands relative to this draft environment.</span></span><strong>'+pg+'</strong></div>'+
+      '<div class="deck-scan-metric observed"><span class="deck-scan-metric-icon score-source-icon" aria-label="17Lands Pick Index">'+landsIcon+'<span class="metric-tooltip" role="tooltip"><strong>17Lands Pick Index</strong>Relative rank by regularized games-in-hand win rate in the published dataset. Historical outcomes, not a draft-context recommendation.</span></span><strong>'+lg+'</strong></div>'+
+      '</div>';
   };
   function parseExport(text) {
     const decks={main:[],side:[]};
@@ -147,10 +148,13 @@
     const card=item.card;
     const name=card?.name||item.name;
     const img=image(card);
+    const title=card && img
+      ? '<details class="card-preview"><summary>'+esc(name)+'</summary><span class="card-preview-image"><img src="'+esc(img)+'" alt="'+esc(name)+'" loading="lazy" decoding="async"></span></details>'
+      : '<span class="deck-scan-card-name">'+esc(name)+'</span>';
     const meta=card
       ? '<div class="deck-scan-card-cost"><span class="explorer-mana-cost">'+(manaSymbols(manaCost(card))||'<span class="explorer-no-cost">—</span>')+'</span><span class="explorer-card-rarity">'+raritySymbol(card)+'</span></div>'
       : '<div class="deck-scan-card-cost"><span class="deck-scan-printing">'+esc(item.set)+' · '+esc(item.collector)+'</span></div>';
-    return '<article class="deck-scan-card"><div class="deck-scan-card-heading"><strong>'+esc(name)+'</strong>'+(item.quantity>1?'<span class="deck-scan-quantity">'+item.quantity+'x</span>':'')+'</div>'+meta+'<div class="deck-scan-card-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+' card" loading="lazy">':'<div class="deck-scan-no-image">No image</div>')+'</div><div class="deck-scan-card-body">'+cardMetric(card)+'</div></article>';
+    return '<article class="deck-scan-card"><div class="deck-scan-card-heading"><strong>'+title+'</strong>'+(item.quantity>1?'<span class="deck-scan-quantity">'+item.quantity+'x</span>':'')+'</div>'+meta+'<div class="deck-scan-card-body">'+cardMetric(card)+'</div></article>';
   }
   function renderColumns(target,items) {
     if(!items.length){target.innerHTML='<p class="deck-scan-empty">No cards in this section.</p>';return;}
