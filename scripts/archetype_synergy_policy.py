@@ -91,6 +91,11 @@ def _signal_selector(signal: dict, detections: dict | None) -> dict:
 
 def validate_policy(policy: dict, detections: dict | None = None) -> list[str]:
     errors = []
+    if detections is None:
+        try:
+            detections = load_detection_registry()
+        except (OSError, ValueError):
+            detections = None
     if policy.get("schema_version") != 2:
         errors.append("schema_version must be 2")
     if policy.get("policy_bundle_version") != "1.0.0":
