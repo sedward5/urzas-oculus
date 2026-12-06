@@ -112,7 +112,7 @@ The set artifacts preserve the observed distribution and sample card names. For 
 
 ## Audit against the acquired catalogs
 
-The initial policy drafts cover 45 archetypes across six acquired sets and include 165 executable signals. Every set mapping references a globally defined detector. The audit stores the source path, catalog size, matched-card count (including zero), and example card names for every signal.
+The initial policy drafts cover 45 archetypes across six acquired sets and include 169 executable signals. Every set mapping references a globally defined detector. The audit stores the source path, catalog size, matched-card count (including zero), and example card names for every signal.
 
 A detector with zero matches in one set is retained and its zero count is recorded. This can indicate an unused leg or a possible false negative; it is informational evidence, not an automatic rejection or action item.
 
