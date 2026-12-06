@@ -441,7 +441,7 @@ def archetype_synergy_spec_status(root, code):
     valid = (spec.get("schema_version") == 1 and spec.get("set_code", "").upper() == code.upper()
              and bool(names) and len(names) == len(set(names))
              and all(entry.get("strategy_basis") and entry.get("positive_enablers")
-                     and entry.get("positive_payoffs") and entry.get("downside_and_constraints")
+                     and entry.get("positive_payoffs") and entry.get("downside_and_constraints") and entry.get("interaction")
                      and entry.get("modality_rule") for entry in entries if isinstance(entry, dict)))
     if not valid:
         return {"status": "invalid", "review_status": spec.get("review_status", "unknown"),
