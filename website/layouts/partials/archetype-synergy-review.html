@@ -11,8 +11,8 @@
     <p class="synergy-muted">These are shared global detector definitions mapped to this archetype with set-specific roles and weights. Match counts are measured against this set’s acquired catalog. Zero matches are retained as review evidence, not automatically treated as invalid rules.</p>
     <div class="synergy-signals">
       {{ range $policy.signals }}
-        {{ $detector := index $detections .detection_ref }}
         {{ $signal := . }}
+        {{ $detector := index $detections $signal.detection_ref }}
         {{ $signalAudit := index (index $audit $a.archetype_id) $signal.id }}
         <section class="synergy-signal">
           <div class="synergy-signal-heading">
