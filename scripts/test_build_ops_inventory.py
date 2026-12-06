@@ -614,6 +614,18 @@ class OpsInventoryTests(unittest.TestCase):
                 if name == "reviewed_archetypes.json":
                     entry["source_url"] = "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"
                 path.write_text(json.dumps({"sets": {"SOS": entry}}))
+            synergy_dir = root / "website/data/archetype-synergy"
+            synergy_dir.mkdir(parents=True)
+            (synergy_dir / "SOS.json").write_text(json.dumps({
+                "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
+                "evaluation_contract": {"purpose": "test", "positive_credit": "only when connected",
+                    "downside": "record costs", "modality": "alternatives are separate",
+                    "evidence": "use sources", "missing_data": "unknown, not zero", "scope": "set-specific"},
+                "archetypes": [{"name": "Silverquill", "strategy_basis": "target creatures",
+                    "positive_enablers": "targeting spells", "positive_payoffs": "repartee triggers",
+                    "interaction": "the spell targets a creature and triggers repartee",
+                    "downside_and_constraints": "target restrictions", "modality_rule": "alternatives"}],
+            }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
             (page / "_index.md").write_text('---\\ncontent_status: "reviewed"\\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\\n---\\n')
