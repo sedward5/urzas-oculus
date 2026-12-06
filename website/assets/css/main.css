@@ -316,3 +316,66 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
   .deck-scan-metric{gap:.18rem;padding:.22rem .12rem}
   .deck-scan-metric strong{font-size:.68rem}
 }
+
+
+/* Archetype policy review UI */
+.synergy-review{margin:1rem 0 0;border-top:1px solid rgba(140,235,255,.24);padding-top:.8rem}
+.synergy-review>summary{cursor:pointer;list-style:none;color:var(--cyan);font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.55rem}
+.synergy-review>summary::-webkit-details-marker{display:none}
+.synergy-review>summary:before{content:"+";display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;border:1px solid var(--line);border-radius:50%;font-size:1rem}
+.synergy-review[open]>summary:before{content:"−"}
+.synergy-review-body{padding:.8rem 0 .2rem}
+.synergy-review-kicker{color:var(--brass);font-size:.62rem;font-weight:800;letter-spacing:.12em}
+.synergy-review-intro h4,.synergy-review-section h4{margin:.55rem 0;color:var(--mist);font-size:1rem}
+.synergy-review-intro>p,.synergy-review-section>p{color:var(--muted);font-size:.83rem;line-height:1.65}
+.synergy-hypothesis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.synergy-hypothesis-grid section{padding:.75rem;border:1px solid rgba(216,226,239,.1);border-radius:9px;background:rgba(16,29,50,.35)}
+.synergy-hypothesis-grid h5,.synergy-review-section h5{margin:0 0 .35rem;color:var(--pale-brass);font-size:.76rem}
+.synergy-hypothesis-grid p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.55}
+.synergy-review-section{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(216,226,239,.1)}
+.synergy-coverage{padding:.7rem .8rem;border-left:2px solid var(--brass);background:rgba(196,154,82,.07);font-size:.8rem}
+.synergy-coverage strong{display:block;color:var(--pale-brass);text-transform:capitalize;margin-bottom:.2rem}
+.synergy-coverage span,.synergy-muted{color:var(--muted);font-size:.74rem;line-height:1.55}
+.synergy-signals{display:grid;gap:.55rem}
+.synergy-signal{border:1px solid rgba(216,226,239,.12);border-radius:9px;background:rgba(16,29,50,.4);overflow:hidden}
+.synergy-signal>summary{display:flex;align-items:center;gap:.55rem;padding:.7rem;cursor:pointer;list-style:none;font-size:.76rem}
+.synergy-signal>summary::-webkit-details-marker{display:none}
+.synergy-signal>summary strong{overflow-wrap:anywhere}
+.synergy-role-pill{padding:.18rem .42rem;border-radius:4px;background:rgba(53,189,242,.12);color:var(--cyan);font-size:.61rem;text-transform:uppercase;letter-spacing:.06em}
+.role-payoff{background:rgba(196,154,82,.13);color:var(--pale-brass)}
+.role-bridge{background:rgba(140,235,255,.12)}
+.role-support{background:rgba(158,173,193,.13);color:var(--mist)}
+.synergy-points{margin-left:auto;white-space:nowrap;color:var(--pale-brass);font-weight:750}
+.synergy-signal-content{padding:0 .75rem .8rem}
+.synergy-signal-content>p{font-size:.77rem;color:var(--muted);line-height:1.55}
+.synergy-signal-content h5{display:flex;align-items:center;justify-content:space-between;margin:.8rem 0 .4rem}
+.synergy-query,.synergy-query-group{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;padding:.5rem;margin:.35rem 0;border:1px solid rgba(216,226,239,.1);border-radius:6px;background:rgba(38,59,85,.28);font-size:.69rem}
+.synergy-query .query-field{color:var(--cyan);font-weight:700}
+.synergy-query .query-operator{color:var(--muted)}
+.synergy-query code{color:var(--pale-brass);overflow-wrap:anywhere;white-space:normal}
+.synergy-query-group{display:block;padding:.55rem}
+.synergy-query-group>strong{display:block;color:var(--brass);font-size:.63rem;letter-spacing:.06em;margin-bottom:.35rem}
+.synergy-query-group .synergy-query{margin-left:.5rem}
+.synergy-count{color:var(--cyan);font-size:.68rem;font-weight:500}
+.synergy-match-list{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;margin:.3rem 0;list-style:none}
+.synergy-match-list li{padding:.25rem .45rem;border-radius:5px;background:rgba(53,189,242,.08);color:var(--mist);font-size:.67rem}
+.synergy-formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.45rem}
+.synergy-formula>div{min-width:0;padding:.65rem .5rem;border:1px solid var(--line);border-radius:8px;background:rgba(38,59,85,.25)}
+.synergy-formula span,.synergy-cap-grid span,.synergy-score-bands span{display:block;color:var(--brass);font-size:.59rem;letter-spacing:.05em;text-transform:uppercase}
+.synergy-formula strong{display:block;margin:.35rem 0;color:var(--mist);font-size:.72rem}
+.synergy-formula small{display:block;color:var(--muted);font-size:.63rem;line-height:1.4}
+.synergy-formula>b{color:var(--cyan)}
+.synergy-cap-grid,.synergy-score-bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:.65rem 0}
+.synergy-cap-grid>div,.synergy-score-bands>div{padding:.55rem .4rem;border-radius:7px;background:rgba(38,59,85,.28);text-align:center}
+.synergy-cap-grid strong,.synergy-score-bands strong{display:block;margin-top:.2rem;color:var(--mist);font-size:.95rem}
+.synergy-score-bands{grid-template-columns:repeat(auto-fit,minmax(75px,1fr))}
+.synergy-rule-list{padding-left:1.1rem;color:var(--muted);font-size:.72rem;line-height:1.6}
+.synergy-cost-list{padding:0;list-style:none}
+.synergy-cost-list li{padding:.65rem 0;border-top:1px solid rgba(216,226,239,.1)}
+.synergy-cost-list strong{color:var(--mist);font-size:.75rem}
+.synergy-cost-list p{margin:.25rem 0;color:var(--muted);font-size:.7rem;line-height:1.5}
+.synergy-zero{display:inline-block;margin-top:.3rem;color:var(--brass);font-size:.64rem}
+.synergy-watermark-review{padding:.8rem;border:1px dashed var(--line);border-radius:8px}
+.synergy-watermark-review p,.synergy-watermark-review strong{font-size:.72rem;color:var(--muted)}
+.synergy-review-footer{margin-top:1rem;color:var(--muted);font-size:.63rem;overflow-wrap:anywhere}
+@media(max-width:600px){.synergy-hypothesis-grid{grid-template-columns:1fr}.synergy-formula{grid-template-columns:1fr}.synergy-formula>b{transform:rotate(90deg);justify-self:center}.synergy-cap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.synergy-signal>summary{flex-wrap:wrap}}
