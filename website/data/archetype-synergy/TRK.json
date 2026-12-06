@@ -566,17 +566,17 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you sacrifice"
+                  "value": "whenever another creature you control dies"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever a warrior attacks"
+                  "value": "whenever another creature dies"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever one or more creatures attack"
+                  "value": "when this creature dies"
                 }
               ]
             },
@@ -636,12 +636,12 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever a creature you control dies"
+                  "value": "whenever another creature dies"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever another creature you control dies"
+                  "value": "when this creature dies"
                 },
                 {
                   "field": "oracle_text",
@@ -2657,7 +2657,11 @@
       "temporary_mana_window",
       "high_mana_value",
       "modal_choice"
-    ]
+    ],
+    "text_normalization": {
+      "strip_parenthetical_reminder_text": true,
+      "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
+    }
   },
   "watermark_audit": {
     "coverage": 0,
