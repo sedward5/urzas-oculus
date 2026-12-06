@@ -2668,5 +2668,468 @@
     "observed": [],
     "note": "No Scryfall watermark field was present on the acquired TRK cards; watermark provides no lead. Exact printing watermark is absent from the normalized CardRecord contract and is intentionally excluded from scoring selectors.",
     "distribution": {}
+  },
+  "validation_audit": {
+    "source_file": "website/static/data/sets/TRK/scryfall/trk-cards.json",
+    "source_retrieved_at": "2026-11-23T22:42:37.611041+00:00",
+    "card_count": 311,
+    "generated_from": "Scryfall Oracle/type/keyword fields; parenthetical reminder text stripped",
+    "archetypes": {
+      "spacecraft-and-artificers": {
+        "spacecraft-enabler": {
+          "matched_card_count": 17,
+          "sample_card_names": [
+            "Oberth-Class Starship",
+            "U.S.S. Enterprise-A, Free Spirit",
+            "U.S.S. Excelsior, Cutting Edge",
+            "Enterprise NX-01",
+            "H.M.S. Bounty, Unlikely Timeship",
+            "Romulan Bird-of-Prey",
+            "Suurok-Class Science Vessel",
+            "U.S.S. Reliant, From Hell's Heart"
+          ],
+          "status": "matched"
+        },
+        "etb-creature-enabler": {
+          "matched_card_count": 29,
+          "sample_card_names": [
+            "Andromedan Automatons",
+            "Assembly Specialist",
+            "Emergency Medical Hologram",
+            "Excalbian Gamemaster",
+            "Federation Field Medic",
+            "Free Borg Revolutionaries",
+            "Ghost of Illyria",
+            "Vexing Drone"
+          ],
+          "status": "matched"
+        },
+        "station-payoff": {
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Zefram Cochrane, Warp Pioneer",
+            "Hemmer, Fixing What Is Broken"
+          ],
+          "status": "matched"
+        },
+        "artifact-reuse-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "dilemma-control": {
+        "dilemma-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Captain Benjamin Sisko",
+            "The Caretaker",
+            "Jett Reno, Problem Solver",
+            "Melkotian Adjudicator",
+            "Elim Garak, Simple Tailor",
+            "Gabriel Lorca, Mirror Menace",
+            "Obsidian Order Operative",
+            "Tell Me What You See"
+          ],
+          "status": "matched"
+        },
+        "modal-answer-support": {
+          "matched_card_count": 38,
+          "sample_card_names": [
+            "Command Decision",
+            "Federation Field Medic",
+            "Set Phasers to . . .",
+            "Test of Conviction",
+            "Consider the Prime Directive",
+            "Emergency Holographic Crew",
+            "Federation Probe",
+            "Kobayashi Maru Scenario"
+          ],
+          "status": "matched"
+        },
+        "opponent-choice-enabler": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "klingons-and-dies": {
+        "mobilize-enabler": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "warrior-token-enabler": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Cha'DIch Investigator",
+            "Hologram Stalker",
+            "Temporal Conqueror",
+            "The Duras Sisters",
+            "L'Rell, Fierce Visionary"
+          ],
+          "status": "matched"
+        },
+        "attack-death-payoff": {
+          "matched_card_count": 6,
+          "sample_card_names": [
+            "Battle-Scarred Survivalist",
+            "Grand Nagus Zek",
+            "Tenacious Drone",
+            "Munitions Enthusiast",
+            "Starfleet Security",
+            "Gowron, Eager for Battle"
+          ],
+          "status": "matched"
+        },
+        "sacrifice-conversion": {
+          "matched_card_count": 7,
+          "sample_card_names": [
+            "Automated Warfare System",
+            "Blastoneuron",
+            "The Wrath of Khan",
+            "Dal R'El, Augment Orphan",
+            "Gowron, Eager for Battle",
+            "Tea, Earl Grey, Hot",
+            "Artificial Anomaly"
+          ],
+          "status": "matched"
+        },
+        "klingon-body-enabler": {
+          "matched_card_count": 13,
+          "sample_card_names": [
+            "Battle-Scarred Survivalist",
+            "Cha'DIch Investigator",
+            "D'Ghor Bloodletter",
+            "General Chang, Cold Warrior",
+            "Storied Veteran",
+            "Dahar Master",
+            "Munitions Enthusiast",
+            "Targ Wrangler"
+          ],
+          "status": "matched"
+        },
+        "death-trigger-payoff": {
+          "matched_card_count": 6,
+          "sample_card_names": [
+            "Battle-Scarred Survivalist",
+            "Grand Nagus Zek",
+            "Tenacious Drone",
+            "Munitions Enthusiast",
+            "Starfleet Security",
+            "Gowron, Eager for Battle"
+          ],
+          "status": "matched"
+        }
+      },
+      "away-team-landfall": {
+        "explore-enabler": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Captain Kathryn Janeway"
+          ],
+          "status": "matched"
+        },
+        "extra-land-enabler": {
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Captain Kathryn Janeway",
+            "Nog, Ambitious Cadet"
+          ],
+          "status": "matched"
+        },
+        "landfall-payoff": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Captain Michael Burnham",
+            "Exploratory Mission",
+            "Planetary Patrol",
+            "Jake Sisko, War Correspondent",
+            "Saurian Explorer",
+            "Syndicate Liquidators",
+            "Xindi Surveyors",
+            "Cleveland Booker, Empath"
+          ],
+          "status": "matched"
+        },
+        "landfall-doubler": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "doctors-and-counters": {
+        "broad-counter-enabler": {
+          "matched_card_count": 9,
+          "sample_card_names": [
+            "Captain Jean-Luc Picard",
+            "Lt. Cmdr. Geordi La Forge",
+            "Romulan Bird-of-Prey",
+            "Zefram Cochrane, Warp Pioneer",
+            "Sarcophagus, Ship of the Dead",
+            "Dr. Joseph M'Benga",
+            "Engineered Explosives",
+            "U.S.S. Enterprise-D, Galaxy-Class"
+          ],
+          "status": "matched"
+        },
+        "spacecraft-charge-enabler": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Romulan Bird-of-Prey",
+            "Sarcophagus, Ship of the Dead",
+            "U.S.S. Enterprise-D, Galaxy-Class"
+          ],
+          "status": "matched"
+        },
+        "broad-counter-payoff": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Federation Field Medic"
+          ],
+          "status": "matched"
+        },
+        "plus-counter-payoff": {
+          "matched_card_count": 37,
+          "sample_card_names": [
+            "Deanna Troi, Psychic Counsel",
+            "Dr. Beverly Crusher",
+            "Dr. McCoy, Surly Surgeon",
+            "Emergency Medical Hologram",
+            "Excalbian Gamemaster",
+            "Federation Field Medic",
+            "Hologram Janeway",
+            "Pure Energy"
+          ],
+          "status": "matched"
+        }
+      },
+      "borg-artifact-creatures": {
+        "artifact-creature-enabler": {
+          "matched_card_count": 34,
+          "sample_card_names": [
+            "Andromedan Automatons",
+            "Antagonist Incorporator",
+            "Assembly Specialist",
+            "Command Subadjunct",
+            "DOT-7 Repair Squad",
+            "Emergency Medical Hologram",
+            "Free Borg Revolutionaries",
+            "Hologram Janeway"
+          ],
+          "status": "matched"
+        },
+        "artifact-token-enabler": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Grand Nagus Zek",
+            "Quark, Humble Proprietor",
+            "Savvy Profiteer",
+            "Temporal Conqueror",
+            "The Inner Light"
+          ],
+          "status": "matched"
+        },
+        "artifact-creature-payoff": {
+          "matched_card_count": 11,
+          "sample_card_names": [
+            "Antagonist Incorporator",
+            "Command Subadjunct",
+            "Primary Unimatrix Adjunct",
+            "Assault Drone",
+            "Collation Trimatrix",
+            "Collective Drone",
+            "Death Is Irrelevant",
+            "Hive Mind Coprocessor"
+          ],
+          "status": "matched"
+        },
+        "artifact-sacrifice-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        }
+      },
+      "scientists-and-noncreatures": {
+        "scientist-payoff": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Anthropological Mission",
+            "Cetacean Ops",
+            "Romulan Bird-of-Prey",
+            "Academy Instructor",
+            "Tal Shiar Analyst"
+          ],
+          "status": "matched"
+        },
+        "cheap-noncreature-enabler": {
+          "matched_card_count": 55,
+          "sample_card_names": [
+            "70,000 Light-Years from Home",
+            "Antagonist Incorporator",
+            "Assembly Specialist",
+            "Command Decision",
+            "Command Subadjunct",
+            "Emergency Medical Hologram",
+            "Federation Resupply",
+            "The Needs of the Many"
+          ],
+          "status": "matched"
+        },
+        "noncreature-spell-support": {
+          "matched_card_count": 49,
+          "sample_card_names": [
+            "70,000 Light-Years from Home",
+            "Command Decision",
+            "Federation Resupply",
+            "The Needs of the Many",
+            "Oberth-Class Starship",
+            "Pure Energy",
+            "Set Phasers to . . .",
+            "Shields Up!"
+          ],
+          "status": "matched"
+        }
+      },
+      "archaeology-graveyard": {
+        "surveil-enabler": {
+          "matched_card_count": 22,
+          "sample_card_names": [
+            "Emergency Holographic Crew",
+            "Federation Probe",
+            "Jett Reno, Problem Solver",
+            "Test of Priorities",
+            "He's Dead, Jim",
+            "Rogue Artificial Intelligence",
+            "Tal Shiar Operative",
+            "Tell Me What You See"
+          ],
+          "status": "matched"
+        },
+        "self-mill-enabler": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "First Contact",
+            "Temporal Conqueror",
+            "Temporal Anomaly"
+          ],
+          "status": "matched"
+        },
+        "creature-artifact-recursion": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Test of Loyalty",
+            "Amok Time",
+            "Daniels, Temporal Agent"
+          ],
+          "status": "matched"
+        },
+        "graveyard-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "artifact-creature-graveyard-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Test of Loyalty",
+            "Amok Time",
+            "Daniels, Temporal Agent"
+          ],
+          "status": "matched"
+        }
+      },
+      "command-8-total-power": {
+        "officer-enabler": {
+          "matched_card_count": 34,
+          "sample_card_names": [
+            "Brad Boimler, Eager Ensign",
+            "Captain Benjamin Sisko",
+            "Captain Jean-Luc Picard",
+            "Hologram Janeway",
+            "Picard, Leading by Example",
+            "Tactical Officer",
+            "Una Chin-Riley, Number One",
+            "Cetacean Ops"
+          ],
+          "status": "matched"
+        },
+        "team-power-enabler": {
+          "matched_card_count": 12,
+          "sample_card_names": [
+            "Captain Jean-Luc Picard",
+            "Free Borg Revolutionaries",
+            "Test of Conviction",
+            "Assault Drone",
+            "Captain James T. Kirk",
+            "Pah-Wraith",
+            "Red Alert!",
+            "Sarcophagus, Ship of the Dead"
+          ],
+          "status": "matched"
+        },
+        "eight-power-payoff": {
+          "matched_card_count": 7,
+          "sample_card_names": [
+            "Hologram Janeway",
+            "Tactical Officer",
+            "Una Chin-Riley, Number One",
+            "Cantankerous Captain",
+            "La'An Noonien-Singh, Security",
+            "Kirk, Commanding Officer",
+            "Worf, Honor-Bound Warrior"
+          ],
+          "status": "matched"
+        },
+        "officer-payoff": {
+          "matched_card_count": 3,
+          "sample_card_names": [
+            "Captain Benjamin Sisko",
+            "Captain Jean-Luc Picard",
+            "Academy Instructor"
+          ],
+          "status": "matched"
+        }
+      },
+      "strange-new-worlds": {
+        "explore-enabler": {
+          "matched_card_count": 1,
+          "sample_card_names": [
+            "Captain Kathryn Janeway"
+          ],
+          "status": "matched"
+        },
+        "land-name-diversity-enabler": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "no_current_matches"
+        },
+        "land-search-enabler": {
+          "matched_card_count": 5,
+          "sample_card_names": [
+            "Final Frontier",
+            "Genesis Device",
+            "Warp Speed",
+            "Warp Core",
+            "Unexplored Territory"
+          ],
+          "status": "matched"
+        },
+        "land-name-payoff": {
+          "matched_card_count": 13,
+          "sample_card_names": [
+            "Excalbian Gamemaster",
+            "Cloak and Phaser",
+            "Deep Space Scan",
+            "Ensign Pavel Chekov",
+            "Suus Mahna Practitioner",
+            "The Destruction of Praxis",
+            "Pah-Wraith",
+            "Astute Terraformer"
+          ],
+          "status": "matched"
+        }
+      }
+    }
   }
 }
