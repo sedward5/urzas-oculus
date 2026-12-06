@@ -223,7 +223,7 @@ def evaluate_card(card: dict, policy: dict) -> dict:
         score = _score_from_points(total_points, bands)
         full_text = _strip_reminder_text(str(_get(card, "oracle_text") or ""))
         faces = card.get("card_faces") or card.get("cardFaces") or []
-        full_text += "\n" + "\n".join(str(face.get("oracle_text") or face.get("oracleText") or "") for face in faces)
+        full_text += "\n" + "\n".join(_strip_reminder_text(str(face.get("oracle_text") or face.get("oracleText") or "")) for face in faces)
         annotations = []
         for annotation in scoring.get("cost_annotations", []):
             if selector_matches(annotation["selector"], card, full_text):
