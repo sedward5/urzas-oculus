@@ -574,24 +574,26 @@
             "rationale": "Connects the temporary combat mana to an immediate spell or effect."
           },
           {
-            "id": "attack-payoff",
+            "id": "firebending-spell-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "whenever you cast a spell while"
+            },
+            "rationale": "Fire Lord Azula explicitly converts the attack window into a copied spell; this is a payoff, unlike Firebending's temporary mana alone."
+          },
+          {
+            "id": "firebending-sacrifice-payoff",
             "role": "payoff",
             "points": 1,
             "selector": {
-              "any": [
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever this creature attacks"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever one or more creatures attack"
-                }
-              ]
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "whenever you sacrifice another permanent"
             },
-            "rationale": "Rewards the attack sequence."
+            "rationale": "Zhao converts a sacrifice during the aggro plan into a team-wide power increase."
           }
         ],
         "role_caps": {
@@ -2574,7 +2576,11 @@
       "temporary_mana_window",
       "high_mana_value",
       "modal_choice"
-    ]
+    ],
+    "text_normalization": {
+      "strip_parenthetical_reminder_text": true,
+      "note": "Selectors run against Oracle rules text with parenthetical reminder text removed. Scryfall keywords remain available as structured fields. This prevents reminder examples such as Clue sacrifice/draw text from creating false matches."
+    }
   },
   "watermark_audit": {
     "coverage": 126,
