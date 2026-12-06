@@ -97,7 +97,7 @@
       if(card && normalizeName(card.name)!==normalizeName(name)) card=null;
       if(!card) {
         const candidates=byName.get(normalizeName(name))||[];
-        if(candidates.length===1) card=candidates[0];
+        if(candidates.length===1 || (candidates.length>1 && candidates.every(candidate=>candidate.oracle_id===candidates[0].oracle_id))) card=candidates[0];
       }
       const existing=decks[section].find(item=>(card&&item.card?.id===card.id)||(!card&&!item.card&&item.name===name&&item.set===set&&item.collector===collector));
       if(existing) existing.quantity+=quantity;
@@ -106,17 +106,30 @@
     }
     return {decks,parsed,ignored};
   }
+  const encodeUnknown = item => {
+    const bytes = new TextEncoder().encode(JSON.stringify({name:item.name,set:item.set,collector:item.collector,quantity:item.quantity}));
+    let binary = "";
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"");
+  };
+  const decodeUnknown = value => {
+    const binary = atob(value.replace(/-/g,"+").replace(/_/g,"/") + "=".repeat((4-value.length%4)%4));
+    const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  };
   function encodeItems(items) {
     return items.map(item => item.card
       ? item.card.id+"~"+item.quantity
-      : "x~"+encodeURIComponent(item.name).replace(/~/g,"%7E")+"~"+item.set+"~"+encodeURIComponent(item.collector).replace(/~/g,"%7E")+"~"+item.quantity
+      : "x~"+encodeUnknown(item)
     ).join(",");
   }
   function decodeItems(value) {
     if(!value)return [];
     return value.split(",").map(token=>{
       const parts=token.split("~");
-      if(parts[0]==="x"&&parts.length>=5) return {card:null,name:decodeURIComponent(parts[1]),set:parts[2],collector:decodeURIComponent(parts[3]),quantity:Math.max(1,Number(parts[4])||1)};
+      if(parts[0]==="x"&&parts[1]) {
+        try { const item=decodeUnknown(parts[1]); return {card:null,...item}; } catch(error) { return null; }
+      }
       const card=byId.get(parts[0]);
       return card?{card,name:card.name,set:String(card.set||"").toUpperCase(),collector:String(card.collector_number||""),quantity:Math.max(1,Number(parts[1])||1)}:null;
     }).filter(Boolean);
