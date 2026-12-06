@@ -7,7 +7,10 @@ import json
 import re
 from pathlib import Path
 
-try:\n    from scripts.archetype_synergy_policy import load_detection_registry, selector_matches\nexcept ModuleNotFoundError:  # Direct script execution from the repository root.\n    from archetype_synergy_policy import load_detection_registry, selector_matches
+try:
+    from scripts.archetype_synergy_policy import load_detection_registry, selector_matches
+except ModuleNotFoundError:  # Direct script execution from the repository root.
+    from archetype_synergy_policy import load_detection_registry, selector_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 WEBSITE = ROOT / "website"
