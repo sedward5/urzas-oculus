@@ -88,6 +88,31 @@
               ]
             },
             "rationale": "Rewards the counters or Spirit tokens produced by Endure."
+          },
+          {
+            "id": "modified-board-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "creatures you control with +1/+1 counters"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever a creature you control with a counter"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever you put a +1/+1 counter on a creature"
+                }
+              ]
+            },
+            "rationale": "Rewards the modified creature board created by Endure's counter mode."
           }
         ],
         "role_caps": {
@@ -807,9 +832,18 @@
             "role": "enabler",
             "points": 1,
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "create a token"
+              "all": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "token"
+                }
+              ]
             },
             "rationale": "Creates additional bodies for the go-wide plan."
           },
@@ -857,6 +891,31 @@
               ]
             },
             "rationale": "Explicitly rewards token production."
+          },
+          {
+            "id": "mobilize-attack-payoff",
+            "role": "payoff",
+            "points": 1,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever a creature you control attacks"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever one or more creatures you control attack"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "whenever a token you control attacks"
+                }
+              ]
+            },
+            "rationale": "Rewards the attack event that creates Mobilize tokens; broad attack text is supporting unless paired with a stronger token payoff."
           }
         ],
         "role_caps": {
@@ -1300,14 +1359,18 @@
             "selector": {
               "any": [
                 {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "create a token"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever another creature you control dies"
+                  "all": [
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "create"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "token"
+                    }
+                  ]
                 },
                 {
                   "field": "oracle_text",
