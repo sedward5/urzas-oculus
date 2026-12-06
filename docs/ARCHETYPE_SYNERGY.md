@@ -171,3 +171,42 @@ The LLM may draft the artifact and audit. It must not mark its own work reviewed
 - [What 17Lands Taught Us About Urza's Oculus](../website/content/blog/07-what-17lands-taught-us-about-urzas-oculus.md)
 - [Reviewed card guide relationships](reviewed-card-catalog.md)
 - [17Lands metric semantics audit](17lands-metric-semantics.md)
+
+
+## Global detection registry and set-specific mapping (engine 1.2.0)
+
+Reusable card-function detections live in the shared registry at
+`website/data/global-synergy-detections.json`. The six acquired set policies
+reference these definitions by stable `detection_ref`; they no longer duplicate
+the selector body in each archetype signal.
+
+The registry owns the deterministic selector. The set policy owns the context:
+archetype, role (enabler/payoff/bridge/support), points, rationale, role caps,
+and modal scoring. A detector can therefore be reused by multiple archetypes
+and sets without implying that it has the same strategic value everywhere.
+The registry records origin examples to make the initial migration traceable;
+these are provenance hints, not restrictions on future reuse.
+
+### Coverage and unused legs
+
+Every detector remains valid independently of whether it matches cards in a
+particular set. Set audits preserve the observed match count, including zero.
+A zero-match leg is an observation and a possible false-negative lead; it is
+not automatically deleted, treated as a negative relationship, or made an
+action item. Missing evidence remains unknown, never zero-value synergy.
+No detector is required to match in every set or archetype.
+
+The current registry was bootstrapped by deduplicating the reviewed selectors
+from the six acquired policies. This establishes a shared source of truth
+without pretending that every detector is universally relevant. Future
+detector additions should be authored as reusable functional detections, then
+mapped only where an archetype strategy supports the relationship.
+
+### TRK review interpretation
+
+The TRK observations remain in the set-specific archetype mappings. They are
+not all promoted as universal strategy rules: broad charge-counter support,
+Officer token production, Planet-token creation, nonbasic-land support, and
+other TRK-specific evidence retain their TRK rationale and mapping. The
+global registry stores the underlying reusable card-function query; TRK's
+archetype mapping explains why that function matters in Star Trek.
