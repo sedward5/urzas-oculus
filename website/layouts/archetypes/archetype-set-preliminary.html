@@ -3,7 +3,7 @@
 {{ $scryfall := readFile .Params.scryfall_cards_path | transform.Unmarshal }}
 {{ $overview := index $evidence.overview_images 0 }}
 {{ $setCode := upper .Params.set_code }}
-{{ $synergySet := index site.Data.archetype_synergy $setCode }}
+{{ $synergySet := index (index site.Data "archetype-synergy") $setCode }}
 {{ $cardsByName := dict }}
 {{ range $scryfall.cards }}
   {{ $cardsByName = merge $cardsByName (dict .name .) }}
