@@ -146,8 +146,8 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .explorer-no-cost{color:var(--muted)}
 .explorer-card-rarity{display:inline-flex;align-items:center;justify-content:center;width:1.2rem;height:1.2rem;flex:0 0 1.2rem}
 .explorer-rarity-symbol{display:block;width:1.05rem;height:1.05rem;object-fit:contain}
-.explorer-rarity-symbol[data-rarity="common"]{filter:grayscale(1) brightness(1.45)}
-.explorer-rarity-symbol[data-rarity="uncommon"]{filter:grayscale(1) brightness(1.9)}
+.explorer-rarity-symbol[data-rarity="common"]{filter:brightness(0) invert(1) drop-shadow(1px 0 0 #26364d) drop-shadow(-1px 0 0 #26364d) drop-shadow(0 1px 0 #26364d) drop-shadow(0 -1px 0 #26364d)}
+.explorer-rarity-symbol[data-rarity="uncommon"]{filter:brightness(0) saturate(100%) invert(78%) sepia(5%) saturate(230%) hue-rotate(176deg) brightness(96%) contrast(90%)}
 .explorer-rarity-symbol[data-rarity="rare"]{filter:brightness(0) saturate(100%) invert(82%) sepia(30%) saturate(590%) hue-rotate(2deg) brightness(95%) contrast(88%)}
 .explorer-rarity-symbol[data-rarity="mythic"]{filter:brightness(0) saturate(100%) invert(58%) sepia(85%) saturate(1114%) hue-rotate(342deg) brightness(103%) contrast(101%)}
 .explorer-rarity-label{font-size:.65rem;color:var(--muted);text-transform:capitalize}
