@@ -114,7 +114,7 @@ The set artifacts preserve the observed distribution and sample card names. For 
 
 The initial policy drafts cover 45 archetypes across six acquired sets and include 165 executable signals. Every retained signal must match at least one card in the pinned acquired Scryfall catalog. The audit stores the source path, catalog size, matched-card count, and example card names for every signal.
 
-Signals with no matches are removed from the executable policy and recorded under `policy_assessment.excluded_unmatched_rules`. This prevents speculative or currently irrelevant selectors from silently entering scoring.
+A detector with zero matches in one set is retained and its zero count is recorded. This can indicate an unused leg or a possible false negative; it is informational evidence, not an automatic rejection or action item.
 
 Two important findings from this audit:
 
@@ -150,7 +150,7 @@ Integrate is complete only when:
 1. The official archetype taxonomy and source guide are reviewed.
 2. Every archetype has a deterministic `scoring_policy`.
 3. Every selector uses the supported portable grammar.
-4. Every retained selector has positive matches in the acquired Scryfall audit.
+4. Every set mapping resolves to a valid global detector, and its audit preserves a non-negative match count (including zero).
 5. Watermark evidence is recorded separately and has zero scoring effect.
 6. Costs, conditional thresholds, and modal alternatives are handled explicitly.
 7. The reference evaluator and policy tests pass.
