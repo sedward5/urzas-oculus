@@ -152,6 +152,7 @@ class OpsInventoryTests(unittest.TestCase):
                 "schema_version": 1, "set_code": "SOS", "review_status": "reviewed",
                 "archetypes": [{"name": "Silverquill", "strategy_basis": "target creatures",
                     "positive_enablers": "targeting spells", "positive_payoffs": "repartee triggers",
+                    "interaction": "the spell targets a creature and triggers repartee",
                     "downside_and_constraints": "target restrictions", "modality_rule": "alternatives"}],
             }))
             page = root / "website/content/archetypes/sos"
