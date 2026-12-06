@@ -46,9 +46,23 @@
             "role": "enabler",
             "points": 1,
             "selector": {
-              "field": "oracle_text",
-              "op": "contains",
-              "value": "put a +1/+1 counter on"
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "put a +1/+1 counter"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "distribute three +1/+1 counters"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "distribute +1/+1 counters"
+                }
+              ]
             },
             "rationale": "Adds the exact positive counter resource."
           },
@@ -62,6 +76,17 @@
               "value": "create a 1/1 white spirit creature token"
             },
             "rationale": "Creates the exact Spirit token mode of Endure."
+          },
+          {
+            "id": "counter-trigger-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "whenever one or more counters are put on a creature you control"
+            },
+            "rationale": "Stalwart Successor explicitly rewards counters being placed on your creatures; this is the direct payoff for Endure and counter-distribution enablers."
           }
         ],
         "role_caps": {
@@ -938,6 +963,57 @@
               ]
             },
             "rationale": "Creates additional bodies for the go-wide plan."
+          },
+          {
+            "id": "mobilize-death-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "whenever this creature or another creature you control dies"
+            },
+            "rationale": "Venerated Stormsinger rewards the deaths of Mobilize tokens and other creatures."
+          },
+          {
+            "id": "token-sacrifice-draw-bridge",
+            "role": "bridge",
+            "points": 1,
+            "selector": {
+              "all": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "sacrifice a token"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "draw a card"
+                }
+              ]
+            },
+            "rationale": "Hardened Tactician converts expendable Mobilize tokens into cards."
+          },
+          {
+            "id": "sacrifice-for-removal-bridge",
+            "role": "bridge",
+            "points": 1,
+            "selector": {
+              "all": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "sacrifice a creature"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile target creature or planeswalker"
+                }
+              ]
+            },
+            "rationale": "Worthy Cost converts a disposable creature into removal; its additional cost is recorded, not treated as a free benefit."
           }
         ],
         "role_caps": {
@@ -1197,7 +1273,7 @@
                 {
                   "field": "power",
                   "op": "gte",
-                  "value": 4
+                  "value": 3
                 }
               ]
             },
@@ -1227,6 +1303,26 @@
               ]
             },
             "rationale": "Rewards repeated or copied spell sequences."
+          },
+          {
+            "id": "harmonize-token-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "all": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Harmonize"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "create a"
+                }
+              ]
+            },
+            "rationale": "Harmonize cards such as Mammoth Bellow turn graveyard access and creature-powered cost reduction into a board presence."
           }
         ],
         "role_caps": {
@@ -1869,6 +1965,28 @@
               ]
             },
             "rationale": "Can replace itself or preserve resources while sequencing; this is support unless tied to spell-cast text."
+          },
+          {
+            "id": "three-color-spell-mana-enabler",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "field": "oracle_text",
+              "op": "contains",
+              "value": "add {u}{r}{w}"
+            },
+            "rationale": "Narset's Rebuke produces three colors of mana after resolving, enabling a second spell in the same turn."
+          },
+          {
+            "id": "prowess-payoff",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "field": "keywords",
+              "op": "contains",
+              "value": "Prowess"
+            },
+            "rationale": "Jeskai Brushmaster converts each noncreature spell into a combat benefit, rewarding the two-spell sequence."
           }
         ],
         "role_caps": {
