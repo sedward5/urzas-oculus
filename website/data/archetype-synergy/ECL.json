@@ -90,22 +90,22 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever a creature becomes tapped"
+                  "value": "whenever this creature becomes tapped"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever one or more creatures become tapped"
+                  "value": "whenever a merfolk you control becomes tapped"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you tap a creature"
+                  "value": "whenever you tap a merfolk"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever an opponent's creature becomes tapped"
+                  "value": "whenever one or more merfolk become tapped"
                 }
               ]
             },
@@ -407,6 +407,45 @@
               ]
             },
             "rationale": "Converts the counter mechanic into a tangible advantage."
+          },
+          {
+            "id": "counter-removal-conversion",
+            "role": "payoff",
+            "points": 2,
+            "selector": {
+              "all": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "remove a counter from this creature"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "draw a card"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "tap target creature"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "return target creature"
+                    },
+                    {
+                      "field": "oracle_text",
+                      "op": "contains",
+                      "value": "create a token"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rationale": "Converts the -1/-1 counters placed on the creature into a useful repeatable effect."
           }
         ],
         "role_caps": {
@@ -1093,7 +1132,37 @@
         "engine": "urzas-oculus-archetype-synergy-policy",
         "signals": [
           {
-            "id": "land-entry-enabler",
+            "id": "graveyard-loading-enabler",
+            "role": "enabler",
+            "points": 2,
+            "selector": {
+              "any": [
+                {
+                  "field": "keywords",
+                  "op": "contains",
+                  "value": "Mill"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "mill "
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "discard a card"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "put the top card of your library into your graveyard"
+                }
+              ]
+            },
+            "rationale": "Moves cards into the graveyard; discard is only useful when the discarded card can be used there."
+          },
+          {
+            "id": "graveyard-reuse-enabler",
             "role": "enabler",
             "points": 2,
             "selector": {
@@ -1101,49 +1170,29 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "you may play an additional land"
+                  "value": "return target creature card from your graveyard"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "put a land card from your hand onto the battlefield"
+                  "value": "cast this spell from your graveyard"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "search your library for a land card"
+                  "value": "you may play cards from your graveyard"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "return target land card from your graveyard to your hand"
+                  "value": "return target card from your graveyard"
                 }
               ]
             },
-            "rationale": "Increases land access or land-entry frequency; ordinary mana production alone is not landfall synergy."
+            "rationale": "Makes graveyard cards usable resources."
           },
           {
-            "id": "landfall-payoff",
-            "role": "payoff",
-            "points": 2,
-            "selector": {
-              "any": [
-                {
-                  "field": "keywords",
-                  "op": "contains",
-                  "value": "Landfall"
-                },
-                {
-                  "field": "oracle_text",
-                  "op": "contains",
-                  "value": "whenever a land enters the battlefield under your control"
-                }
-              ]
-            },
-            "rationale": "Explicitly rewards land entry."
-          },
-          {
-            "id": "multiple-land-payoff",
+            "id": "graveyard-payoff",
             "role": "payoff",
             "points": 2,
             "selector": {
@@ -1151,21 +1200,46 @@
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever you play a land"
+                  "value": "for each creature card in your graveyard"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "whenever one or more lands enter"
+                  "value": "whenever one or more cards leave your graveyard"
                 },
                 {
                   "field": "oracle_text",
                   "op": "contains",
-                  "value": "second land each turn"
+                  "value": "whenever a creature card is put into your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "creature cards in your graveyard get"
                 }
               ]
             },
-            "rationale": "Explicitly rewards repeated land plays or entries."
+            "rationale": "Explicitly rewards graveyard contents or movement."
+          },
+          {
+            "id": "graveyard-exile-payoff",
+            "role": "payoff",
+            "points": 1,
+            "selector": {
+              "any": [
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile a card from your graveyard"
+                },
+                {
+                  "field": "oracle_text",
+                  "op": "contains",
+                  "value": "exile target card from your graveyard"
+                }
+              ]
+            },
+            "rationale": "Uses graveyard exile as a resource only when an explicit benefit is attached."
           }
         ],
         "role_caps": {
