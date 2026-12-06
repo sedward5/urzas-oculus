@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "set_code": "TRK",
+  "set_name": "Star Trek",
+  "source_url": "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide",
+  "spec_version": "0.1.0",
+  "review_status": "needs_review",
+  "status_note": "Initial policy draft from the published ten-pair archetype page. TRK's taxonomy is currently preliminary; review exact card identities and source wording before promotion.",
+  "evaluation_contract": {
+    "purpose": "Define archetype-specific evidence interpretation for synergy potential. This is a policy artifact, not a card list or a live scoring implementation.",
+    "positive_credit": "Award positive synergy only when a card is a plausible enabler, payoff, or bridge in a documented interaction. Identify the role and the interaction; do not count mechanic mentions.",
+    "downside": "Record costs, restrictions, timing, color/curve pressure, resource consumption, and fragility separately. A mechanic that is a cost or condition is not positive synergy by default.",
+    "modality": "Evaluate each mode as an alternative. Credit flexibility once when it materially broadens useful coverage; never sum mutually exclusive modes as simultaneous roles.",
+    "evidence": "Ground archetype definitions in the cited Wizards guide and card-level assignments in exact Oracle text plus retained source evidence. Mark uncertainty; do not infer card relationships from color identity or archetype labels.",
+    "missing_data": "Missing evidence is unknown, never zero and never a negative relationship.",
+    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review."
+  },
+  "archetypes": [
+    {
+      "name": "Spacecraft and Artificers",
+      "strategy_basis": "Build a board of creatures with enter-the-battlefield abilities, then use them to station Spacecraft. Protect your vessels while they come online.",
+      "positive_enablers": "Creatures with useful enters abilities, cheap bodies that can station, artifact/Spacecraft support, and protection or repair effects.",
+      "positive_payoffs": "Payoffs for stationing, Spacecraft becoming creatures, artifact synergies, and ETB creatures whose value is reused or amplified.",
+      "downside_and_constraints": "A Spacecraft is not automatically a creature or payoff at every point. Account for stationing requirements, time to come online, and whether the body can safely attack. ETB value is not multiplied unless an effect repeats it.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Dilemma Control",
+      "strategy_basis": "Use modal spells to choose between proactive and reactive plays, control the opponent, and reward yourself for facing dilemmas.",
+      "positive_enablers": "Flexible modal interaction, ways to present or trigger dilemmas, and cheap reactive spells that preserve options.",
+      "positive_payoffs": "Payoffs for dilemmas, opponent choices, or choosing/casting modal spells; control effects that convert flexible answers into card or tempo advantage.",
+      "downside_and_constraints": "Modal flexibility is alternative value: evaluate each mode separately, then credit coverage/flexibility once. Never sum mutually exclusive modes as simultaneous roles. A narrow answer remains narrow.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Klingons and Dies",
+      "strategy_basis": "Attack with hasty Klingon Warrior tokens, then sacrifice creatures for additional value. Some cards reward your creatures for dying.",
+      "positive_enablers": "Hasty token production, Warrior token makers, disposable creatures, and sacrifice outlets.",
+      "positive_payoffs": "Payoffs for attacking, Warrior/Klingon presence, sacrificing, or creatures dying; outlets that convert tokens into value.",
+      "downside_and_constraints": "Do not double-count the same token as both an attacker and sacrificed resource unless the sequence is plausible. Haste matters only for the turn created; sacrifice costs need fodder.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Away Team Landfall",
+      "strategy_basis": "Explore with Starfleet away teams and trigger landfall abilities. Some cards can double those triggers.",
+      "positive_enablers": "Explore effects, extra land plays, land search/replay, and ways to create multiple land entries.",
+      "positive_payoffs": "Landfall payoffs and cards that multiply landfall triggers; explore effects only when they materially help land drops or landfall sequencing.",
+      "downside_and_constraints": "Explore is not itself a land drop. Track whether a land is actually played or enters. A trigger doubler is valuable only with reliable landfall density.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Doctors and Counters",
+      "strategy_basis": "Support creatures with counters. Phlox cares about counters of any kind, including charge counters on Spacecraft.",
+      "positive_enablers": "Counter placement of relevant types, counter movement, Spacecraft charge-counter production, and creatures that carry counters.",
+      "positive_payoffs": "Payoffs that check counters broadly, +1/+1 counters, or charge counters; effects that convert counter accumulation into stats or value.",
+      "downside_and_constraints": "Respect exact counter type wording. A card that checks +1/+1 counters does not automatically interact with charge counters. Spacecraft charge counters may be an enabler for broad-counter payoffs but not for narrow ones.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Borg Artifact Creatures",
+      "strategy_basis": "Establish a board of artifact creatures, grow their power, and sacrifice artifacts when they have outlived their usefulness.",
+      "positive_enablers": "Artifact creature density, artifact token production, artifact growth/counter effects, and expendable artifacts.",
+      "positive_payoffs": "Payoffs for artifact creatures, artifacts entering/leaving, artifact sacrifice, or growing artifact-creature power.",
+      "downside_and_constraints": "Artifacts that are not creatures may support artifact-count payoffs but not artifact-creature payoffs. Sacrifice is a cost unless the card replaces the artifact or triggers a benefit.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Scientists and Noncreatures",
+      "strategy_basis": "Use low-cost noncreature spells to trigger scientist payoffs. Spacecraft artifacts also count as noncreature spells.",
+      "positive_enablers": "Cheap noncreature spells, instants/sorceries, and Spacecraft casts that satisfy the exact trigger condition.",
+      "positive_payoffs": "Scientist payoffs and effects triggered by casting noncreature spells; cards that reward multiple such casts.",
+      "downside_and_constraints": "A permanent becoming a creature later does not change what it was when cast. Count the cast type at the relevant event. A single spell triggers one cast event even if it has multiple effects.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Archaeology Graveyard",
+      "strategy_basis": "Fill your graveyard with creatures and artifacts, then reuse them. Repeatable surveil helps stock the graveyard and find what you need.",
+      "positive_enablers": "Self-mill, surveil, discard, sacrifice of creatures/artifacts, and effects that put relevant card types into the graveyard.",
+      "positive_payoffs": "Recursion and payoffs for creature/artifact cards in graveyard; cards that reward surveil or reuse from graveyard.",
+      "downside_and_constraints": "Surveil is selection plus optional graveyard setup, not unconditional card advantage. Track the card type needed by each payoff. Exiling a card can conflict with later recursion.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Command 8+ Total Power",
+      "strategy_basis": "Build a wide board of Officers and reach eight or more total power. Clear blockers to let your team through.",
+      "positive_enablers": "Officer/token production, efficient bodies, power boosts, and effects that add multiple bodies or pump the team.",
+      "positive_payoffs": "Payoffs that check eight or more total power, Officer presence, or successful attacks after clearing blockers.",
+      "downside_and_constraints": "Power threshold is aggregate, not a single creature's power. Temporary pumps count only at the check. A removal spell is support if it clears a blocker, not a direct threshold enabler.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    },
+    {
+      "name": "Strange New Worlds",
+      "strategy_basis": "Explore differently named lands to support the strange new worlds ability word. Off-color Planet and Anomaly lands can still contribute.",
+      "positive_enablers": "Explore, access to distinct land names, land search, and off-color Planet/Anomaly lands that satisfy the exact land-name condition.",
+      "positive_payoffs": "Payoffs that count differently named lands or trigger from the relevant land-name diversity condition.",
+      "downside_and_constraints": "Do not treat basic land count or generic landfall as equivalent to distinct land names. Off-color lands may enable a condition but can impose mana costs; model fixing and deck-building tension.",
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+    }
+  ]
+}
