@@ -1,0 +1,31 @@
+{{ $policy := .scoring_policy }}
+{{ $assessment := .policy_assessment }}
+<details class="synergy-rule-details">
+  <summary>Deterministic card signals · {{ len $policy.signals }} rules</summary>
+  <p class="synergy-assessment">Current card-pool coverage: <strong>{{ replace $assessment.coverage_status "_" " " }}</strong>. {{ $assessment.note }}</p>
+  <ul class="synergy-signal-list">
+    {{ range $policy.signals }}
+      <li>
+        <span class="synergy-signal-role">{{ .role | title }} · +{{ .points }}</span>
+        <code>{{ .id }}</code>
+        <p>{{ .rationale }}</p>
+        <details class="synergy-selector">
+          <summary>Selector</summary>
+          <pre><code>{{ jsonify .selector }}</code></pre>
+        </details>
+      </li>
+    {{ end }}
+  </ul>
+  <p class="synergy-modal-note"><strong>Modal rule:</strong> {{ $policy.modal_policy.review_note }}</p>
+  {{ with .watermark_audit }}
+    <div class="synergy-watermark">
+      <strong>Watermark research · never scored</strong>
+      {{ if .applicable_watermarks }}
+        <p>Potential taxonomy lead: {{ delimit .applicable_watermarks ", " }}.</p>
+        {{ with .sample_card_names }}<p>Example printings: {{ delimit . ", " }}.</p>{{ end }}
+      {{ else }}
+        <p>No direct one-to-one watermark mapping is established for this archetype.</p>
+      {{ end }}
+    </div>
+  {{ end }}
+</details>
