@@ -22,7 +22,8 @@
       "positive_enablers": "Low-cost flyers, additional flying creatures, team pumps, and protection for evasive threats.",
       "positive_payoffs": "Payoffs that reward flying creatures or turn a wide flying board into lethal damage.",
       "downside_and_constraints": "Flying alone is not synergy. A pump effect is more valuable with sufficient evasive bodies; consider mana cost and whether the effect protects or only boosts.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Blue-Black Draw Two",
@@ -30,7 +31,8 @@
       "positive_enablers": "Clue production, cheap card draw, instant-speed draw, and ways to generate resources while drawing.",
       "positive_payoffs": "Payoffs triggered by drawing a second card each turn; cards that reward Clue use or waterbend while preserving draw-two cadence.",
       "downside_and_constraints": "One draw-two event should not be counted as two separate draw triggers. Sacrificing a Clue for waterbend is not also drawing from that Clue. Include the mana/tempo cost of waiting to cash it in.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Black-Red Fire Nation Aggro",
@@ -38,7 +40,8 @@
       "positive_enablers": "Firebending sources, token production, cheap burn/combat spells, and spells that can use temporary mana in the same turn.",
       "positive_payoffs": "Payoffs for attacking, token count, firebending, or efficient spells cast with temporary mana.",
       "downside_and_constraints": "Temporary mana expires; treat it as a timing constraint. Token production and firebending are related but not interchangeable. A high-cost spell may be a poor outlet if it cannot be cast that turn.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Red-Green Earth Rumble Ramp",
@@ -46,7 +49,8 @@
       "positive_enablers": "Land acceleration, earthbend effects, counter placement, and ways to protect animated lands.",
       "positive_payoffs": "Payoffs for power four or greater, modified creatures, land creatures, and land animation; effects that reward large creatures.",
       "downside_and_constraints": "An animated land is exposed to creature removal and may be unavailable as a mana source while attacking. Counters on lands are relevant only while they are creatures or to broad-counter payoffs.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Green-White Allies",
@@ -54,7 +58,8 @@
       "positive_enablers": "Ally density, token makers that create Allies, and repeatable Ally entry effects.",
       "positive_payoffs": "Payoffs for Ally count, Ally ETB, and team-wide effects that scale with Allies.",
       "downside_and_constraints": "Generic creature tokens do not count as Allies unless their subtype says so. A one-time Ally maker is not repeatable; evaluate density and board vulnerability.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "White-Black Sacrifice",
@@ -62,7 +67,8 @@
       "positive_enablers": "Disposable creatures, death-trigger creatures, token makers, and sacrifice outlets.",
       "positive_payoffs": "Payoffs for sacrificing or creatures dying; outlets that convert fodder into cards, removal, damage, or mana.",
       "downside_and_constraints": "A death trigger is not automatically a sacrifice payoff. A sacrifice outlet needs both fodder and a meaningful conversion. Account for the sacrificed creature's lost board value.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Blue-Red Combat Lessons",
@@ -70,7 +76,8 @@
       "positive_enablers": "Lesson density, discard/loot, low-cost Lessons, and spells that improve combat or enable attacks.",
       "positive_payoffs": "Payoffs for Lessons in graveyard, Lesson casts, or combat effects that scale with Lessons.",
       "downside_and_constraints": "Discarding a Lesson is useful only if it enables a graveyard payoff or later cast. Count actual Lessons, not every noncreature spell. Combat support is distinct from Lesson synergy.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Black-Green +1/+1 Counters",
@@ -78,7 +85,8 @@
       "positive_enablers": "Earthbend, counter placement, counter movement, and creatures that naturally enter with +1/+1 counters.",
       "positive_payoffs": "Payoffs for +1/+1 counters, modified creatures, counter placement, or counter totals.",
       "downside_and_constraints": "Only +1/+1 counters satisfy narrow +1/+1 wording. Earthbend's land animation and counter placement are coupled; do not award two full enabler bonuses for one action.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Red-White Go-Wide Aggro",
@@ -86,7 +94,8 @@
       "positive_enablers": "Ally token makers, cheap attackers, combat tricks, and efficient ways to add multiple attackers.",
       "positive_payoffs": "Payoffs for attacking with multiple creatures, tokens/Allies, and effects that punish or exploit blocks.",
       "downside_and_constraints": "A token is not automatically an Ally. Combat tricks are conditional support and may be card disadvantage; evaluate whether they create a profitable attack rather than counting them as permanent board growth.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     },
     {
       "name": "Green-Blue Ramp and Lessons",
@@ -94,7 +103,8 @@
       "positive_enablers": "Land ramp, extra land plays, Lesson access, and card selection that finds the payoff.",
       "positive_payoffs": "Payoffs explicitly tied to lands played, ramp thresholds, or the named Lesson/Haiku plan.",
       "downside_and_constraints": "Ramp is not itself a payoff. A payoff that requires a long setup needs curve and survival context. Do not infer a generic Lesson synergy from the archetype name alone.",
-      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles."
+      "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
+      "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy."
     }
   ]
 }
