@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "registry_id": "urza-oculus-global-synergy-detections",
-  "registry_version": "1.0.0",
+  "registry_version": "1.1.0",
   "detections": {
     "det-7db3f53d": {
       "selector": {
