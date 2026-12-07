@@ -2646,7 +2646,7 @@
     "archetypes": {
       "white-blue-flyers": {
         "flying-body-enabler": {
-          "matched_card_count": 24,
+          "matched_card_count": 26,
           "sample_card_names": [
             "Aang, the Last Airbender",
             "Appa, Loyal Sky Bison",
@@ -2681,14 +2681,26 @@
           "status": "matched"
         },
         "exile-cast-payoff": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "zero_match"
+          "matched_card_count": 2,
+          "sample_card_names": [
+            "Appa, Steadfast Guardian",
+            "Fire Lord Zuko"
+          ],
+          "status": "matched"
         },
         "etb-value-enabler": {
-          "matched_card_count": 0,
-          "sample_card_names": [],
-          "status": "zero_match"
+          "matched_card_count": 68,
+          "sample_card_names": [
+            "Aang, the Last Airbender",
+            "Aang's Iceberg",
+            "Airbender Ascension",
+            "Appa, Steadfast Guardian",
+            "Earth Kingdom Jailer",
+            "Glider Kids",
+            "Glider Staff",
+            "Invasion Reinforcements"
+          ],
+          "status": "matched"
         }
       },
       "blue-black-draw-two": {
@@ -2770,11 +2782,15 @@
           "status": "matched"
         },
         "temporary-mana-outlet": {
-          "matched_card_count": 3,
+          "matched_card_count": 7,
           "sample_card_names": [
+            "The Legend of Roku // Avatar Roku",
             "Ran and Shaw",
+            "Zuko, Exiled Prince",
             "Fire Lord Azula",
-            "Fire Lord Zuko"
+            "Fire Lord Zuko",
+            "Sun Warriors",
+            "Vindictive Warden"
           ],
           "status": "matched"
         },

@@ -2001,7 +2001,7 @@
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\bcreate\\\\s+(?:a|one|two|three|four|five|six|seven|eight|nine|ten|\\\\d+)\\\\s+[^.\\\\n]{0,100}\\\\b(?:creature )?tokens?\\\\b[^.\\\\n]{0,50}\\\\bflying\\\\b"
+            "value": "\\bcreate\\s+(?:a|one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\\s+[^.\\n]{0,100}\\b(?:creature )?tokens?\\b[^.\\n]{0,50}\\bflying\\b"
           }
         ]
       },
@@ -2168,7 +2168,7 @@
               {
                 "field": "oracle_text",
                 "op": "matches",
-                "value": "(?m)^\\\\s*\\\\{[^}\\\\n]+\\\\}\\\\s*:"
+                "value": "(?m)^\\s*\\{[^}\\n]+\\}\\s*:"
               }
             ]
           }
@@ -3210,7 +3210,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\b(?:whenever you cast a spell from exile|whenever a permanent you control enters from exile)\\\\b"
+        "value": "\\b(?:whenever you cast a spell from exile|whenever a permanent you control enters from exile)\\b"
       },
       "origin_examples": [
         "TLA/white-blue-flyers/exile-cast-payoff"
@@ -3220,7 +3220,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\bwhen (?:this (?:creature|enchantment|artifact|permanent|vehicle|aura|equipment)|(?!(?:another|a|one|each|any|this|target|you)\\\\b)[a-z][a-z'’ -]{1,40}) enters\\\\b"
+        "value": "\\bwhen (?:this (?:creature|enchantment|artifact|permanent|vehicle|aura|equipment)|(?!(?:another|a|one|each|any|this|target|you)\\b)[a-z][a-z'’ -]{1,40}) enters\\b"
       },
       "origin_examples": [
         "TLA/white-blue-flyers/etb-value-enabler"
