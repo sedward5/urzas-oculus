@@ -4,23 +4,23 @@
     <span>URZA'S <strong>OCULUS</strong></span>
   </a>
   <nav class="primary-nav" aria-label="Primary navigation">
-    <details class="nav-group nav-sets">
-      <summary>Sets</summary>
-      <div class="nav-submenu">
-        <a href="{{ "archetypes/" | relURL }}">All sets</a>
-        {{ with site.GetPage "archetypes" }}
-          {{ range .Sections.ByTitle }}
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{ end }}
-        {{ end }}
-      </div>
-    </details>
     <a class="nav-download" href="{{ site.Params.downloadURL }}">Download</a>
     <details class="nav-menu">
       <summary aria-label="Open navigation menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></summary>
       <div class="nav-menu-panel">
         <a href="{{ "/" | relURL }}">Overview</a>
         <a href="{{ "blog/" | relURL }}">Journal</a>
+        <details class="nav-group nav-sets">
+          <summary>Sets</summary>
+          <div class="nav-submenu">
+            <a href="{{ "archetypes/" | relURL }}">All sets</a>
+            {{ with site.GetPage "archetypes" }}
+              {{ range .Sections.ByTitle }}
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{ end }}
+            {{ end }}
+          </div>
+        </details>
         <details class="nav-group nav-about">
           <summary>About</summary>
           <div class="nav-submenu">
