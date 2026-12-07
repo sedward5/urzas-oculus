@@ -2453,7 +2453,7 @@
         ]
       },
       "origin_examples": [
-        "TLA/blue-red-combat-lessons/combat-support"
+        "TLA/blue-red-combat-lessons/combat-tempo-support"
       ]
     },
     "det-68e4ff49": {
@@ -3214,6 +3214,16 @@
       },
       "origin_examples": [
         "TLA/white-blue-flyers/exile-cast-payoff"
+      ]
+    },
+    "det-a11b3c03": {
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\\\bwhen (?:this (?:creature|enchantment|artifact|permanent|vehicle|aura|equipment)|(?!(?:another|a|one|each|any|this|target|you)\\\\b)[a-z][a-z'’ -]{1,40}) enters\\\\b"
+      },
+      "origin_examples": [
+        "TLA/white-blue-flyers/etb-value-enabler"
       ]
     }
   }

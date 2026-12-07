@@ -47,7 +47,7 @@
           },
           {
             "id": "airbend-enabler",
-            "role": "enabler",
+            "role": "bridge",
             "points": 1,
             "rationale": "Airbend can temporarily remove opposing permanents or reset your own ETB permanents; only the latter creates repeatable value when the replay cost is supportable.",
             "detection_ref": "det-a11b3c01"
@@ -58,6 +58,13 @@
             "points": 2,
             "rationale": "Rewards casting spells from exile or having permanents enter from exile; in WU, Appa, Steadfast Guardian is the key payoff for replaying your own airbent permanents.",
             "detection_ref": "det-a11b3c02"
+          },
+          {
+            "id": "etb-value-enabler",
+            "role": "bridge",
+            "points": 1,
+            "rationale": "Provides a useful enter-the-battlefield effect that Airbend can retrigger by temporarily exiling and replaying a friendly permanent. This is only valuable when the deck also has an Airbend effect and can pay the {2} recast cost.",
+            "detection_ref": "det-a11b3c03"
           }
         ],
         "role_caps": {
@@ -2674,6 +2681,11 @@
           "status": "matched"
         },
         "exile-cast-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "zero_match"
+        },
+        "etb-value-enabler": {
           "matched_card_count": 0,
           "sample_card_names": [],
           "status": "zero_match"
