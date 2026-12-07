@@ -570,14 +570,14 @@
             "id": "instant-speed-outlet",
             "role": "bridge",
             "points": 1,
-            "rationale": "Instants and Flash spells can be cast during combat and spend temporary Firebending mana. This is a timing opportunity, not a guarantee that every card is a good outlet.",
+            "rationale": "Instant and Flash cards can be played during combat, making them timing-compatible candidates for temporary Firebending mana. The deck still needs to meet colored costs; this is not a claim that every instant is a good outlet.",
             "detection_ref": "det-a11b3c04"
           },
           {
             "id": "activated-mana-outlet",
             "role": "bridge",
             "points": 1,
-            "rationale": "Activated abilities without an 'Activate only as a sorcery' restriction can use temporary combat mana. The ability still needs a useful effect and a payable cost.",
+            "rationale": "Activated abilities with a generic or red mana cost can spend Firebending mana during combat, unless explicitly restricted to sorcery timing. Tap-only or sacrifice-only abilities are not mana outlets.",
             "detection_ref": "det-a11b3c05"
           }
         ],
@@ -2839,16 +2839,16 @@
           "status": "matched"
         },
         "activated-mana-outlet": {
-          "matched_card_count": 51,
+          "matched_card_count": 40,
           "sample_card_names": [
             "Curious Farm Animals",
             "Path to Redemption",
             "Team Avatar",
             "Water Tribe Captain",
-            "The Mechanist, Aerial Artisan",
-            "North Pole Patrol",
             "Waterbending Scroll",
-            "The Fire Nation Drill"
+            "The Fire Nation Drill",
+            "June, Bounty Hunter",
+            "Merchant of Many Hats"
           ],
           "status": "matched"
         }

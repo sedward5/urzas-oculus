@@ -3249,7 +3249,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "(?m)^\\s*\\{[^}\\n]+\\}[^:\\n]*:(?![^\\n]*\\bactivate only as a sorcery\\b)[^\\n]*"
+        "value": "(?m)^\\s*(?=[^:\\n]*\\{(?:[0-9]+|X|R|[0-9]+/R|R/[WUBRG])\\})\\{[^}\\n]+\\}[^:\\n]*:(?![^\\n]*\\bactivate only as a sorcery\\b)[^\\n]*"
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/activated-mana-outlet"

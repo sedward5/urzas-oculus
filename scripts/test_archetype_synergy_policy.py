@@ -268,6 +268,14 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
             "oracle_text": "{5}: Create a 1/1 white Ally creature token."
         }))
         self.assertFalse(selector_matches(ability_selector, {
+            "type_line": "Creature", "keywords": ["Firebending"],
+            "oracle_text": "{T}: Untap target creature."
+        }))
+        self.assertTrue(selector_matches(ability_selector, {
+            "type_line": "Creature", "keywords": ["Firebending"],
+            "oracle_text": "{T}, {2}: Draw a card."
+        }))
+        self.assertFalse(selector_matches(ability_selector, {
             "type_line": "Land", "keywords": [],
             "oracle_text": "{1}{R}, {T}: Target creature you control gains firebending 4 until end of turn. Activate only as a sorcery."
         }))
