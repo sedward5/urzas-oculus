@@ -782,7 +782,7 @@
             "role": "enabler",
             "points": 1,
             "rationale": "Provides land resources to animate; ordinary ramp is support.",
-            "detection_ref": "det-8e348ab6"
+            "detection_ref": "det-d86051a6"
           },
           {
             "id": "power-threshold-payoff",
@@ -1281,7 +1281,7 @@
             "role": "bridge",
             "points": 2,
             "rationale": "Converts fodder into material value.",
-            "detection_ref": "det-49bb9bb7"
+            "detection_ref": "det-f2b2daf9"
           }
         ],
         "role_caps": {
