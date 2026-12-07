@@ -1715,7 +1715,7 @@
             "role": "payoff",
             "points": 2,
             "rationale": "Rewards cards leaving your graveyard, including recursion, Beam Me Up, and graveyard activations.",
-            "detection_ref": "det-09094653"
+            "detection_ref": "det-94ee7882"
           }
         ],
         "role_caps": {
