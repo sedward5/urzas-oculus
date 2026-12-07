@@ -160,6 +160,48 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
             "oracle_text": "Create two 1/1 red Officer creature tokens.",
         }))
 
+    def test_sos_and_trk_share_regex_detections_with_expanded_coverage(self):
+        registry = load_detection_registry()["detections"]
+        sos = self.load_policy("SOS")
+        trk = self.load_policy("TRK")
+
+        def signal(policy, archetype_id, signal_id):
+            archetype = next(a for a in policy["archetypes"] if a["archetype_id"] == archetype_id)
+            return next(s for s in archetype["scoring_policy"]["signals"] if s["id"] == signal_id)
+
+        shared_load = signal(sos, "lorehold-flashback-excavation", "graveyard-loading-enabler")["detection_ref"]
+        self.assertEqual(shared_load, signal(trk, "archaeology-graveyard", "graveyard-loading-enabler")["detection_ref"])
+        shared_death = signal(sos, "witherbloom-lifegain-swarm", "death-and-sacrifice-payoff")["detection_ref"]
+        self.assertEqual(shared_death, signal(trk, "klingons-and-dies", "death-and-sacrifice-payoff")["detection_ref"])
+        shared_surveil = signal(sos, "lorehold-flashback-excavation", "surveil-enabler")["detection_ref"]
+        self.assertEqual(shared_surveil, signal(trk, "archaeology-graveyard", "surveil-enabler")["detection_ref"])
+
+        targeted = signal(sos, "silverquill-repartee-aggro", "targeted-spell-enabler")["detection_ref"]
+        self.assertTrue(selector_matches(registry[targeted]["selector"], {
+            "type_line": "Instant", "oracle_text": "Target creature you control gets +0/+3 and gains hexproof until end of turn.",
+        }))
+        pest = signal(sos, "witherbloom-lifegain-swarm", "pest-token-enabler")["detection_ref"]
+        self.assertTrue(selector_matches(registry[pest]["selector"], {
+            "type_line": "Creature", "oracle_text": "When this creature dies, create two 1/1 black and green Pest creature tokens.",
+        }))
+        self.assertTrue(selector_matches(registry[shared_load]["selector"], {
+            "type_line": "Sorcery", "oracle_text": "Draw three cards, then discard two cards.",
+        }))
+        self.assertTrue(selector_matches(registry[shared_load]["selector"], {
+            "type_line": "Sorcery", "oracle_text": "Mill four cards.", "keywords": ["Mill"],
+        }))
+        self.assertFalse(selector_matches(registry[shared_load]["selector"], {
+            "type_line": "Sorcery", "oracle_text": "Each opponent discards a card.",
+        }))
+        self.assertTrue(selector_matches(registry[shared_death]["selector"], {
+            "type_line": "Creature", "oracle_text": "Whenever a creature you control with power or toughness 1 or less dies, draw a card.",
+        }))
+        self.assertTrue(selector_matches(registry[shared_death]["selector"], {
+            "type_line": "Creature", "oracle_text": "When this creature dies, create a token.",
+        }))
+        self.assertNotIn("det-9dfdd9a8", registry)
+        self.assertNotIn("det-fa5f7016", registry)
+
     def test_zero_match_global_detector_is_valid_and_retained(self):
         policy = self.load_policy("TRK")
         archetype = policy["archetypes"][0]
