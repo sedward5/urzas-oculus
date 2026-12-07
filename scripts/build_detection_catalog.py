@@ -125,17 +125,6 @@ def build_catalog(root: Path = ROOT) -> dict:
                 ]
                 if not signals:
                     continue
-                matching_cards = []
-                selector = entry["selector"]
-                for card in cards:
-                    if selector_matches(selector, card, _normalized_oracle_text(card)):
-                        matching_cards.append({
-                            "name": card.get("name") or "Unknown card",
-                            "image": _card_image(card),
-                            "url": card.get("scryfall_uri") or "",
-                        })
-                # Card identity is the card name within a set; this avoids duplicate printings.
-                unique = {item["name"]: item for item in matching_cards}
                 mapped_archetypes.append({
                     "name": archetype.get("name") or archetype.get("archetype_id") or "Unknown archetype",
                     "colors": archetype_colors.get(archetype.get("name", ""), ""),
@@ -150,21 +139,27 @@ def build_catalog(root: Path = ROOT) -> dict:
                         }
                         for signal in signals
                     ],
-                    "cards": sorted(unique.values(), key=lambda item: item["name"].casefold()),
                 })
             if mapped_archetypes:
-                all_cards = {
-                    item["name"]: item
-                    for archetype in mapped_archetypes
-                    for item in archetype["cards"]
-                }
-                if all_cards:
+                matching_cards = []
+                selector = entry["selector"]
+                for card in cards:
+                    if selector_matches(selector, card, _normalized_oracle_text(card)):
+                        matching_cards.append({
+                            "name": card.get("name") or "Unknown card",
+                            "image": _card_image(card),
+                            "url": card.get("scryfall_uri") or "",
+                        })
+                # Card identity is the card name within a set; this avoids duplicate printings.
+                unique_cards = {item["name"]: item for item in matching_cards}
+                if unique_cards:
                     entry["sets"].append({
                         "code": set_code,
                         "name": set_name,
                         "icon_url": f"https://svgs.scryfall.io/sets/{set_code.lower()}.svg",
-                        "card_count": len(all_cards),
+                        "card_count": len(unique_cards),
                         "archetypes": mapped_archetypes,
+                        "cards": sorted(unique_cards.values(), key=lambda item: item["name"].casefold()),
                     })
 
     for entry in aggregate.values():
