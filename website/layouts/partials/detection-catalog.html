@@ -1,0 +1,60 @@
+{{ $catalog := index site.Data "detection-catalog" }}
+{{ if not $catalog }}
+  <p class="detection-empty">The detection catalog has not been generated yet.</p>
+{{ else }}
+  <section class="detection-catalog" aria-label="Global synergy detections">
+    <p class="detection-catalog-intro">{{ $catalog.detection_count }} unique global detections are currently registered. Each entry starts collapsed so you can scan the registry without wading through every card match.</p>
+    <div class="detection-catalog-list">
+      {{ range $catalog.detections }}
+        <details class="detection-entry">
+          <summary>
+            <span class="detection-entry-name">{{ .name }}</span>
+            <span class="detection-entry-counts">
+              <span class="detection-count">{{ .set_count }} {{ if eq .set_count 1 }}set{{ else }}sets{{ end }}</span>
+              <span class="detection-count">{{ .card_count }} {{ if eq .card_count 1 }}card match{{ else }}card matches{{ end }}</span>
+            </span>
+          </summary>
+          <div class="detection-entry-body">
+            <p class="detection-entry-id">{{ .id }}</p>
+            {{ if .sets }}
+              {{ range .sets }}
+                <section class="detection-set">
+                  <div class="detection-set-heading">
+                    <h3>{{ .name }}</h3>
+                    <span>{{ .code }} · {{ .card_count }} unique matching {{ if eq .card_count 1 }}card{{ else }}cards{{ end }}</span>
+                  </div>
+                  {{ range .archetypes }}
+                    <section class="detection-archetype">
+                      <div class="detection-archetype-heading">
+                        <h4>{{ .name }}</h4>
+                      </div>
+                      <div class="detection-role-list">
+                        {{ range .signals }}
+                          <span class="detection-role">{{ .role | title }} · +{{ .points }}</span>
+                        {{ end }}
+                      </div>
+                      {{ range .signals }}
+                        {{ with .rationale }}<p class="detection-signal-rationale">{{ . }}</p>{{ end }}
+                      {{ end }}
+                      {{ if .cards }}
+                        <ul class="detection-card-list">
+                          {{ range .cards }}
+                            <li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>
+                          {{ end }}
+                        </ul>
+                      {{ else }}
+                        <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
+                      {{ end }}
+                    </section>
+                  {{ end }}
+                </section>
+              {{ end }}
+            {{ else }}
+              <p class="detection-empty">No acquired set currently has a matching card for this detector. The detector remains in the shared registry for future sets and review.</p>
+            {{ end }}
+          </div>
+        </details>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

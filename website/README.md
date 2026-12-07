@@ -24,7 +24,7 @@ hugo --minify --destination public
 Configure the Pages project with:
 
 - **Root directory:** `website`
-- **Build command:** `python3 ../scripts/generate_website_archetype_pages.py && hugo --minify`
+- **Build command:** `python3 ../scripts/generate_website_archetype_pages.py && python3 ../scripts/build_detection_catalog.py && hugo --minify`
 - **Build output directory:** `public`
 - **Environment variable:** `HUGO_VERSION` set to the version used by `.github/workflows/website-ci.yml`
 

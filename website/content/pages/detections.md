@@ -1,0 +1,10 @@
+---
+title: "Global Synergy Detections"
+description: "Explore every reusable Urza's Oculus card detection, the sets and archetypes that use it, and the matching cards."
+---
+
+The detection registry is the shared vocabulary behind archetype synergy analysis. Each detector describes a reusable card characteristic. Set policies decide where that characteristic matters and whether it acts as an enabler, payoff, bridge, or support.
+
+Counts below are calculated against the acquired Scryfall card catalogs. A card is counted once per set for a detector, even when that detector supports more than one archetype in that set. Expand a detection to see its set-by-set assignments and matching cards.
+
+{{< detection-catalog >}}
