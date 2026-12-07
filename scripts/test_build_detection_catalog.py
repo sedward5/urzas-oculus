@@ -56,7 +56,9 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             self.assertEqual(detector["sets"][0]["icon_url"], "https://svgs.scryfall.io/sets/abc.svg")
             self.assertEqual(detector["sets"][0]["archetypes"][0]["colors"], "U")
             self.assertEqual(detector["sets"][0]["archetypes"][0]["signals"][0]["selector"]["value"], "draw a card")
-            self.assertEqual(detector["sets"][0]["archetypes"][0]["cards"][0]["name"], "Card One")
+            self.assertEqual(detector["sets"][0]["cards"][0]["name"], "Card One")
+            self.assertEqual(detector["sets"][0]["card_count"], 1)
+            self.assertNotIn("cards", detector["sets"][0]["archetypes"][0])
 
     def test_zero_match_detection_remains_in_catalog(self):
         with tempfile.TemporaryDirectory() as temp:
