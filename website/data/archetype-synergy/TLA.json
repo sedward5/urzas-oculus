@@ -565,6 +565,20 @@
             "points": 1,
             "rationale": "Zhao converts a sacrifice during the aggro plan into a team-wide power increase.",
             "detection_ref": "det-fde7c577"
+          },
+          {
+            "id": "instant-speed-outlet",
+            "role": "bridge",
+            "points": 1,
+            "rationale": "Instants and Flash spells can be cast during combat and spend temporary Firebending mana. This is a timing opportunity, not a guarantee that every card is a good outlet.",
+            "detection_ref": "det-a11b3c04"
+          },
+          {
+            "id": "activated-mana-outlet",
+            "role": "bridge",
+            "points": 1,
+            "rationale": "Activated abilities without an 'Activate only as a sorcery' restriction can use temporary combat mana. The ability still needs a useful effect and a payable cost.",
+            "detection_ref": "det-a11b3c05"
           }
         ],
         "role_caps": {
@@ -2807,6 +2821,34 @@
             "Pirate Peddlers",
             "Sandbender Scavengers",
             "Zhao, Ruthless Admiral"
+          ],
+          "status": "matched"
+        },
+        "instant-speed-outlet": {
+          "matched_card_count": 44,
+          "sample_card_names": [
+            "Energybending",
+            "Zuko's Exile",
+            "Aang's Iceberg",
+            "Airbender's Reversal",
+            "Airbending Lesson",
+            "Appa, Steadfast Guardian",
+            "Enter the Avatar State",
+            "Fancy Footwork"
+          ],
+          "status": "matched"
+        },
+        "activated-mana-outlet": {
+          "matched_card_count": 51,
+          "sample_card_names": [
+            "Curious Farm Animals",
+            "Path to Redemption",
+            "Team Avatar",
+            "Water Tribe Captain",
+            "The Mechanist, Aerial Artisan",
+            "North Pole Patrol",
+            "Waterbending Scroll",
+            "The Fire Nation Drill"
           ],
           "status": "matched"
         }
