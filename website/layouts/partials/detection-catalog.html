@@ -42,17 +42,20 @@
                                   </section>
                                 {{ end }}
                               </div>
-                              {{ if .cards }}
-                                <ul class="detection-card-list">
-                                  {{ range .cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
-                                </ul>
-                              {{ else }}
-                                <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
-                              {{ end }}
                             </section>
                           {{ end }}
                         </section>
                       {{ end }}
+                      <section class="detection-set-matches">
+                        <h4>Matched cards <span>{{ .card_count }}</span></h4>
+                        {{ if .cards }}
+                          <ul class="detection-card-list">
+                            {{ range .cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
+                          </ul>
+                        {{ else }}
+                          <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
+                        {{ end }}
+                      </section>
                     {{ else }}
                       <p class="detection-empty">No acquired set currently has a matching card for this detector. The detector remains in the shared registry for future sets and review.</p>
                     {{ end }}
