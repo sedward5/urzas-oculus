@@ -297,7 +297,7 @@
             "role": "payoff",
             "points": 2,
             "rationale": "Explicitly rewards the second spell cast in a turn.",
-            "detection_ref": "det-8ed43594"
+            "detection_ref": "det-6d0a0170"
           },
           {
             "id": "cheap-spell-enabler",
@@ -566,7 +566,7 @@
             "role": "payoff",
             "points": 2,
             "rationale": "Explicitly rewards the directional event of cards leaving the graveyard.",
-            "detection_ref": "det-7bb100b3"
+            "detection_ref": "det-94ee7882"
           }
         ],
         "role_caps": {

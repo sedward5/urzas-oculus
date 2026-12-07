@@ -33,6 +33,24 @@ def _card_image(card: dict) -> str:
     return ""
 
 
+def _load_archetype_colors(root: Path, set_code: str) -> dict[str, str]:
+    """Read archetype color identities from the Hugo set-page front matter."""
+    page = root / "website/content/archetypes" / set_code.lower() / "_index.md"
+    if not page.is_file():
+        return {}
+    colors: dict[str, str] = {}
+    current_name = ""
+    for line in page.read_text(encoding="utf-8").splitlines():
+        name_match = re.match(r"""^\s*-\s+name:\s*["\']?(.*?)["\']?\s*$""", line)
+        if name_match:
+            current_name = name_match.group(1).strip().strip("\"\'")
+            continue
+        color_match = re.match(r"""^\s+colors:\s*["\']?([WUBRG]*)["\']?\s*$""", line)
+        if current_name and color_match:
+            colors[current_name] = color_match.group(1)
+            current_name = ""
+    return colors
+
 def _display_name(detector_id: str, examples: list[str], signal_names: dict[str, str]) -> str:
     for example in examples:
         signal_id = example.rsplit("/", 1)[-1]
@@ -67,6 +85,7 @@ def build_catalog(root: Path = ROOT) -> dict:
             continue
         cards = _load_cards(cards_path)
         set_name = policy.get("set_name") or set_code
+        archetype_colors = _load_archetype_colors(root, set_code)
 
         for archetype in policy.get("archetypes", []):
             archetype_name = archetype.get("name") or archetype.get("archetype_id") or "Unknown archetype"
@@ -100,9 +119,12 @@ def build_catalog(root: Path = ROOT) -> dict:
                 unique = {item["name"]: item for item in matching_cards}
                 mapped_archetypes.append({
                     "name": archetype.get("name") or archetype.get("archetype_id") or "Unknown archetype",
+                    "colors": archetype_colors.get(archetype.get("name", ""), ""),
                     "signals": [
                         {
                             "name": signal.get("id", ""),
+                            "detection_ref": detector_id,
+                            "selector": entry["selector"],
                             "role": signal.get("role", "support"),
                             "points": signal.get("points", 0),
                             "rationale": signal.get("rationale", ""),
@@ -121,6 +143,7 @@ def build_catalog(root: Path = ROOT) -> dict:
                     entry["sets"].append({
                         "code": set_code,
                         "name": set_name,
+                        "icon_url": f"https://svgs.scryfall.io/sets/{set_code.lower()}.svg",
                         "card_count": len(all_cards),
                         "archetypes": mapped_archetypes,
                     })

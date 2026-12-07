@@ -1080,7 +1080,7 @@
             "role": "payoff",
             "points": 1,
             "rationale": "Rewards counter growth after Increment resolves.",
-            "detection_ref": "det-7eba8f53"
+            "detection_ref": "det-246ff191"
           }
         ],
         "role_caps": {
