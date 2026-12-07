@@ -557,10 +557,10 @@
             "detection_ref": "det-8592931b"
           },
           {
-            "id": "pest-sacrifice-payoff",
+            "id": "death-and-sacrifice-payoff",
             "role": "payoff",
             "points": 1,
-            "rationale": "Converts Pest fodder into value.",
+            "rationale": "Rewards creature deaths and token sacrifice, including the Pest fodder loop.",
             "detection_ref": "det-bb4ce8c7"
           }
         ],
@@ -811,6 +811,13 @@
             "points": 1,
             "rationale": "Stocks flashback cards in the graveyard.",
             "detection_ref": "det-9d1f3d59"
+          },
+          {
+            "id": "surveil-enabler",
+            "role": "enabler",
+            "points": 1,
+            "detection_ref": "det-ebfca814",
+            "rationale": "Surveil provides selection and can stock flashback cards in the graveyard; it is a lighter enabler because it does not guarantee a card is put there."
           },
           {
             "id": "graveyard-leave-payoff",
@@ -1503,16 +1510,16 @@
           "status": "matched"
         },
         "targeted-spell-enabler": {
-          "matched_card_count": 10,
+          "matched_card_count": 16,
           "sample_card_names": [
             "Honorbound Page // Forum's Favor",
             "Interjection",
             "Practiced Offense",
             "Quill-Blade Laureate // Twofold Intent",
+            "Chase Inspiration",
             "Encouraging Aviator // Jump",
             "Dissection Practice",
-            "Last Gasp",
-            "Ancestral Anger"
+            "Last Gasp"
           ],
           "status": "matched"
         }
@@ -1563,10 +1570,11 @@
       },
       "witherbloom-lifegain-swarm": {
         "pest-token-enabler": {
-          "matched_card_count": 4,
+          "matched_card_count": 5,
           "sample_card_names": [
             "Moseo, Vein's New Dean",
             "Send in the Pest",
+            "Pestbrood Sloth",
             "Essenceknit Scholar",
             "Lluwen, Exchange Student // Pest Friend"
           ],
@@ -1600,10 +1608,16 @@
           ],
           "status": "matched"
         },
-        "pest-sacrifice-payoff": {
-          "matched_card_count": 1,
+        "death-and-sacrifice-payoff": {
+          "matched_card_count": 7,
           "sample_card_names": [
-            "Cauldron of Essence"
+            "Arnyn, Deathbloom Botanist",
+            "Rabid Attack",
+            "Ambitious Augmenter",
+            "Pestbrood Sloth",
+            "Cauldron of Essence",
+            "Colossus of the Blood Age",
+            "Scolding Administrator"
           ],
           "status": "matched"
         }
@@ -1624,16 +1638,16 @@
           "status": "matched"
         },
         "graveyard-loading-enabler": {
-          "matched_card_count": 17,
+          "matched_card_count": 22,
           "sample_card_names": [
+            "Transcendent Archaic",
             "Exhibition Tidecaller",
+            "Jadzi, Steward of Fate // Oracle's Gift",
             "Muse Seeker",
+            "Spellbook Seeker // Careful Study",
             "Forum Necroscribe",
             "Ral Zarek, Guest Lecturer",
-            "Tragedy Feaster",
-            "Charging Strifeknight",
-            "Rubble Rouser",
-            "Seize the Spoils"
+            "Tragedy Feaster"
           ],
           "status": "matched"
         },
@@ -1646,6 +1660,20 @@
             "Hardened Academic",
             "Kirol, History Buff // Pack a Punch",
             "Spirit Mascot"
+          ],
+          "status": "matched"
+        },
+        "surveil-enabler": {
+          "matched_card_count": 17,
+          "sample_card_names": [
+            "Owlin Historian",
+            "Stone Docent",
+            "Banishing Betrayal",
+            "Muse's Encouragement",
+            "Textbook Tabulator",
+            "Grave Researcher // Reanimate",
+            "Ral Zarek, Guest Lecturer",
+            "Unsubtle Mockery"
           ],
           "status": "matched"
         }
