@@ -73,6 +73,43 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             self.assertEqual(catalog["detections"][0]["roles"], [])
             self.assertEqual(catalog["detections"][0]["card_count"], 0)
 
+    def test_catalog_strips_parenthetical_reminder_text_before_matching(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "website/data/archetype-synergy").mkdir(parents=True)
+            (root / "website/data").mkdir(exist_ok=True)
+            (root / "website/static/data/sets/ABC/scryfall").mkdir(parents=True)
+            (root / "website/content/archetypes/abc").mkdir(parents=True)
+            (root / "website/content/archetypes/abc/_index.md").write_text(
+                'archetypes:\\n  - name: "Blue Tempo"\\n    colors: "U"\\n', encoding="utf-8"
+            )
+            (root / "website/data/global-synergy-detections.json").write_text(json.dumps({
+                "registry_version": "test",
+                "detections": {"det-reminder": {
+                    "selector": {"field": "oracle_text", "op": "contains", "value": "sacrifice this token"},
+                    "origin_examples": ["ABC/blue/reminder-only"]
+                }}
+            }), encoding="utf-8")
+            (root / "website/data/archetype-synergy/ABC.json").write_text(json.dumps({
+                "set_code": "ABC", "set_name": "Example Set", "archetypes": [{
+                    "name": "Blue Tempo", "scoring_policy": {"signals": [{
+                        "id": "reminder-only", "detection_ref": "det-reminder",
+                        "role": "support", "points": 1, "rationale": "Test reminder normalization."
+                    }]}
+                }]
+            }), encoding="utf-8")
+            (root / "website/static/data/sets/ABC/scryfall/abc-cards.json").write_text(json.dumps({
+                "cards": [{
+                    "name": "Clue Maker", "type_line": "Artifact",
+                    "oracle_text": 'Create a Clue token. (It\'s an artifact with "{2}, Sacrifice this token: Draw a card.")'
+                }]
+            }), encoding="utf-8")
+            catalog = build_catalog(root)
+            detector = catalog["detections"][0]
+            self.assertEqual(detector["card_count"], 0)
+            self.assertEqual(detector["set_count"], 0)
+            self.assertEqual(detector["roles"], ["support"])
+
 
 if __name__ == "__main__":
     unittest.main()

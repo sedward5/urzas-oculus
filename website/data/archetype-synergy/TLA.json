@@ -2731,16 +2731,16 @@
           "status": "matched"
         },
         "draw-enabler": {
-          "matched_card_count": 59,
+          "matched_card_count": 40,
           "sample_card_names": [
             "Energybending",
-            "Zuko's Exile",
             "Airbending Lesson",
             "South Pole Voyager",
             "Boomerang Basics",
-            "Forecasting Fortune Teller",
             "Geyser Leaper",
-            "Gran-Gran"
+            "Gran-Gran",
+            "Katara, Bending Prodigy",
+            "The Legend of Kuruk // Avatar Kuruk"
           ],
           "status": "matched"
         },
@@ -2937,16 +2937,16 @@
           "status": "matched"
         },
         "sacrifice-conversion": {
-          "matched_card_count": 40,
+          "matched_card_count": 18,
           "sample_card_names": [
-            "Zuko's Exile",
-            "Momo, Playful Pet",
-            "Forecasting Fortune Teller",
-            "Knowledge Seeker",
-            "Lost Days",
-            "The Mechanist, Aerial Artisan",
-            "Azula, On the Hunt",
-            "Beetle-Headed Merchants"
+            "Beetle-Headed Merchants",
+            "Buzzard-Wasp Colony",
+            "Foggy Swamp Visions",
+            "Joo Dee, One of Many",
+            "Phoenix Fleet Airship",
+            "Pirate Peddlers",
+            "Professor Zei, Anthropologist",
+            "Sandbender Scavengers"
           ],
           "status": "matched"
         }
@@ -2990,16 +2990,13 @@
           "status": "matched"
         },
         "combat-tempo-support": {
-          "matched_card_count": 8,
+          "matched_card_count": 5,
           "sample_card_names": [
             "Giant Koi",
             "Waterbender Ascension",
-            "Callous Inspector",
             "Cunning Maneuver",
-            "Mongoose Lizard",
             "Foggy Swamp Vinebender",
-            "Pillar Launch",
-            "Vindictive Warden"
+            "Pillar Launch"
           ],
           "status": "matched"
         },
@@ -3034,7 +3031,7 @@
           "status": "matched"
         },
         "plus-counter-enabler": {
-          "matched_card_count": 39,
+          "matched_card_count": 35,
           "sample_card_names": [
             "Avatar Enthusiasts",
             "Jeong Jeong's Deserters",
@@ -3082,16 +3079,16 @@
           "status": "matched"
         },
         "wide-attack-payoff": {
-          "matched_card_count": 27,
+          "matched_card_count": 10,
           "sample_card_names": [
             "Vengeful Villagers",
-            "Azula, On the Hunt",
             "Beetle-Headed Merchants",
             "Boiling Rock Rioter",
             "Fire Navy Trebuchet",
             "Obsessive Pursuit",
-            "The Rise of Sozin // Fire Lord Sozin",
-            "Tundra Tank"
+            "Bitter Work",
+            "Cat-Owl",
+            "Cruel Administrator"
           ],
           "status": "matched"
         }
