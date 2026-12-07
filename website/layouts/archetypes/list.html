@@ -9,7 +9,7 @@
       {{ $reviewed := index site.Data.reviewed_archetypes.sets $code }}
       <article class="set-link-card" data-set-code="{{ $code }}">
         <span class="set-symbol-slot" aria-hidden="true"><span class="set-symbol-fallback">✧</span></span>
-        <div class="eyebrow">{{ $code }} <span class="set-release-date">{{ .Date.Format "Jan 2, 2006" }}</span></div>
+        <div class="eyebrow">{{ $code }} <span class="set-release-date" data-release-date="{{ .Params.release_date | default (.Date.Format "2006-01-02") }}">{{ if .Params.release_date }}{{ .Params.release_date }}{{ else }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</span></div>
         <h2>{{ .Title }}</h2>
         <p>{{ .Description }}</p>
         {{ if eq .Params.content_status "preliminary" }}
@@ -31,13 +31,27 @@
 (() => {
   const cards = [...document.querySelectorAll("[data-set-code]")];
   if (!cards.length) return;
+  const formatDate = value => {
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat(undefined, {
+      month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
+    }).format(date);
+  };
   fetch("/data/ops/limited-sets.json", { cache: "no-store" })
     .then(response => response.ok ? response.json() : Promise.reject())
     .then(inventory => {
-      const icons = new Map((inventory.sets || []).map(set => [set.code, set.icon_svg_uri]));
+      const sets = new Map((inventory.sets || []).map(set => [set.code, set]));
       cards.forEach(card => {
-        const code = card.dataset.setCode.toLowerCase();
-        const url = icons.get(card.dataset.setCode) || `https://svgs.scryfall.io/sets/${code}.svg`;
+        const code = card.dataset.setCode;
+        const record = sets.get(code);
+        const release = record?.released_at || card.querySelector(".set-release-date")?.dataset.releaseDate;
+        const dateLabel = card.querySelector(".set-release-date");
+        if (release && dateLabel) {
+          dateLabel.textContent = formatDate(release);
+          dateLabel.dataset.releaseDate = release;
+          card.dataset.releaseSort = release;
+        }
+        const url = record?.icon_svg_uri || `https://svgs.scryfall.io/sets/${code.toLowerCase()}.svg`;
         const slot = card.querySelector(".set-symbol-slot");
         if (!slot) return;
         const image = document.createElement("img");
@@ -49,6 +63,9 @@
         image.addEventListener("error", () => image.remove(), { once: true });
         slot.append(image);
       });
+      const grid = cards[0].parentElement;
+      [...cards].sort((a, b) => (b.dataset.releaseSort || "").localeCompare(a.dataset.releaseSort || ""))
+        .forEach(card => grid.append(card));
     }).catch(() => {});
 })();
 </script>

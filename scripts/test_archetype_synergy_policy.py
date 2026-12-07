@@ -247,5 +247,43 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
                                     for row in outputs for a in row["archetypes"]))
 
 
+    def test_tla_combat_mana_outlets_cover_instant_flash_and_unrestricted_abilities(self):
+        registry = load_detection_registry()
+        detections = registry["detections"]
+        instant_selector = detections["det-a11b3c04"]["selector"]
+        ability_selector = detections["det-a11b3c05"]["selector"]
+
+        self.assertTrue(selector_matches(instant_selector, {
+            "type_line": "Instant", "keywords": [], "oracle_text": "Deal 2 damage."
+        }))
+        self.assertTrue(selector_matches(instant_selector, {
+            "type_line": "Creature", "keywords": ["Flash"], "oracle_text": "Flash"
+        }))
+        self.assertTrue(selector_matches(ability_selector, {
+            "type_line": "Creature", "keywords": ["Firebending"],
+            "oracle_text": "{3}: This creature deals 1 damage to each opponent."
+        }))
+        self.assertTrue(selector_matches(ability_selector, {
+            "type_line": "Creature", "keywords": ["Firebending"],
+            "oracle_text": "{5}: Create a 1/1 white Ally creature token."
+        }))
+        self.assertFalse(selector_matches(ability_selector, {
+            "type_line": "Creature", "keywords": ["Firebending"],
+            "oracle_text": "{T}: Untap target creature."
+        }))
+        self.assertTrue(selector_matches(ability_selector, {
+            "type_line": "Creature", "keywords": ["Firebending"],
+            "oracle_text": "{T}, {2}: Draw a card."
+        }))
+        self.assertFalse(selector_matches(ability_selector, {
+            "type_line": "Land", "keywords": [],
+            "oracle_text": "{1}{R}, {T}: Target creature you control gains firebending 4 until end of turn."
+        }))
+        self.assertFalse(selector_matches(ability_selector, {
+            "type_line": "Land", "keywords": [],
+            "oracle_text": "{2}{G}, {T}: Earthbend 2. Activate only as a sorcery."
+        }))
+
+
 if __name__ == "__main__":
     unittest.main()

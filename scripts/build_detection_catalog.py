@@ -22,6 +22,23 @@ def _load_cards(path: Path) -> list[dict]:
     return payload if isinstance(payload, list) else payload.get("cards", [])
 
 
+
+def _normalized_oracle_text(card: dict) -> str:
+    """Match the scoring engine: selectors must not see parenthetical reminder text."""
+    faces = card.get("card_faces") or card.get("cardFaces") or []
+    texts = [card.get("oracle_text") or card.get("oracleText") or ""]
+    texts.extend(face.get("oracle_text") or face.get("oracleText") or "" for face in faces)
+    normalized = []
+    for value in texts:
+        previous = None
+        cleaned = str(value)
+        while previous != cleaned:
+            previous = cleaned
+            cleaned = re.sub(r"\([^()]*\)", " ", cleaned)
+        normalized.append(re.sub(r"[ \t]+", " ", cleaned))
+    return "\n".join(text for text in normalized if text)
+
+
 def _card_image(card: dict) -> str:
     images = card.get("image_uris") or {}
     if images.get("normal"):
@@ -75,6 +92,7 @@ def build_catalog(root: Path = ROOT) -> dict:
             "card_count": 0,
             "sets": [],
             "_signal_names": {},
+            "_roles": set(),
         }
 
     for policy_path in sorted(policies_dir.glob("*.json")):
@@ -95,6 +113,7 @@ def build_catalog(root: Path = ROOT) -> dict:
                 if detector_id not in aggregate:
                     continue
                 aggregate[detector_id]["_signal_names"][signal.get("id", "")] = signal.get("id", "").replace("-", " ").title()
+                aggregate[detector_id]["_roles"].add(signal.get("role", "support"))
 
         for detector_id, entry in aggregate.items():
             mapped_archetypes = []
@@ -109,7 +128,7 @@ def build_catalog(root: Path = ROOT) -> dict:
                 matching_cards = []
                 selector = entry["selector"]
                 for card in cards:
-                    if selector_matches(selector, card):
+                    if selector_matches(selector, card, _normalized_oracle_text(card)):
                         matching_cards.append({
                             "name": card.get("name") or "Unknown card",
                             "image": _card_image(card),
@@ -153,6 +172,8 @@ def build_catalog(root: Path = ROOT) -> dict:
         entry["set_count"] = len(entry["sets"])
         entry["card_count"] = sum(item["card_count"] for item in entry["sets"])
         entry["name"] = _display_name(entry["id"], entry["origin_examples"], entry["_signal_names"])
+        entry["roles"] = sorted(entry["_roles"])
+        entry.pop("_roles", None)
         entry.pop("_signal_names", None)
 
     return {
