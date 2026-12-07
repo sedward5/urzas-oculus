@@ -13,6 +13,9 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             (root / "website/data/archetype-synergy").mkdir(parents=True)
             (root / "website/data").mkdir(exist_ok=True)
             (root / "website/static/data/sets/ABC/scryfall").mkdir(parents=True)
+            page = root / "website/content/archetypes/abc/_index.md"
+            page.parent.mkdir(parents=True)
+            page.write_text('archetypes:\n  - name: "Blue Tempo"\n    colors: "U"\n  - name: "Blue Control"\n    colors: "UB"\n', encoding="utf-8")
             (root / "website/data/global-synergy-detections.json").write_text(json.dumps({
                 "registry_version": "test",
                 "detections": {
@@ -49,6 +52,9 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             self.assertEqual(detector["set_count"], 1)
             self.assertEqual(detector["card_count"], 1)
             self.assertEqual(len(detector["sets"][0]["archetypes"]), 2)
+            self.assertEqual(detector["sets"][0]["icon_url"], "https://svgs.scryfall.io/sets/abc.svg")
+            self.assertEqual(detector["sets"][0]["archetypes"][0]["colors"], "U")
+            self.assertEqual(detector["sets"][0]["archetypes"][0]["signals"][0]["selector"]["value"], "draw a card")
             self.assertEqual(detector["sets"][0]["archetypes"][0]["cards"][0]["name"], "Card One")
 
     def test_zero_match_detection_remains_in_catalog(self):
