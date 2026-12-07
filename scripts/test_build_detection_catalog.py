@@ -81,7 +81,7 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             (root / "website/static/data/sets/ABC/scryfall").mkdir(parents=True)
             (root / "website/content/archetypes/abc").mkdir(parents=True)
             (root / "website/content/archetypes/abc/_index.md").write_text(
-                'archetypes:\\n  - name: "Blue Tempo"\\n    colors: "U"\\n', encoding="utf-8"
+                'archetypes:\n  - name: "Blue Tempo"\n    colors: "U"\n', encoding="utf-8"
             )
             (root / "website/data/global-synergy-detections.json").write_text(json.dumps({
                 "registry_version": "test",

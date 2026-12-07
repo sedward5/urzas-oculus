@@ -34,9 +34,9 @@ def _normalized_oracle_text(card: dict) -> str:
         cleaned = str(value)
         while previous != cleaned:
             previous = cleaned
-            cleaned = re.sub(r"\\([^()]*\\)", " ", cleaned)
-        normalized.append(re.sub(r"[ \\t]+", " ", cleaned))
-    return "\\n".join(text for text in normalized if text)
+            cleaned = re.sub(r"\([^()]*\)", " ", cleaned)
+        normalized.append(re.sub(r"[ \t]+", " ", cleaned))
+    return "\n".join(text for text in normalized if text)
 
 
 def _card_image(card: dict) -> str:
