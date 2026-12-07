@@ -12,15 +12,16 @@
     "modality": "Evaluate each mode as an alternative. Credit flexibility once when it materially broadens useful coverage; never sum mutually exclusive modes as simultaneous roles.",
     "evidence": "Ground archetype definitions in the cited Wizards guide and card-level assignments in exact Oracle text plus retained source evidence. Mark uncertainty; do not infer card relationships from color identity or archetype labels.",
     "missing_data": "Missing evidence is unknown, never zero and never a negative relationship.",
-    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review."
+    "scope": "Archetype synergy is set-specific. Do not transfer a signal or threshold to another set without a new review.",
+    "detection_registry_version": "1.3.0"
   },
   "archetypes": [
     {
       "name": "White-Blue Flyers",
-      "strategy_basis": "Use cheap flying creatures to chip in, then pump a flying board.",
-      "positive_enablers": "Low-cost flyers, additional flying creatures, team pumps, and protection for evasive threats.",
-      "positive_payoffs": "Payoffs that reward flying creatures or turn a wide flying board into lethal damage.",
-      "downside_and_constraints": "Flying alone is not synergy. A pump effect is more valuable with sufficient evasive bodies; consider mana cost and whether the effect protects or only boosts.",
+      "strategy_basis": "Use cheap flying creatures to chip in, then pump an evasive board. Airbend can reset your own enter-the-battlefield permanents, while exile-cast payoffs turn those recasts into additional value.",
+      "positive_enablers": "Low-cost flyers, flying tokens, airbend effects that can reset your own permanents, team pumps, and protection for evasive threats.",
+      "positive_payoffs": "Air Nomad Legacy rewards a flying board. Appa, Steadfast Guardian rewards casting from exile, turning airbent friendly permanents into additional Ally tokens.",
+      "downside_and_constraints": "Flying alone is not synergy. Airbending an opponent's permanent is temporary interaction, not guaranteed value: its owner may recast it for {2}. Airbending your own ETB permanents costs {2} to replay them. The exile-cast payoff is concentrated in very few cards, so treat it as a secondary package rather than the archetype's core.",
       "modality_rule": "If modal, split modes into alternatives, evaluate each independently, then award at most one flexibility contribution for distinct useful coverage. Do not aggregate mutually exclusive roles.",
       "interaction": "Connect the enabler to the payoff: count synergy only when the enabler actually supplies the exact action, resource, permanent, or game state the payoff checks. A shared keyword or mechanic mention without that causal link earns no synergy.",
       "archetype_id": "white-blue-flyers",
@@ -34,15 +35,8 @@
             "id": "flying-body-enabler",
             "role": "enabler",
             "points": 2,
-            "rationale": "Supplies an evasive creature for the flying board.",
+            "rationale": "Supplies an evasive creature; the shared detector also recognizes tokens that themselves have flying.",
             "detection_ref": "det-1ee4cbe7"
-          },
-          {
-            "id": "flying-token-enabler",
-            "role": "enabler",
-            "points": 1,
-            "rationale": "Adds another evasive body.",
-            "detection_ref": "det-1b7f5f67"
           },
           {
             "id": "flying-board-payoff",
@@ -50,6 +44,20 @@
             "points": 2,
             "rationale": "Explicitly rewards or scales with a flying board.",
             "detection_ref": "det-193b57fc"
+          },
+          {
+            "id": "airbend-enabler",
+            "role": "enabler",
+            "points": 1,
+            "rationale": "Airbend can temporarily remove opposing permanents or reset your own ETB permanents; only the latter creates repeatable value when the replay cost is supportable.",
+            "detection_ref": "det-a11b3c01"
+          },
+          {
+            "id": "exile-cast-payoff",
+            "role": "payoff",
+            "points": 2,
+            "rationale": "Rewards casting spells from exile or having permanents enter from exile; in WU, Appa, Steadfast Guardian is the key payoff for replaying your own airbent permanents.",
+            "detection_ref": "det-a11b3c02"
           }
         ],
         "role_caps": {
@@ -534,7 +542,7 @@
             "id": "temporary-mana-outlet",
             "role": "bridge",
             "points": 2,
-            "rationale": "Connects the temporary combat mana to an immediate spell or effect.",
+            "rationale": "Identifies Firebending cards with an immediate outlet: instants, flash spells, damage/token effects, or activated abilities that are not restricted to sorcery timing. The mana expires at end of combat.",
             "detection_ref": "det-e60b0f37"
           },
           {
@@ -1524,10 +1532,10 @@
             "detection_ref": "det-d201f6d5"
           },
           {
-            "id": "combat-support",
+            "id": "combat-tempo-support",
             "role": "support",
             "points": 1,
-            "rationale": "Combat support is distinct from Lesson synergy.",
+            "rationale": "Optional combat tools—evasion, pump, untap, and combat tricks—that help the Lesson deck convert its aggressive plan into damage. This is generic support, not Lesson synergy, and is capped separately.",
             "detection_ref": "det-950d4247"
           },
           {
@@ -2249,11 +2257,11 @@
             "detection_ref": "det-523c241d"
           },
           {
-            "id": "haiku-lesson-payoff",
+            "id": "lesson-payoff",
             "role": "payoff",
             "points": 2,
-            "rationale": "Explicitly rewards the Lesson/Haiku plan.",
-            "detection_ref": "det-da08bd3d"
+            "rationale": "Rewards Lesson casts or Lesson cards in the graveyard. Sokka's Haiku is one payoff card, not a separate mechanic or detector family.",
+            "detection_ref": "det-d201f6d5"
           },
           {
             "id": "land-threshold-payoff",
@@ -2644,26 +2652,31 @@
           ],
           "status": "matched"
         },
-        "flying-token-enabler": {
-          "matched_card_count": 10,
-          "sample_card_names": [
-            "Appa, Steadfast Guardian",
-            "Momo, Playful Pet",
-            "The Mechanist, Aerial Artisan",
-            "Fire Navy Trebuchet",
-            "Phoenix Fleet Airship",
-            "Raven Eagle",
-            "The Legend of Roku // Avatar Roku",
-            "Ran and Shaw"
-          ],
-          "status": "matched"
-        },
         "flying-board-payoff": {
           "matched_card_count": 1,
           "sample_card_names": [
             "Air Nomad Legacy"
           ],
           "status": "matched"
+        },
+        "airbend-enabler": {
+          "matched_card_count": 10,
+          "sample_card_names": [
+            "Aang, the Last Airbender",
+            "Airbender Ascension",
+            "Airbender's Reversal",
+            "Airbending Lesson",
+            "Appa, Loyal Sky Bison",
+            "Appa, Steadfast Guardian",
+            "Avatar's Wrath",
+            "Glider Staff"
+          ],
+          "status": "matched"
+        },
+        "exile-cast-payoff": {
+          "matched_card_count": 0,
+          "sample_card_names": [],
+          "status": "zero_match"
         }
       },
       "blue-black-draw-two": {
@@ -2694,16 +2707,16 @@
           "status": "matched"
         },
         "draw-enabler": {
-          "matched_card_count": 40,
+          "matched_card_count": 59,
           "sample_card_names": [
             "Energybending",
+            "Zuko's Exile",
             "Airbending Lesson",
             "South Pole Voyager",
             "Boomerang Basics",
+            "Forecasting Fortune Teller",
             "Geyser Leaper",
-            "Gran-Gran",
-            "Katara, Bending Prodigy",
-            "The Legend of Kuruk // Avatar Kuruk"
+            "Gran-Gran"
           ],
           "status": "matched"
         },
@@ -2896,16 +2909,16 @@
           "status": "matched"
         },
         "sacrifice-conversion": {
-          "matched_card_count": 17,
+          "matched_card_count": 40,
           "sample_card_names": [
-            "Beetle-Headed Merchants",
-            "Buzzard-Wasp Colony",
-            "Foggy Swamp Visions",
-            "Joo Dee, One of Many",
-            "Phoenix Fleet Airship",
-            "Professor Zei, Anthropologist",
-            "Sandbender Scavengers",
-            "Airship Engine Room"
+            "Zuko's Exile",
+            "Momo, Playful Pet",
+            "Forecasting Fortune Teller",
+            "Knowledge Seeker",
+            "Lost Days",
+            "The Mechanist, Aerial Artisan",
+            "Azula, On the Hunt",
+            "Beetle-Headed Merchants"
           ],
           "status": "matched"
         }
@@ -2948,14 +2961,17 @@
           ],
           "status": "matched"
         },
-        "combat-support": {
-          "matched_card_count": 5,
+        "combat-tempo-support": {
+          "matched_card_count": 8,
           "sample_card_names": [
             "Giant Koi",
             "Waterbender Ascension",
+            "Callous Inspector",
             "Cunning Maneuver",
+            "Mongoose Lizard",
             "Foggy Swamp Vinebender",
-            "Pillar Launch"
+            "Pillar Launch",
+            "Vindictive Warden"
           ],
           "status": "matched"
         },
@@ -2990,7 +3006,7 @@
           "status": "matched"
         },
         "plus-counter-enabler": {
-          "matched_card_count": 35,
+          "matched_card_count": 39,
           "sample_card_names": [
             "Avatar Enthusiasts",
             "Jeong Jeong's Deserters",
@@ -3038,16 +3054,16 @@
           "status": "matched"
         },
         "wide-attack-payoff": {
-          "matched_card_count": 10,
+          "matched_card_count": 27,
           "sample_card_names": [
             "Vengeful Villagers",
+            "Azula, On the Hunt",
             "Beetle-Headed Merchants",
             "Boiling Rock Rioter",
             "Fire Navy Trebuchet",
             "Obsessive Pursuit",
-            "Bitter Work",
-            "Cat-Owl",
-            "Cruel Administrator"
+            "The Rise of Sozin // Fire Lord Sozin",
+            "Tundra Tank"
           ],
           "status": "matched"
         }
@@ -3078,7 +3094,7 @@
           ],
           "status": "matched"
         },
-        "haiku-lesson-payoff": {
+        "lesson-payoff": {
           "matched_card_count": 10,
           "sample_card_names": [
             "Aang, the Last Airbender",
@@ -3103,5 +3119,5 @@
       }
     }
   },
-  "policy_bundle_version": "1.0.0"
+  "policy_bundle_version": "1.1.0"
 }

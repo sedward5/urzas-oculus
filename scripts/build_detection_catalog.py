@@ -75,6 +75,7 @@ def build_catalog(root: Path = ROOT) -> dict:
             "card_count": 0,
             "sets": [],
             "_signal_names": {},
+            "_roles": set(),
         }
 
     for policy_path in sorted(policies_dir.glob("*.json")):
@@ -95,6 +96,7 @@ def build_catalog(root: Path = ROOT) -> dict:
                 if detector_id not in aggregate:
                     continue
                 aggregate[detector_id]["_signal_names"][signal.get("id", "")] = signal.get("id", "").replace("-", " ").title()
+                aggregate[detector_id]["_roles"].add(signal.get("role", "support"))
 
         for detector_id, entry in aggregate.items():
             mapped_archetypes = []
@@ -153,6 +155,8 @@ def build_catalog(root: Path = ROOT) -> dict:
         entry["set_count"] = len(entry["sets"])
         entry["card_count"] = sum(item["card_count"] for item in entry["sets"])
         entry["name"] = _display_name(entry["id"], entry["origin_examples"], entry["_signal_names"])
+        entry["roles"] = sorted(entry["_roles"])
+        entry.pop("_roles", None)
         entry.pop("_signal_names", None)
 
     return {

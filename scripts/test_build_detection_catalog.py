@@ -49,6 +49,7 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             detector = catalog["detections"][0]
             self.assertEqual(catalog["detection_count"], 1)
             self.assertEqual(detector["name"], "Draw Enabler")
+            self.assertEqual(detector["roles"], ["enabler", "support"])
             self.assertEqual(detector["set_count"], 1)
             self.assertEqual(detector["card_count"], 1)
             self.assertEqual(len(detector["sets"][0]["archetypes"]), 2)
@@ -69,6 +70,7 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             catalog = build_catalog(root)
             self.assertEqual(catalog["detection_count"], 1)
             self.assertEqual(catalog["detections"][0]["set_count"], 0)
+            self.assertEqual(catalog["detections"][0]["roles"], [])
             self.assertEqual(catalog["detections"][0]["card_count"], 0)
 
 
