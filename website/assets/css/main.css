@@ -469,3 +469,18 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .nav-menu-panel .nav-sets>summary{padding:.2rem 0;color:var(--mist)}
 .nav-menu-panel .nav-sets .nav-submenu{position:static;min-width:0;max-height: min(55vh, 420px);overflow-y:auto;margin:.45rem 0 0;padding:.3rem;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
 .nav-menu-panel .nav-sets .nav-submenu a{white-space:normal}
+
+/* Detection catalog: gold set symbols and archetype-aligned selector detail. */
+.detection-set-heading{align-items:center}
+.detection-set-icon{display:block;width:1.45rem;height:1.45rem;flex:0 0 1.45rem;object-fit:contain;filter:brightness(0) saturate(100%) invert(73%) sepia(33%) saturate(596%) hue-rotate(2deg) brightness(91%) contrast(88%)}
+.detection-archetype-heading{align-items:center}
+.detection-archetype-heading .mana-identity{gap:2px}
+.detection-archetype-heading .mana-symbol{width:1rem;height:1rem}
+.detection-signal-list{display:grid;gap:.5rem;margin:.55rem 0}
+.detection-signal{padding:.65rem .7rem;border:1px solid rgba(216,226,239,.1);border-radius:7px;background:rgba(16,29,50,.28)}
+.detection-signal-heading{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.72rem}
+.detection-signal-heading strong{color:var(--mist);overflow-wrap:anywhere}
+.detection-signal-heading .synergy-points{margin-left:auto}
+.detection-signal-rationale{margin:.35rem 0;color:var(--muted);font-size:.7rem;line-height:1.5}
+.detection-signal .synergy-query,.detection-signal .synergy-query-group{font-size:.65rem}
+.detection-signal .synergy-query-group .synergy-query{margin-left:.35rem}
