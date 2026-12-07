@@ -277,7 +277,11 @@ class ArchetypeSynergyPolicyTests(unittest.TestCase):
         }))
         self.assertFalse(selector_matches(ability_selector, {
             "type_line": "Land", "keywords": [],
-            "oracle_text": "{1}{R}, {T}: Target creature you control gains firebending 4 until end of turn. Activate only as a sorcery."
+            "oracle_text": "{1}{R}, {T}: Target creature you control gains firebending 4 until end of turn."
+        }))
+        self.assertFalse(selector_matches(ability_selector, {
+            "type_line": "Land", "keywords": [],
+            "oracle_text": "{2}{G}, {T}: Earthbend 2. Activate only as a sorcery."
         }))
 
 
