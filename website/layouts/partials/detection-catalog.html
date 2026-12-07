@@ -20,6 +20,7 @@
               {{ range .sets }}
                 <section class="detection-set">
                   <div class="detection-set-heading">
+                    <img class="detection-set-icon" src="{{ .icon_url }}" alt="" loading="lazy" decoding="async">
                     <h3>{{ .name }}</h3>
                     <span>{{ .code }} · {{ .card_count }} unique matching {{ if eq .card_count 1 }}card{{ else }}cards{{ end }}</span>
                   </div>
@@ -27,15 +28,22 @@
                     <section class="detection-archetype">
                       <div class="detection-archetype-heading">
                         <h4>{{ .name }}</h4>
+                        <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
                       </div>
-                      <div class="detection-role-list">
+                      <div class="detection-signal-list">
                         {{ range .signals }}
-                          <span class="detection-role">{{ .role | title }} · +{{ .points }}</span>
+                          <section class="detection-signal">
+                            <div class="detection-signal-heading">
+                              <span class="synergy-role-pill role-{{ .role }}">{{ .role | title }}</span>
+                              <strong>{{ .name }}</strong>
+                              <span class="synergy-points">+{{ .points }}</span>
+                            </div>
+                            {{ with .rationale }}<p class="detection-signal-rationale">{{ . }}</p>{{ end }}
+                            <div class="synergy-query-label">Selector query</div>
+                            {{ partial "archetype-synergy-selector.html" (dict "selector" .selector) }}
+                          </section>
                         {{ end }}
                       </div>
-                      {{ range .signals }}
-                        {{ with .rationale }}<p class="detection-signal-rationale">{{ . }}</p>{{ end }}
-                      {{ end }}
                       {{ if .cards }}
                         <ul class="detection-card-list">
                           {{ range .cards }}
