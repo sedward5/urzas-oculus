@@ -274,6 +274,118 @@
         "source_artifact": "published-archetypes-TDM-44979511943",
         "attribution": "© Wizards of the Coast"
       }
+    },
+    "TRK": {
+      "set_name": "Magic: The Gathering | Star Trek",
+      "release_date": "2026-11-13",
+      "source_url": "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide",
+      "overview_image_review": "Official prerelease-guide archetype image retained as source evidence; image itself is not separately marked as human-reviewed.",
+      "taxonomy_dimensions": [
+        "two_color"
+      ],
+      "taxonomy_status": "reviewed",
+      "archetypes": [
+        {
+          "id": "spacecraft-and-artificers",
+          "display_name": "Spacecraft and Artificers",
+          "color_identity": "WU",
+          "archetype_type": "two_color",
+          "strategy_text": "Build a board of creatures with enter-the-battlefield abilities, then use them to station Spacecraft. Protect your vessels while they come online.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#spacecraft-and-artificers",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "dilemma-control",
+          "display_name": "Dilemma Control",
+          "color_identity": "UB",
+          "archetype_type": "two_color",
+          "strategy_text": "Use modal spells to choose between proactive and reactive plays, control the opponent, and reward yourself for facing dilemmas.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#dilemma-control",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "klingons-and-dies",
+          "display_name": "Klingons and Dies",
+          "color_identity": "BR",
+          "archetype_type": "two_color",
+          "strategy_text": "Attack with hasty Klingon Warrior tokens, then sacrifice creatures for additional value. Some cards reward your creatures for dying.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#klingons-and-dies",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "away-team-landfall",
+          "display_name": "Away Team Landfall",
+          "color_identity": "RG",
+          "archetype_type": "two_color",
+          "strategy_text": "Explore with Starfleet away teams and trigger landfall abilities. Some cards can double those triggers.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#away-team-landfall",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "doctors-and-counters",
+          "display_name": "Doctors and Counters",
+          "color_identity": "GW",
+          "archetype_type": "two_color",
+          "strategy_text": "Support creatures with counters. Phlox cares about counters of any kind, including charge counters on Spacecraft.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#doctors-and-counters",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "borg-artifact-creatures",
+          "display_name": "Borg Artifact Creatures",
+          "color_identity": "WB",
+          "archetype_type": "two_color",
+          "strategy_text": "Establish a board of artifact creatures, grow their power, and sacrifice artifacts when they have outlived their usefulness.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#borg-artifact-creatures",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "scientists-and-noncreatures",
+          "display_name": "Scientists and Noncreatures",
+          "color_identity": "UR",
+          "archetype_type": "two_color",
+          "strategy_text": "Use low-cost noncreature spells to trigger scientist payoffs. Spacecraft artifacts also count as noncreature spells.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#scientists-and-noncreatures",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "archaeology-graveyard",
+          "display_name": "Archaeology Graveyard",
+          "color_identity": "BG",
+          "archetype_type": "two_color",
+          "strategy_text": "Fill your graveyard with creatures and artifacts, then reuse them. Repeatable surveil helps stock the graveyard and find what you need.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#archaeology-graveyard",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "command-8-total-power",
+          "display_name": "Command 8+ Total Power",
+          "color_identity": "RW",
+          "archetype_type": "two_color",
+          "strategy_text": "Build a wide board of Officers and reach eight or more total power. Clear blockers to let your team through.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#command-8-total-power",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        },
+        {
+          "id": "strange-new-worlds",
+          "display_name": "Strange New Worlds",
+          "color_identity": "GU",
+          "archetype_type": "two_color",
+          "strategy_text": "Explore differently named lands to support the strange new worlds ability word. Off-color Planet and Anomaly lands can still contribute.",
+          "synergy_policy_ref": "website/data/archetype-synergy/TRK.json#strange-new-worlds",
+          "synergy_policy_status": "reviewed",
+          "synergy_policy_version": "0.2.0"
+        }
+      ]
     }
   },
   "synergy_policy_schema": {
