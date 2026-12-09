@@ -243,32 +243,32 @@
       },
       "17lands_status": "partially_available",
       "17lands_initial_analysis": true,
-      "local_archetypes": "missing",
+      "local_archetypes": "reviewed",
       "local_reviewed_cards": "missing",
       "acquisition": {
-        "status": "acquired",
-        "generated_at": "2026-11-23T22:42:37.611041+00:00",
+        "status": "partially_acquired",
+        "generated_at": "2026-12-08T00:34:03.741754+00:00",
         "manifest_present": true,
         "card_file_present": true,
         "card_record_count": 311,
         "manifest_status": {
           "scryfall": "acquired",
-          "17lands": "not_yet_published",
-          "wizards": "not_requested"
+          "17lands": "partially_acquired",
+          "wizards": "evidence_acquired_unreviewed"
         }
       },
       "synergy_spec": {
-        "status": "invalid",
-        "review_status": "needs_review",
+        "status": "reviewed",
+        "review_status": "reviewed",
         "path": "website/data/archetype-synergy/TRK.json",
         "archetype_count": 10,
-        "note": "The deterministic synergy policy is incomplete or has an unsupported schema/selector."
+        "note": "Human review complete across all ten TRK archetypes and their deterministic detections; the policy validates against the supported 1.2.0 engine."
       },
       "reviewed_content": {
-        "archetypes": "missing",
+        "archetypes": "reviewed",
         "card_relationships": "missing",
-        "builder_taxonomy": "missing",
-        "synergy_spec": "invalid",
+        "builder_taxonomy": "reviewed",
+        "synergy_spec": "reviewed",
         "status": "missing"
       },
       "archetype_page": {
@@ -343,10 +343,10 @@
         "note": "17Lands guidance is approximate: Draft around day 14 and Game around day 21 after release."
       },
       "next_step": {
-        "label": "Integrate archetype synergy",
-        "detail": "Review the executable per-archetype selector rules, Scryfall match audit, role coverage, costs, modal choice semantics, watermark research, archetype taxonomy, card relationships, and builder mapping. Merge the human-reviewed integration PR before generating pages.",
+        "label": "Review card relationships",
+        "detail": "The ten archetype strategies and deterministic synergy detections are reviewed. Card-by-card relationship annotations remain a separate, optional review artifact; they have not been fabricated.",
         "url": "/ops/",
-        "link_label": "Open Step 3 instructions"
+        "link_label": "Review remaining content"
       },
       "processed_data": {
         "status": "not_checked",
