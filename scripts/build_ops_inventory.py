@@ -446,7 +446,7 @@ def archetype_synergy_spec_status(root, code):
              and len(names) == len(set(names))
              and all(contract.get(field) for field in contract_fields)
              and policy_contract.get("engine") == "urzas-oculus-archetype-synergy-policy"
-             and policy_contract.get("engine_version") == "1.0.0"
+             and policy_contract.get("engine_version") in {"1.0.0", "1.1.0", "1.2.0"}
              and spec.get("policy_bundle_version") == "1.0.0"
              and policy_contract.get("watermark_policy", {}).get("scoring_effect") == 0
              and all(entry.get("strategy_basis") and entry.get("positive_enablers")
