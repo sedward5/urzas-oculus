@@ -2,37 +2,65 @@
   "schema_version": 1,
   "set_code": "TRK",
   "event_type": "PremierDraft",
-  "generated_at": "2026-11-23T22:42:37.611041+00:00",
+  "generated_at": "2026-12-08T00:34:03.741754+00:00",
   "files": [
     {
-      "path": "set-acquisition-output/scryfall/trk-cards.json",
-      "bytes": 2032246,
-      "sha256": "10f1610d1b4d7ba2f942d3df3ef3e1b6cfa024e1556835c35d944cb1d31bb6a3",
+      "path": "scryfall/trk-cards.json",
+      "bytes": 2040938,
+      "sha256": "da260b6ca2ab86c349846aa829b8c809c8c8a6d32e06b70832ec7284853d6827",
       "records": 311
+    },
+    {
+      "path": "wizards/guide-evidence.json",
+      "bytes": 14345,
+      "sha256": "920aad93f6c25bdfab0794de858063ae00b0ef40c339b21ebf59f9df0c8e8d51"
     }
   ],
   "status": {
     "scryfall": "acquired",
-    "17lands": "not_yet_published",
-    "wizards": "not_requested"
+    "17lands": "partially_acquired",
+    "wizards": "evidence_acquired_unreviewed"
   },
-  "warnings": [
-    "S3 returned 403 for these keys; they may be missing or inaccessible: draft, game, replay"
-  ],
+  "set_name": "Star Trek",
+  "wizards_guide": {
+    "url": "https://magic.wizards.com/en/news/feature/star-trek-prerelease-guide",
+    "discovery": "discovered"
+  },
   "17lands": {
     "event_type": "PremierDraft",
-    "archives": {},
+    "catalog_url": "https://www.17lands.com/public_datasets",
+    "candidate_urls": {
+      "draft": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TRK.PremierDraft.csv.gz",
+      "game": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.TRK.PremierDraft.csv.gz"
+    },
+    "catalog_status": "unavailable",
+    "catalog_last_updated": null,
+    "catalog_error": {
+      "type": "ValueError",
+      "message": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The response may be an access-denied page or changed markup. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/static/favicon-32x32.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/static/favicon-16x16.png\" /> <link rel=\"manifest\" href=\"/static/site.webmanifest\" /> <!-- style sheets --> <link'"
+    },
+    "archives": {
+      "draft": {
+        "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TRK.PremierDraft.csv.gz",
+        "bytes": 37408973,
+        "sha256": "4caab72f1a6aeb2841323edc14f384038141d58ccaaf60d27cbecfda8a054911",
+        "physical_lines": 998950,
+        "gzip_valid": true
+      }
+    },
     "probes": {
-      "draft": "inaccessible_or_missing",
-      "game": "inaccessible_or_missing",
-      "replay": "inaccessible_or_missing"
+      "draft": "acquired",
+      "game": "url_not_available",
+      "replay": "not_checked"
     },
     "source_selection": {
-      "bulk_available": [],
+      "bulk_available": [
+        "draft"
+      ],
       "bulk_missing": [
-        "draft",
         "game"
       ]
-    }
+    },
+    "archive_retention": "ci_ephemeral_not_committed_or_published"
   }
 }
