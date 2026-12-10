@@ -186,9 +186,10 @@ def _card_detection_matches(card: dict, policy: dict, registry: dict) -> list[di
             continue
         if selector_matches(detector.get("selector", {}), card, full_text):
             label = dtype.split(".", 1)[1].replace("_", " ").title() if dtype.startswith("role.") else "Downside"
+            fallback_name = detector_id.removeprefix("role-").removeprefix("downside-").replace("-", " ").title()
             matches.append({
                 "id": detector_id,
-                "name": detector.get("name") or detector_id,
+                "name": detector.get("name") or fallback_name,
                 "type": dtype,
                 "category": "global",
                 "label": label,
