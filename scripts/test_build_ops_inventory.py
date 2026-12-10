@@ -457,7 +457,7 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["prediction"]["artifacts"],
                 ["website/static/data/metrics/TRK/current.json"])
             self.assertNotEqual(item["next_step"]["label"], "Generate predictive baseline")
-            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
+            self.assertEqual(item["next_step"]["label"], "Review archetype logic")
 
     def test_missing_archetype_page_points_to_build_set_page_workflow(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -481,9 +481,9 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["archetype_page"]["status"], "missing")
-            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
+            self.assertEqual(item["next_step"]["label"], "Review archetype logic")
             self.assertEqual(item["next_step"]["url"], "/ops/")
-            self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
+            self.assertEqual(item["next_step"]["link_label"], "Review set details")
 
     def test_inventory_refresh_timestamp_is_distinct_from_discovery_timestamp(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -522,8 +522,8 @@ class OpsInventoryTests(unittest.TestCase):
             "metrics_publication": {"state": "not_yet_eligible"}
         }
         next_step = build_ops_inventory.recommended_next_step(item)
-        self.assertEqual(next_step["label"], "Integrate archetype synergy")
-        self.assertEqual(next_step["link_label"], "Open Step 3 instructions")
+        self.assertEqual(next_step["label"], "Review archetype logic")
+        self.assertEqual(next_step["link_label"], "Review set details")
 
     def test_reviewed_content_gate_is_visible_before_page_generation(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -583,8 +583,8 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
-            self.assertEqual(item["reviewed_content"]["card_relationships"], "missing")
-            self.assertEqual(item["reviewed_content"]["status"], "missing")
+            self.assertEqual(item["reviewed_content"]["card_relationships"], "not_curated")
+            self.assertEqual(item["reviewed_content"]["status"], "needs_review")
 
     def test_workflow_estimates_use_successful_action_runs_only(self):
         estimates = build_ops_inventory.workflow_duration_estimates([
