@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "registry_id": "urza-oculus-global-synergy-detections",
-  "registry_version": "1.3.0",
+  "registry_version": "1.4.0",
   "detections": {
     "det-7db3f53d": {
       "selector": {
@@ -3693,6 +3693,48 @@
         "field": "oracle_text",
         "op": "matches",
         "value": "\\b(?:you may cast|cast) (?:target )?[^.\\n]{0,50}from your graveyard\\b"
+      },
+      "origin_examples": []
+    },
+    "downside-additional-cost-sacrifice": {
+      "detection_type": "downside",
+      "description": "Requires sacrificing a creature as an additional cost to cast the spell.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\\\bas an additional cost to cast this spell, sacrifice\\\\b"
+      },
+      "origin_examples": [
+        "TRK/Targ Wrangler"
+      ]
+    },
+    "downside-additional-cost-resource": {
+      "detection_type": "downside",
+      "description": "Requires an additional discard, life payment, exile, tap, or other resource cost to cast the spell.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\\\bas an additional cost to cast this spell, (?:discard|pay|exile|tap|remove|return|reveal)\\\\b"
+      },
+      "origin_examples": []
+    },
+    "downside-restricted-creature": {
+      "detection_type": "downside",
+      "description": "Carries a direct combat restriction or enters the battlefield tapped.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\\\b(?:can't block|this creature enters tapped|enters the battlefield tapped)\\\\b"
+      },
+      "origin_examples": []
+    },
+    "downside-ongoing-maintenance": {
+      "detection_type": "downside",
+      "description": "Requires recurring upkeep payment or sacrifice to remain in play.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\\\b(?:at the beginning of your upkeep, sacrifice|pay \\\\d+ life unless|sacrifice this permanent unless)\\\\b"
       },
       "origin_examples": []
     }
