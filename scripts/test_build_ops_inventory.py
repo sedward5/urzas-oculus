@@ -132,9 +132,9 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["wizards_guide"]["status"], "found_in_acquisition_evidence")
             self.assertEqual(item["wizards_guide"]["url"], "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide")
             self.assertEqual(item["archetype_image"]["status"], "present")
-            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
+            self.assertEqual(item["next_step"]["label"], "Review archetype logic")
             self.assertEqual(item["next_step"]["url"], "/ops/")
-            self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
+            self.assertEqual(item["next_step"]["link_label"], "Review set details")
 
 
     def test_routes_sos_to_metrics_publication_after_pipeline_support_is_added(self):
@@ -457,7 +457,7 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["prediction"]["artifacts"],
                 ["website/static/data/metrics/TRK/current.json"])
             self.assertNotEqual(item["next_step"]["label"], "Generate predictive baseline")
-            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
+            self.assertEqual(item["next_step"]["label"], "Review archetype logic")
 
     def test_missing_archetype_page_points_to_build_set_page_workflow(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -481,9 +481,9 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["archetype_page"]["status"], "missing")
-            self.assertEqual(item["next_step"]["label"], "Integrate archetype synergy")
+            self.assertEqual(item["next_step"]["label"], "Review archetype logic")
             self.assertEqual(item["next_step"]["url"], "/ops/")
-            self.assertEqual(item["next_step"]["link_label"], "Open Step 3 instructions")
+            self.assertEqual(item["next_step"]["link_label"], "Review set details")
 
     def test_inventory_refresh_timestamp_is_distinct_from_discovery_timestamp(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -522,8 +522,8 @@ class OpsInventoryTests(unittest.TestCase):
             "metrics_publication": {"state": "not_yet_eligible"}
         }
         next_step = build_ops_inventory.recommended_next_step(item)
-        self.assertEqual(next_step["label"], "Integrate archetype synergy")
-        self.assertEqual(next_step["link_label"], "Open Step 3 instructions")
+        self.assertEqual(next_step["label"], "Review archetype logic")
+        self.assertEqual(next_step["link_label"], "Review set details")
 
     def test_reviewed_content_gate_is_visible_before_page_generation(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -583,8 +583,8 @@ class OpsInventoryTests(unittest.TestCase):
             report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
             item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
             self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
-            self.assertEqual(item["reviewed_content"]["card_relationships"], "missing")
-            self.assertEqual(item["reviewed_content"]["status"], "missing")
+            self.assertEqual(item["reviewed_content"]["card_relationships"], "not_curated")
+            self.assertEqual(item["reviewed_content"]["status"], "needs_review")
 
     def test_workflow_estimates_use_successful_action_runs_only(self):
         estimates = build_ops_inventory.workflow_duration_estimates([
@@ -678,10 +678,10 @@ class OpsInventoryTests(unittest.TestCase):
             }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
-            (page / "_index.md").write_text('---\\ncontent_status: "reviewed"\\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\\n---\\n')
+            (page / "_index.md").write_text('---\ncontent_status: "reviewed"\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\n---\n')
             card_pages = root / "website/content/cards"
             card_pages.mkdir(parents=True)
-            (card_pages / "sos.md").write_text("---\\nset_code: SOS\\n---\\n")
+            (card_pages / "sos.md").write_text("---\nset_code: SOS\n---\n")
             metrics = root / "website/static/data/metrics/SOS"
             metrics.mkdir(parents=True)
             (metrics / "current.json").write_text(json.dumps({
@@ -794,5 +794,50 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(result["discovery_generated_at"], "2026-12-04T21:19:18Z")
             self.assertNotEqual(result["generated_at"], result["discovery_generated_at"])
 
+
+    def test_completed_archetype_and_detection_reviews_are_independent_of_source_and_card_catalog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/SOS"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text(json.dumps({
+                "status": {"scryfall": "acquired"}
+            }))
+            (set_root / "scryfall/sos-cards.json").write_text("{}")
+            page = root / "website/content/archetypes/sos"
+            page.mkdir(parents=True)
+            (page / "_index.md").write_text(
+                '---\ncontent_status: "source_based"\narchetype_source: "official_wizards_guide"\narchetype_review_status: "reviewed"\ndetection_review_status: "reviewed"\n---\n'
+            )
+            report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
+            reviewed_spec = {"status": "reviewed", "review_status": "reviewed",
+                             "archetype_count": 5, "note": "Human review complete."}
+            with patch("build_ops_inventory.archetype_synergy_spec_status", return_value=reviewed_spec):
+                item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["reviewed_content"]["status"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["detection_review"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["card_relationships"], "not_curated")
+            self.assertEqual(item["archetype_page"]["content_status"], "reviewed")
+            self.assertEqual(item["archetype_page"]["source"], "official_wizards_guide")
+
+    def test_completed_review_reports_missing_17lands_as_external_wait(self):
+        item = {
+            "code": "TRK",
+            "reviewed_content": {"status": "reviewed"},
+            "acquisition": {"card_file_present": True},
+            "archetype_page": {"status": "published"},
+            "card_explorer": {"status": "published"},
+            "metrics_publication": {
+                "predictive_status": "available",
+                "observed_status": "not_yet_eligible",
+                "state": "not_yet_eligible",
+            },
+            "17lands": [],
+        }
+        next_step = build_ops_inventory.recommended_next_step(item)
+        self.assertEqual(next_step["label"], "Await 17Lands data")
+        self.assertIn("external data dependency", next_step["detail"])
+        self.assertIn("17lands.com/public_datasets", next_step["url"])
 if __name__ == "__main__":
     unittest.main()

@@ -1,9 +1,12 @@
 ---
 title: "Magic: The Gathering | Star Trek"
-description: "The ten two-color draft archetypes and highlighted cards from the official Star Trek prerelease guide."
+description: "Official Wizards archetype definitions with human-reviewed Oculus archetype strategy and synergy detections for Magic: The Gathering | Star Trek. 17Lands availability is tracked separately."
 date: 2026-11-13T00:00:00Z
 set_code: "TRK"
-content_status: "preliminary"
+content_status: "reviewed"
+archetype_source: "official_wizards_guide"
+archetype_review_status: "reviewed"
+detection_review_status: "reviewed"
 layout: "archetype-set-preliminary"
 evidence_path: "static/data/sets/TRK/wizards/guide-evidence.json"
 scryfall_cards_path: "static/data/sets/TRK/scryfall/trk-cards.json"

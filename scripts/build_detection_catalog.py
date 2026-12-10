@@ -50,21 +50,29 @@ def _card_image(card: dict) -> str:
 
 
 def _load_archetype_colors(root: Path, set_code: str) -> dict[str, str]:
-    """Read archetype color identities from the Hugo set-page front matter."""
+    """Read colors from page front matter, falling back to the reviewed archetype catalog."""
     page = root / "website/content/archetypes" / set_code.lower() / "_index.md"
-    if not page.is_file():
-        return {}
     colors: dict[str, str] = {}
-    current_name = ""
-    for line in page.read_text(encoding="utf-8").splitlines():
-        name_match = re.match(r"""^\s*-\s+name:\s*["\']?(.*?)["\']?\s*$""", line)
-        if name_match:
-            current_name = name_match.group(1).strip().strip("\"\'")
-            continue
-        color_match = re.match(r"""^\s+colors:\s*["\']?([WUBRG]*)["\']?\s*$""", line)
-        if current_name and color_match:
-            colors[current_name] = color_match.group(1)
-            current_name = ""
+    if page.is_file():
+        current_name = ""
+        for line in page.read_text(encoding="utf-8").splitlines():
+            name_match = re.match(r"""^\s*-\s+name:\s*["\']?(.*?)["\']?\s*$""", line)
+            if name_match:
+                current_name = name_match.group(1).strip().strip("\"\'")
+                continue
+            color_match = re.match(r"""^\s+colors:\s*["\']?([WUBRG]*)["\']?\s*$""", line)
+            if current_name and color_match:
+                colors[current_name] = color_match.group(1)
+                current_name = ""
+    catalog = root / "scripts/data/reviewed_archetypes.json"
+    if catalog.is_file():
+        payload = json.loads(catalog.read_text(encoding="utf-8"))
+        set_entry = (payload.get("sets") or {}).get(set_code.upper(), {})
+        for archetype in set_entry.get("archetypes", []):
+            name = archetype.get("display_name")
+            identity = archetype.get("color_identity")
+            if name and identity:
+                colors.setdefault(name, identity)
     return colors
 
 

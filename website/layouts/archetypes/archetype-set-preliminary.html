@@ -4,12 +4,14 @@
 {{ $overview := index $evidence.overview_images 0 }}
 {{ $setCode := upper .Params.set_code }}
 {{ $synergySet := index (index site.Data "archetype-synergy") $setCode }}
+{{ $archetypeReview := .Params.archetype_review_status | default "needs_review" }}
+{{ $detectionReview := .Params.detection_review_status | default ($synergySet.review_status | default "needs_review") }}
 {{ $cardsByName := dict }}
 {{ range $scryfall.cards }}
   {{ $cardsByName = merge $cardsByName (dict .name .) }}
 {{ end }}
 <article class="page-content archetype-set-page">
-  <div class="eyebrow"><span class="eyebrow-line"></span> {{ .Params.set_code }} · PRELIMINARY LIMITED INTELLIGENCE</div>
+  <div class="eyebrow"><span class="eyebrow-line"></span> {{ .Params.set_code }} · WIZARDS-SOURCED LIMITED INTELLIGENCE</div>
   <h1>{{ .Title }}</h1>
   {{ with site.GetPage (printf "/cards/%s" (lower $.Params.set_code)) }}<p><a class="text-link" href="{{ .RelPermalink }}">Browse all {{ $.Title }} cards ↗</a> · <a class="text-link" href="/cards/{{ lower $.Params.set_code }}/deck-scan/">Scan a deck ↗</a></p>{{ end }}
   <p class="page-lede">{{ .Description }}</p>
@@ -18,8 +20,12 @@
     <figcaption>Official Wizards of the Coast archetype overview · <a href="{{ .Params.source_url }}" rel="external noopener">Prerelease Guide ↗</a></figcaption>
   </figure>
   <div class="source-status">
-    <strong>Official prerelease content · Oculus review pending</strong>
-    <p>Archetype names, color identities, and strategy summaries are generated from retained Wizards guide evidence and reviewed set taxonomy. They describe Wizards' intended draft themes; they are not independent Oculus evaluations or performance conclusions. Card-role relationships are never inferred by this workflow.</p>
+    {{ if and (eq $archetypeReview "reviewed") (eq $detectionReview "reviewed") }}
+      <strong>Archetype and detection review complete</strong>
+    {{ else }}
+      <strong>Archetype and/or detection review pending</strong>
+    {{ end }}
+    <p>Archetype names, color identities, and strategy summaries come from retained Wizards guide evidence. Oculus archetype review and deterministic synergy detection review are tracked independently. 17Lands data availability is a separate external dependency and does not change review status.</p>
     <p>Evidence retrieved {{ dateFormat "Jan 2, 2006" $evidence.retrieved_at }} · <a href="{{ .Params.source_url }}" rel="external noopener">Read the full Wizards guide ↗</a></p>
   </div>
   <h2>Draft archetypes</h2>
