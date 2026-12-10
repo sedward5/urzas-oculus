@@ -105,12 +105,13 @@ def build_catalog(root: Path = ROOT) -> dict:
             "_roles": set(),
         }
 
-    for policy_path in sorted(policies_dir.glob("*.json")):
-        policy = json.loads(policy_path.read_text(encoding="utf-8"))
-        set_code = str(policy.get("set_code") or policy_path.stem).upper()
-        cards_path = root / "website/static/data/sets" / set_code / "scryfall" / f"{set_code.lower()}-cards.json"
-        if not cards_path.is_file():
-            continue
+    # Role detections are global card rules, so evaluate them for every acquired
+    # Scryfall set catalog, even when that set has no reviewed archetype policy yet.
+    cards_root = root / "website/static/data/sets"
+    for cards_path in sorted(cards_root.glob("*/scryfall/*-cards.json")):
+        set_code = cards_path.parent.parent.name.upper()
+        policy_path = policies_dir / f"{set_code}.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8")) if policy_path.is_file() else {}
         cards = _load_cards(cards_path)
         set_name = policy.get("set_name") or set_code
         archetype_colors = _load_archetype_colors(root, set_code)
