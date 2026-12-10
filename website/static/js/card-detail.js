@@ -53,7 +53,7 @@
     const roles = p.roles?.length ? `<p class="card-hud-muted">Detected structural roles: ${p.roles.map(role => esc(humanize(role))).join(", ")}</p>` : "";
     const fits = p.archetypeFits?.length ? `<ul class="card-hud-list">${p.archetypeFits.map(fit => `<li>${esc(fit.archetypeID)} · ${number(fit.value)} / 5 · ${esc(fit.confidence || "")}</li>`).join("")}</ul>` : "";
     const limitations = p.limitations?.length ? `<details class="card-hud-disclosure"><summary>Model limitations</summary><ul class="card-hud-list">${p.limitations.map(item => `<li>${esc(item)}</li>`).join("")}</ul></details>` : "";
-    return section("Oculus predictive model", `<div class="card-hud-grade"><strong>${esc(score.grades?.oculus || "—")}</strong><span>Pick Index grade</span><small>Index ${number(score.grades?.oculusIndex)} · ${score.grades?.oculusPercentile == null ? "—" : number(score.grades.oculusPercentile) + "th percentile"}</small></div><p class="card-hud-muted">Model ${esc(p.modelVersion || models?.predictive?.modelVersion || "version unavailable")}</p><dl class="card-hud-metrics">${rows}</dl>${roles}${fits}${limitations}`);
+    return section("Oculus predictive model", `<div class="card-hud-grade"><strong>${esc(score.grades?.oculus || "—")}</strong><span>Pick Index grade</span><small>Index ${number(score.grades?.oculusIndex)} · ${score.grades?.oculusPercentile == null ? "—" : number(score.grades.oculusPercentile) + "th percentile"}</small></div><p class="card-hud-muted">Model ${esc(p.modelVersion || models?.predictive?.modelVersion || "version unavailable")}${models?.predictive?.cutoff ? " · cutoff " + esc(models.predictive.cutoff) : ""}</p><dl class="card-hud-metrics">${rows}</dl>${roles}${fits}${limitations}`);
   }
 
   function observedPanel(score, models) {
