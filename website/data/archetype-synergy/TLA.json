@@ -3,8 +3,8 @@
   "set_code": "TLA",
   "set_name": "Avatar: The Last Airbender",
   "source_url": "https://magic.wizards.com/en/news/feature/avatar-the-last-airbender-prerelease-guide",
-  "review_status": "needs_review",
-  "status_note": "Executable deterministic policy draft. Rules classify individual cards from Scryfall fields; review_status remains needs_review until human review. Watermarks are diagnostic only and never score.",
+  "review_status": "reviewed",
+  "status_note": "Human review complete: the set's archetype strategies and deterministic synergy detections have been reviewed. 17Lands availability is tracked independently and does not affect review completion.",
   "evaluation_contract": {
     "purpose": "Define archetype-specific evidence interpretation for synergy potential. This is a policy artifact, not a card list or a live scoring implementation.",
     "positive_credit": "Award positive synergy only when a card is a plausible enabler, payoff, or bridge in a documented interaction. Identify the role and the interaction; do not count mechanic mentions.",
