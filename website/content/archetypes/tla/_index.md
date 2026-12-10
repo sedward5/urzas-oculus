@@ -1,9 +1,12 @@
 ---
 title: "Avatar: The Last Airbender"
-description: "Official Wizards draft archetypes and strategy notes for Avatar: The Last Airbender. Preliminary source-based content; card relationships await review."
+description: "Official Wizards archetype definitions with human-reviewed Oculus archetype strategy and synergy detections for Avatar: The Last Airbender. 17Lands availability is tracked separately."
 date: 2025-11-21T00:00:00Z
 set_code: "TLA"
-content_status: "preliminary"
+content_status: "reviewed"
+archetype_source: "official_wizards_guide"
+archetype_review_status: "reviewed"
+detection_review_status: "reviewed"
 layout: "archetype-set-preliminary"
 evidence_path: "static/data/sets/TLA/wizards/guide-evidence.json"
 scryfall_cards_path: "static/data/sets/TLA/scryfall/tla-cards.json"
