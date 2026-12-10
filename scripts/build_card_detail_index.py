@@ -246,7 +246,7 @@ def build_indexes(root: Path = ROOT) -> tuple[dict, dict]:
                 "image": card_image(card),
                 "manaCost": card.get("mana_cost", ""),
                 "typeLine": card.get("type_line", ""),
-                "oracleText": card.get("oracle_text", "") or "\\n".join(face.get("oracle_text", "") for face in card.get("card_faces") or []),
+                "oracleText": card.get("oracle_text", "") or "\n".join(face.get("oracle_text", "") for face in card.get("card_faces") or []),
                 "faces": [{"name": face.get("name", ""), "typeLine": face.get("type_line", ""), "oracleText": face.get("oracle_text", "")} for face in card.get("card_faces") or []],
                 "power": card.get("power"),
                 "toughness": card.get("toughness"),
