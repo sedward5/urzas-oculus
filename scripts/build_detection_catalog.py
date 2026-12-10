@@ -105,15 +105,26 @@ def build_catalog(root: Path = ROOT) -> dict:
             "_roles": set(),
         }
 
-    # Role detections are global card rules, so evaluate them for every acquired
-    # Scryfall set catalog, even when that set has no reviewed archetype policy yet.
+    # A draft-format row owns its supplemental card catalogs. Never expose
+    # DraftEnvironmentSupplement sets as independent formats: their exact
+    # 17Lands-observed printing membership is routed through the primary set.
     cards_root = root / "website/static/data/sets"
     for cards_path in sorted(cards_root.glob("*/scryfall/*-cards.json")):
         set_code = cards_path.parent.parent.name.upper()
+        manifest_path = cards_root / set_code / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+        if manifest.get("event_type") == "DraftEnvironmentSupplement":
+            continue
+
         policy_path = policies_dir / f"{set_code}.json"
         policy = json.loads(policy_path.read_text(encoding="utf-8")) if policy_path.is_file() else {}
         cards = _load_cards(cards_path)
-        set_name = policy.get("set_name") or set_code
+        set_name = (
+            policy.get("set_name")
+            or manifest.get("set_name")
+            or next((card.get("set_name") for card in cards if card.get("set_name")), None)
+            or set_code
+        )
         archetype_colors = _load_archetype_colors(root, set_code)
 
         for archetype in policy.get("archetypes", []):
@@ -124,6 +135,41 @@ def build_catalog(root: Path = ROOT) -> dict:
                     continue
                 aggregate[detector_id]["_signal_names"][signal.get("id", "")] = signal.get("id", "").replace("-", " ").title()
                 aggregate[detector_id]["_roles"].add(signal.get("role", "support"))
+
+        # Role detectors see the complete format pool: the primary set plus
+        # only companion printings explicitly observed in this format's 17Lands
+        # reconciliation. A shared companion (such as SPG) can therefore route
+        # different card subsets into multiple draft formats.
+        role_cards_by_identity: dict[str, dict] = {}
+        for card in cards:
+            identity = card.get("oracle_id") or card.get("oracleID") or card.get("name") or ""
+            role_cards_by_identity.setdefault(str(identity), card)
+
+        environment_path = root / "website/static/data/draft-environments" / set_code / "current.json"
+        if environment_path.is_file():
+            environment = json.loads(environment_path.read_text(encoding="utf-8"))
+            if (
+                environment.get("artifactType") == "urzas-oculus-draft-environment"
+                and str(environment.get("primarySetCode", "")).upper() == set_code
+            ):
+                for companion in environment.get("sets", []):
+                    companion_code = str(companion.get("code", "")).upper()
+                    if not companion_code or companion_code == set_code:
+                        continue
+                    membership = (environment.get("cardMembership") or {}).get(companion_code) or {}
+                    included_ids = set(membership.get("includedPrintingIDs") or [])
+                    if not included_ids:
+                        continue
+                    companion_paths = sorted((cards_root / companion_code / "scryfall").glob("*-cards.json"))
+                    if len(companion_paths) != 1:
+                        continue
+                    for card in _load_cards(companion_paths[0]):
+                        if card.get("id") not in included_ids:
+                            continue
+                        identity = card.get("oracle_id") or card.get("oracleID") or card.get("name") or ""
+                        role_cards_by_identity.setdefault(str(identity), card)
+
+        role_cards = list(role_cards_by_identity.values())
 
         for detector_id, entry in aggregate.items():
             mapped_archetypes = []
@@ -148,17 +194,19 @@ def build_catalog(root: Path = ROOT) -> dict:
                         for signal in signals
                     ],
                 })
-            if mapped_archetypes or entry["detection_type"].startswith("role."):
+            is_role_detection = entry["detection_type"].startswith("role.")
+            if mapped_archetypes or is_role_detection:
                 matching_cards = []
                 selector = entry["selector"]
-                for card in cards:
+                candidate_cards = role_cards if is_role_detection else cards
+                for card in candidate_cards:
                     if selector_matches(selector, card, _normalized_oracle_text(card)):
                         matching_cards.append({
                             "name": card.get("name") or "Unknown card",
                             "image": _card_image(card),
                             "url": card.get("scryfall_uri") or "",
                         })
-                # Card identity is the card name within a set; this avoids duplicate printings.
+                # Keep one representative printing per Oracle identity in a format.
                 unique_cards = {item["name"]: item for item in matching_cards}
                 entry["sets"].append({
                     "code": set_code,
