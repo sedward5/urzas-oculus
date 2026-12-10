@@ -120,7 +120,7 @@ public enum PredictiveScoringEngine {
             .compactMap { $0 }.joined(separator: "\n").lowercased()
         let typeLine = ([card.typeLine] + card.cardFaces.map(\.typeLine))
             .compactMap { $0 }.joined(separator: "\n").lowercased()
-        let functionalRoleCategories: Set<CardRole> = [.removal, .cardAdvantage, .ramp, .fixing, .evasion, .finisher, .sweeper, .recursion]
+        let functionalRoleCategories: Set<CardRole> = [.removal, .interaction, .cardAdvantage, .ramp, .fixing, .evasion, .finisher, .sweeper, .recursion]
         // Structural suggestions remain available to the review tool, but these eight
         // scoring roles are sourced exclusively from the typed global detection registry.
         let structuralRoles = CardEvaluationEngine.evaluate(card: card).suggestions.map(\.role).filter { !functionalRoleCategories.contains($0) }
