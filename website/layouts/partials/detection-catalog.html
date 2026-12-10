@@ -39,9 +39,6 @@
                                 {{ else }}
                                   <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
                                 {{ end }}
-                                {{ range .signals }}
-                                  <p class="detection-archetype-signal"><span class="synergy-role-pill role-{{ .role }}">{{ .role | title }}</span> {{ .name }} <span class="synergy-points">+{{ .points }}</span>{{ with .rationale }} — {{ . }}{{ end }}</p>
-                                {{ end }}
                               </details>
                             {{ end }}
                           {{ end }}
