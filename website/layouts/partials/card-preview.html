@@ -1,7 +1,8 @@
 {{- $name := .name -}}
 {{- $image := .image -}}
-{{- if $image -}}
-<details class="card-preview"><summary>{{ $name }}</summary><span class="card-preview-image"><img src="{{ $image }}" alt="{{ $name }}" loading="lazy" decoding="async"></span></details>
-{{- else -}}
-<span class="card-name" title="{{ $name }}">{{ $name }}</span>
-{{- end -}}
+{{- $set := .set | default "" | upper -}}
+{{- $cardID := .id | default "" -}}
+<span class="card-preview">
+  <button type="button" class="card-detail-trigger" data-card-name="{{ $name }}" data-card-set="{{ $set }}" data-card-id="{{ $cardID }}" aria-haspopup="dialog">{{ $name }}</button>
+  {{- with $image }}<span class="card-preview-image" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy" decoding="async"></span>{{ end -}}
+</span>
