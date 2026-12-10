@@ -96,6 +96,17 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         XCTAssertFalse(artifact.manifest.limitations.isEmpty)
     }
 
+    func testPredictiveArtifactUsesGlobalRoleDetectionsAndFingerprintsRegistry() throws {
+        let removal = CardRecord(id: "printing-1", name: "Removal Spell", setCode: "HOB",
+                                 manaValue: 2, typeLine: "Instant",
+                                 oracleText: "Destroy target creature.")
+        let artifact = try generate(cards: [removal])
+        let score = try XCTUnwrap(artifact.predictions.first)
+        XCTAssertEqual(score.roleValue.value, 3)
+        XCTAssertEqual(score.roleDetections.map(\.detectionID), ["test-removal"])
+        XCTAssertEqual(artifact.manifest.roleDetectionRegistrySHA256.count, 64)
+    }
+
     func testRunIdentityAndPredictionPayloadAreStableAcrossGenerationTimes() throws {
         let first = try generate(generatedAt: Date(timeIntervalSince1970: 1_795_520_000))
         let second = try generate(generatedAt: Date(timeIntervalSince1970: 1_795_530_000))

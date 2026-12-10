@@ -77,6 +77,16 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertEqual(Set(score.roles), [.removal, .cardAdvantage])
     }
 
+    func testLegacyPredictiveScoreDecodesWithoutRoleDetectionEvidence() throws {
+        let card = CardRecord(id: "legacy-1", name: "Old Artifact", setCode: "TRK")
+        let encoded = try JSONEncoder().encode(PredictiveScoringEngine.evaluate(card: card))
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        object.removeValue(forKey: "roleDetections")
+        let legacyData = try JSONSerialization.data(withJSONObject: object)
+        let decoded = try JSONDecoder().decode(PredictiveCardScore.self, from: legacyData)
+        XCTAssertTrue(decoded.roleDetections.isEmpty)
+    }
+
     func testNoAggregateGradeOr17LandsInputExists() {
         let card = CardRecord(id: "card-3", name: "Plain Bear", setCode: "TRK", manaValue: 2, typeLine: "Creature — Bear")
         let score = PredictiveScoringEngine.evaluate(card: card)
