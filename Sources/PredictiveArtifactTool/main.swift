@@ -39,11 +39,13 @@ do {
         ScryfallNormalizedInputManifest.self,
         from: Data(contentsOf: URL(fileURLWithPath: adapterManifestPath))
     )
+    let roleDetectionPath = value("--role-detections", in: arguments) ?? "website/data/global-synergy-detections.json"
     let artifact = try PredictiveArtifactGenerator.generate(
         cards: cards,
         adapterManifest: adapterManifest,
         sourceManifestData: Data(contentsOf: URL(fileURLWithPath: sourceManifestPath)),
         relationshipCatalogData: Data(contentsOf: URL(fileURLWithPath: relationshipsPath)),
+        roleDetectionRegistryData: Data(contentsOf: URL(fileURLWithPath: roleDetectionPath)),
         setCode: setCode,
         cutoff: cutoff
     )

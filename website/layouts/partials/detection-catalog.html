@@ -19,31 +19,55 @@
                       {{ partial "archetype-synergy-selector.html" (dict "selector" .selector) }}
                     </section>
                     {{ if .sets }}
-                      <section class="detection-assignment-list" aria-label="Set and archetype matches">
-                        <h3>Set and archetype matches</h3>
-                        <div class="detection-archetype-list">
-                          {{ range .sets }}
-                            {{ $set := . }}
-                            {{ range .archetypes }}
-                              <details class="detection-archetype-row">
+                      {{ if hasPrefix .detection_type "role." }}
+                        <section class="detection-assignment-list" aria-label="Set matches">
+                          <h3>Set matches</h3>
+                          <div class="detection-role-set-list">
+                            {{ range .sets }}
+                              <details class="detection-role-set-row">
                                 <summary>
-                                  <img class="detection-set-icon" src="{{ $set.icon_url }}" alt="" loading="lazy" decoding="async">
+                                  <img class="detection-set-icon" src="{{ .icon_url }}" alt="" loading="lazy" decoding="async">
                                   <strong>{{ .name }}</strong>
-                                  <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
-                                  <span class="detection-archetype-card-count">{{ $set.card_count }} {{ if eq $set.card_count 1 }}card{{ else }}cards{{ end }}</span>
+                                  <span class="detection-role-set-count">{{ .card_count }} {{ if eq .card_count 1 }}match{{ else }}matches{{ end }}</span>
                                 </summary>
-                                {{ if $set.cards }}
+                                {{ if .cards }}
                                   <ul class="detection-card-list">
-                                    {{ range $set.cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
+                                    {{ range .cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
                                   </ul>
                                 {{ else }}
-                                  <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
+                                  <p class="detection-empty">No cards in this set currently match this detector.</p>
                                 {{ end }}
                               </details>
                             {{ end }}
-                          {{ end }}
-                        </div>
-                      </section>
+                          </div>
+                        </section>
+                      {{ else }}
+                        <section class="detection-assignment-list" aria-label="Set and archetype matches">
+                          <h3>Set and archetype matches</h3>
+                          <div class="detection-archetype-list">
+                            {{ range .sets }}
+                              {{ $set := . }}
+                              {{ range .archetypes }}
+                                <details class="detection-archetype-row">
+                                  <summary>
+                                    <img class="detection-set-icon" src="{{ $set.icon_url }}" alt="" loading="lazy" decoding="async">
+                                    <strong>{{ .name }}</strong>
+                                    <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
+                                    <span class="detection-archetype-card-count">{{ $set.card_count }} {{ if eq $set.card_count 1 }}card{{ else }}cards{{ end }}</span>
+                                  </summary>
+                                  {{ if $set.cards }}
+                                    <ul class="detection-card-list">
+                                      {{ range $set.cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
+                                    </ul>
+                                  {{ else }}
+                                    <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
+                                  {{ end }}
+                                </details>
+                              {{ end }}
+                            {{ end }}
+                          </div>
+                        </section>
+                      {{ end }}
                     {{ else }}
                       <p class="detection-empty">No acquired set currently uses this detector. It remains in the shared registry for future sets and review.</p>
                     {{ end }}

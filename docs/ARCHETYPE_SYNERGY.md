@@ -210,3 +210,12 @@ Officer token production, Planet-token creation, nonbasic-land support, and
 other TRK-specific evidence retain their TRK rationale and mapping. The
 global registry stores the underlying reusable card-function query; TRK's
 archetype mapping explains why that function matters in Star Trek.
+
+
+## Typed global detection registry (schema version 2)
+
+The canonical registry `website/data/global-synergy-detections.json` declares `schema_version: 2`. Each detector has a stable ID, portable selector, `detection_type`, optional description, and provenance examples. `detection_type` is one of `synergy`, `role.removal`, `role.card_advantage`, `role.ramp`, `role.fixing`, `role.evasion`, `role.finisher`, `role.sweeper`, or `role.recursion`.
+
+The eight `role.*` families are global functional Limited roles. Each family may have multiple detectors; a card can match several detectors in one family and multiple families. Predictive role value counts distinct matched families using the existing `min(5, 2 + distinct role count)` rule. Matched detector IDs, types, descriptions, and roles are retained as score evidence. The Swift `RoleDetectionEngine` is the sole scoring implementation; the Python catalog builder evaluates selectors only to produce inspectable inventory data. The generated detection catalog uses schema version 2 and retains role-only matches even when no archetype policy references them.
+
+Archetype policies continue to reference any global detector through `detection_ref`. Their signal `role` values (`enabler`, `payoff`, `bridge`, `support`) describe the card's relationship to a specific archetype, not its functional Limited role. Reusing a `role.*` detector in an archetype signal is permitted when the archetype strategy warrants it, but a functional-role match alone does not create archetype synergy points. Existing reviewed set policies are intentionally unchanged by the registry migration.

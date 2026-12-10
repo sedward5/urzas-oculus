@@ -618,3 +618,22 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
   .detection-table .detection-entry>summary{gap:.4rem}
   .detection-table .detection-entry-id{font-size:.57rem}
 }
+
+
+/* Global functional-role detections use a set-level disclosure, not archetype rows. */
+.detection-role-set-list{display:grid;gap:.35rem;margin-top:.75rem}
+.detection-role-set-row{margin:0;border:1px solid rgba(216,226,239,.1);border-radius:7px;background:rgba(38,59,85,.13)}
+.detection-role-set-row>summary{display:flex;align-items:center;gap:.65rem;min-height:2.8rem;padding:.55rem .7rem;cursor:pointer;list-style:none}
+.detection-role-set-row>summary::-webkit-details-marker{display:none}
+.detection-role-set-row>summary::before{content:"+";
+  display:inline-grid;place-items:center;align-self:center;width:1.25rem;height:1.25rem;flex:0 0 1.25rem;
+  border:1px solid var(--line);border-radius:50%;color:var(--cyan);font-size:.9rem;line-height:1}
+.detection-role-set-row[open]>summary::before{content:"−"}
+.detection-role-set-row .detection-set-icon{width:1.3rem;height:1.3rem;flex:0 0 1.3rem}
+.detection-role-set-row>summary strong{color:var(--mist);font-size:.82rem}
+.detection-role-set-count{margin-left:auto;color:var(--muted);font-size:.7rem;white-space:nowrap}
+.detection-role-set-row>.detection-card-list,.detection-role-set-row>.detection-empty{margin:.15rem .8rem .75rem 3.2rem}
+@media(max-width:640px){
+  .detection-role-set-row>summary{gap:.45rem}
+  .detection-role-set-row>.detection-card-list,.detection-role-set-row>.detection-empty{margin-left:2.6rem}
+}

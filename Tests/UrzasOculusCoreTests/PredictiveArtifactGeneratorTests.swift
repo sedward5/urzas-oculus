@@ -4,6 +4,7 @@ import XCTest
 
 final class PredictiveArtifactGeneratorTests: XCTestCase {
     private let sourceHash = String(repeating: "a", count: 64)
+    private let roleRegistry = Data(#"{"schema_version":2,"registry_version":"test","detections":{"test-removal":{"detection_type":"role.removal","description":"Fixture removal","selector":{"field":"oracle_text","op":"contains","value":"destroy target creature"}}}}"#.utf8)
 
     private func sourceManifest(set: String, generatedAt: String = "2026-11-24T12:00:00Z", sourceSHA256: String? = nil) -> Data {
         let sourceHashValue = sourceSHA256 ?? sourceHash
@@ -75,6 +76,7 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
             adapterManifest: adapter,
             sourceManifestData: source ?? sourceManifest(set: set),
             relationshipCatalogData: catalog,
+            roleDetectionRegistryData: roleRegistry,
             setCode: set,
             cutoff: cutoff,
             generatedAt: generatedAt
@@ -92,6 +94,17 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         XCTAssertEqual(artifact.predictions.first?.archetypeFits.first?.value, 4)
         XCTAssertEqual(artifact.manifest.dimensions.count, 5)
         XCTAssertFalse(artifact.manifest.limitations.isEmpty)
+    }
+
+    func testPredictiveArtifactUsesGlobalRoleDetectionsAndFingerprintsRegistry() throws {
+        let removal = CardRecord(id: "printing-1", name: "Removal Spell", setCode: "HOB",
+                                 manaValue: 2, typeLine: "Instant",
+                                 oracleText: "Destroy target creature.")
+        let artifact = try generate(cards: [removal])
+        let score = try XCTUnwrap(artifact.predictions.first)
+        XCTAssertEqual(score.roleValue.value, 3)
+        XCTAssertEqual(score.roleDetections.map(\.detectionID), ["test-removal"])
+        XCTAssertEqual(artifact.manifest.roleDetectionRegistrySHA256.count, 64)
     }
 
     func testRunIdentityAndPredictionPayloadAreStableAcrossGenerationTimes() throws {

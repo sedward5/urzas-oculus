@@ -12,6 +12,7 @@ public struct PredictiveRunManifest: Codable, Equatable, Sendable {
     public let scryfallSnapshotDescriptorSHA256: String
     public let sourceSnapshotGeneratedAt: String
     public let effectiveReviewedRelationshipsSHA256: String
+    public let roleDetectionRegistrySHA256: String
     public let relationshipCatalogSchemaVersion: Int
     public let cutoff: String
     public let generatedAt: String
@@ -132,6 +133,7 @@ public enum PredictiveArtifactGenerator {
         adapterManifest: ScryfallNormalizedInputManifest,
         sourceManifestData: Data,
         relationshipCatalogData: Data,
+        roleDetectionRegistryData: Data,
         setCode requestedSetCode: String,
         cutoff: String,
         generatedAt: Date = Date()
@@ -201,6 +203,7 @@ public enum PredictiveArtifactGenerator {
             throw PredictiveArtifactError.invalidRelationshipCatalog("Unsupported reviewed relationship catalog schema.")
         }
 
+        let roleRegistryHash = sha256(roleDetectionRegistryData)
         let reviewedCards = catalog.sets[setCode]?.cards ?? []
         var seenReviewedCards = Set<String>()
         var relationshipsByID: [String: [PredictiveArchetypeRelationship]] = [:]
@@ -257,12 +260,13 @@ public enum PredictiveArtifactGenerator {
         }
 
         let sortedCards = cards.sorted { $0.id < $1.id }
-        let predictions = sortedCards.map { card in
+        let predictions = try sortedCards.map { card in
             let relationships = (relationshipsByID[card.id] ?? []).sorted {
                 if $0.archetypeID != $1.archetypeID { return $0.archetypeID < $1.archetypeID }
                 return $0.role < $1.role
             }
-            return PredictiveScoringEngine.evaluate(card: card, relationships: relationships)
+            let roleMatches = try RoleDetectionEngine.evaluate(card: card, registryData: roleDetectionRegistryData)
+            return PredictiveScoringEngine.evaluate(card: card, relationships: relationships, roleDetections: roleMatches)
         }
         let predictionData = try encodePredictions(predictions)
         let payloadHash = sha256(predictionData)
@@ -276,7 +280,7 @@ public enum PredictiveArtifactGenerator {
         let relationshipHash = sha256(try relationshipEncoder.encode(effectiveCatalog))
         let runIdentity = [
             setCode, PredictiveScoringEngine.modelVersion, adapterManifest.adapterVersion,
-            adapterManifest.sourceSHA256, snapshotDescriptorHash, relationshipHash, cutoff
+            adapterManifest.sourceSHA256, snapshotDescriptorHash, relationshipHash, roleRegistryHash, cutoff
         ].joined(separator: "|")
         let runID = sha256(Data(runIdentity.utf8))
         let manifest = PredictiveRunManifest(
@@ -290,6 +294,7 @@ public enum PredictiveArtifactGenerator {
             scryfallSnapshotDescriptorSHA256: snapshotDescriptorHash,
             sourceSnapshotGeneratedAt: sourceManifest.generatedAt,
             effectiveReviewedRelationshipsSHA256: relationshipHash,
+            roleDetectionRegistrySHA256: roleRegistryHash,
             relationshipCatalogSchemaVersion: catalog.schemaVersion,
             cutoff: cutoff,
             generatedAt: formatISO8601(generatedAt),
@@ -301,7 +306,7 @@ public enum PredictiveArtifactGenerator {
             dimensions: ["baselinePower", "roleValue", "synergyPotential", "archetypeFits", "contextSensitivity"],
             limitations: [
                 "Experimental deterministic rule model; ordinal dimensions are not a pick score or probability.",
-                "Predictive inputs contain normalized Scryfall card data and explicitly reviewed relationships only; no 17Lands observations, rarity, picks, or win rates are used.",
+                "Predictive inputs contain normalized Scryfall card data, the versioned global role-detection registry, and explicitly reviewed archetype relationships; no 17Lands observations, rarity, picks, or win rates are used.",
                 "The declared cutoff bounds the pinned set-catalog acquisition snapshot. It is not a reconstruction of every fact publicly knowable at that historical instant; the separately hashed relationship catalog has its own provenance.",
                 "Set speed, curve demand, deck composition, and draft state are not modeled."
             ]

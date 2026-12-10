@@ -58,12 +58,13 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
     public let archetypeFits: [PredictiveArchetypeFit]
     public let contextSensitivity: PredictiveDimensionScore
     public let roles: [CardRole]
+    public let roleDetections: [RoleDetectionMatch]
     public let limitations: [String]
 
     public init(id: String, oracleID: String?, cardName: String, setCode: String, modelVersion: String,
                 baselinePower: PredictiveDimensionScore, roleValue: PredictiveDimensionScore,
                 synergyPotential: PredictiveDimensionScore, archetypeFits: [PredictiveArchetypeFit],
-                contextSensitivity: PredictiveDimensionScore, roles: [CardRole], limitations: [String]) {
+                contextSensitivity: PredictiveDimensionScore, roles: [CardRole], roleDetections: [RoleDetectionMatch] = [], limitations: [String]) {
         self.id = id
         self.oracleID = oracleID
         self.cardName = cardName
@@ -75,25 +76,56 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
         self.archetypeFits = archetypeFits
         self.contextSensitivity = contextSensitivity
         self.roles = roles
+        self.roleDetections = roleDetections
         self.limitations = limitations
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, oracleID, cardName, setCode, modelVersion, baselinePower, roleValue
+        case synergyPotential, archetypeFits, contextSensitivity, roles, roleDetections, limitations
+    }
+
+    /// Older 0.1.x artifacts predate roleDetections; decode them with an empty evidence list.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        oracleID = try container.decodeIfPresent(String.self, forKey: .oracleID)
+        cardName = try container.decode(String.self, forKey: .cardName)
+        setCode = try container.decode(String.self, forKey: .setCode)
+        modelVersion = try container.decode(String.self, forKey: .modelVersion)
+        baselinePower = try container.decode(PredictiveDimensionScore.self, forKey: .baselinePower)
+        roleValue = try container.decode(PredictiveDimensionScore.self, forKey: .roleValue)
+        synergyPotential = try container.decode(PredictiveDimensionScore.self, forKey: .synergyPotential)
+        archetypeFits = try container.decode([PredictiveArchetypeFit].self, forKey: .archetypeFits)
+        contextSensitivity = try container.decode(PredictiveDimensionScore.self, forKey: .contextSensitivity)
+        roles = try container.decode([CardRole].self, forKey: .roles)
+        roleDetections = try container.decodeIfPresent([RoleDetectionMatch].self, forKey: .roleDetections) ?? []
+        limitations = try container.decode([String].self, forKey: .limitations)
     }
 }
 
-/// First deterministic feature-rule model. It uses normalized Scryfall facts and
-/// explicitly reviewed archetype relationships only. It never reads 17Lands data,
+/// First deterministic feature-rule model. It uses normalized Scryfall facts, the
+/// versioned global role-detection registry, and explicitly reviewed archetype relationships.
+/// It never reads 17Lands data,
 /// rarity, pick behavior, or game outcomes.
 public enum PredictiveScoringEngine {
-    public static let modelVersion = "predictive-rules-0.1.0"
+    public static let modelVersion = "predictive-rules-0.2.0"
 
     public static func evaluate(
         card: CardRecord,
-        relationships: [PredictiveArchetypeRelationship] = []
+        relationships: [PredictiveArchetypeRelationship] = [],
+        roleDetections: [RoleDetectionMatch]
     ) -> PredictiveCardScore {
         let text = ([card.oracleText] + card.cardFaces.map(\.oracleText))
             .compactMap { $0 }.joined(separator: "\n").lowercased()
         let typeLine = ([card.typeLine] + card.cardFaces.map(\.typeLine))
             .compactMap { $0 }.joined(separator: "\n").lowercased()
-        let roles = CardEvaluationEngine.evaluate(card: card).suggestions.map(\.role)
+        let functionalRoleCategories: Set<CardRole> = [.removal, .interaction, .cardAdvantage, .ramp, .fixing, .evasion, .finisher, .sweeper, .recursion]
+        // Structural suggestions remain available to the review tool, but these eight
+        // scoring roles are sourced exclusively from the typed global detection registry.
+        let structuralRoles = CardEvaluationEngine.evaluate(card: card).suggestions.map(\.role).filter { !functionalRoleCategories.contains($0) }
+        let detectedRoles = Set(roleDetections.map(\.role))
+        let roles = Array(Set(structuralRoles).union(detectedRoles)).sorted { $0.rawValue < $1.rawValue }
         let roleSet = Set(roles)
         let manaValue = card.manaValue
         let creature = typeLine.contains("creature")
@@ -142,13 +174,12 @@ public enum PredictiveScoringEngine {
             powerNotes.append("A recognized evasion or resilience keyword improves the card's baseline contribution.")
         }
 
-        let highValueRoles: Set<CardRole> = [.removal, .cardAdvantage, .ramp, .fixing, .evasion, .finisher, .sweeper, .recursion]
-        let usefulRoleCount = roleSet.intersection(highValueRoles).count
-        let roleValue = min(5, max(2, 2 + usefulRoleCount))
-        let roleFeatures = roles.sorted { $0.rawValue < $1.rawValue }.map { "role.\($0.rawValue)" }
+        let usefulRoleCount = detectedRoles.count
+        let roleValue = min(5, 2 + usefulRoleCount)
+        let roleFeatures = roleDetections.map { "detection.\($0.detectionID)" }.sorted()
         let roleRationale = usefulRoleCount == 0
-            ? "No high-value Limited role was confidently detected by the current structural rules."
-            : "The structural rules detect \(usefulRoleCount) distinct high-value role(s); role quality and restrictions still need format review."
+            ? "No global role detection matched this card."
+            : "Global detections establish \(usefulRoleCount) distinct functional role(s) across \(roleDetections.count) matching detector(s). Multiple detections for one role count once; restrictions and role quality still require format review."
 
         let synergyRoles = reviewed.filter { ["enabler", "payoff", "supporting", "signpost"].contains($0.role.lowercased()) }
         let mechanicalSignals = ["artifact", "graveyard", "token", "second card", "sacrifice", "modified", "counter"]
@@ -179,7 +210,8 @@ public enum PredictiveScoringEngine {
             synergyPotential: PredictiveDimensionScore(value: synergyValue, confidence: .low, rationale: synergyRationale, featureIDs: synergyFeatures),
             archetypeFits: archetypeFits,
             contextSensitivity: PredictiveDimensionScore(value: contextValue, confidence: .low, rationale: contextRationale, featureIDs: contextFeatures),
-            roles: roles.sorted { $0.rawValue < $1.rawValue },
+            roles: roles,
+            roleDetections: roleDetections,
             limitations: [
                 "Experimental rule model; ordinal dimensions are not a pick score or probability.",
                 "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
