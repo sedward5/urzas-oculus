@@ -79,6 +79,29 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
         self.roleDetections = roleDetections
         self.limitations = limitations
     }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, oracleID, cardName, setCode, modelVersion, baselinePower, roleValue
+        case synergyPotential, archetypeFits, contextSensitivity, roles, roleDetections, limitations
+    }
+
+    /// Older 0.1.x artifacts predate roleDetections; decode them with an empty evidence list.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        oracleID = try container.decodeIfPresent(String.self, forKey: .oracleID)
+        cardName = try container.decode(String.self, forKey: .cardName)
+        setCode = try container.decode(String.self, forKey: .setCode)
+        modelVersion = try container.decode(String.self, forKey: .modelVersion)
+        baselinePower = try container.decode(PredictiveDimensionScore.self, forKey: .baselinePower)
+        roleValue = try container.decode(PredictiveDimensionScore.self, forKey: .roleValue)
+        synergyPotential = try container.decode(PredictiveDimensionScore.self, forKey: .synergyPotential)
+        archetypeFits = try container.decode([PredictiveArchetypeFit].self, forKey: .archetypeFits)
+        contextSensitivity = try container.decode(PredictiveDimensionScore.self, forKey: .contextSensitivity)
+        roles = try container.decode([CardRole].self, forKey: .roles)
+        roleDetections = try container.decodeIfPresent([RoleDetectionMatch].self, forKey: .roleDetections) ?? []
+        limitations = try container.decode([String].self, forKey: .limitations)
+    }
 }
 
 /// First deterministic feature-rule model. It uses normalized Scryfall facts and
