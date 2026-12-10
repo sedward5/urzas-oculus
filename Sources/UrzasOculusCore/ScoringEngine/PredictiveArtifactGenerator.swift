@@ -133,9 +133,9 @@ public enum PredictiveArtifactGenerator {
         adapterManifest: ScryfallNormalizedInputManifest,
         sourceManifestData: Data,
         relationshipCatalogData: Data,
+        roleDetectionRegistryData: Data,
         setCode requestedSetCode: String,
         cutoff: String,
-        roleDetectionRegistryData: Data,
         generatedAt: Date = Date()
     ) throws -> PredictiveRunArtifact {
         let setCode = requestedSetCode.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
