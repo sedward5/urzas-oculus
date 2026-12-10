@@ -266,15 +266,19 @@
       },
       "reviewed_content": {
         "archetypes": "reviewed",
-        "card_relationships": "missing",
+        "card_relationships": "not_curated",
         "builder_taxonomy": "reviewed",
         "synergy_spec": "reviewed",
-        "status": "missing"
+        "status": "reviewed",
+        "detection_review": "reviewed"
       },
       "archetype_page": {
         "status": "published",
-        "content_status": "preliminary",
-        "url": "/archetypes/trk/"
+        "content_status": "reviewed",
+        "url": "/archetypes/trk/",
+        "archetype_review_status": "reviewed",
+        "detection_review_status": "reviewed",
+        "source": "official_wizards_guide"
       },
       "card_explorer": {
         "status": "published",
@@ -343,10 +347,10 @@
         "note": "17Lands guidance is approximate: Draft around day 14 and Game around day 21 after release."
       },
       "next_step": {
-        "label": "Review card relationships",
-        "detail": "The ten archetype strategies and deterministic synergy detections are reviewed. Card-by-card relationship annotations remain a separate, optional review artifact; they have not been fabricated.",
-        "url": "/ops/",
-        "link_label": "Review remaining content"
+        "label": "Await 17Lands data",
+        "detail": "Archetype and detection reviews are complete. No compatible public Draft + Game archive pair is recorded yet; this is an external data dependency, not unfinished review work.",
+        "url": "https://www.17lands.com/public_datasets",
+        "link_label": "Check 17Lands catalog"
       },
       "processed_data": {
         "status": "not_checked",
@@ -963,7 +967,7 @@
       },
       "17lands_status": "catalog_unavailable_acquisition_retained",
       "17lands_initial_analysis": true,
-      "local_archetypes": "missing",
+      "local_archetypes": "reviewed",
       "local_reviewed_cards": "missing",
       "acquisition": {
         "status": "acquired",
@@ -979,22 +983,26 @@
       },
       "synergy_spec": {
         "status": "invalid",
-        "review_status": "needs_review",
+        "review_status": "reviewed",
         "path": "website/data/archetype-synergy/SOS.json",
         "archetype_count": 5,
         "note": "The deterministic synergy policy is incomplete or has an unsupported schema/selector."
       },
       "reviewed_content": {
-        "archetypes": "missing",
-        "card_relationships": "missing",
+        "archetypes": "reviewed",
+        "card_relationships": "not_curated",
         "builder_taxonomy": "present",
         "synergy_spec": "invalid",
-        "status": "missing"
+        "status": "reviewed",
+        "detection_review": "reviewed"
       },
       "archetype_page": {
         "status": "published",
-        "content_status": "preliminary",
-        "url": "/archetypes/sos/"
+        "content_status": "reviewed",
+        "url": "/archetypes/sos/",
+        "archetype_review_status": "reviewed",
+        "detection_review_status": "reviewed",
+        "source": "official_wizards_guide"
       },
       "card_explorer": {
         "status": "published",
@@ -1253,10 +1261,10 @@
         "note": "Both source archives are locally acquired with retained validation provenance."
       },
       "next_step": {
-        "label": "Integrate archetype synergy",
-        "detail": "Review the executable per-archetype selector rules, Scryfall match audit, role coverage, costs, modal choice semantics, watermark research, archetype taxonomy, card relationships, and builder mapping. Merge the human-reviewed integration PR before generating pages.",
+        "label": "Fix synergy policy validation",
+        "detail": "Archetype and detection review are complete. The deterministic policy still fails the current validator; resolve that technical issue without reopening the human review.",
         "url": "/ops/",
-        "link_label": "Open Step 3 instructions"
+        "link_label": "Inspect policy status"
       },
       "processed_data": {
         "status": "not_generated",
@@ -1659,7 +1667,7 @@
       },
       "17lands_status": "catalog_unavailable_acquisition_retained",
       "17lands_initial_analysis": true,
-      "local_archetypes": "missing",
+      "local_archetypes": "reviewed",
       "local_reviewed_cards": "missing",
       "acquisition": {
         "status": "acquired",
@@ -1675,22 +1683,26 @@
       },
       "synergy_spec": {
         "status": "invalid",
-        "review_status": "needs_review",
+        "review_status": "reviewed",
         "path": "website/data/archetype-synergy/TLA.json",
         "archetype_count": 10,
         "note": "The deterministic synergy policy is incomplete or has an unsupported schema/selector."
       },
       "reviewed_content": {
-        "archetypes": "missing",
-        "card_relationships": "missing",
+        "archetypes": "reviewed",
+        "card_relationships": "not_curated",
         "builder_taxonomy": "present",
         "synergy_spec": "invalid",
-        "status": "missing"
+        "status": "reviewed",
+        "detection_review": "reviewed"
       },
       "archetype_page": {
         "status": "published",
-        "content_status": "preliminary",
-        "url": "/archetypes/tla/"
+        "content_status": "reviewed",
+        "url": "/archetypes/tla/",
+        "archetype_review_status": "reviewed",
+        "detection_review_status": "reviewed",
+        "source": "official_wizards_guide"
       },
       "card_explorer": {
         "status": "published",
@@ -1776,10 +1788,10 @@
         "note": "Both source archives are locally acquired with retained validation provenance."
       },
       "next_step": {
-        "label": "Integrate archetype synergy",
-        "detail": "Review the executable per-archetype selector rules, Scryfall match audit, role coverage, costs, modal choice semantics, watermark research, archetype taxonomy, card relationships, and builder mapping. Merge the human-reviewed integration PR before generating pages.",
+        "label": "Fix synergy policy validation",
+        "detail": "Archetype and detection review are complete. The deterministic policy still fails the current validator; resolve that technical issue without reopening the human review.",
         "url": "/ops/",
-        "link_label": "Open Step 3 instructions"
+        "link_label": "Inspect policy status"
       },
       "processed_data": {
         "status": "not_generated",
