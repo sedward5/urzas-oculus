@@ -114,5 +114,23 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             self.assertEqual(detector["sets"][0]["cards"], [])
 
 
+
+    def test_uses_reviewed_catalog_colors_when_page_has_no_inline_color_mapping(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._write_fixture(root, [{"name": "Card One", "oracle_text": "Draw a card."}])
+            page = root / "website/content/archetypes/abc/_index.md"
+            page.write_text('archetypes:\\n  - name: "Blue Tempo"\\n  - name: "Blue Control"\\n', encoding="utf-8")
+            catalog_dir = root / "scripts/data"
+            catalog_dir.mkdir(parents=True)
+            (catalog_dir / "reviewed_archetypes.json").write_text(json.dumps({
+                "sets": {"ABC": {"archetypes": [
+                    {"display_name": "Blue Tempo", "color_identity": "U"},
+                    {"display_name": "Blue Control", "color_identity": "UB"}
+                ]}}
+            }), encoding="utf-8")
+            result = build_catalog(root)["detections"][0]["sets"][0]["archetypes"]
+            self.assertEqual([entry["colors"] for entry in result], ["U", "UB"])
+
 if __name__ == "__main__":
     unittest.main()
