@@ -157,5 +157,35 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             self.assertEqual(detector["sets"][0]["archetypes"], [])
             self.assertEqual([card["name"] for card in detector["sets"][0]["cards"]], ["Removal Spell"])
 
+
+    def test_role_detections_cover_acquired_sets_without_archetype_policies(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._write_fixture(root, [
+                {"name": "Removal Spell", "type_line": "Instant",
+                 "oracle_text": "Destroy target creature."}
+            ])
+            # This set has acquired card data but no archetype policy.
+            (root / "website/data/archetype-synergy/ABC.json").unlink()
+            registry_path = root / "website/data/global-synergy-detections.json"
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            registry["detections"]["role-removal"] = {
+                "detection_type": "role.removal",
+                "description": "Targeted removal",
+                "selector": {"field": "oracle_text", "op": "contains",
+                             "value": "destroy target creature"},
+                "origin_examples": []
+            }
+            registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+            catalog = build_catalog(root)
+            detector = next(item for item in catalog["detections"] if item["id"] == "role-removal")
+            self.assertEqual(detector["set_count"], 1)
+            self.assertEqual(detector["sets"][0]["name"], "ABC")
+            self.assertEqual(detector["sets"][0]["archetypes"], [])
+            self.assertEqual(detector["sets"][0]["card_count"], 1)
+            self.assertEqual([card["name"] for card in detector["sets"][0]["cards"]], ["Removal Spell"])
+
+
 if __name__ == "__main__":
     unittest.main()
