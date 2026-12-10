@@ -1,10 +1,10 @@
 ---
-title: "Global Synergy Detections"
-description: "Explore every reusable Urza's Oculus card detection, the sets and archetypes that use it, and the matching cards."
+title: "Global Detections"
+description: "Explore reusable Urza's Oculus detections, their types, matching sets, archetypes, and cards."
 ---
 
-The detection registry is the shared vocabulary behind archetype synergy analysis. Each detector describes a reusable card characteristic. Archetype policies decide where synergy characteristics matter and whether they act as an enabler, payoff, bridge, or support. Functional role detectors are evaluated across every acquired set.
+The detection registry is the shared vocabulary for reusable card characteristics. Archetype synergy detectors describe mechanics that matter to a particular draft strategy; functional role detectors describe what a card does in Limited; downside detectors identify required costs and other drawbacks. Downside matches are informational only and do not affect current scoring.
 
-Counts below are calculated against the acquired Scryfall card catalogs. A card is counted once per set for a detector, even when that detector supports more than one archetype in that set. Expand a detection to inspect its selector logic and set-by-set matches. Functional role detections show matching cards directly under each set; synergy detections show their archetype assignments.
+Counts below are calculated against acquired Scryfall card catalogs. A card is counted once per set for a detector. Expand a detection to inspect its selector logic and set-by-set matches. Functional role and downside detections show matching cards directly under each set; synergy detections show their archetype assignments. Search, filter by type, or sort the table to find a detector.
 
 {{< detection-catalog >}}
