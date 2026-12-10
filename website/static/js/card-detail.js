@@ -40,7 +40,7 @@
 
   function predictivePanel(score, models) {
     const p = score?.predictive;
-    if (!p) return section("Oculus predictive model", '<p class="card-hud-muted">No predictive score is available for this printing.</p>');
+    if (!p) return section("Oculus Pick Index", '<p class="card-hud-muted">No predictive score is available for this printing.</p>');
     const dimensions = [
       ["Baseline power", p.baselinePower],
       ["Role value", p.roleValue],
@@ -58,7 +58,7 @@
 
   function observedPanel(score, models) {
     const o = score?.observed;
-    if (!o || !Object.keys(o).length) return section("17Lands observed model", '<p class="card-hud-muted">No 17Lands observation is available for this card in this draft environment.</p>');
+    if (!o || !Object.keys(o).length) return section("17Lands Pick Index", '<p class="card-hud-muted">No 17Lands observation is available for this card in this draft environment.</p>');
     const metricLabels = {
       regularizedGIHWinRate: "Regularized GIH win rate", rawGIHWinRate: "Raw GIH win rate",
       drawnWinRate: "Drawn win rate", openingHandWinRate: "Opening hand win rate",
@@ -131,7 +131,7 @@
     activeTrigger = trigger;
     title.textContent = trigger.dataset.cardName || "Card detail";
     if (!dialog.open) dialog.showModal();
-    const name = String(trigger.dataset.cardName || "").toLocaleLowerCase().trim();
+    const name = String(trigger.dataset.cardName || "").toLocaleLowerCase().trim().replace(/\\s+/g, " ");
     const set = String(trigger.dataset.cardSet || "").toUpperCase();
     const id = trigger.dataset.cardId || "";
     if (set) return openRecord({set, id}, trigger);
