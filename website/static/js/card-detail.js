@@ -80,6 +80,9 @@
   }
 
   function detectionPanel(matches) {
+    const impactFor = item => Number(item.scoreDelta) > 0
+      ? "Archetype score " + item.scoreBefore + " → " + item.scoreAfter + " (+" + item.scoreDelta + ")"
+      : item.impact || "Detected; no scoring impact recorded";
     if (!matches?.length) return section("Detection evidence", '<p class="card-hud-muted">No reviewed archetype, role, or downside detections match this card in this format.</p>');
     const groups = [
       ["Archetype and synergy", matches.filter(item => item.category === "archetype")],
@@ -87,7 +90,7 @@
       ["Functional roles", matches.filter(item => item.type?.startsWith("role."))],
       ["Downside", matches.filter(item => item.type === "downside")]
     ];
-    const html = groups.filter(([, items]) => items.length).map(([label, items]) => `<div class="card-hud-detection-group"><h4>${label}</h4>${items.map(item => `<article class="card-hud-detection"><div class="card-hud-detection-heading"><strong>${esc(item.name || item.id)}</strong><span class="card-hud-tag">${esc(item.role ? humanize(item.role) : item.label || humanize(item.type))}</span></div>${item.archetype ? `<p class="card-hud-muted">${esc(item.archetype)}</p>` : ""}${item.points ? `<p class="card-hud-impact">Configured signal: +${number(item.points)} point(s)</p>` : ""}<p class="card-hud-impact">${esc(item.impact || "Detected; no scoring impact recorded")}</p>${item.rationale ? `<p class="card-hud-muted">${esc(item.rationale)}</p>` : ""}</article>`).join("")}</div>`).join("");
+    const html = groups.filter(([, items]) => items.length).map(([label, items]) => `<div class="card-hud-detection-group"><h4>${label}</h4>${items.map(item => `<article class="card-hud-detection"><div class="card-hud-detection-heading"><strong>${esc(item.name || item.id)}</strong><span class="card-hud-tag">${esc(item.role ? humanize(item.role) : item.label || humanize(item.type))}</span></div>${item.archetype ? `<p class="card-hud-muted">${esc(item.archetype)}</p>` : ""}${item.points ? `<p class="card-hud-impact">Configured signal: +${number(item.points)} point(s)</p>` : ""}<p class="card-hud-impact">${esc(impactFor(item))}</p>${item.rationale ? `<p class="card-hud-muted">${esc(item.rationale)}</p>` : ""}</article>`).join("")}</div>`).join("");
     return section("Detection evidence", html);
   }
 
