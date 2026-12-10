@@ -592,7 +592,7 @@ def build_inventory(root, discovered=None, runs=None):
         }
         synergy_spec = archetype_synergy_spec_status(root, code)
         item["synergy_spec"] = synergy_spec
-        detection_review_status = page_meta.get("detection_review_status") or synergy_spec.get("review_status", "missing")
+        detection_review_status = synergy_spec.get("review_status") or page_meta.get("detection_review_status", "missing")
         # Review completion is independent of source provenance, curated card examples,
         # builder implementation details, and 17Lands publication timing.
         item["reviewed_content"] = {
