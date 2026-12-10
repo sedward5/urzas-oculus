@@ -50,7 +50,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
     func testMultipleDetectionsEstablishOneDistinctRoleAndExposeEvidence() throws {
         let card = CardRecord(id: "role-1", name: "Removal Suite", setCode: "TRK",
                               oracleText: "Destroy target creature. Exile target artifact.")
-        let registry = Data(#"{"detections":{
+        let registry = Data(#"{"schema_version":2,"detections":{
           "remove-creature":{"detection_type":"role.removal","description":"Creature removal","selector":{"field":"oracle_text","op":"contains","value":"destroy target creature"}},
           "remove-artifact":{"detection_type":"role.removal","description":"Artifact removal","selector":{"field":"oracle_text","op":"contains","value":"exile target artifact"}},
           "draw-cards":{"detection_type":"role.card_advantage","description":"Card draw","selector":{"field":"oracle_text","op":"contains","value":"draw two cards"}}

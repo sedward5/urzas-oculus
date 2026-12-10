@@ -183,7 +183,7 @@ def build_catalog(root: Path = ROOT) -> dict:
         entry.pop("_signal_names", None)
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "registry_version": registry.get("registry_version", "unknown"),
         "detection_count": len(aggregate),
         "detections": sorted(aggregate.values(), key=lambda item: item["name"].casefold()),

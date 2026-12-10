@@ -16,6 +16,7 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             encoding="utf-8",
         )
         (root / "website/data/global-synergy-detections.json").write_text(json.dumps({
+            "schema_version": 2,
             "registry_version": "test",
             "detections": {
                 "det-example": {

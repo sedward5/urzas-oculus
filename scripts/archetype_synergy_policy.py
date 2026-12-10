@@ -98,6 +98,8 @@ def validate_policy(policy: dict, detections: dict | None = None) -> list[str]:
         except (OSError, ValueError):
             detections = None
     if detections is not None:
+        if detections.get("schema_version") != 2:
+            errors.append("global detection registry schema_version must be 2")
         for detector_id, detector in (detections.get("detections") or {}).items():
             detection_type = detector.get("detection_type", "synergy")
             if detection_type not in ALLOWED_DETECTION_TYPES:

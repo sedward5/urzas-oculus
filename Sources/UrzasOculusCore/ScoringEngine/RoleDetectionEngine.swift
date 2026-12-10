@@ -28,8 +28,9 @@ public enum RoleDetectionEngine {
         do { payload = try JSONSerialization.jsonObject(with: registryData) }
         catch { throw RoleDetectionError.invalidRegistry("Registry is not valid JSON: \(error)") }
         guard let root = payload as? [String: Any],
+              root["schema_version"] as? Int == 2,
               let detections = root["detections"] as? [String: Any] else {
-            throw RoleDetectionError.invalidRegistry("Registry must contain a detections object.")
+            throw RoleDetectionError.invalidRegistry("Registry must use schema_version 2 and contain a detections object.")
         }
         return detections.keys.sorted().compactMap { identifier in
             guard let definition = detections[identifier] as? [String: Any],
