@@ -77,6 +77,15 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertEqual(Set(score.roles), [.removal, .cardAdvantage])
     }
 
+    func testStructuralRoleHeuristicsDoNotContributeToPredictiveRoleValue() {
+        let card = CardRecord(id: "heuristic-1", name: "Mana Rock", setCode: "TRK",
+                              oracleText: "{T}: Add {G}.")
+        let score = PredictiveScoringEngine.evaluate(card: card)
+        XCTAssertEqual(score.roleValue.value, 2)
+        XCTAssertFalse(score.roles.contains(.ramp))
+        XCTAssertTrue(score.roleDetections.isEmpty)
+    }
+
     func testLegacyPredictiveScoreDecodesWithoutRoleDetectionEvidence() throws {
         let card = CardRecord(id: "legacy-1", name: "Old Artifact", setCode: "TRK")
         let encoded = try JSONEncoder().encode(PredictiveScoringEngine.evaluate(card: card))

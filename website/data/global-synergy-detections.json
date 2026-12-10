@@ -3682,7 +3682,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\breturn (?:target|up to one target|a) (?:creature|artifact|enchantment|permanent|card) card? from (?:your|a|target player's) graveyard to (?:your hand|the battlefield)\\b"
+        "value": "\\breturn (?:target|up to one target|a) (?:creature|artifact|enchantment|permanent|card)(?: card)? from (?:your|a|target player's) graveyard to (?:your hand|the battlefield)\\b"
       },
       "origin_examples": []
     },
