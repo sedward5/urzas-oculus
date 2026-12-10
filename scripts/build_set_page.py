@@ -128,7 +128,7 @@ def build(set_code: str, root: Path = ROOT) -> Path:
     title = manifest.get("set_name") or evidence.get("article_title") or code
     description = (
         f"Official Wizards draft archetypes and strategy notes for {title}. "
-        "Preliminary source-based content; card relationships await review."
+        "Oculus archetype and detection review statuses are tracked independently."
     )
     front = [
         "---",
@@ -136,7 +136,10 @@ def build(set_code: str, root: Path = ROOT) -> Path:
         f"description: {yaml_quote(description)}",
         f"date: {release_date}T00:00:00Z",
         f"set_code: {yaml_quote(code)}",
-        'content_status: "preliminary"',
+        'content_status: "source_based"',
+        'archetype_source: "official_wizards_guide"',
+        'archetype_review_status: "needs_review"',
+        'detection_review_status: "needs_review"',
         'layout: "archetype-set-preliminary"',
         f"evidence_path: {yaml_quote(f'static/data/sets/{code}/wizards/guide-evidence.json')}",
         f"scryfall_cards_path: {yaml_quote(f'static/data/sets/{code}/scryfall/{code.lower()}-cards.json')}",
