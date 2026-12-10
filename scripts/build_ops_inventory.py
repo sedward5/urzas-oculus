@@ -493,6 +493,11 @@ def recommended_next_step(item):
         return {"label": "Find official prerelease guide", "detail": "Locate the Wizards article and rerun acquisition with its exact URL so Ops can retain source evidence.",
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
     reviewed_content = item.get("reviewed_content") or {}
+    synergy_spec = item.get("synergy_spec") or {}
+    if synergy_spec.get("status") == "invalid":
+        return {"label": "Fix synergy policy validation",
+                "detail": synergy_spec.get("note") or "The reviewed policy does not pass the deterministic schema or selector checks.",
+                "url": "/ops/", "link_label": "Inspect policy status"}
     if reviewed_content.get("status") != "reviewed":
         pending = []
         if reviewed_content.get("archetypes") != "reviewed":
@@ -601,7 +606,7 @@ def build_inventory(root, discovered=None, runs=None):
             "card_relationships": "curated" if code in reviewed_cards else "not_curated",
             "builder_taxonomy": "present" if code in SET_TAXONOMY else "not_required_for_published_page",
             "synergy_spec": synergy_spec["status"],
-            "status": "reviewed" if archetype_review_status == "reviewed" and detection_review_status == "reviewed" else "needs_review"
+            "status": "reviewed" if archetype_review_status == "reviewed" and detection_review_status == "reviewed" and synergy_spec["status"] == "reviewed" else "needs_review"
         }
         item["archetype_page"] = {
             "status": page_status,
