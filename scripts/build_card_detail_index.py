@@ -138,6 +138,18 @@ def _card_detection_matches(card: dict, policy: dict, registry: dict) -> list[di
     archetypes_by_id = {item["archetype_id"]: item for item in evaluation.get("archetypes", [])}
     for archetype in (policy or {}).get("archetypes", []):
         evaluated = archetypes_by_id.get(archetype.get("archetype_id"), {})
+        for annotation in evaluated.get("cost_annotations", []):
+            matches.append({
+                "id": annotation.get("id", "cost-annotation"),
+                "name": annotation.get("tag", "Cost / context note").replace("_", " ").title(),
+                "type": "cost_annotation",
+                "category": "annotation",
+                "archetype": archetype.get("name"),
+                "points": 0,
+                "scoreDelta": 0,
+                "impact": "Annotation only; no direct score effect",
+                "rationale": annotation.get("note", ""),
+            })
         scoring = archetype.get("scoring_policy") or {}
         signals = {signal.get("id"): signal for signal in scoring.get("signals", [])}
         matched_ids = {signal_id for ids in (evaluated.get("matched_signals") or {}).values() for signal_id in ids}
