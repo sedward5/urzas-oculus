@@ -56,8 +56,8 @@ class CardDetailIndexTests(unittest.TestCase):
             outputs, lookup = build_indexes(root)
             card = outputs["ABC"]["cards"]["card-1"]
             self.assertEqual(card["image"], "https://example.test/card.jpg")
-            self.assertEqual(card["grades"]["oculus"], "A")
-            self.assertEqual(card["grades"]["lands"], "A")
+            self.assertEqual(card["grades"]["oculus"], "A+")
+            self.assertEqual(card["grades"]["lands"], "A+")
             self.assertEqual({match["type"] for match in card["matches"]}, {"role.fixing", "downside"})
             self.assertTrue(all(match["scoreDelta"] == 0 for match in card["matches"]))
             self.assertEqual(lookup["cards"]["example card"][0]["id"], "card-1")
