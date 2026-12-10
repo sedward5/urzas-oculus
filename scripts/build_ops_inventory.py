@@ -515,13 +515,6 @@ def recommended_next_step(item):
         return {"label": "Build Card Explorer route", "detail": "The archetype page exists, but the separate /cards route has not been generated. Run Build Set Page to create both routes.",
                 "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Generate Card Explorer"}
     metrics = item.get("metrics_publication") or {}
-    if (reviewed_content.get("status") == "reviewed"
-            and metrics.get("predictive_status") == "available"
-            and metrics.get("observed_status") == "not_yet_eligible"
-            and not archive_count):
-        return {"label": "Await 17Lands data",
-                "detail": "Archetype and detection reviews are complete. No compatible public Draft + Game archive pair is recorded yet; this is an external data dependency, not unfinished review work.",
-                "url": "https://www.17lands.com/public_datasets", "link_label": "Check 17Lands catalog"}
     if metrics.get("state") == "missing" and archive_count:
         return {"label": "Publish canonical card metrics", "detail": "Generate the predictive baseline and import retained public archives when a complete game/draft pair is available.",
                 "url": METRICS_WORKFLOW, "link_label": "Open metrics workflow"}
@@ -545,6 +538,14 @@ def recommended_next_step(item):
         return {"label": "Review unmatched 17Lands cards",
                 "detail": f"{environment.get('unmatched_count', 0)} unmatched and {environment.get('ambiguous_count', 0)} ambiguous card names remain. No same-release companion code was identified.",
                 "url": f"/data/reconciliation/{code}/current.json", "link_label": "Open reconciliation report"}
+
+    if (reviewed_content.get("status") == "reviewed"
+            and metrics.get("predictive_status") == "available"
+            and metrics.get("observed_status") == "not_yet_eligible"
+            and not archive_count):
+        return {"label": "Await 17Lands data",
+                "detail": "Archetype and detection reviews are complete. No compatible public Draft + Game archive pair is recorded yet; this is an external data dependency, not unfinished review work.",
+                "url": "https://www.17lands.com/public_datasets", "link_label": "Check 17Lands catalog"}
     if metrics.get("predictive_status") == "available" and metrics.get("state") in {"current", "partial", "stale", "not_yet_eligible"}:
         return {"label": "Review metric coverage", "detail": metrics.get("next_action") or "Check sample counts and source freshness before relying on individual ratings.",
                 "url": "/", "link_label": "Review published metrics"}
