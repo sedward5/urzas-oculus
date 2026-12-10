@@ -8,7 +8,10 @@ import json
 import re
 from pathlib import Path
 
-from scripts.archetype_synergy_policy import evaluate_card, load_detection_registry, selector_matches
+try:
+    from scripts.archetype_synergy_policy import evaluate_card, load_detection_registry, selector_matches
+except ModuleNotFoundError:  # Direct script execution from the repository's scripts directory.
+    from archetype_synergy_policy import evaluate_card, load_detection_registry, selector_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "website" / "static" / "data" / "card-details"
