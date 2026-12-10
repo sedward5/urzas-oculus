@@ -598,16 +598,19 @@ def build_inventory(root, discovered=None, runs=None):
         }
         synergy_spec = archetype_synergy_spec_status(root, code)
         item["synergy_spec"] = synergy_spec
-        detection_review_status = synergy_spec.get("review_status") or page_meta.get("detection_review_status", "missing")
-        # Review completion is independent of source provenance, curated card examples,
-        # builder implementation details, and 17Lands publication timing.
+        # The explicit page flag records the human review milestone. Policy validity
+        # is reported separately: a reviewed policy can still need a technical fix.
+        detection_review_status = (page_meta.get("detection_review_status")
+            or synergy_spec.get("review_status", "missing"))
+        # Review completion is independent of policy validation, source provenance,
+        # curated card examples, builder implementation details, and 17Lands timing.
         item["reviewed_content"] = {
             "archetypes": archetype_review_status,
             "detection_review": detection_review_status,
             "card_relationships": "curated" if code in reviewed_cards else "not_curated",
             "builder_taxonomy": "present" if code in SET_TAXONOMY else "not_required_for_published_page",
             "synergy_spec": synergy_spec["status"],
-            "status": "reviewed" if archetype_review_status == "reviewed" and detection_review_status == "reviewed" and synergy_spec["status"] == "reviewed" else "needs_review"
+            "status": "reviewed" if archetype_review_status == "reviewed" and detection_review_status == "reviewed" else "needs_review"
         }
         item["archetype_page"] = {
             "status": page_status,
