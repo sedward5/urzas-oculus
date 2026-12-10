@@ -103,9 +103,11 @@
                   {{ if eq .detection_type "downside" }}
                     <span class="synergy-role-pill role-downside">Downside</span>
                   {{ else if hasPrefix .detection_type "role." }}
-                    <span class="synergy-role-pill role-{{ replace .detection_type "role." "" }}">{{ replace .detection_type "role." "" | replace "_" " " | title }}</span>
+                    {{ $roleName := strings.TrimPrefix "role." .detection_type }}
+                    {{ $roleLabel := $roleName | replaceRE "[._-]+" " " | title }}
+                    <span class="synergy-role-pill role-{{ $roleName | replaceRE "[^a-zA-Z0-9_-]" "-" }}">{{ $roleLabel }}</span>
                   {{ else }}
-                    {{ range .roles }}<span class="synergy-role-pill role-{{ . }}">{{ . | title }}</span>{{ else }}<span class="detection-muted">Unassigned</span>{{ end }}
+                    {{ range .roles }}<span class="synergy-role-pill role-{{ . | replaceRE "[^a-zA-Z0-9_-]" "-" }}">{{ . | replaceRE "[._-]+" " " | title }}</span>{{ else }}<span class="detection-muted">Unassigned</span>{{ end }}
                   {{ end }}
                 </div>
               </td>
