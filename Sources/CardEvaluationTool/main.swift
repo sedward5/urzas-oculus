@@ -10,7 +10,7 @@ enum CardEvaluationToolError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case .usage:
-            return "Usage: CardEvaluationTool (--input cards.json | --database oculus.sqlite --set TRK) [--reviews reviews.json] [--template | --predictions] [--relationships relationships.json]\nInput JSON must contain normalized UrzasOculusCore CardRecord objects. Database mode reads one set from the local Oculus store. Output is JSON on stdout."
+            return "Usage: CardEvaluationTool (--input cards.json | --database oculus.sqlite --set TRK) [--reviews reviews.json] [--template | --predictions] [--relationships relationships.json] [--role-detections global-synergy-detections.json]\nInput JSON must contain normalized UrzasOculusCore CardRecord objects. Database mode reads one set from the local Oculus store. Output is JSON on stdout."
         case .duplicateCardID(let id):
             return "Duplicate Scryfall printing ID in input: \(id)"
         case .invalidReview(let id):
@@ -106,8 +106,16 @@ do {
                 relationshipsByID[item.scryfallID, default: []].append(item.relationship)
             }
         }
-        let predictions = cards.map { card in
-            PredictiveScoringEngine.evaluate(card: card, relationships: relationshipsByID[card.id] ?? [])
+        let roleDetectionPath = argumentValue("--role-detections", in: arguments)
+            ?? "website/data/global-synergy-detections.json"
+        let roleDetectionData = try Data(contentsOf: URL(fileURLWithPath: roleDetectionPath))
+        let predictions = try cards.map { card in
+            let roleMatches = try RoleDetectionEngine.evaluate(card: card, registryData: roleDetectionData)
+            return PredictiveScoringEngine.evaluate(
+                card: card,
+                relationships: relationshipsByID[card.id] ?? [],
+                roleDetections: roleMatches
+            )
         }
         let output = try encoder.encode(predictions)
         FileHandle.standardOutput.write(output)
