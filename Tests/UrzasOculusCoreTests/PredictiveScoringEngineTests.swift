@@ -73,7 +73,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
         {"schema_version":2,"detections":{
           "remove":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"contains","value":"destroy target creature"}},
           "draw":{"detection_type":"role.card_advantage","selector":{"field":"oracle_text","op":"contains","value":"draw two cards"}}
-        }}"#.utf8)
+        """#.utf8)
         let matches = try RoleDetectionEngine.evaluate(card: card, registryData: registry)
         let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: matches)
         XCTAssertEqual(score.roleValue.value, 4)
