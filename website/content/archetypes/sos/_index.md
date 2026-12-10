@@ -1,9 +1,12 @@
 ---
 title: "Secrets of Strixhaven"
-description: "Official Wizards draft archetypes and strategy notes for Secrets of Strixhaven. Preliminary source-based content; card relationships await review."
+description: "Official Wizards archetype definitions with human-reviewed Oculus archetype strategy and synergy detections for Secrets of Strixhaven. 17Lands availability is tracked separately."
 date: 2026-04-24T00:00:00Z
 set_code: "SOS"
-content_status: "preliminary"
+content_status: "reviewed"
+archetype_source: "official_wizards_guide"
+archetype_review_status: "reviewed"
+detection_review_status: "reviewed"
 layout: "archetype-set-preliminary"
 evidence_path: "static/data/sets/SOS/wizards/guide-evidence.json"
 scryfall_cards_path: "static/data/sets/SOS/scryfall/sos-cards.json"
