@@ -1,1 +1,12 @@
-{{- $name := .Get "name" | default "Magic card" -}}{{- $src := .Get "src" -}}{{- with $src }}<figure class="card-image"><img src="{{ . }}" alt="{{ $name }}" loading="lazy" decoding="async"><figcaption>{{ $name }}</figcaption></figure>{{ end -}}
+{{- $name := .Get "name" | default "Magic card" -}}
+{{- $src := .Get "src" -}}
+{{- $set := .Get "set" | default .Page.Params.set_code | default "" -}}
+{{- $cardID := .Get "id" | default "" -}}
+{{- with $src }}
+<figure class="card-image">
+  <button type="button" class="card-detail-trigger card-image-trigger" data-card-name="{{ $name }}" data-card-set="{{ $set | upper }}" data-card-id="{{ $cardID }}" aria-haspopup="dialog" aria-label="Open detailed card view for {{ $name }}">
+    <img src="{{ . }}" alt="{{ $name }}" loading="lazy" decoding="async">
+  </button>
+  <figcaption>{{ $name }}</figcaption>
+</figure>
+{{ end -}}
