@@ -556,3 +556,65 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
 .detection-archetype-row>.detection-card-list,.detection-archetype-row>.detection-empty{margin:.15rem .8rem .75rem 3.2rem}
 .detection-archetype-signal{margin:.25rem .8rem .65rem 3.2rem;color:var(--muted);font-size:.7rem;line-height:1.5}
 @media(max-width:640px){.detection-archetype-row>summary{gap:.45rem}.detection-archetype-card-count{font-size:.65rem}.detection-archetype-row>.detection-card-list,.detection-archetype-row>.detection-empty,.detection-archetype-signal{margin-left:2.6rem}}
+
+
+/* Align disclosure controls and keep each global detection summary on one line. */
+.detection-table .detection-entry>summary{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:.55rem;
+  min-width:0;
+  white-space:nowrap;
+}
+.detection-table .detection-entry>summary::before{
+  content:"+";
+  display:inline-grid;
+  place-items:center;
+  width:1.35rem;
+  height:1.35rem;
+  flex:0 0 1.35rem;
+  margin:0;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--cyan);
+  font-size:1rem;
+  line-height:1;
+}
+.detection-table .detection-entry[open]>summary::before{content:"−"}
+.detection-table .detection-entry-name{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.detection-table .detection-entry-id{
+  flex:0 0 auto;
+  margin:0 0 0 auto;
+  white-space:nowrap;
+  font-size:.62rem;
+}
+.detection-archetype-row>summary{
+  display:flex;
+  align-items:center;
+}
+.detection-archetype-row>summary::before{
+  display:inline-grid;
+  place-items:center;
+  align-self:center;
+  width:1.25rem;
+  height:1.25rem;
+  flex:0 0 1.25rem;
+  border:1px solid var(--line);
+  border-radius:50%;
+  font-size:.9rem;
+  line-height:1;
+}
+.detection-archetype-row[open]>summary::before{content:"−"}
+.detection-archetype-signal{display:none}
+@media(max-width:760px){
+  .detection-table .detection-entry>summary{gap:.4rem}
+  .detection-table .detection-entry-id{font-size:.57rem}
+}
