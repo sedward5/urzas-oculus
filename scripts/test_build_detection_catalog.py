@@ -290,7 +290,7 @@ class BuildDetectionCatalogTests(unittest.TestCase):
                 "selector": {
                     "field": "oracle_text",
                     "op": "matches",
-                    "value": r"\\bas an additional cost to cast this spell, sacrifice\\b"
+                    "value": r"\bas an additional cost to cast this spell, sacrifice\b"
                 },
                 "origin_examples": ["TRK/Targ Wrangler"]
             }
