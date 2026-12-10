@@ -277,8 +277,11 @@ def build_indexes(root: Path = ROOT) -> tuple[dict, dict]:
             "cards": detail_cards,
         }
     for key, values in lookup.items():
-        unique = {(item["set"], item["id"]): item for item in values}
-        lookup[key] = sorted(unique.values(), key=lambda item: item["set"])
+        # Offer one format choice per set even when alternate printings exist.
+        unique_by_set = {}
+        for item in values:
+            unique_by_set.setdefault(item["set"], item)
+        lookup[key] = sorted(unique_by_set.values(), key=lambda item: item["set"])
     return outputs, {"schemaVersion": 1, "cards": lookup}
 
 
