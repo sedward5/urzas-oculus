@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "set_code": "TRK",
+  "event_type": "PremierDraft",
+  "generated_at": "2026-12-08T00:34:03.741754+00:00",
+  "archives": {
+    "draft": {
+      "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TRK.PremierDraft.csv.gz",
+      "bytes": 37408973,
+      "sha256": "4caab72f1a6aeb2841323edc14f384038141d58ccaaf60d27cbecfda8a054911",
+      "physical_lines": 998950,
+      "gzip_valid": true
+    }
+  },
+  "archive_retention": "ci_ephemeral_not_committed_or_published",
+  "probes": {
+    "draft": "acquired",
+    "game": "url_not_available",
+    "replay": "not_checked"
+  },
+  "catalog_status": "unavailable",
+  "catalog_last_updated": null,
+  "catalog_error": {
+    "type": "ValueError",
+    "message": "17Lands listing contained no recognizable trusted S3 archive links (response bytes: 1483). The response may be an access-denied page or changed markup. Preview: '<!doctype html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <!-- favicon stuff --> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/static/apple-touch-icon.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/static/favicon-32x32.png\" /> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/static/favicon-16x16.png\" /> <link rel=\"manifest\" href=\"/static/site.webmanifest\" /> <!-- style sheets --> <link'"
+  }
+}
