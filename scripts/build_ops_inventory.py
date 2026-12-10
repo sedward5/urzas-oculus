@@ -562,7 +562,7 @@ def build_inventory(root, discovered=None, runs=None):
         card_explorer_path = root / "website" / "content" / "cards" / f"{code.lower()}.md"
         page_meta = read_front_matter(page_path)
         archetype_review_status = (page_meta.get("archetype_review_status")
-            or ("reviewed" if archetype else "needs_review" if page_path.is_file() else "missing"))
+            or ("reviewed" if archetype or page_meta.get("content_status") == "reviewed" else "needs_review" if page_path.is_file() else "missing"))
         content_status = ("reviewed" if archetype_review_status == "reviewed" else
             page_meta.get("content_status", "preliminary") if page_path.is_file() else "missing")
         # Existence means the page is published with the repository; content maturity
@@ -609,7 +609,7 @@ def build_inventory(root, discovered=None, runs=None):
             "content_status": content_status,
             "archetype_review_status": archetype_review_status,
             "detection_review_status": detection_review_status,
-            "source": page_meta.get("archetype_source") or ("reviewed_catalog" if archetype else "not_recorded"),
+            "source": page_meta.get("archetype_source") or ("official_wizards_guide" if archetype else "not_recorded"),
             "url": f"/archetypes/{code.lower()}/" if page_path.is_file() else None
         }
         item["card_explorer"] = {
