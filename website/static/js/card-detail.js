@@ -95,8 +95,9 @@
     const fallbackImage = trigger.querySelector("img")?.src || "";
     const image = card.image || fallbackImage;
     title.textContent = card.name || trigger.dataset.cardName || "Card detail";
-    const faceText = card.faces?.length > 1 ? card.faces.map(face => `<div class="card-hud-face"><strong>${esc(face.name)}</strong>${face.typeLine ? `<span>${esc(face.typeLine)}</span>` : ""}<p>${esc(face.oracleText || "")}</p></div>`).join("") : "";
-    const cardText = card.oracleText ? `<p class="card-hud-oracle">${esc(card.oracleText)}</p>` : '<p class="card-hud-muted">Oracle text is not available in the published card catalog.</p>';
+    const hasFaces = card.faces?.length > 1;
+    const faceText = hasFaces ? card.faces.map(face => `<div class="card-hud-face"><strong>${esc(face.name)}</strong>${face.typeLine ? `<span>${esc(face.typeLine)}</span>` : ""}<p>${esc(face.oracleText || "")}</p></div>`).join("") : "";
+    const cardText = hasFaces ? "" : card.oracleText ? `<p class="card-hud-oracle">${esc(card.oracleText)}</p>` : '<p class="card-hud-muted">Oracle text is not available in the published card catalog.</p>';
     const metadata = [card.manaCost, card.typeLine, card.power != null && card.toughness != null ? card.power + "/" + card.toughness : "", card.rarity ? humanize(card.rarity) : "", card.setName || card.set].filter(Boolean);
     content.innerHTML = `
       <div class="card-hud-overview">
