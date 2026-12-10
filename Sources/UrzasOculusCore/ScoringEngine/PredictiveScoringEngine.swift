@@ -104,8 +104,9 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
-/// First deterministic feature-rule model. It uses normalized Scryfall facts and
-/// explicitly reviewed archetype relationships only. It never reads 17Lands data,
+/// First deterministic feature-rule model. It uses normalized Scryfall facts, the
+/// versioned global role-detection registry, and explicitly reviewed archetype relationships.
+/// It never reads 17Lands data,
 /// rarity, pick behavior, or game outcomes.
 public enum PredictiveScoringEngine {
     public static let modelVersion = "predictive-rules-0.2.0"
