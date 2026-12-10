@@ -76,7 +76,7 @@ from scripts.archetype_synergy_policy import validate_policy
           print(f"Step 3 complete for {code}: reviewed catalogs, builder taxonomy, and {len(spec_names)} executable reviewed synergy policies are present.")
           PY
       - name: Validate builder
-        run: python3 -m unittest scripts.test_build_set_page scripts.test_validate_card_explorer_output scripts.test_archetype_synergy_specs scripts.test_archetype_synergy_policy
+        run: python3 -m unittest scripts.test_build_set_page scripts.test_validate_card_explorer_output scripts.test_archetype_synergy_specs scripts.test_archetype_synergy_policy scripts.test_build_card_detail_index
       - name: Generate preliminary set page
         env:
           SET_CODE: ${{ inputs.set_code }}
@@ -91,6 +91,7 @@ from scripts.archetype_synergy_policy import validate_policy
           python3 scripts/sync_reviewed_card_catalog.py
           python3 scripts/generate_website_archetype_pages.py
           python3 scripts/build_card_scores_index.py
+          python3 scripts/build_card_detail_index.py
       - name: Refresh Ops inventory after page generation
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
