@@ -59,6 +59,9 @@ jobs:
       - name: Test deterministic set page builder and Ops routing
         run: python3 -m unittest scripts.test_build_set_page scripts.test_build_ops_inventory scripts.test_build_card_scores_index scripts.test_set_catalog scripts.test_discover_draft_environment_candidates scripts.test_generate_website_archetype_pages scripts.test_archetype_synergy_specs scripts.test_archetype_synergy_policy scripts.test_build_detection_catalog scripts.test_build_card_detail_index
 
+      - name: Check card HUD JavaScript syntax
+        run: node --check website/static/js/card-detail.js
+
       - name: Sync reviewed card catalog
         run: python3 scripts/sync_reviewed_card_catalog.py
 
