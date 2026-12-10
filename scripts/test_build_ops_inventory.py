@@ -584,8 +584,8 @@ class OpsInventoryTests(unittest.TestCase):
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
             (page / "_index.md").write_text(
-                '---\\ncontent_status: "reviewed"\\narchetype_review_status: "reviewed"\\n'
-                'detection_review_status: "reviewed"\\n---\\n', encoding="utf-8")
+                '---\ncontent_status: "reviewed"\narchetype_review_status: "reviewed"\n'
+                'detection_review_status: "reviewed"\n---\n', encoding="utf-8")
             synergy = root / "website/data/archetype-synergy"
             synergy.mkdir(parents=True)
             (synergy / "SOS.json").write_text(json.dumps({
