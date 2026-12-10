@@ -3702,7 +3702,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\bas an additional cost to cast this spell, sacrifice\\\\b"
+        "value": "\\bas an additional cost to cast this spell, sacrifice\\b"
       },
       "origin_examples": [
         "TRK/Targ Wrangler"
@@ -3714,7 +3714,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\bas an additional cost to cast this spell, (?:discard|pay|exile|tap|remove|return|reveal)\\\\b"
+        "value": "\\bas an additional cost to cast this spell, (?:discard|pay|exile|tap|remove|return|reveal)\\b"
       },
       "origin_examples": []
     },
@@ -3724,7 +3724,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\b(?:can't block|this creature enters tapped|enters the battlefield tapped)\\\\b"
+        "value": "\\b(?:can't block|this creature enters tapped|enters the battlefield tapped)\\b"
       },
       "origin_examples": []
     },
@@ -3734,7 +3734,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\b(?:at the beginning of your upkeep, sacrifice|pay \\\\d+ life unless|sacrifice this permanent unless)\\\\b"
+        "value": "\\b(?:at the beginning of your upkeep, sacrifice|pay \\d+ life unless|sacrifice this permanent unless)\\b"
       },
       "origin_examples": []
     }
