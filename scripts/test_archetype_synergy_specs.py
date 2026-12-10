@@ -91,7 +91,7 @@ class ArchetypeSynergySpecTests(unittest.TestCase):
             by_id = {entry["archetype_id"]: entry for entry in spec["archetypes"]}
             for archetype in set_data["archetypes"]:
                 self.assertIn(archetype["id"], by_id)
-                self.assertEqual(archetype["synergy_policy_status"], "needs_review")
+                self.assertEqual(archetype["synergy_policy_status"], spec["review_status"])
                 self.assertEqual(archetype["synergy_policy_ref"],
                                  f"website/data/archetype-synergy/{code}.json#{archetype['id']}")
 
