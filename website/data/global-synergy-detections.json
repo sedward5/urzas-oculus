@@ -3491,7 +3491,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\badd (?:one|two|three|four|five|six|\\d+|\\{[wubrgc]\\}) mana\\b"
+        "value": "\\badd\\s+(?:\\{[wubrgc]\\})+(?=\\s|[.,;]|$)|\\badd (?:one|two|three|four|five|six|\\d+) mana\\b"
       },
       "origin_examples": []
     },
@@ -3531,7 +3531,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\bsearch your library for (?:a|up to one) basic (?:plains|island|swamp|mountain|forest) card\\b"
+        "value": "\\bsearch your library for (?:a|up to one) (?:basic )?land card\\b"
       },
       "origin_examples": []
     },
@@ -3631,7 +3631,26 @@
           {
             "field": "power",
             "op": "gte",
-            "value": 5
+            "value": 6
+          },
+          {
+            "any": [
+              {
+                "field": "keywords",
+                "op": "contains",
+                "value": "Trample"
+              },
+              {
+                "field": "keywords",
+                "op": "contains",
+                "value": "Flying"
+              },
+              {
+                "field": "oracle_text",
+                "op": "matches",
+                "value": "\\bcan't be blocked\\b"
+              }
+            ]
           }
         ]
       },
