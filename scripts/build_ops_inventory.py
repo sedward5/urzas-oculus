@@ -37,7 +37,7 @@ def read_front_matter(path):
     if not match:
         return {}
     values = {}
-    for key in ("content_status", "evidence_path", "source_url"):
+    for key in ("content_status", "evidence_path", "source_url", "archetype_source", "archetype_review_status", "detection_review_status"):
         found = re.search(rf"""(?m)^{key}:\s*["']?([^"'\n]+)""", match.group(1))
         if found:
             values[key] = found.group(1).strip()
@@ -494,9 +494,14 @@ def recommended_next_step(item):
                 "url": guide.get("url"), "link_label": "Search Wizards articles"}
     reviewed_content = item.get("reviewed_content") or {}
     if reviewed_content.get("status") != "reviewed":
-        return {"label": "Integrate archetype synergy",
-                "detail": "Review the executable per-archetype selector rules, Scryfall match audit, role coverage, costs, modal choice semantics, watermark research, archetype taxonomy, card relationships, and builder mapping. Merge the human-reviewed integration PR before generating pages.",
-                "url": "/ops/", "link_label": "Open Step 3 instructions"}
+        pending = []
+        if reviewed_content.get("archetypes") != "reviewed":
+            pending.append("archetype strategy and taxonomy review")
+        if reviewed_content.get("detection_review") != "reviewed":
+            pending.append("deterministic synergy detection review")
+        return {"label": "Review archetype logic",
+                "detail": "Still outstanding: " + ", ".join(pending) + ". Source provenance, curated card relationships, and 17Lands availability are tracked separately.",
+                "url": "/ops/", "link_label": "Review set details"}
     if page.get("status") == "missing":
         return {"label": "Build set page", "detail": "Generate the archetype page and matching Card Explorer route from the acquired source catalog.",
                 "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Run Build Set Page"}
@@ -505,6 +510,13 @@ def recommended_next_step(item):
         return {"label": "Build Card Explorer route", "detail": "The archetype page exists, but the separate /cards route has not been generated. Run Build Set Page to create both routes.",
                 "url": BUILD_SET_PAGE_WORKFLOW, "link_label": "Generate Card Explorer"}
     metrics = item.get("metrics_publication") or {}
+    if (reviewed_content.get("status") == "reviewed"
+            and metrics.get("predictive_status") == "available"
+            and metrics.get("observed_status") == "not_yet_eligible"
+            and not archive_count):
+        return {"label": "Await 17Lands data",
+                "detail": "Archetype and detection reviews are complete. No compatible public Draft + Game archive pair is recorded yet; this is an external data dependency, not unfinished review work.",
+                "url": "https://www.17lands.com/public_datasets", "link_label": "Check 17Lands catalog"}
     if metrics.get("state") == "missing" and archive_count:
         return {"label": "Publish canonical card metrics", "detail": "Generate the predictive baseline and import retained public archives when a complete game/draft pair is available.",
                 "url": METRICS_WORKFLOW, "link_label": "Open metrics workflow"}
@@ -549,7 +561,9 @@ def build_inventory(root, discovered=None, runs=None):
         page_path = root / "website" / "content" / "archetypes" / code.lower() / "_index.md"
         card_explorer_path = root / "website" / "content" / "cards" / f"{code.lower()}.md"
         page_meta = read_front_matter(page_path)
-        content_status = ("reviewed" if archetype else
+        archetype_review_status = (page_meta.get("archetype_review_status")
+            or ("reviewed" if archetype else "needs_review" if page_path.is_file() else "missing"))
+        content_status = ("reviewed" if archetype_review_status == "reviewed" else
             page_meta.get("content_status", "preliminary") if page_path.is_file() else "missing")
         # Existence means the page is published with the repository; content maturity
         # remains a separate field so preliminary pages are not mistaken for missing.
@@ -578,17 +592,24 @@ def build_inventory(root, discovered=None, runs=None):
         }
         synergy_spec = archetype_synergy_spec_status(root, code)
         item["synergy_spec"] = synergy_spec
+        detection_review_status = page_meta.get("detection_review_status") or synergy_spec.get("review_status", "missing")
+        # Review completion is independent of source provenance, curated card examples,
+        # builder implementation details, and 17Lands publication timing.
         item["reviewed_content"] = {
-            "archetypes": "reviewed" if code in archetypes else "missing",
-            "card_relationships": "reviewed" if code in reviewed_cards else "missing",
-            "builder_taxonomy": "present" if code in SET_TAXONOMY else "missing",
+            "archetypes": archetype_review_status,
+            "detection_review": detection_review_status,
+            "card_relationships": "curated" if code in reviewed_cards else "not_curated",
+            "builder_taxonomy": "present" if code in SET_TAXONOMY else "not_required_for_published_page",
             "synergy_spec": synergy_spec["status"],
-            "status": "reviewed" if code in archetypes and code in reviewed_cards and code in SET_TAXONOMY and synergy_spec["status"] == "reviewed" else "missing"
+            "status": "reviewed" if archetype_review_status == "reviewed" and detection_review_status == "reviewed" else "needs_review"
         }
         item["archetype_page"] = {
             "status": page_status,
-            # Catalog readiness is meaningful before the generated page exists.
+            # Source provenance and review completion are separate dimensions.
             "content_status": content_status,
+            "archetype_review_status": archetype_review_status,
+            "detection_review_status": detection_review_status,
+            "source": page_meta.get("archetype_source") or ("reviewed_catalog" if archetype else "not_recorded"),
             "url": f"/archetypes/{code.lower()}/" if page_path.is_file() else None
         }
         item["card_explorer"] = {
