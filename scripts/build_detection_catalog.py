@@ -120,8 +120,8 @@ def build_catalog(root: Path = ROOT) -> dict:
         policy = json.loads(policy_path.read_text(encoding="utf-8")) if policy_path.is_file() else {}
         cards = _load_cards(cards_path)
         set_name = (
-            policy.get("set_name")
-            or manifest.get("set_name")
+            manifest.get("set_name")
+            or policy.get("set_name")
             or next((card.get("set_name") for card in cards if card.get("set_name")), None)
             or set_code
         )
