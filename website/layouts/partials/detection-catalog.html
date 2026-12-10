@@ -2,24 +2,48 @@
 {{ if not $catalog }}
   <p class="detection-empty">The detection catalog has not been generated yet.</p>
 {{ else }}
-  <section class="detection-catalog" aria-label="Global synergy detections">
+  <section class="detection-catalog" aria-label="Global detections">
     <p class="detection-catalog-intro">{{ $catalog.detection_count }} unique global detections are currently registered. Expand a detection to inspect its selector logic, set and archetype assignments, and matching cards.</p>
+    <div class="detection-table-controls" role="search" aria-label="Filter global detections">
+      <label class="detection-filter-search">Search detections
+        <input type="search" data-detection-search placeholder="Name, ID, or description">
+      </label>
+      <label>Type
+        <select data-detection-type-filter>
+          <option value="all">All types</option>
+          <option value="synergy">Archetype synergy</option>
+          <option value="role">Functional roles</option>
+          <option value="downside">Downside</option>
+        </select>
+      </label>
+      <span class="detection-filter-count" data-detection-count aria-live="polite">{{ $catalog.detection_count }} detections</span>
+    </div>
     <div class="detection-table-wrap">
-      <table class="detection-table">
-        <thead><tr><th scope="col">Detection</th><th scope="col">Type</th><th scope="col">Sets</th><th scope="col">Card matches</th></tr></thead>
+      <table class="detection-table" data-detection-table>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending"><button type="button" data-sort-key="name">Detection <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-sort-key="type">Type <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-sort-key="sets">Sets <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-sort-key="cards">Card matches <span aria-hidden="true">↕</span></button></th>
+          </tr>
+        </thead>
         <tbody>
           {{ range $catalog.detections }}
-            <tr class="detection-table-row">
+            {{ $kind := .detection_type }}
+            {{ if hasPrefix .detection_type "role." }}{{ $kind = "role" }}{{ end }}
+            <tr class="detection-table-row" data-name="{{ .name | lower }}" data-type="{{ $kind }}" data-sets="{{ .set_count }}" data-cards="{{ .card_count }}" data-sort-type="{{ .detection_type }}">
               <td>
                 <details class="detection-entry">
                   <summary><span class="detection-entry-name">{{ .name }}</span><span class="detection-entry-id">{{ .id }}</span></summary>
                   <div class="detection-entry-body">
+                    {{ with .description }}<p class="detection-entry-description">{{ . }}</p>{{ end }}
                     <section class="detection-logic">
                       <h3>Detection logic</h3>
                       {{ partial "archetype-synergy-selector.html" (dict "selector" .selector) }}
                     </section>
                     {{ if .sets }}
-                      {{ if hasPrefix .detection_type "role." }}
+                      {{ if or (hasPrefix .detection_type "role.") (eq .detection_type "downside") }}
                         <section class="detection-assignment-list" aria-label="Set matches">
                           <h3>Set matches</h3>
                           <div class="detection-role-set-list">
@@ -74,13 +98,73 @@
                   </div>
                 </details>
               </td>
-              <td><div class="detection-role-list">{{ range .roles }}<span class="synergy-role-pill role-{{ . }}">{{ . | title }}</span>{{ else }}<span class="detection-muted">Unassigned</span>{{ end }}</div></td>
-              <td>{{ .set_count }}</td>
-              <td>{{ .card_count }}</td>
+              <td>
+                <div class="detection-role-list">
+                  {{ if eq .detection_type "downside" }}
+                    <span class="synergy-role-pill role-downside">Downside</span>
+                  {{ else if hasPrefix .detection_type "role." }}
+                    <span class="synergy-role-pill role-{{ replace .detection_type "role." "" }}">{{ replace .detection_type "role." "" | replace "_" " " | title }}</span>
+                  {{ else }}
+                    {{ range .roles }}<span class="synergy-role-pill role-{{ . }}">{{ . | title }}</span>{{ else }}<span class="detection-muted">Unassigned</span>{{ end }}
+                  {{ end }}
+                </div>
+              </td>
+              <td class="detection-count">{{ .set_count }}</td>
+              <td class="detection-count">{{ .card_count }}</td>
             </tr>
           {{ end }}
         </tbody>
       </table>
     </div>
   </section>
+  <script>
+    (() => {
+      const table = document.querySelector("[data-detection-table]");
+      if (!table || table.dataset.enhanced === "true") return;
+      table.dataset.enhanced = "true";
+      const body = table.querySelector("tbody");
+      const rows = Array.from(body.querySelectorAll("tr"));
+      const search = document.querySelector("[data-detection-search]");
+      const typeFilter = document.querySelector("[data-detection-type-filter]");
+      const count = document.querySelector("[data-detection-count]");
+      const headers = Array.from(table.querySelectorAll("thead th"));
+      let sortKey = "name";
+      let sortDirection = 1;
+      const valueFor = (row, key) => {
+        if (key === "name") return row.dataset.name || "";
+        if (key === "type") return row.dataset.sortType || "";
+        return Number(row.dataset[key] || 0);
+      };
+      const update = () => {
+        const query = (search?.value || "").trim().toLocaleLowerCase();
+        const type = typeFilter?.value || "all";
+        let visible = 0;
+        rows.forEach(row => {
+          const matchesText = !query || row.textContent.toLocaleLowerCase().includes(query);
+          const matchesType = type === "all" || row.dataset.type === type;
+          const show = matchesText && matchesType;
+          row.hidden = !show;
+          if (show) visible++;
+        });
+        if (count) count.textContent = visible + (visible === 1 ? " detection" : " detections");
+      };
+      search?.addEventListener("input", update);
+      typeFilter?.addEventListener("change", update);
+      table.querySelectorAll("[data-sort-key]").forEach(button => {
+        button.addEventListener("click", () => {
+          const key = button.dataset.sortKey;
+          sortDirection = sortKey === key ? -sortDirection : 1;
+          sortKey = key;
+          rows.sort((a, b) => {
+            const left = valueFor(a, key), right = valueFor(b, key);
+            return (typeof left === "number" ? left - right : left.localeCompare(right)) * sortDirection;
+          });
+          rows.forEach(row => body.appendChild(row));
+          headers.forEach(header => header.setAttribute("aria-sort", "none"));
+          button.closest("th")?.setAttribute("aria-sort", sortDirection === 1 ? "ascending" : "descending");
+        });
+      });
+      update();
+    })();
+  </script>
 {{ end }}
