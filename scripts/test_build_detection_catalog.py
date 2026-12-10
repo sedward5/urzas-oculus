@@ -273,5 +273,41 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             })
 
 
+    def test_downside_detections_match_cards_without_archetype_assignments(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._write_fixture(root, [{
+                "id": "targ-wrangler",
+                "name": "Targ Wrangler",
+                "type_line": "Creature — Human Warrior",
+                "oracle_text": "As an additional cost to cast this spell, sacrifice a creature."
+            }])
+            registry_path = root / "website/data/global-synergy-detections.json"
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            registry["detections"]["downside-additional-cost-sacrifice"] = {
+                "detection_type": "downside",
+                "description": "Requires sacrificing a creature as an additional cost.",
+                "selector": {
+                    "field": "oracle_text",
+                    "op": "matches",
+                    "value": r"\\bas an additional cost to cast this spell, sacrifice\\b"
+                },
+                "origin_examples": ["TRK/Targ Wrangler"]
+            }
+            registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+            catalog = build_catalog(root)
+            detector = next(
+                item for item in catalog["detections"]
+                if item["id"] == "downside-additional-cost-sacrifice"
+            )
+            self.assertEqual(detector["detection_type"], "downside")
+            self.assertEqual(detector["roles"], [])
+            self.assertEqual(detector["set_count"], 1)
+            self.assertEqual(detector["card_count"], 1)
+            self.assertEqual(detector["sets"][0]["archetypes"], [])
+            self.assertEqual(detector["sets"][0]["cards"][0]["name"], "Targ Wrangler")
+
+
 if __name__ == "__main__":
     unittest.main()
