@@ -678,10 +678,10 @@ class OpsInventoryTests(unittest.TestCase):
             }))
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
-            (page / "_index.md").write_text('---\\ncontent_status: "reviewed"\\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\\n---\\n')
+            (page / "_index.md").write_text('---\ncontent_status: "reviewed"\nsource_url: "https://magic.wizards.com/en/news/feature/secrets-of-strixhaven-prerelease-guide"\n---\n')
             card_pages = root / "website/content/cards"
             card_pages.mkdir(parents=True)
-            (card_pages / "sos.md").write_text("---\\nset_code: SOS\\n---\\n")
+            (card_pages / "sos.md").write_text("---\nset_code: SOS\n---\n")
             metrics = root / "website/static/data/metrics/SOS"
             metrics.mkdir(parents=True)
             (metrics / "current.json").write_text(json.dumps({
@@ -807,7 +807,7 @@ class OpsInventoryTests(unittest.TestCase):
             page = root / "website/content/archetypes/sos"
             page.mkdir(parents=True)
             (page / "_index.md").write_text(
-                '---\\ncontent_status: "source_based"\\narchetype_source: "official_wizards_guide"\\narchetype_review_status: "reviewed"\\ndetection_review_status: "reviewed"\\n---\\n'
+                '---\ncontent_status: "source_based"\narchetype_source: "official_wizards_guide"\narchetype_review_status: "reviewed"\ndetection_review_status: "reviewed"\n---\n'
             )
             report = {"sets": [{"code": "SOS", "name": "Secrets of Strixhaven", "17lands": []}]}
             reviewed_spec = {"status": "reviewed", "review_status": "reviewed",
