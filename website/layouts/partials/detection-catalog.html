@@ -3,7 +3,7 @@
   <p class="detection-empty">The detection catalog has not been generated yet.</p>
 {{ else }}
   <section class="detection-catalog" aria-label="Global synergy detections">
-    <p class="detection-catalog-intro">{{ $catalog.detection_count }} unique global detections are currently registered. The type column shows every role assigned across set policies. Expand a row to inspect set-by-set assignments, matching cards, and selector logic.</p>
+    <p class="detection-catalog-intro">{{ $catalog.detection_count }} unique global detections are currently registered. Expand a detection to inspect its selector logic, set and archetype assignments, and matching cards.</p>
     <div class="detection-table-wrap">
       <table class="detection-table">
         <thead><tr><th scope="col">Detection</th><th scope="col">Type</th><th scope="col">Sets</th><th scope="col">Card matches</th></tr></thead>
@@ -14,50 +14,38 @@
                 <details class="detection-entry">
                   <summary><span class="detection-entry-name">{{ .name }}</span><span class="detection-entry-id">{{ .id }}</span></summary>
                   <div class="detection-entry-body">
+                    <section class="detection-logic">
+                      <h3>Detection logic</h3>
+                      {{ partial "archetype-synergy-selector.html" (dict "selector" .selector) }}
+                    </section>
                     {{ if .sets }}
-                      {{ range .sets }}
-                        <section class="detection-set">
-                          <div class="detection-set-heading">
-                            <img class="detection-set-icon" src="{{ .icon_url }}" alt="" loading="lazy" decoding="async">
-                            <h3>{{ .name }}</h3>
-                            <span>{{ .code }} · {{ .card_count }} unique matching {{ if eq .card_count 1 }}card{{ else }}cards{{ end }}</span>
-                          </div>
-                          {{ range .archetypes }}
-                            <section class="detection-archetype">
-                              <div class="detection-archetype-heading">
-                                <h4>{{ .name }}</h4>
-                                <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
-                              </div>
-                              <div class="detection-signal-list">
-                                {{ range .signals }}
-                                  <section class="detection-signal">
-                                    <div class="detection-signal-heading">
-                                      <span class="synergy-role-pill role-{{ .role }}">{{ .role | title }}</span>
-                                      <strong>{{ .name }}</strong>
-                                      <span class="synergy-points">+{{ .points }}</span>
-                                    </div>
-                                    {{ with .rationale }}<p class="detection-signal-rationale">{{ . }}</p>{{ end }}
-                                    <div class="synergy-query-label">Selector query</div>
-                                    {{ partial "archetype-synergy-selector.html" (dict "selector" .selector) }}
-                                  </section>
+                      <section class="detection-assignment-list" aria-label="Set and archetype matches">
+                        <h3>Set and archetype matches</h3>
+                        <div class="detection-archetype-list">
+                          {{ range .sets }}
+                            {{ $set := . }}
+                            {{ range .archetypes }}
+                              <details class="detection-archetype-row">
+                                <summary>
+                                  <img class="detection-set-icon" src="{{ $set.icon_url }}" alt="" loading="lazy" decoding="async">
+                                  <strong>{{ .name }}</strong>
+                                  <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
+                                  <span class="detection-archetype-card-count">{{ $set.card_count }} {{ if eq $set.card_count 1 }}card{{ else }}cards{{ end }}</span>
+                                </summary>
+                                {{ if $set.cards }}
+                                  <ul class="detection-card-list">
+                                    {{ range $set.cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
+                                  </ul>
+                                {{ else }}
+                                  <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
                                 {{ end }}
-                              </div>
-                            </section>
+                              </details>
+                            {{ end }}
                           {{ end }}
-                        </section>
-                      {{ end }}
-                      <section class="detection-set-matches">
-                        <h4>Matched cards <span>{{ .card_count }}</span></h4>
-                        {{ if .cards }}
-                          <ul class="detection-card-list">
-                            {{ range .cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
-                          </ul>
-                        {{ else }}
-                          <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
-                        {{ end }}
+                        </div>
                       </section>
                     {{ else }}
-                      <p class="detection-empty">No acquired set currently has a matching card for this detector. The detector remains in the shared registry for future sets and review.</p>
+                      <p class="detection-empty">No acquired set currently uses this detector. It remains in the shared registry for future sets and review.</p>
                     {{ end }}
                   </div>
                 </details>

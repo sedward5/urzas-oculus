@@ -22,7 +22,6 @@ def _load_cards(path: Path) -> list[dict]:
     return payload if isinstance(payload, list) else payload.get("cards", [])
 
 
-
 def _normalized_oracle_text(card: dict) -> str:
     """Match the scoring engine: selectors must not see parenthetical reminder text."""
     faces = card.get("card_faces") or card.get("cardFaces") or []
@@ -68,6 +67,7 @@ def _load_archetype_colors(root: Path, set_code: str) -> dict[str, str]:
             current_name = ""
     return colors
 
+
 def _display_name(detector_id: str, examples: list[str], signal_names: dict[str, str]) -> str:
     for example in examples:
         signal_id = example.rsplit("/", 1)[-1]
@@ -106,7 +106,6 @@ def build_catalog(root: Path = ROOT) -> dict:
         archetype_colors = _load_archetype_colors(root, set_code)
 
         for archetype in policy.get("archetypes", []):
-            archetype_name = archetype.get("name") or archetype.get("archetype_id") or "Unknown archetype"
             scoring = archetype.get("scoring_policy") or {}
             for signal in scoring.get("signals", []):
                 detector_id = signal.get("detection_ref")
@@ -131,8 +130,6 @@ def build_catalog(root: Path = ROOT) -> dict:
                     "signals": [
                         {
                             "name": signal.get("id", ""),
-                            "detection_ref": detector_id,
-                            "selector": entry["selector"],
                             "role": signal.get("role", "support"),
                             "points": signal.get("points", 0),
                             "rationale": signal.get("rationale", ""),
@@ -152,15 +149,14 @@ def build_catalog(root: Path = ROOT) -> dict:
                         })
                 # Card identity is the card name within a set; this avoids duplicate printings.
                 unique_cards = {item["name"]: item for item in matching_cards}
-                if unique_cards:
-                    entry["sets"].append({
-                        "code": set_code,
-                        "name": set_name,
-                        "icon_url": f"https://svgs.scryfall.io/sets/{set_code.lower()}.svg",
-                        "card_count": len(unique_cards),
-                        "archetypes": mapped_archetypes,
-                        "cards": sorted(unique_cards.values(), key=lambda item: item["name"].casefold()),
-                    })
+                entry["sets"].append({
+                    "code": set_code,
+                    "name": set_name,
+                    "icon_url": f"https://svgs.scryfall.io/sets/{set_code.lower()}.svg",
+                    "card_count": len(unique_cards),
+                    "archetypes": mapped_archetypes,
+                    "cards": sorted(unique_cards.values(), key=lambda item: item["name"].casefold()),
+                })
 
     for entry in aggregate.values():
         entry["sets"].sort(key=lambda item: item["code"])
