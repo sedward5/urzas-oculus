@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "registry_id": "urza-oculus-global-synergy-detections",
-  "registry_version": "1.4.0",
+  "registry_version": "1.3.0",
   "detections": {
     "det-7db3f53d": {
       "selector": {
@@ -30,7 +30,8 @@
       },
       "origin_examples": [
         "ECL/merfolk/tap-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-4e63ce8d": {
       "selector": {
@@ -49,7 +50,8 @@
       },
       "origin_examples": [
         "ECL/merfolk/cheap-spell-support"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-9b40ffaf": {
       "selector": {
@@ -78,7 +80,8 @@
       },
       "origin_examples": [
         "ECL/merfolk/tap-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-39d360ca": {
       "selector": {
@@ -97,7 +100,8 @@
       },
       "origin_examples": [
         "ECL/merfolk/tempo-conversion"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-27dba165": {
       "selector": {
@@ -107,7 +111,8 @@
       },
       "origin_examples": [
         "ECL/merfolk/convoke-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-7dbaa412": {
       "selector": {
@@ -136,7 +141,8 @@
       },
       "origin_examples": [
         "ECL/goblins/negative-counter-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-1a07076b": {
       "selector": {
@@ -160,7 +166,8 @@
       },
       "origin_examples": [
         "ECL/goblins/fodder-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-ce022c94": {
       "selector": {
@@ -198,7 +205,8 @@
       },
       "origin_examples": [
         "ECL/goblins/counter-conversion"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-ec4a96ed": {
       "selector": {
@@ -236,7 +244,8 @@
       },
       "origin_examples": [
         "ECL/goblins/counter-removal-conversion"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-8e6f81b9": {
       "selector": {
@@ -269,7 +278,8 @@
       },
       "origin_examples": [
         "ECL/goblins/goblin-death-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-df53f45e": {
       "selector": {
@@ -293,7 +303,8 @@
       },
       "origin_examples": [
         "ECL/kithkin/ability-sharing-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-b3eaa301": {
       "selector": {
@@ -317,7 +328,8 @@
       },
       "origin_examples": [
         "ECL/kithkin/creature-copy-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-f49f57f2": {
       "selector": {
@@ -346,7 +358,8 @@
       },
       "origin_examples": [
         "ECL/kithkin/shared-board-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e5496b1b": {
       "selector": {
@@ -365,7 +378,8 @@
       },
       "origin_examples": [
         "ECL/kithkin/kithkin-specific-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-31c9838e": {
       "selector": {
@@ -384,7 +398,8 @@
       },
       "origin_examples": [
         "ECL/kithkin/kithkin-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e60410ec": {
       "selector": {
@@ -394,7 +409,8 @@
       },
       "origin_examples": [
         "ECL/elementals/big-spell-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-52bf4467": {
       "selector": {
@@ -423,7 +439,8 @@
       },
       "origin_examples": [
         "ECL/elementals/mana-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-c228fd30": {
       "selector": {
@@ -452,7 +469,8 @@
       },
       "origin_examples": [
         "ECL/elementals/large-spell-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a72866f7": {
       "selector": {
@@ -486,7 +504,8 @@
       },
       "origin_examples": [
         "ECL/elves/graveyard-loading-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-8f7ea85a": {
       "selector": {
@@ -515,7 +534,8 @@
       },
       "origin_examples": [
         "ECL/elves/graveyard-reuse-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-bc4a11fc": {
       "selector": {
@@ -559,7 +579,8 @@
       },
       "origin_examples": [
         "ECL/elves/graveyard-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-9a6796e4": {
       "selector": {
@@ -569,7 +590,8 @@
       },
       "origin_examples": [
         "HOB/humans/recruit-action"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-06a90163": {
       "selector": {
@@ -579,7 +601,8 @@
       },
       "origin_examples": [
         "HOB/humans/second-card-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-aa408184": {
       "selector": {
@@ -589,7 +612,8 @@
       },
       "origin_examples": [
         "HOB/humans/second-card-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-6bdbf8a5": {
       "selector": {
@@ -608,7 +632,8 @@
       },
       "origin_examples": [
         "HOB/humans/recruit-token-board-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-c2bf51d5": {
       "selector": {
@@ -618,7 +643,8 @@
       },
       "origin_examples": [
         "HOB/goblins/amass-fodder"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-9e0c82fc": {
       "selector": {
@@ -642,7 +668,8 @@
       },
       "origin_examples": [
         "HOB/goblins/disposable-token"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-394a3d7c": {
       "selector": {
@@ -671,7 +698,8 @@
       },
       "origin_examples": [
         "HOB/goblins/sacrifice-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e7740d26": {
       "selector": {
@@ -753,7 +781,8 @@
       },
       "origin_examples": [
         "HOB/goblins/sacrifice-conversion"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-b23a0153": {
       "selector": {
@@ -782,7 +811,8 @@
       },
       "origin_examples": [
         "HOB/wolves/ferocious-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-60a2295e": {
       "selector": {
@@ -806,7 +836,8 @@
       },
       "origin_examples": [
         "HOB/wolves/ferocious-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-27a46847": {
       "selector": {
@@ -816,7 +847,8 @@
       },
       "origin_examples": [
         "HOB/dwarves/artifact-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-73aa98ad": {
       "selector": {
@@ -826,7 +858,8 @@
       },
       "origin_examples": [
         "HOB/dwarves/saga-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-7ca86690": {
       "selector": {
@@ -836,7 +869,8 @@
       },
       "origin_examples": [
         "HOB/dwarves/legendary-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-61ff9f36": {
       "selector": {
@@ -865,7 +899,8 @@
       },
       "origin_examples": [
         "HOB/dwarves/artifact-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-d3fea7ce": {
       "selector": {
@@ -894,7 +929,8 @@
       },
       "origin_examples": [
         "HOB/dwarves/legendary-saga-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-c03ac079": {
       "selector": {
@@ -904,7 +940,8 @@
       },
       "origin_examples": [
         "HOB/dwarves/storied-threshold-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-32bcd3b6": {
       "selector": {
@@ -928,7 +965,8 @@
       },
       "origin_examples": [
         "HOB/dwarves/storied-board-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-99b9e2c4": {
       "selector": {
@@ -957,7 +995,8 @@
       },
       "origin_examples": [
         "HOB/elves/land-entry-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-f078eb53": {
       "selector": {
@@ -976,7 +1015,8 @@
       },
       "origin_examples": [
         "HOB/elves/landfall-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-f192505c": {
       "selector": {
@@ -995,7 +1035,8 @@
       },
       "origin_examples": [
         "HOB/elves/elf-entry-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-21bb5322": {
       "selector": {
@@ -1019,7 +1060,8 @@
       },
       "origin_examples": [
         "SOS/silverquill-repartee-aggro/repartee-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-667ecf5c": {
       "selector": {
@@ -1029,7 +1071,8 @@
       },
       "origin_examples": [
         "SOS/silverquill-repartee-aggro/targeted-spell-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-746387f2": {
       "selector": {
@@ -1053,7 +1096,8 @@
       },
       "origin_examples": [
         "SOS/prismari-opus-spellcasting/opus-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-641aae2a": {
       "selector": {
@@ -1083,7 +1127,8 @@
         "SOS/prismari-opus-spellcasting/cheap-spell-enabler",
         "TDM/jeskai-flurry/cheap-spell-enabler",
         "TDM/two-spells/cheap-spell-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-3c7d6c60": {
       "selector": {
@@ -1111,7 +1156,8 @@
       },
       "origin_examples": [
         "SOS/prismari-opus-spellcasting/big-spell-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-27d45894": {
       "selector": {
@@ -1140,7 +1186,8 @@
       },
       "origin_examples": [
         "SOS/witherbloom-lifegain-swarm/pest-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-520e21bb": {
       "selector": {
@@ -1164,7 +1211,8 @@
       },
       "origin_examples": [
         "SOS/witherbloom-lifegain-swarm/lifegain-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-8592931b": {
       "selector": {
@@ -1188,7 +1236,8 @@
       },
       "origin_examples": [
         "SOS/witherbloom-lifegain-swarm/infusion-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-bb4ce8c7": {
       "selector": {
@@ -1199,7 +1248,8 @@
       "origin_examples": [
         "SOS/witherbloom-lifegain-swarm/death-and-sacrifice-payoff",
         "TRK/klingons-and-dies/death-and-sacrifice-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-8daca75b": {
       "selector": {
@@ -1209,7 +1259,8 @@
       },
       "origin_examples": [
         "SOS/lorehold-flashback-excavation/flashback-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-9d1f3d59": {
       "selector": {
@@ -1239,7 +1290,8 @@
       "origin_examples": [
         "SOS/lorehold-flashback-excavation/graveyard-loading-enabler",
         "TRK/archaeology-graveyard/graveyard-loading-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-94ee7882": {
       "selector": {
@@ -1271,7 +1323,8 @@
         "TDM/leaves-the-graveyard/graveyard-exit-payoff",
         "TDM/sultai-renew/graveyard-leave-payoff",
         "TRK/archaeology-graveyard/leaves-graveyard-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-19a7c42e": {
       "selector": {
@@ -1295,7 +1348,8 @@
       },
       "origin_examples": [
         "SOS/quandrix-incremental-value/increment-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-4ba27e33": {
       "selector": {
@@ -1314,7 +1368,8 @@
       },
       "origin_examples": [
         "SOS/quandrix-incremental-value/low-power-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-d1ea35be": {
       "selector": {
@@ -1342,7 +1397,8 @@
       },
       "origin_examples": [
         "SOS/quandrix-incremental-value/spell-sequence-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-5c9e5bd1": {
       "selector": {
@@ -1352,7 +1408,8 @@
       },
       "origin_examples": [
         "TDM/abzan-endure/endure-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-21685cb9": {
       "selector": {
@@ -1376,7 +1433,8 @@
       },
       "origin_examples": [
         "TDM/abzan-endure/counter-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-abdc8d2a": {
       "selector": {
@@ -1386,7 +1444,8 @@
       },
       "origin_examples": [
         "TDM/abzan-endure/spirit-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-ac41e797": {
       "selector": {
@@ -1396,7 +1455,8 @@
       },
       "origin_examples": [
         "TDM/abzan-endure/counter-trigger-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-d7ea0adc": {
       "selector": {
@@ -1415,7 +1475,8 @@
       },
       "origin_examples": [
         "TDM/jeskai-flurry/spell-recursion-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-15f035f3": {
       "selector": {
@@ -1425,7 +1486,8 @@
       },
       "origin_examples": [
         "TDM/sultai-renew/renew-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-77f8532b": {
       "selector": {
@@ -1449,7 +1511,8 @@
       },
       "origin_examples": [
         "TDM/sultai-renew/graveyard-loading-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-7cbc9d97": {
       "selector": {
@@ -1459,7 +1522,8 @@
       },
       "origin_examples": [
         "TDM/mardu-mobilize/mobilize-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-55ef3e01": {
       "selector": {
@@ -1492,7 +1556,8 @@
       },
       "origin_examples": [
         "TDM/mardu-mobilize/token-maker-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e978dec9": {
       "selector": {
@@ -1502,7 +1567,8 @@
       },
       "origin_examples": [
         "TDM/mardu-mobilize/mobilize-death-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-9412983c": {
       "selector": {
@@ -1521,7 +1587,8 @@
       },
       "origin_examples": [
         "TDM/mardu-mobilize/token-sacrifice-draw-bridge"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-134ac112": {
       "selector": {
@@ -1540,7 +1607,8 @@
       },
       "origin_examples": [
         "TDM/mardu-mobilize/sacrifice-for-removal-bridge"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-0d68e76d": {
       "selector": {
@@ -1550,7 +1618,8 @@
       },
       "origin_examples": [
         "TDM/temur-harmonize/harmonize-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e1be566f": {
       "selector": {
@@ -1569,7 +1638,8 @@
       },
       "origin_examples": [
         "TDM/temur-harmonize/large-creature-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-3145b7f4": {
       "selector": {
@@ -1593,7 +1663,8 @@
       },
       "origin_examples": [
         "TDM/temur-harmonize/spell-copy-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-30425090": {
       "selector": {
@@ -1612,7 +1683,8 @@
       },
       "origin_examples": [
         "TDM/temur-harmonize/harmonize-token-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-2078bcf2": {
       "selector": {
@@ -1640,7 +1712,8 @@
       },
       "origin_examples": [
         "TDM/sacrifice/sacrifice-fodder"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-6832613f": {
       "selector": {
@@ -1650,7 +1723,8 @@
       },
       "origin_examples": [
         "TDM/sacrifice/sacrifice-outlet"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-4f801a33": {
       "selector": {
@@ -1674,7 +1748,8 @@
       },
       "origin_examples": [
         "TDM/sacrifice/sacrifice-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-f2b2daf9": {
       "selector": {
@@ -1723,7 +1798,8 @@
       "origin_examples": [
         "TDM/sacrifice/sacrifice-conversion",
         "TLA/white-black-sacrifice/sacrifice-conversion"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-6d0a0170": {
       "selector": {
@@ -1748,7 +1824,8 @@
       "origin_examples": [
         "TDM/two-spells/second-spell-payoff",
         "TDM/jeskai-flurry/flurry-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-55802e7a": {
       "selector": {
@@ -1772,7 +1849,8 @@
       },
       "origin_examples": [
         "TDM/two-spells/spell-replacement"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-6b82c493": {
       "selector": {
@@ -1782,7 +1860,8 @@
       },
       "origin_examples": [
         "TDM/two-spells/three-color-spell-mana-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-1fc02eeb": {
       "selector": {
@@ -1792,7 +1871,8 @@
       },
       "origin_examples": [
         "TDM/two-spells/prowess-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-6cb73d16": {
       "selector": {
@@ -1821,7 +1901,8 @@
       },
       "origin_examples": [
         "TDM/counters/counter-placement-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-9de9576d": {
       "selector": {
@@ -1840,7 +1921,8 @@
       },
       "origin_examples": [
         "TDM/counters/counter-movement-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-8512b73c": {
       "selector": {
@@ -1864,7 +1946,8 @@
       },
       "origin_examples": [
         "TDM/counters/counter-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-3fcfbb79": {
       "selector": {
@@ -1893,7 +1976,8 @@
       },
       "origin_examples": [
         "TDM/go-wide-tokens/token-maker"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-c4d63075": {
       "selector": {
@@ -1917,7 +2001,8 @@
       },
       "origin_examples": [
         "TDM/go-wide-tokens/wide-attack-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-383c39df": {
       "selector": {
@@ -1951,7 +2036,8 @@
       },
       "origin_examples": [
         "TDM/leaves-the-graveyard/graveyard-exit-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-d046ef43": {
       "selector": {
@@ -1979,7 +2065,8 @@
       },
       "origin_examples": [
         "TDM/leaves-the-graveyard/graveyard-zone-bridge"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-1ee4cbe7": {
       "selector": {
@@ -2008,7 +2095,8 @@
       "origin_examples": [
         "TLA/white-blue-flyers/flying-body-enabler",
         "TLA/white-blue-flyers/flying-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-193b57fc": {
       "selector": {
@@ -2032,7 +2120,8 @@
       },
       "origin_examples": [
         "TLA/white-blue-flyers/flying-board-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-ef66f419": {
       "selector": {
@@ -2051,7 +2140,8 @@
       },
       "origin_examples": [
         "TLA/blue-black-draw-two/draw-two-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-64888091": {
       "selector": {
@@ -2070,7 +2160,8 @@
       },
       "origin_examples": [
         "TLA/blue-black-draw-two/clue-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-92ecc1fb": {
       "selector": {
@@ -2089,7 +2180,8 @@
       },
       "origin_examples": [
         "TLA/blue-black-draw-two/draw-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-fa2df6da": {
       "selector": {
@@ -2099,7 +2191,8 @@
       },
       "origin_examples": [
         "TLA/blue-black-draw-two/waterbend-resource"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-8c0a4e07": {
       "selector": {
@@ -2109,7 +2202,8 @@
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/firebending-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-31f319d8": {
       "selector": {
@@ -2128,7 +2222,8 @@
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/attack-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e60b0f37": {
       "selector": {
@@ -2176,7 +2271,8 @@
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/temporary-mana-outlet"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-eaa351d8": {
       "selector": {
@@ -2186,7 +2282,8 @@
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/firebending-spell-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-fde7c577": {
       "selector": {
@@ -2196,7 +2293,8 @@
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/firebending-sacrifice-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a5a485ed": {
       "selector": {
@@ -2207,7 +2305,8 @@
       "origin_examples": [
         "TLA/red-green-earth-rumble-ramp/earthbend-enabler",
         "TLA/black-green-1-1-counters/earthbend-counter-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-cd5d4cb0": {
       "selector": {
@@ -2226,7 +2325,8 @@
       },
       "origin_examples": [
         "TLA/red-green-earth-rumble-ramp/power-threshold-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-281f7eb4": {
       "selector": {
@@ -2245,7 +2345,8 @@
       },
       "origin_examples": [
         "TLA/red-green-earth-rumble-ramp/land-creature-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-247db0fb": {
       "selector": {
@@ -2255,7 +2356,8 @@
       },
       "origin_examples": [
         "TLA/green-white-allies/ally-body-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-7007ed43": {
       "selector": {
@@ -2275,7 +2377,8 @@
       "origin_examples": [
         "TLA/green-white-allies/ally-token-enabler",
         "TLA/red-white-go-wide-aggro/ally-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-4f784990": {
       "selector": {
@@ -2294,7 +2397,8 @@
       },
       "origin_examples": [
         "TLA/green-white-allies/ally-entry-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a7434f4d": {
       "selector": {
@@ -2318,7 +2422,8 @@
       },
       "origin_examples": [
         "TLA/white-black-sacrifice/fodder-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-6c2036a1": {
       "selector": {
@@ -2342,7 +2447,8 @@
       },
       "origin_examples": [
         "TLA/white-black-sacrifice/sacrifice-outlet"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-1e2f20b0": {
       "selector": {
@@ -2366,7 +2472,8 @@
       },
       "origin_examples": [
         "TLA/white-black-sacrifice/death-sacrifice-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-523c241d": {
       "selector": {
@@ -2377,7 +2484,8 @@
       "origin_examples": [
         "TLA/blue-red-combat-lessons/lesson-enabler",
         "TLA/green-blue-ramp-and-lessons/lesson-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-eb4ed347": {
       "selector": {
@@ -2405,7 +2513,8 @@
       },
       "origin_examples": [
         "TLA/blue-red-combat-lessons/lesson-graveyard-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-d201f6d5": {
       "selector": {
@@ -2430,7 +2539,8 @@
       "origin_examples": [
         "TLA/blue-red-combat-lessons/lesson-payoff",
         "TLA/green-blue-ramp-and-lessons/haiku-lesson-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-950d4247": {
       "selector": {
@@ -2454,7 +2564,8 @@
       },
       "origin_examples": [
         "TLA/blue-red-combat-lessons/combat-tempo-support"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-68e4ff49": {
       "selector": {
@@ -2464,7 +2575,8 @@
       },
       "origin_examples": [
         "TLA/blue-red-combat-lessons/lesson-discard-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-adbcc3ec": {
       "selector": {
@@ -2474,7 +2586,8 @@
       },
       "origin_examples": [
         "TLA/black-green-1-1-counters/plus-counter-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-246ff191": {
       "selector": {
@@ -2499,7 +2612,8 @@
       "origin_examples": [
         "TLA/black-green-1-1-counters/plus-counter-payoff",
         "SOS/quandrix-incremental-value/counter-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-f36ecd31": {
       "selector": {
@@ -2527,7 +2641,8 @@
       },
       "origin_examples": [
         "TLA/red-white-go-wide-aggro/attacker-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-044acf55": {
       "selector": {
@@ -2551,7 +2666,8 @@
       },
       "origin_examples": [
         "TLA/red-white-go-wide-aggro/wide-attack-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-d86051a6": {
       "selector": {
@@ -2576,7 +2692,8 @@
       "origin_examples": [
         "TLA/green-blue-ramp-and-lessons/land-ramp-enabler",
         "TLA/red-green-earth-rumble-ramp/land-ramp-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a0b14007": {
       "selector": {
@@ -2595,7 +2712,8 @@
       },
       "origin_examples": [
         "TLA/green-blue-ramp-and-lessons/land-threshold-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-c8e32f21": {
       "selector": {
@@ -2619,7 +2737,8 @@
       },
       "origin_examples": [
         "TRK/spacecraft-and-artificers/spacecraft-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-9f844113": {
       "selector": {
@@ -2647,7 +2766,8 @@
       },
       "origin_examples": [
         "TRK/spacecraft-and-artificers/etb-creature-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-3aa2b860": {
       "selector": {
@@ -2657,7 +2777,8 @@
       },
       "origin_examples": [
         "TRK/spacecraft-and-artificers/charge-counter-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-c010bd01": {
       "selector": {
@@ -2667,7 +2788,8 @@
       },
       "origin_examples": [
         "TRK/dilemma-control/dilemma-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-8d67071e": {
       "selector": {
@@ -2677,7 +2799,8 @@
       },
       "origin_examples": [
         "TRK/dilemma-control/modal-choice-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-4a9be0c1": {
       "selector": {
@@ -2687,7 +2810,8 @@
       },
       "origin_examples": [
         "TRK/klingons-and-dies/klingon-warrior-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-37fa42f2": {
       "selector": {
@@ -2720,7 +2844,8 @@
       },
       "origin_examples": [
         "TRK/klingons-and-dies/sacrifice-conversion"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-794ea415": {
       "selector": {
@@ -2730,7 +2855,8 @@
       },
       "origin_examples": [
         "TRK/klingons-and-dies/klingon-body-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-22251675": {
       "selector": {
@@ -2740,7 +2866,8 @@
       },
       "origin_examples": [
         "TRK/klingons-and-dies/klingon-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-fd679ffd": {
       "selector": {
@@ -2751,7 +2878,8 @@
       "origin_examples": [
         "TRK/away-team-landfall/explore-enabler",
         "TRK/strange-new-worlds/explore-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-70e43625": {
       "selector": {
@@ -2770,7 +2898,8 @@
       },
       "origin_examples": [
         "TRK/away-team-landfall/extra-land-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a13d713c": {
       "selector": {
@@ -2789,7 +2918,8 @@
       },
       "origin_examples": [
         "TRK/away-team-landfall/landfall-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-aaa0dd20": {
       "selector": {
@@ -2813,7 +2943,8 @@
       },
       "origin_examples": [
         "TRK/doctors-and-counters/broad-counter-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-abbccb5d": {
       "selector": {
@@ -2842,7 +2973,8 @@
       },
       "origin_examples": [
         "TRK/doctors-and-counters/broad-counter-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-775343df": {
       "selector": {
@@ -2852,7 +2984,8 @@
       },
       "origin_examples": [
         "TRK/doctors-and-counters/plus-counter-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-2c613ce1": {
       "selector": {
@@ -2871,7 +3004,8 @@
       },
       "origin_examples": [
         "TRK/borg-artifact-creatures/artifact-creature-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a04c23f5": {
       "selector": {
@@ -2881,7 +3015,8 @@
       },
       "origin_examples": [
         "TRK/borg-artifact-creatures/artifact-creature-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-6f38d39e": {
       "selector": {
@@ -2905,7 +3040,8 @@
       },
       "origin_examples": [
         "TRK/borg-artifact-creatures/artifact-creature-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-2309b62c": {
       "selector": {
@@ -2915,7 +3051,8 @@
       },
       "origin_examples": [
         "TRK/scientists-and-noncreatures/noncreature-spell-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-bf7298f2": {
       "selector": {
@@ -2934,7 +3071,8 @@
       },
       "origin_examples": [
         "TRK/scientists-and-noncreatures/cheap-noncreature-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-dd7b0823": {
       "selector": {
@@ -2953,7 +3091,8 @@
       },
       "origin_examples": [
         "TRK/scientists-and-noncreatures/noncreature-spell-support"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-ebfca814": {
       "selector": {
@@ -2963,7 +3102,8 @@
       },
       "origin_examples": [
         "TRK/archaeology-graveyard/surveil-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-b85189a9": {
       "selector": {
@@ -2987,7 +3127,8 @@
       },
       "origin_examples": [
         "TRK/archaeology-graveyard/creature-artifact-recursion"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-bb85d2b3": {
       "selector": {
@@ -3016,7 +3157,8 @@
       },
       "origin_examples": [
         "TRK/archaeology-graveyard/graveyard-cast-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e8ac92ab": {
       "selector": {
@@ -3026,7 +3168,8 @@
       },
       "origin_examples": [
         "TRK/archaeology-graveyard/graveyard-activation-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-ea35c895": {
       "selector": {
@@ -3045,7 +3188,8 @@
       },
       "origin_examples": [
         "TRK/command-8-total-power/officer-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e294f2d0": {
       "selector": {
@@ -3064,7 +3208,8 @@
       },
       "origin_examples": [
         "TRK/command-8-total-power/team-power-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-2b30e420": {
       "selector": {
@@ -3083,7 +3228,8 @@
       },
       "origin_examples": [
         "TRK/command-8-total-power/high-power-creature-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-7cc7c834": {
       "selector": {
@@ -3107,7 +3253,8 @@
       },
       "origin_examples": [
         "TRK/command-8-total-power/eight-power-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-246fb13c": {
       "selector": {
@@ -3126,7 +3273,8 @@
       },
       "origin_examples": [
         "TRK/command-8-total-power/officer-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e88bac70": {
       "selector": {
@@ -3150,7 +3298,8 @@
       },
       "origin_examples": [
         "TRK/strange-new-worlds/land-search-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-b5e8efea": {
       "selector": {
@@ -3160,7 +3309,8 @@
       },
       "origin_examples": [
         "TRK/strange-new-worlds/planet-token-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-e66602aa": {
       "selector": {
@@ -3170,7 +3320,8 @@
       },
       "origin_examples": [
         "TRK/strange-new-worlds/nonbasic-land-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-34cda1a9": {
       "selector": {
@@ -3194,7 +3345,8 @@
       },
       "origin_examples": [
         "TRK/strange-new-worlds/land-name-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a11b3c01": {
       "selector": {
@@ -3204,7 +3356,8 @@
       },
       "origin_examples": [
         "TLA/white-blue-flyers/airbend-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a11b3c02": {
       "selector": {
@@ -3214,7 +3367,8 @@
       },
       "origin_examples": [
         "TLA/white-blue-flyers/exile-cast-payoff"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a11b3c03": {
       "selector": {
@@ -3224,7 +3378,8 @@
       },
       "origin_examples": [
         "TLA/white-blue-flyers/etb-value-enabler"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a11b3c04": {
       "selector": {
@@ -3243,7 +3398,8 @@
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/instant-speed-outlet"
-      ]
+      ],
+      "detection_type": "synergy"
     },
     "det-a11b3c05": {
       "selector": {
@@ -3253,7 +3409,273 @@
       },
       "origin_examples": [
         "TLA/black-red-fire-nation-aggro/activated-mana-outlet"
-      ]
+      ],
+      "detection_type": "synergy"
+    },
+    "role-removal-targeted": {
+      "detection_type": "role.removal",
+      "description": "Targeted destroy, exile, bounce, or damage answers.",
+      "selector": {
+        "any": [
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\b(?:destroy|exile|return)\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|permanent)\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "deals?\\s+\\d+\\s+damage\\s+to\\s+target\\s+(?:creature|planeswalker)"
+          }
+        ]
+      },
+      "origin_examples": []
+    },
+    "role-removal-counter": {
+      "detection_type": "role.removal",
+      "description": "Counters opposing spells.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bcounter target (?:spell|creature spell|noncreature spell)\\b"
+      },
+      "origin_examples": []
+    },
+    "role-removal-mass": {
+      "detection_type": "role.removal",
+      "description": "Mass answers remove multiple opposing permanents.",
+      "selector": {
+        "any": [
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\b(?:destroy|exile|return) all (?:creatures|artifacts|enchantments|nonland permanents|permanents)\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bdeals? \\d+ damage to each creature\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bcreatures get -\\d+/-\\d+"
+          }
+        ]
+      },
+      "origin_examples": []
+    },
+    "role-card-advantage-draw": {
+      "detection_type": "role.card_advantage",
+      "description": "Draws multiple cards in one effect.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bdraw (?:two|three|four|five|six|seven|eight|nine|ten|\\d+) cards?\\b"
+      },
+      "origin_examples": []
+    },
+    "role-card-advantage-repeatable": {
+      "detection_type": "role.card_advantage",
+      "description": "Repeatable triggered card draw.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\b(?:whenever|at the beginning of|when)\\b[^.\\n]{0,100}\\bdraw a card\\b"
+      },
+      "origin_examples": []
+    },
+    "role-ramp-mana": {
+      "detection_type": "role.ramp",
+      "description": "Produces additional mana.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\badd (?:one|two|three|four|five|six|\\d+|\\{[wubrgc]\\}) mana\\b"
+      },
+      "origin_examples": []
+    },
+    "role-ramp-land": {
+      "detection_type": "role.ramp",
+      "description": "Puts a land directly onto the battlefield.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bput (?:a|one|two|another) (?:basic )?land card from your library onto the battlefield\\b"
+      },
+      "origin_examples": []
+    },
+    "role-ramp-extra-land": {
+      "detection_type": "role.ramp",
+      "description": "Allows additional land plays.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\byou may play an additional land\\b"
+      },
+      "origin_examples": []
+    },
+    "role-fixing-any-color": {
+      "detection_type": "role.fixing",
+      "description": "Produces mana of any color.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\badd one mana of any color\\b|\\badd one mana of any type\\b"
+      },
+      "origin_examples": []
+    },
+    "role-fixing-basic-search": {
+      "detection_type": "role.fixing",
+      "description": "Finds a basic land of a chosen color.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bsearch your library for (?:a|up to one) basic (?:plains|island|swamp|mountain|forest) card\\b"
+      },
+      "origin_examples": []
+    },
+    "role-evasion-flying": {
+      "detection_type": "role.evasion",
+      "description": "Flying provides combat evasion.",
+      "selector": {
+        "field": "keywords",
+        "op": "contains",
+        "value": "Flying"
+      },
+      "origin_examples": []
+    },
+    "role-evasion-menace": {
+      "detection_type": "role.evasion",
+      "description": "Menace or unblockable text makes blocking harder.",
+      "selector": {
+        "any": [
+          {
+            "field": "keywords",
+            "op": "contains",
+            "value": "Menace"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bcan't be blocked\\b"
+          }
+        ]
+      },
+      "origin_examples": []
+    },
+    "role-evasion-other": {
+      "detection_type": "role.evasion",
+      "description": "Other evergreen evasion keywords.",
+      "selector": {
+        "any": [
+          {
+            "field": "keywords",
+            "op": "contains",
+            "value": "Fear"
+          },
+          {
+            "field": "keywords",
+            "op": "contains",
+            "value": "Intimidate"
+          },
+          {
+            "field": "keywords",
+            "op": "contains",
+            "value": "Shadow"
+          },
+          {
+            "field": "keywords",
+            "op": "contains",
+            "value": "Skulk"
+          },
+          {
+            "field": "keywords",
+            "op": "contains",
+            "value": "Horsemanship"
+          }
+        ]
+      },
+      "origin_examples": []
+    },
+    "role-finisher-team-pump": {
+      "detection_type": "role.finisher",
+      "description": "Provides a substantial team-wide power increase.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bcreatures you control get \\+\\d+/\\+\\d+ until end of turn\\b"
+      },
+      "origin_examples": []
+    },
+    "role-finisher-extra-combat": {
+      "detection_type": "role.finisher",
+      "description": "Creates an additional combat phase.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bafter this main phase, there is an additional combat phase\\b"
+      },
+      "origin_examples": []
+    },
+    "role-finisher-large-body": {
+      "detection_type": "role.finisher",
+      "description": "A high-power creature can close games.",
+      "selector": {
+        "all": [
+          {
+            "field": "type_line",
+            "op": "contains",
+            "value": "Creature"
+          },
+          {
+            "field": "power",
+            "op": "gte",
+            "value": 5
+          }
+        ]
+      },
+      "origin_examples": []
+    },
+    "role-sweeper-destroy": {
+      "detection_type": "role.sweeper",
+      "description": "Destroys or exiles all creatures or a broad permanent class.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\b(?:destroy|exile) all (?:creatures|artifacts|enchantments|nonland permanents|permanents)\\b"
+      },
+      "origin_examples": []
+    },
+    "role-sweeper-damage": {
+      "detection_type": "role.sweeper",
+      "description": "Deals damage to each creature.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bdeals? \\d+ damage to each creature\\b"
+      },
+      "origin_examples": []
+    },
+    "role-recursion-return": {
+      "detection_type": "role.recursion",
+      "description": "Returns a card from a graveyard to hand or battlefield.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\breturn (?:target|up to one target|a) (?:creature|artifact|enchantment|permanent|card) card? from (?:your|a|target player's) graveyard to (?:your hand|the battlefield)\\b"
+      },
+      "origin_examples": []
+    },
+    "role-recursion-cast": {
+      "detection_type": "role.recursion",
+      "description": "Allows cards to be cast from a graveyard.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\b(?:you may cast|cast) (?:target )?[^.\\n]{0,50}from your graveyard\\b"
+      },
+      "origin_examples": []
     }
   }
 }

@@ -132,5 +132,29 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             result = build_catalog(root)["detections"][0]["sets"][0]["archetypes"]
             self.assertEqual([entry["colors"] for entry in result], ["U", "UB"])
 
+    def test_role_detections_are_catalogued_globally_without_archetype_mapping(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._write_fixture(root, [
+                {"name": "Removal Spell", "type_line": "Instant",
+                 "oracle_text": "Destroy target creature."}
+            ])
+            registry_path = root / "website/data/global-synergy-detections.json"
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            registry["detections"]["role-removal"] = {
+                "detection_type": "role.removal",
+                "description": "Targeted removal",
+                "selector": {"field": "oracle_text", "op": "contains",
+                             "value": "destroy target creature"},
+                "origin_examples": []
+            }
+            registry_path.write_text(json.dumps(registry), encoding="utf-8")
+            catalog = build_catalog(root)
+            detector = next(item for item in catalog["detections"] if item["id"] == "role-removal")
+            self.assertEqual(detector["detection_type"], "role.removal")
+            self.assertEqual(detector["roles"], ["removal"])
+            self.assertEqual(detector["sets"][0]["archetypes"], [])
+            self.assertEqual([card["name"] for card in detector["sets"][0]["cards"]], ["Removal Spell"])
+
 if __name__ == "__main__":
     unittest.main()

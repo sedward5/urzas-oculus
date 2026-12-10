@@ -171,3 +171,18 @@ Human and LLM analysis may identify errors, propose features, and explain outlie
 Outcome metrics remain distinct (pick behavior, play rate, game performance, and contextual metrics). The system reports scope, sample size, coverage, and missingness rather than collapsing observations into a single grade. Rarity is metadata only and is prohibited from prediction and pick-preference logic.
 
 A static, unlinked `/ops` page provides read-only inventory and workflow status. It is not an access-control boundary; GitHub remains authoritative for authenticated workflow execution and writes.
+
+
+## ADR-013: Global typed detections are the source of functional role evidence
+
+**Status:** Accepted
+
+The shared global detection registry defines deterministic reusable card-function selectors. Functional Limited roles are represented as one detection type per role family: removal, card advantage, ramp, fixing, evasion, finisher, sweeper, and recursion. Each role may have multiple independent detectors. A card may match multiple detectors within one role and multiple distinct roles.
+
+Predictive role value counts distinct matched role families, not the number of matching detector rules. Every match remains available as evidence in the predictive artifact. The shared Swift core evaluates the registry; Python builds inspection/catalog artifacts but does not implement predictive scoring.
+
+Archetype synergy remains a separate relationship layer. Archetype policy signals reference global detectors and assign contextual `enabler`, `payoff`, `bridge`, or `support` relationships, points, and rationales. These archetype relationship roles are not functional Limited roles. Global role detectors may be reused in archetype policies when strategically justified, but no automatic synergy points are awarded merely because a functional role matches.
+
+The transition intentionally updates predictive scores immediately. Public methodology content is not part of this implementation PR; it will be revised alongside the next scoring-methodology release. No staged rollout is required while the project has no users.
+
+Consequences: the registry is the canonical source of role detection logic; multiple detectors improve evidence coverage without inflating role value; Swift remains the only predictive scoring implementation; reviewed TRK, SOS, and TLA policies and review flags are preserved.

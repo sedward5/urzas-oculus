@@ -95,6 +95,8 @@ def build_catalog(root: Path = ROOT) -> dict:
             "id": detector_id,
             "name": "",
             "selector": detector.get("selector", {}),
+            "detection_type": detector.get("detection_type", "synergy"),
+            "description": detector.get("description", ""),
             "origin_examples": examples,
             "set_count": 0,
             "card_count": 0,
@@ -145,7 +147,7 @@ def build_catalog(root: Path = ROOT) -> dict:
                         for signal in signals
                     ],
                 })
-            if mapped_archetypes:
+            if mapped_archetypes or entry["detection_type"].startswith("role."):
                 matching_cards = []
                 selector = entry["selector"]
                 for card in cards:
@@ -172,6 +174,11 @@ def build_catalog(root: Path = ROOT) -> dict:
         entry["card_count"] = sum(item["card_count"] for item in entry["sets"])
         entry["name"] = _display_name(entry["id"], entry["origin_examples"], entry["_signal_names"])
         entry["roles"] = sorted(entry["_roles"])
+        if entry["detection_type"].startswith("role."):
+            role_name = entry["detection_type"].split(".", 1)[1]
+            if role_name not in entry["roles"]:
+                entry["roles"].append(role_name)
+            entry["roles"].sort()
         entry.pop("_roles", None)
         entry.pop("_signal_names", None)
 

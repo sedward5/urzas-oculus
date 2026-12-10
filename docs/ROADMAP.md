@@ -232,3 +232,15 @@ The `/ops` inventory is implemented as a static, read-only page; its processed-d
 - [x] Derive predictive-baseline availability from the canonical per-set metrics artifact used by Card Explorer, not only the legacy `predictions/` directory.
 - [x] Treat predictive-only publication as available when no 17Lands observed archive exists (TRK).
 - [ ] Verify the Ops work queue against all four canonical set artifacts after publication.
+
+
+## Predictive scoring role-detection foundation (PR in review)
+
+- [x] Expand the global detection registry with typed functional role detectors for removal, card advantage, ramp, fixing, evasion, finisher, sweeper, and recursion.
+- [x] Allow multiple global detectors to establish the same role without inflating distinct-role value.
+- [x] Evaluate role detections in the shared Swift scoring engine and preserve matched detector evidence in predictive artifacts.
+- [x] Keep archetype relationship roles separate from functional Limited roles; retain existing reviewed archetype mappings and review flags.
+- [x] Include global role detections in the generated detection catalog before archetype associations exist.
+- [x] Update internal steering and ADRs; defer public methodology changes to the next scoring-methodology release.
+- [ ] Review role detector coverage and false positives across acquired set card catalogs.
+- [ ] Validate generated 0.2.0 predictive artifacts and compare role-value deltas across TRK, HOB, ECL, TDM, SOS, and TLA.

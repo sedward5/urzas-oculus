@@ -29,7 +29,7 @@ Do not claim OCR, card recognition, integrated draft tracking, persistence, or l
 - Preserve dataset scope, snapshot identity, provenance, and freshness. Missing values are not zero.
 - Do not claim exact 17Lands parity; whole-game eligibility for inconsistent source games remains unresolved.
 - Treat iPhone Mirroring as the initial capture source. Keep draft, data, and scoring domains independent of capture-source details.
-- Update tests and documentation with meaningful behavior changes. Record significant decisions in docs/DECISIONS.md.
+- Update tests and internal steering/decision records with meaningful behavior changes. Record significant decisions in docs/DECISIONS.md. Do not update public scoring methodology content for an intermediate scoring-model implementation unless explicitly requested.
 
 ## Validation
 

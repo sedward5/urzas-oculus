@@ -18,6 +18,7 @@ SUPPORTED_ENGINE_VERSIONS = {"1.0.0", "1.1.0", ENGINE_VERSION}
 ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness", "is_player_modal"}
 ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals", "matches"}
 ALLOWED_ROLES = {"enabler", "payoff", "bridge", "support"}
+ALLOWED_DETECTION_TYPES = {"synergy", "role.removal", "role.card_advantage", "role.ramp", "role.fixing", "role.evasion", "role.finisher", "role.sweeper", "role.recursion"}
 
 
 def _get(card: dict, field: str):
@@ -96,6 +97,11 @@ def validate_policy(policy: dict, detections: dict | None = None) -> list[str]:
             detections = load_detection_registry()
         except (OSError, ValueError):
             detections = None
+    if detections is not None:
+        for detector_id, detector in (detections.get("detections") or {}).items():
+            detection_type = detector.get("detection_type", "synergy")
+            if detection_type not in ALLOWED_DETECTION_TYPES:
+                errors.append(f"global detection {detector_id}: unsupported detection_type {detection_type}")
     if policy.get("schema_version") != 2:
         errors.append("schema_version must be 2")
     if policy.get("policy_bundle_version") != "1.0.0":

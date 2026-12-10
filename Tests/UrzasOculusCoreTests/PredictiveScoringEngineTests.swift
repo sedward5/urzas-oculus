@@ -47,10 +47,40 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertEqual(PredictiveScoringEngine.evaluate(card: card).baselinePower.value, 3)
     }
 
+    func testMultipleDetectionsEstablishOneDistinctRoleAndExposeEvidence() throws {
+        let card = CardRecord(id: "role-1", name: "Removal Suite", setCode: "TRK",
+                              oracleText: "Destroy target creature. Exile target artifact.")
+        let registry = Data(#"{"detections":{
+          "remove-creature":{"detection_type":"role.removal","description":"Creature removal","selector":{"field":"oracle_text","op":"contains","value":"destroy target creature"}},
+          "remove-artifact":{"detection_type":"role.removal","description":"Artifact removal","selector":{"field":"oracle_text","op":"contains","value":"exile target artifact"}},
+          "draw-cards":{"detection_type":"role.card_advantage","description":"Card draw","selector":{"field":"oracle_text","op":"contains","value":"draw two cards"}}
+        }}"#.utf8)
+        let matches = try RoleDetectionEngine.evaluate(card: card, registryData: registry)
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: matches)
+        XCTAssertEqual(matches.count, 2)
+        XCTAssertEqual(Set(matches.map(\.role)), [.removal])
+        XCTAssertEqual(score.roleValue.value, 3)
+        XCTAssertEqual(score.roleValue.featureIDs, ["detection.remove-artifact", "detection.remove-creature"])
+        XCTAssertEqual(score.roleDetections.count, 2)
+    }
+
+    func testDistinctRoleCategoriesIncreaseRoleValueIndependently() throws {
+        let card = CardRecord(id: "role-2", name: "Removal and Draw", setCode: "TRK",
+                              oracleText: "Destroy target creature. Draw two cards.")
+        let registry = Data(#"{"detections":{
+          "remove":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"contains","value":"destroy target creature"}},
+          "draw":{"detection_type":"role.card_advantage","selector":{"field":"oracle_text","op":"contains","value":"draw two cards"}}
+        }}"#.utf8)
+        let matches = try RoleDetectionEngine.evaluate(card: card, registryData: registry)
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: matches)
+        XCTAssertEqual(score.roleValue.value, 4)
+        XCTAssertEqual(Set(score.roles), [.removal, .cardAdvantage])
+    }
+
     func testNoAggregateGradeOr17LandsInputExists() {
         let card = CardRecord(id: "card-3", name: "Plain Bear", setCode: "TRK", manaValue: 2, typeLine: "Creature — Bear")
         let score = PredictiveScoringEngine.evaluate(card: card)
-        XCTAssertEqual(score.modelVersion, "predictive-rules-0.1.0")
+        XCTAssertEqual(score.modelVersion, "predictive-rules-0.2.0")
         XCTAssertEqual(score.baselinePower.value, 3)
         XCTAssertTrue(score.archetypeFits.isEmpty)
         XCTAssertEqual(score.limitations.count, 4)
