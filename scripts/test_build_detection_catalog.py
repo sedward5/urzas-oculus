@@ -120,7 +120,7 @@ class BuildDetectionCatalogTests(unittest.TestCase):
             root = Path(temp)
             self._write_fixture(root, [{"name": "Card One", "oracle_text": "Draw a card."}])
             page = root / "website/content/archetypes/abc/_index.md"
-            page.write_text('archetypes:\\n  - name: "Blue Tempo"\\n  - name: "Blue Control"\\n', encoding="utf-8")
+            page.write_text('archetypes:\n  - name: "Blue Tempo"\n  - name: "Blue Control"\n', encoding="utf-8")
             catalog_dir = root / "scripts/data"
             catalog_dir.mkdir(parents=True)
             (catalog_dir / "reviewed_archetypes.json").write_text(json.dumps({
