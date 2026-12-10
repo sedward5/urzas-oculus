@@ -18,7 +18,7 @@ SUPPORTED_ENGINE_VERSIONS = {"1.0.0", "1.1.0", ENGINE_VERSION}
 ALLOWED_FIELDS = {"oracle_text", "type_line", "keywords", "mana_value", "power", "toughness", "is_player_modal"}
 ALLOWED_OPERATORS = {"contains", "gte", "lte", "equals", "matches"}
 ALLOWED_ROLES = {"enabler", "payoff", "bridge", "support"}
-ALLOWED_DETECTION_TYPES = {"synergy", "role.removal", "role.card_advantage", "role.ramp", "role.fixing", "role.evasion", "role.finisher", "role.sweeper", "role.recursion"}
+ALLOWED_DETECTION_TYPES = {"synergy", "downside", "role.removal", "role.card_advantage", "role.ramp", "role.fixing", "role.evasion", "role.finisher", "role.sweeper", "role.recursion"}
 
 
 def _get(card: dict, field: str):

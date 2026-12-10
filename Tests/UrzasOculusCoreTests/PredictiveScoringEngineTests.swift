@@ -90,6 +90,24 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertTrue(score.roleDetections.isEmpty)
     }
 
+    func testDownsideDetectionsAreNotFunctionalScoringRoles() throws {
+        let card = CardRecord(
+            id: "downside-1", name: "Targ Wrangler", setCode: "TRK",
+            manaValue: 3, typeLine: "Creature — Human Warrior",
+            oracleText: "As an additional cost to cast this spell, sacrifice a creature."
+        )
+        let registry = Data(#"""
+        {"schema_version":2,"detections":{
+          "downside-sacrifice":{"detection_type":"downside","description":"Additional sacrifice cost","selector":{"field":"oracle_text","op":"contains","value":"as an additional cost to cast this spell, sacrifice"}}
+        }}
+        """#.utf8)
+        let matches = try RoleDetectionEngine.evaluate(card: card, registryData: registry)
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: matches)
+        XCTAssertTrue(matches.isEmpty)
+        XCTAssertEqual(score.roleValue.value, 2)
+        XCTAssertTrue(score.roleDetections.isEmpty)
+    }
+
     func testLegacyPredictiveScoreDecodesWithoutRoleDetectionEvidence() throws {
         let card = CardRecord(id: "legacy-1", name: "Old Artifact", setCode: "TRK")
         let encoded = try JSONEncoder().encode(PredictiveScoringEngine.evaluate(card: card, roleDetections: []))

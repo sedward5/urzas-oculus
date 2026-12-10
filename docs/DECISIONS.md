@@ -186,3 +186,17 @@ Archetype synergy remains a separate relationship layer. Archetype policy signal
 The transition intentionally updates predictive scores immediately. Public methodology content is not part of this implementation PR; it will be revised alongside the next scoring-methodology release. No staged rollout is required while the project has no users.
 
 Consequences: the registry is the canonical source of role detection logic; multiple detectors improve evidence coverage without inflating role value; Swift remains the only predictive scoring implementation; reviewed TRK, SOS, and TLA policies and review flags are preserved.
+
+
+## ADR-014: Downside detections are inspectable metadata, not current scoring inputs
+
+**Status:** Accepted
+
+The global detection registry may classify cards with the `downside` detection type. These reusable selectors identify required additional casting costs and direct drawbacks such as restrictions, recurring maintenance, or resource payments. Matches are published by draft format in the Global Detections catalog so reviewers can inspect the cards and refine detector coverage.
+
+Downside is deliberately not a functional role and does not contribute to predictive role value or any other current scoring dimension. The shared functional-role evaluator ignores downside entries. Any future scoring use must be introduced through an explicit model-version change and evaluated against historical sets; the presence of a match alone is not a scoring adjustment.
+
+Consequences:
+- Required costs and drawbacks are visible as evidence without being mistaken for synergy or functional roles.
+- Targ Wrangler's required sacrifice cost can be reviewed even when sacrifice synergy exists.
+- The website catalog may match downside entries, but it does not implement or duplicate scoring.

@@ -637,3 +637,30 @@ nav .nav-download:hover, nav .nav-download:focus-visible { color: #071b2b; backg
   .detection-role-set-row>summary{gap:.45rem}
   .detection-role-set-row>.detection-card-list,.detection-role-set-row>.detection-empty{margin-left:2.6rem}
 }
+
+
+/* Global detection table controls, sorting, and semantic type colors. */
+.detection-table-controls{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;margin:1rem 0 .65rem}
+.detection-table-controls label{display:grid;gap:.3rem;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em}
+.detection-table-controls input,.detection-table-controls select{min-height:2.35rem;min-width:12rem;padding:.45rem .6rem;border:1px solid rgba(216,226,239,.2);border-radius:6px;background:rgba(16,29,50,.75);color:var(--mist);font:inherit;text-transform:none;letter-spacing:normal}
+.detection-table-controls .detection-filter-search input{min-width:min(20rem,70vw)}
+.detection-filter-count{margin-left:auto;padding-bottom:.55rem;color:var(--muted);font-size:.72rem}
+.detection-table th button{display:inline-flex;align-items:center;gap:.35rem;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
+.detection-table th button:hover,.detection-table th button:focus-visible{color:var(--mist)}
+.detection-table th[aria-sort="ascending"] button span,.detection-table th[aria-sort="descending"] button span{color:var(--cyan)}
+.detection-table-row[hidden]{display:none}
+.detection-entry-description{margin:.15rem 0 .5rem;color:var(--muted);font-size:.78rem;line-height:1.55}
+.role-enabler{background:rgba(53,189,242,.13);color:#65d5ff}
+.role-payoff{background:rgba(232,177,79,.15);color:#f2c66f}
+.role-bridge{background:rgba(174,130,255,.16);color:#c4a5ff}
+.role-support{background:rgba(91,202,151,.14);color:#83ddb0}
+.role-downside{background:rgba(238,105,105,.15);color:#ff9999}
+.role-removal{background:rgba(255,117,117,.14);color:#ffaaaa}
+.role-card_advantage{background:rgba(91,202,151,.14);color:#83ddb0}
+.role-ramp{background:rgba(232,177,79,.15);color:#f2c66f}
+.role-fixing{background:rgba(102,190,210,.15);color:#8edbe9}
+.role-evasion{background:rgba(174,130,255,.16);color:#c4a5ff}
+.role-finisher{background:rgba(238,130,72,.16);color:#ffad7e}
+.role-sweeper{background:rgba(218,107,153,.16);color:#f09abc}
+.role-recursion{background:rgba(130,158,220,.16);color:#a9bff0}
+@media(max-width:640px){.detection-table-controls{align-items:stretch}.detection-filter-count{margin-left:0}}

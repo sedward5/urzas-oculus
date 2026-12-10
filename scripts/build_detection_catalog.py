@@ -195,10 +195,12 @@ def build_catalog(root: Path = ROOT) -> dict:
                     ],
                 })
             is_role_detection = entry["detection_type"].startswith("role.")
-            if mapped_archetypes or is_role_detection:
+            is_downside_detection = entry["detection_type"] == "downside"
+            is_global_detection = is_role_detection or is_downside_detection
+            if mapped_archetypes or is_global_detection:
                 matching_cards = []
                 selector = entry["selector"]
-                candidate_cards = role_cards if is_role_detection else cards
+                candidate_cards = role_cards if is_global_detection else cards
                 for card in candidate_cards:
                     if selector_matches(selector, card, _normalized_oracle_text(card)):
                         matching_cards.append({
