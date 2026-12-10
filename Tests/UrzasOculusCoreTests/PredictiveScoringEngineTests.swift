@@ -13,15 +13,15 @@ final class PredictiveScoringEngineTests: XCTestCase {
             rarity: "mythic", manaValue: 2, typeLine: "Instant",
             oracleText: "Destroy target creature."
         )
-        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: common), PredictiveScoringEngine.evaluate(card: mythic))
-        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: common), PredictiveScoringEngine.evaluate(card: common))
+        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: common, roleDetections: []), PredictiveScoringEngine.evaluate(card: mythic, roleDetections: []))
+        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: common, roleDetections: []), PredictiveScoringEngine.evaluate(card: common, roleDetections: []))
     }
 
     func testReviewedArchetypeRelationshipsAreExplicitAndScoped() {
         let card = CardRecord(id: "card-2", name: "Engine", setCode: "HOB", oracleText: "Create a token.")
         let reviewed = PredictiveArchetypeRelationship(archetypeID: "goblins", role: "payoff", evidence: "Official guide relationship.")
         let unreviewed = PredictiveArchetypeRelationship(archetypeID: "elves", role: "payoff", reviewStatus: "candidate")
-        let score = PredictiveScoringEngine.evaluate(card: card, relationships: [reviewed, unreviewed])
+        let score = PredictiveScoringEngine.evaluate(card: card, relationships: [reviewed, unreviewed], roleDetections: [])
         XCTAssertEqual(score.archetypeFits.map(\.archetypeID), ["goblins"])
         XCTAssertEqual(score.archetypeFits.first?.value, 4)
         XCTAssertEqual(score.synergyPotential.value, 3)
@@ -32,7 +32,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
             id: "card-4", name: "Above-Curve Bear", setCode: "TRK",
             manaValue: 2, power: "3", toughness: "3", typeLine: "Creature — Bear"
         )
-        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: card).baselinePower.value, 4)
+        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: card, roleDetections: []).baselinePower.value, 4)
     }
 
     func testDoubleFacedCreatureUsesFrontFaceBodyForCostBenchmark() {
@@ -44,7 +44,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
                 CardFaceRecord(name: "Back", typeLine: "Creature", power: "8", toughness: "8")
             ]
         )
-        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: card).baselinePower.value, 3)
+        XCTAssertEqual(PredictiveScoringEngine.evaluate(card: card, roleDetections: []).baselinePower.value, 3)
     }
 
     func testMultipleDetectionsEstablishOneDistinctRoleAndExposeEvidence() throws {
@@ -83,7 +83,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
     func testStructuralRoleHeuristicsDoNotContributeToPredictiveRoleValue() {
         let card = CardRecord(id: "heuristic-1", name: "Mana Rock", setCode: "TRK",
                               oracleText: "{T}: Add {G}.")
-        let score = PredictiveScoringEngine.evaluate(card: card)
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: [])
         XCTAssertEqual(score.roleValue.value, 2)
         XCTAssertFalse(score.roles.contains(.ramp))
         XCTAssertTrue(score.roleDetections.isEmpty)
@@ -91,7 +91,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
 
     func testLegacyPredictiveScoreDecodesWithoutRoleDetectionEvidence() throws {
         let card = CardRecord(id: "legacy-1", name: "Old Artifact", setCode: "TRK")
-        let encoded = try JSONEncoder().encode(PredictiveScoringEngine.evaluate(card: card))
+        let encoded = try JSONEncoder().encode(PredictiveScoringEngine.evaluate(card: card, roleDetections: []))
         var object = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
         object.removeValue(forKey: "roleDetections")
         let legacyData = try JSONSerialization.data(withJSONObject: object)
@@ -101,7 +101,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
 
     func testNoAggregateGradeOr17LandsInputExists() {
         let card = CardRecord(id: "card-3", name: "Plain Bear", setCode: "TRK", manaValue: 2, typeLine: "Creature — Bear")
-        let score = PredictiveScoringEngine.evaluate(card: card)
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: [])
         XCTAssertEqual(score.modelVersion, "predictive-rules-0.2.0")
         XCTAssertEqual(score.baselinePower.value, 3)
         XCTAssertTrue(score.archetypeFits.isEmpty)

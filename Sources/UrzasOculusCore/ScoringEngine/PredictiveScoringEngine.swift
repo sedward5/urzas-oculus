@@ -64,7 +64,7 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
     public init(id: String, oracleID: String?, cardName: String, setCode: String, modelVersion: String,
                 baselinePower: PredictiveDimensionScore, roleValue: PredictiveDimensionScore,
                 synergyPotential: PredictiveDimensionScore, archetypeFits: [PredictiveArchetypeFit],
-                contextSensitivity: PredictiveDimensionScore, roles: [CardRole], roleDetections: [RoleDetectionMatch] = [], limitations: [String]) {
+                contextSensitivity: PredictiveDimensionScore, roles: [CardRole], roleDetections: [RoleDetectionMatch], limitations: [String]) {
         self.id = id
         self.oracleID = oracleID
         self.cardName = cardName
@@ -114,7 +114,7 @@ public enum PredictiveScoringEngine {
     public static func evaluate(
         card: CardRecord,
         relationships: [PredictiveArchetypeRelationship] = [],
-        roleDetections: [RoleDetectionMatch] = []
+        roleDetections: [RoleDetectionMatch]
     ) -> PredictiveCardScore {
         let text = ([card.oracleText] + card.cardFaces.map(\.oracleText))
             .compactMap { $0 }.joined(separator: "\n").lowercased()
