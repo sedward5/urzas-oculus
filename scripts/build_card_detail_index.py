@@ -228,7 +228,8 @@ def build_indexes(root: Path = ROOT) -> tuple[dict, dict]:
                 "image": card_image(card),
                 "manaCost": card.get("mana_cost", ""),
                 "typeLine": card.get("type_line", ""),
-                "oracleText": card.get("oracle_text", ""),
+                "oracleText": card.get("oracle_text", "") or "\\n".join(face.get("oracle_text", "") for face in card.get("card_faces") or []),
+                "faces": [{"name": face.get("name", ""), "typeLine": face.get("type_line", ""), "oracleText": face.get("oracle_text", "")} for face in card.get("card_faces") or []],
                 "power": card.get("power"),
                 "toughness": card.get("toughness"),
                 "rarity": card.get("rarity", ""),
@@ -252,10 +253,12 @@ def build_indexes(root: Path = ROOT) -> tuple[dict, dict]:
                 "oculusIndex": pindex,
                 "landsIndex": oindex,
             }
+        metric_path = root / "website/static/data/metrics" / code / "current.json"
+        metric_artifact = json.loads(metric_path.read_text(encoding="utf-8")) if metric_path.is_file() else {}
         outputs[code] = {
             "schemaVersion": 1,
             "setCode": code,
-            "generatedAt": None,
+            "models": {"predictive": metric_artifact.get("predictive", {}), "observed": metric_artifact.get("observed", {})},
             "cards": detail_cards,
         }
     for key, values in lookup.items():
