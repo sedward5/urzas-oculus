@@ -572,6 +572,33 @@ class OpsInventoryTests(unittest.TestCase):
             self.assertEqual(item["archetype_page"]["status"], "missing")
             self.assertEqual(item["archetype_page"]["content_status"], "reviewed")
 
+    def test_completed_review_flags_are_independent_of_policy_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            set_root = root / "website/static/data/sets/SOS"
+            (set_root / "scryfall").mkdir(parents=True)
+            (set_root / "manifest.json").write_text(json.dumps({
+                "set_code": "SOS", "status": {"scryfall": "acquired"}
+            }))
+            (set_root / "scryfall/sos-cards.json").write_text('{"cards": [{"name": "Sample"}]}')
+            page = root / "website/content/archetypes/sos"
+            page.mkdir(parents=True)
+            (page / "_index.md").write_text(
+                '---\\ncontent_status: "reviewed"\\narchetype_review_status: "reviewed"\\n'
+                'detection_review_status: "reviewed"\\n---\\n', encoding="utf-8")
+            synergy = root / "website/data/archetype-synergy"
+            synergy.mkdir(parents=True)
+            (synergy / "SOS.json").write_text(json.dumps({
+                "schema_version": 2, "set_code": "SOS", "review_status": "reviewed"
+            }))
+            report = {"sets": [{"code": "SOS", "name": "Example", "17lands": []}]}
+            item = build_ops_inventory.build_inventory(root, report, runs=[])["sets"][0]
+            self.assertEqual(item["reviewed_content"]["archetypes"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["detection_review"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["status"], "reviewed")
+            self.assertEqual(item["reviewed_content"]["synergy_spec"], "invalid")
+            self.assertEqual(item["synergy_spec"]["review_status"], "reviewed")
+
     def test_reviewed_content_gate_stays_blocked_until_both_catalogs_exist(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
