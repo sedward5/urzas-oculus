@@ -4,17 +4,18 @@ import unittest
 from pathlib import Path
 
 from scripts.build_card_detail_index import build_indexes
+from scripts.archetype_synergy_policy import ENGINE
 
 
 class CardDetailIndexTests(unittest.TestCase):
-    def test_builds_lazy_card_details_with_grades_and_global_detection_matches(self):
+    def test_builds_card_details_grades_and_detection_score_attribution(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             cards_dir = root / "website/static/data/sets/ABC/scryfall"
             cards_dir.mkdir(parents=True)
             (cards_dir / "abc-cards.json").write_text(json.dumps({"cards": [
                 {"id": "card-1", "name": "Example Card", "set": "abc", "set_name": "Example Set",
-                 "oracle_text": "Add one mana of any color. As an additional cost to cast this spell, sacrifice a creature.",
+                 "oracle_text": "Add one mana of any color. Create a token. As an additional cost to cast this spell, sacrifice a creature.",
                  "image_uris": {"large": "https://example.test/card.jpg"}, "mana_cost": "{2}",
                  "type_line": "Sorcery", "rarity": "common"},
                 {"id": "card-2", "name": "Other Card", "set": "abc", "oracle_text": "Draw a card."}
@@ -50,16 +51,57 @@ class CardDetailIndexTests(unittest.TestCase):
                     "downside-additional-cost-sacrifice": {
                         "name": "Additional Cost: Sacrifice", "detection_type": "downside",
                         "selector": {"field": "oracle_text", "op": "contains", "value": "additional cost"}
+                    },
+                    "det-token-enabler": {
+                        "name": "Token Enabler", "detection_type": "synergy",
+                        "selector": {"field": "oracle_text", "op": "contains", "value": "create a token"}
                     }
                 }
+            }), encoding="utf-8")
+            policy_dir = data_dir / "archetype-synergy"
+            policy_dir.mkdir()
+            (policy_dir / "ABC.json").write_text(json.dumps({
+                "schema_version": 2, "policy_bundle_version": "1.0.0", "set_code": "ABC",
+                "policy_contract": {
+                    "engine": ENGINE, "engine_version": "1.0.0",
+                    "text_normalization": {"strip_parenthetical_reminder_text": True},
+                    "watermark_policy": {"scoring_effect": 0}
+                },
+                "validation_audit": {"source_file": "fixture.json", "card_count": 2,
+                    "archetypes": {"abc-token": {"token-enabler": {"matched_card_count": 1}}}},
+                "archetypes": [{
+                    "name": "Token Makers", "archetype_id": "abc-token",
+                    "policy_assessment": {"coverage_status": "enabler_only"},
+                    "scoring_policy": {
+                        "engine": ENGINE,
+                        "role_caps": {"enabler": 2, "payoff": 2, "bridge": 1, "support": 1},
+                        "score_bands": [
+                            {"min_points": 0, "max_points": 0, "score": 1},
+                            {"min_points": 1, "max_points": 1, "score": 2},
+                            {"min_points": 2, "max_points": 99, "score": 3}
+                        ],
+                        "modal_policy": {"aggregation": "best_legal_mode_selection",
+                            "selection_rules": [{"default": {"min_modes": 1, "max_modes": 1}}]},
+                        "signals": [{
+                            "id": "token-enabler", "detection_ref": "det-token-enabler",
+                            "role": "enabler", "points": 2, "rationale": "Creates a token."
+                        }],
+                        "cost_annotations": []
+                    }
+                }]
             }), encoding="utf-8")
             outputs, lookup = build_indexes(root)
             card = outputs["ABC"]["cards"]["card-1"]
             self.assertEqual(card["image"], "https://example.test/card.jpg")
             self.assertEqual(card["grades"]["oculus"], "A+")
             self.assertEqual(card["grades"]["lands"], "A+")
-            self.assertEqual({match["type"] for match in card["matches"]}, {"role.fixing", "downside"})
-            self.assertTrue(all(match["scoreDelta"] == 0 for match in card["matches"]))
+            self.assertEqual({match["type"] for match in card["matches"]}, {"role.fixing", "downside", "synergy"})
+            synergy = next(match for match in card["matches"] if match["type"] == "synergy")
+            self.assertEqual(synergy["scoreBefore"], 1)
+            self.assertEqual(synergy["scoreAfter"], 3)
+            self.assertEqual(synergy["scoreDelta"], 2)
+            self.assertEqual(synergy["archetype"], "Token Makers")
+            self.assertTrue(all(match["scoreDelta"] == 0 for match in card["matches"] if match["type"] != "synergy"))
             self.assertEqual(lookup["cards"]["example card"][0]["id"], "card-1")
             self.assertEqual(outputs["ABC"]["models"]["predictive"]["modelVersion"], "test-0.1")
 
