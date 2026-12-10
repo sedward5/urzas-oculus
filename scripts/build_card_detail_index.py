@@ -145,7 +145,21 @@ def _card_detection_matches(card: dict, policy: dict, registry: dict) -> list[di
             without = copy.deepcopy(policy)
             for candidate in without.get("archetypes", []):
                 if candidate.get("archetype_id") == archetype.get("archetype_id"):
-                    candidate["scoring_policy"]["signals"] = [s for s in candidate["scoring_policy"].get("signals", []) if s.get("id") != signal_id]
+                    remaining = [s for s in candidate["scoring_policy"].get("signals", []) if s.get("id") != signal_id]
+                    if not remaining:
+                        # The policy contract requires at least one signal. Keep a
+                        # deterministic, impossible-to-match placeholder for the
+                        # counterfactual baseline evaluation.
+                        remaining = [{
+                            "id": "__hud_counterfactual_baseline__",
+                            "role": "support",
+                            "points": 1,
+                            "selector": {"field": "oracle_text", "op": "contains", "value": "__no_card_can_contain_this_hud_token__"},
+                            "rationale": "Internal counterfactual placeholder; never matches a card.",
+                        }]
+                        audit = without.get("validation_audit", {}).get("archetypes", {}).get(archetype.get("archetype_id"), {})
+                        audit["__hud_counterfactual_baseline__"] = {"matched_card_count": 0}
+                    candidate["scoring_policy"]["signals"] = remaining
             reduced = evaluate_card(card, without, registry)
             reduced_score = next((item.get("score", 0) for item in reduced.get("archetypes", []) if item.get("archetype_id") == archetype.get("archetype_id")), 0)
             current_score = evaluated.get("score", 0)
