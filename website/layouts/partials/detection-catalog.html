@@ -19,52 +19,33 @@
                       {{ partial "archetype-synergy-selector.html" (dict "selector" .selector) }}
                     </section>
                     {{ if .sets }}
-                      <section class="detection-assignment-list" aria-label="Set and archetype assignments">
+                      <section class="detection-assignment-list" aria-label="Set and archetype matches">
                         <h3>Set and archetype matches</h3>
-                        {{ range .sets }}
-                          <details class="detection-set-entry">
-                            <summary>
-                              <img class="detection-set-icon" src="{{ .icon_url }}" alt="" loading="lazy" decoding="async">
-                              <span class="detection-set-name">{{ .name }}</span>
-                              <span class="detection-set-code">{{ .code }}</span>
-                              <span class="detection-set-count">{{ len .archetypes }} {{ if eq (len .archetypes) 1 }}archetype{{ else }}archetypes{{ end }} · {{ .card_count }} {{ if eq .card_count 1 }}card{{ else }}cards{{ end }}</span>
-                            </summary>
-                            <div class="detection-set-body">
-                              <div class="detection-archetype-list">
-                                {{ range .archetypes }}
-                                  <section class="detection-archetype">
-                                    <div class="detection-archetype-heading">
-                                      <h4>{{ .name }}</h4>
-                                      <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
-                                    </div>
-                                    <div class="detection-signal-list">
-                                      {{ range .signals }}
-                                        <div class="detection-signal">
-                                          <div class="detection-signal-heading">
-                                            <span class="synergy-role-pill role-{{ .role }}">{{ .role | title }}</span>
-                                            <strong>{{ .name }}</strong>
-                                            <span class="synergy-points">+{{ .points }}</span>
-                                          </div>
-                                          {{ with .rationale }}<p class="detection-signal-rationale">{{ . }}</p>{{ end }}
-                                        </div>
-                                      {{ end }}
-                                    </div>
-                                  </section>
-                                {{ end }}
-                              </div>
-                              <details class="detection-set-matches">
-                                <summary>Matched cards <span>{{ .card_count }}</span></summary>
-                                {{ if .cards }}
+                        <div class="detection-archetype-list">
+                          {{ range .sets }}
+                            {{ $set := . }}
+                            {{ range .archetypes }}
+                              <details class="detection-archetype-row">
+                                <summary>
+                                  <img class="detection-set-icon" src="{{ $set.icon_url }}" alt="" loading="lazy" decoding="async">
+                                  <strong>{{ .name }}</strong>
+                                  <span class="mana-identity">{{ range split .colors "" }}{{ partial "mana-symbol.html" . }}{{ end }}</span>
+                                  <span class="detection-archetype-card-count">{{ $set.card_count }} {{ if eq $set.card_count 1 }}card{{ else }}cards{{ end }}</span>
+                                </summary>
+                                {{ if $set.cards }}
                                   <ul class="detection-card-list">
-                                    {{ range .cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
+                                    {{ range $set.cards }}<li>{{ partial "card-preview.html" (dict "name" .name "image" .image) }}</li>{{ end }}
                                   </ul>
                                 {{ else }}
                                   <p class="detection-empty">No cards in this acquired set currently match this detector.</p>
                                 {{ end }}
+                                {{ range .signals }}
+                                  <p class="detection-archetype-signal"><span class="synergy-role-pill role-{{ .role }}">{{ .role | title }}</span> {{ .name }} <span class="synergy-points">+{{ .points }}</span>{{ with .rationale }} — {{ . }}{{ end }}</p>
+                                {{ end }}
                               </details>
-                            </div>
-                          </details>
-                        {{ end }}
+                            {{ end }}
+                          {{ end }}
+                        </div>
                       </section>
                     {{ else }}
                       <p class="detection-empty">No acquired set currently uses this detector. It remains in the shared registry for future sets and review.</p>
