@@ -160,7 +160,7 @@ public enum PredictiveScoringEngine {
             if body >= manaValue * 2 + 2 {
                 power = 4; powerFeatures.append("creature.body-clearly-above-cost")
                 powerNotes.append("Printed body is materially above the broad mana-value benchmark.")
-            } else if body <= manaValue * 2 - 2 {
+            } else if body < manaValue * 2 - 2 {
                 power = 2; powerFeatures.append("creature.body-clearly-below-cost")
                 powerNotes.append("Printed body is materially below the broad mana-value benchmark; text may compensate.")
             } else {
