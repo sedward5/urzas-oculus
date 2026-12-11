@@ -283,3 +283,5 @@ Those figures describe v0.1.0, not v0.2.0. The new algorithm must be regenerated
 
 
 Synergy detector applicability is scoped to the set codes in each detector's `origin_examples`. These rules were authored from set-specific archetype reviews; a card in one set must not inherit a different set's mechanic detector merely because its text happens to match. This is input scope, not a set-specific scoring coefficient. Role and downside detectors remain global.
+
+The v0.2 archetype-fit dimension is populated from matched detector origins. Detectors are grouped by the archetype and role in their `origin_examples`; enabler/support and payoff evidence within the same archetype earns a stronger fit than unrelated detections across different archetypes. The synergy dimension reflects the strongest individual archetype fit rather than summing unrelated archetypes.

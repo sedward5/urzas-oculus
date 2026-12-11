@@ -214,6 +214,57 @@ final class PredictiveScoringEngineTests: XCTestCase {
         """#.utf8)
         let matches = try RoleDetectionEngine.evaluateAll(card: card, registryData: registry)
         XCTAssertEqual(matches.map(\.detectionID), ["local-token"])
+        XCTAssertEqual(matches.first?.originExamples, ["SOS/otters/token-enabler"])
+    }
+
+    func testExpandedRoleDetectionsRecognizeValueAndAvoidSelfBlinkFalsePositive() throws {
+        let daydream = CardRecord(id: "daydream", name: "Daydream", setCode: "SOS",
+                                  oracleText: "Exile target creature you control, then return that card to the battlefield.")
+        let together = CardRecord(id: "together", name: "Together as One", setCode: "SOS",
+                                  oracleText: "Target player draws X cards. Together as One deals X damage to any target.")
+        let earthKing = CardRecord(id: "earth-king", name: "The Earth King", setCode: "TLA",
+                                   oracleText: "Create a 4/4 green Bear creature token. Search your library for up to that many basic land cards, put them onto the battlefield tapped.")
+        let katara = CardRecord(id: "katara", name: "Katara", setCode: "TLA",
+                                oracleText: "Create a 1/1 blue Water Tribe Ally creature token. Creatures you control have base power and toughness X/X until end of turn.")
+        let tyLee = CardRecord(id: "ty-lee", name: "Ty Lee", setCode: "TLA",
+                               oracleText: "Tap up to one target creature. It doesn't untap during its controller's untap step.")
+        let registry = Data(#"""
+        {"schema_version":2,"detections":{
+          "role-removal-targeted":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"matches","value":"\\b(?:destroy|exile|return)\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\s+you control)\\b|\\bdeals?\\s+(?:x|[0-9]+)\\s+damage\\s+to\\s+(?:any target|target\\s+(?:creature|planeswalker))\\b"}},
+          "role-card-advantage-draw":{"detection_type":"role.card_advantage","selector":{"field":"oracle_text","op":"matches","value":"\\b(?:you|target player) draws? (?:x|[0-9]+) cards?\\b"}},
+          "role-token-maker-create":{"detection_type":"role.token_maker","selector":{"field":"oracle_text","op":"matches","value":"\\bcreate(?:s)?\\b[^.\\n]{0,100}\\btoken\\b"}},
+          "role-ramp-multiple-land-search":{"detection_type":"role.ramp","selector":{"field":"oracle_text","op":"matches","value":"\\bsearch your library for up to that many basic land cards?, put them onto the battlefield tapped\\b"}},
+          "role-finisher-team-pump":{"detection_type":"role.finisher","selector":{"field":"oracle_text","op":"matches","value":"\\bcreatures you control have base power and toughness [0-9x]+/[0-9x]+ until end of turn\\b"}},
+          "role-interaction-tap-down":{"detection_type":"role.interaction","selector":{"field":"oracle_text","op":"matches","value":"\\btap (?:up to one )?target creature\\b"}}
+        }}
+        """#.utf8)
+        XCTAssertFalse(try RoleDetectionEngine.evaluate(card: daydream, registryData: registry).contains { $0.role == .removal })
+        let togetherRoles = Set(try RoleDetectionEngine.evaluate(card: together, registryData: registry).map(\.role))
+        XCTAssertTrue(togetherRoles.contains(.removal))
+        XCTAssertTrue(togetherRoles.contains(.cardAdvantage))
+        let earthRoles = Set(try RoleDetectionEngine.evaluate(card: earthKing, registryData: registry).map(\.role))
+        XCTAssertTrue(earthRoles.contains(.tokenMaker))
+        XCTAssertTrue(earthRoles.contains(.ramp))
+        let kataraRoles = Set(try RoleDetectionEngine.evaluate(card: katara, registryData: registry).map(\.role))
+        XCTAssertTrue(kataraRoles.contains(.tokenMaker))
+        XCTAssertTrue(kataraRoles.contains(.finisher))
+        XCTAssertTrue(try RoleDetectionEngine.evaluate(card: tyLee, registryData: registry).contains { $0.role == .interaction })
+    }
+
+    func testArchetypeFitsUseSetScopedDetectorRolesAndDoNotSumAcrossArchetypes() {
+        let card = CardRecord(id: "synergy-fit", name: "Archetype Card", setCode: "SOS", oracleText: "Create a token.")
+        let matches = [
+            CardDetectionMatch(detectionID: "otter-enabler", detectionType: "synergy", description: "token-enabler",
+                               originExamples: ["SOS/otters/token-enabler"]),
+            CardDetectionMatch(detectionID: "otter-payoff", detectionType: "synergy", description: "token-payoff",
+                               originExamples: ["SOS/otters/token-payoff"]),
+            CardDetectionMatch(detectionID: "dragon-enabler", detectionType: "synergy", description: "dragon-enabler",
+                               originExamples: ["SOS/dragons/token-enabler"])
+        ]
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: [], detectionMatches: matches)
+        XCTAssertEqual(score.synergyPotential.value, 5)
+        XCTAssertEqual(score.archetypeFits.map(\.archetypeID), ["dragons", "otters"])
+        XCTAssertEqual(score.archetypeFits.map(\.value), [3, 5])
     }
 
 }

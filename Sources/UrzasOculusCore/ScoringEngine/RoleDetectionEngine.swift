@@ -21,11 +21,25 @@ public struct CardDetectionMatch: Codable, Equatable, Sendable {
     public let detectionID: String
     public let detectionType: String
     public let description: String
+    public let originExamples: [String]
 
-    public init(detectionID: String, detectionType: String, description: String) {
+    public init(detectionID: String, detectionType: String, description: String, originExamples: [String] = []) {
         self.detectionID = detectionID
         self.detectionType = detectionType
         self.description = description
+        self.originExamples = originExamples
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case detectionID, detectionType, description, originExamples
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        detectionID = try container.decode(String.self, forKey: .detectionID)
+        detectionType = try container.decode(String.self, forKey: .detectionType)
+        description = try container.decode(String.self, forKey: .description)
+        originExamples = try container.decodeIfPresent([String].self, forKey: .originExamples) ?? []
     }
 }
 
@@ -33,8 +47,8 @@ public struct CardDetectionMatch: Codable, Equatable, Sendable {
 /// Only registry entries with a role.* detection_type contribute to functional roles.
 public enum RoleDetectionEngine {
     public static let supportedDetectionTypes: Set<String> = [
-        "role.removal", "role.card_advantage", "role.ramp", "role.fixing",
-        "role.evasion", "role.finisher", "role.sweeper", "role.recursion"
+        "role.removal", "role.interaction", "role.card_advantage", "role.ramp", "role.fixing",
+        "role.evasion", "role.finisher", "role.sweeper", "role.recursion", "role.token_maker"
     ]
 
     /// Returns every supported scoring detector, not only functional roles.
@@ -53,20 +67,25 @@ public enum RoleDetectionEngine {
                   let type = definition["detection_type"] as? String,
                   supportedDetectionTypes.contains(type) || type == "synergy" || type == "downside" else { return nil }
             // Synergy detectors originate in set-specific archetype policies.
-            // Never apply a detector from another set just because the text overlaps.
-            if type == "synergy" {
-                let originExamples = definition["origin_examples"] as? [String] ?? []
-                let currentSet = card.setCode.uppercased()
-                guard originExamples.contains(where: { example in
+            // Keep only this set's origins, then preserve their archetype/role paths as evidence.
+            let allOriginExamples = definition["origin_examples"] as? [String] ?? []
+            let currentSet = card.setCode.uppercased()
+            let applicableOrigins = type == "synergy"
+                ? allOriginExamples.filter { example in
                     example.split(separator: "/", omittingEmptySubsequences: true).first.map(String.init)?.uppercased() == currentSet
-                }) else { return nil }
-            }
+                }
+                : []
+            if type == "synergy" && applicableOrigins.isEmpty { return nil }
             guard let selector = definition["selector"],
                   matches(selector: selector, card: card) else { return nil }
+            let originLabels = applicableOrigins.compactMap { $0.split(separator: "/", omittingEmptySubsequences: true).last.map(String.init) }
+            let description = definition["description"] as? String
+                ?? (originLabels.isEmpty ? type : originLabels.joined(separator: ", "))
             return CardDetectionMatch(
                 detectionID: identifier,
                 detectionType: type,
-                description: definition["description"] as? String ?? type
+                description: description,
+                originExamples: applicableOrigins
             )
         }
     }
@@ -86,6 +105,7 @@ public enum RoleDetectionEngine {
     private static func role(for type: String) -> CardRole? {
         switch type {
         case "role.removal": return .removal
+        case "role.interaction": return .interaction
         case "role.card_advantage": return .cardAdvantage
         case "role.ramp": return .ramp
         case "role.fixing": return .fixing
@@ -93,6 +113,7 @@ public enum RoleDetectionEngine {
         case "role.finisher": return .finisher
         case "role.sweeper": return .sweeper
         case "role.recursion": return .recursion
+        case "role.token_maker": return .tokenMaker
         default: return nil
         }
     }

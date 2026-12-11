@@ -1,7 +1,7 @@
 import Foundation
 
 /// A source-backed relationship between a card and a named set archetype.
-/// Only reviewed relationships are accepted as archetype-fit evidence.
+/// Reviewed relationships and set-scoped detector origins can both establish fit evidence.
 public struct PredictiveArchetypeRelationship: Codable, Equatable, Sendable {
     public let archetypeID: String
     public let role: String
@@ -108,8 +108,15 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
+private struct ArchetypeEvidence {
+    var detectionIDs: Set<String> = []
+    var roleNames: Set<String> = []
+    var evidence: Set<String> = []
+    var hasReviewedRelationships = false
+}
+
 /// First deterministic feature-rule model. It uses normalized Scryfall facts, the
-/// versioned global role-detection registry, and explicitly reviewed archetype relationships.
+/// versioned global role-detection registry, set-scoped archetype detector origins, and reviewed relationships.
 /// It never reads 17Lands data,
 /// rarity, pick behavior, or game outcomes.
 public enum PredictiveScoringEngine {
@@ -125,9 +132,9 @@ public enum PredictiveScoringEngine {
             .compactMap { $0 }.joined(separator: "\n").lowercased()
         let typeLine = ([card.typeLine] + card.cardFaces.map(\.typeLine))
             .compactMap { $0 }.joined(separator: "\n").lowercased()
-        let functionalRoleCategories: Set<CardRole> = [.removal, .interaction, .cardAdvantage, .ramp, .fixing, .evasion, .finisher, .sweeper, .recursion]
-        // Structural suggestions remain available to the review tool, but these eight
-        // scoring roles are sourced exclusively from the typed global detection registry.
+        let functionalRoleCategories: Set<CardRole> = [.removal, .interaction, .cardAdvantage, .ramp, .fixing, .evasion, .finisher, .sweeper, .recursion, .tokenMaker]
+        // Structural suggestions remain available to the review tool, but scoring roles
+        // are sourced exclusively from the typed global detection registry.
         let structuralRoles = CardEvaluationEngine.evaluate(card: card).suggestions.map(\.role).filter { !functionalRoleCategories.contains($0) }
         let detectedRoles = Set(roleDetections.map(\.role))
         let roles = Array(Set(structuralRoles).union(detectedRoles)).sorted { $0.rawValue < $1.rawValue }
@@ -138,16 +145,42 @@ public enum PredictiveScoringEngine {
         let synergyDetections = detectionMatches.filter { $0.detectionType == "synergy" }
         let downsideDetections = detectionMatches.filter { $0.detectionType == "downside" }
         let reviewed = relationships.filter { $0.reviewStatus == "reviewed" && !$0.archetypeID.isEmpty }
-        let archetypeFits = Dictionary(grouping: reviewed, by: \.archetypeID).map { id, items in
-            let roleNames = Set(items.map { $0.role.lowercased() })
-            let strong = roleNames.contains("payoff") || roleNames.contains("signpost")
-            let value = strong ? 4 : 3
-            let evidence = items.compactMap(\.evidence).filter { !$0.isEmpty }.joined(separator: " ")
+        var detectorEvidenceByArchetype: [String: ArchetypeEvidence] = [:]
+        var allEvidenceByArchetype: [String: ArchetypeEvidence] = [:]
+        for match in synergyDetections {
+            for origin in match.originExamples {
+                let parts = origin.split(separator: "/", omittingEmptySubsequences: true)
+                guard parts.count >= 3, String(parts[0]).uppercased() == card.setCode.uppercased() else { continue }
+                let archetypeID = String(parts[1])
+                let roleName = parts.dropFirst(2).joined(separator: "-").lowercased()
+                var detectorEvidence = detectorEvidenceByArchetype[archetypeID] ?? ArchetypeEvidence()
+                detectorEvidence.detectionIDs.insert(match.detectionID)
+                detectorEvidence.roleNames.insert(roleName)
+                detectorEvidence.evidence.insert("\(roleName) (\(match.detectionID))")
+                detectorEvidenceByArchetype[archetypeID] = detectorEvidence
+                var combinedEvidence = allEvidenceByArchetype[archetypeID] ?? ArchetypeEvidence()
+                combinedEvidence.detectionIDs.insert(match.detectionID)
+                combinedEvidence.roleNames.insert(roleName)
+                combinedEvidence.evidence.insert("\(roleName) (\(match.detectionID))")
+                allEvidenceByArchetype[archetypeID] = combinedEvidence
+            }
+        }
+        for relationship in reviewed {
+            var evidence = allEvidenceByArchetype[relationship.archetypeID] ?? ArchetypeEvidence()
+            evidence.roleNames.insert(relationship.role.lowercased())
+            evidence.hasReviewedRelationships = true
+            if let text = relationship.evidence, !text.isEmpty { evidence.evidence.insert(text) }
+            allEvidenceByArchetype[relationship.archetypeID] = evidence
+        }
+        let archetypeFits = allEvidenceByArchetype.map { id, evidence in
+            let value = archetypeFitValue(evidence)
+            let detail = evidence.evidence.sorted().joined(separator: "; ")
+            let source = evidence.hasReviewedRelationships ? "Reviewed relationships and " : ""
             return PredictiveArchetypeFit(
                 archetypeID: id,
                 value: value,
-                confidence: .medium,
-                evidence: evidence.isEmpty ? "Reviewed card-to-archetype relationship." : evidence
+                confidence: evidence.hasReviewedRelationships ? .medium : .low,
+                evidence: "\(source)matched set-scoped signal roles: \(detail)."
             )
         }.sorted { $0.archetypeID < $1.archetypeID }
 
@@ -196,20 +229,30 @@ public enum PredictiveScoringEngine {
             ? "No global functional-role or downside detection matched this card."
             : "Global detections establish \(usefulRoleCount) distinct functional role(s); downside evidence is applied as a bounded quality adjustment. Multiple detectors for one role count once."
 
-        // Synergy is now driven by explicit mechanic detectors and coherent reviewed
-        // archetype relationships. Generic mechanic words alone no longer earn points.
-        let relationshipGroups = Dictionary(grouping: reviewed, by: \.archetypeID)
-        let hasCoherentRelationship = relationshipGroups.values.contains { items in
-            let roles = Set(items.map { $0.role.lowercased() })
-            return roles.contains("payoff") && (roles.contains("enabler") || roles.contains("supporting") || roles.contains("bridge"))
+        // Score the strongest single archetype fit rather than adding unrelated archetypes together.
+        // A coherent enabler/support plus payoff in the same archetype earns the highest synergy value.
+        let reviewedGroups = Dictionary(grouping: reviewed, by: \.archetypeID)
+        let hasReviewedPair = reviewedGroups.values.contains { items in
+            let roles = Set(items.map { Self.archetypeRoleClass($0.role) }.compactMap { $0 })
+            return roles.contains("payoff") && (roles.contains("enabler") || roles.contains("support"))
         }
+        let detectorFitValues = detectorEvidenceByArchetype.values.map(archetypeFitValue)
+        let unscopedSynergyCount = synergyDetections.filter { $0.originExamples.isEmpty }.count
+        let detectorSynergyValue = detectorFitValues.max()
+            ?? (unscopedSynergyCount > 0 ? min(5, 2 + min(2, unscopedSynergyCount)) : 2)
+        let synergyValue = max(detectorSynergyValue, hasReviewedPair ? 3 : 2)
         let distinctSynergyDetections = Set(synergyDetections.map(\.detectionID))
-        let synergyValue = min(5, 2 + min(2, distinctSynergyDetections.count) + (hasCoherentRelationship ? 1 : 0))
+        let hasDetectedPair = detectorEvidenceByArchetype.values.contains { evidence in
+            let roles = Set(evidence.roleNames.compactMap(Self.archetypeRoleClass))
+            return roles.contains("payoff") && (roles.contains("enabler") || roles.contains("support"))
+        }
+        let hasCoherentRelationship = hasReviewedPair || hasDetectedPair
         var synergyFeatures = distinctSynergyDetections.sorted().map { "detection.synergy.\($0)" }
+        synergyFeatures += detectorEvidenceByArchetype.keys.sorted().map { "archetype-fit.\($0)" }
         if hasCoherentRelationship { synergyFeatures.append("relationship.coherent-enabler-payoff") }
         let synergyRationale = synergyFeatures.isEmpty
-            ? "No explicit synergy detector or coherent reviewed enabler/payoff relationship matched."
-            : "Synergy is supported by explicit mechanic detections and/or a reviewed enabler-to-payoff relationship; actual deck density is not known."
+            ? "No set-scoped synergy detector or coherent reviewed enabler/payoff relationship matched."
+            : "Synergy reflects the strongest individual archetype fit. Set-scoped detector roles prevent unrelated archetypes from accumulating into an inflated score; actual deck density is not known."
 
         let conditionalTerms = ["if you", "whenever", "when you", "for each", "as long as", "unless", "choose one", "you may", "among"]
         let conditions = conditionalTerms.filter { text.contains($0) }
@@ -236,10 +279,29 @@ public enum PredictiveScoringEngine {
             limitations: [
                 "Experimental rule model; ordinal dimensions are not a pick score or probability.",
                 "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
-                "Archetype fit is absent unless reviewed relationships are explicitly supplied.",
+                "Archetype fit uses set-scoped detector origins and reviewed relationships, but does not model deck density or actual draft composition.",
                 "Set speed, curve demand, deck composition, and draft state are not modeled yet."
             ]
         )
+    }
+
+    private static func archetypeRoleClass(_ role: String) -> String? {
+        let normalized = role.lowercased().replacingOccurrences(of: "_", with: "-")
+        if normalized.contains("payoff") || normalized.contains("signpost") { return "payoff" }
+        if normalized.contains("enabler") || normalized.contains("outlet")
+            || normalized.contains("fodder") || normalized.contains("maker") { return "enabler" }
+        if normalized.contains("support") || normalized.contains("bridge")
+            || normalized.contains("conversion") || normalized.contains("action") { return "support" }
+        return nil
+    }
+
+    private static func archetypeFitValue(_ evidence: ArchetypeEvidence) -> Int {
+        let roleClasses = Set(evidence.roleNames.compactMap(archetypeRoleClass))
+        let hasPair = roleClasses.contains("payoff")
+            && (roleClasses.contains("enabler") || roleClasses.contains("support"))
+        if hasPair { return 5 }
+        if roleClasses.contains("payoff") || evidence.detectionIDs.count >= 2 { return 4 }
+        return 3
     }
 
     private static func bestCreatureBody(card: CardRecord) -> Double? {
