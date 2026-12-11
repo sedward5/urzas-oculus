@@ -14,23 +14,30 @@
   const percent = value => value == null || !Number.isFinite(Number(value)) ? "—" : (Number(value) * 100).toFixed(1) + "%";
   const humanize = value => String(value || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[._-]+/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
 
+  async function fetchJson(path, label) {
+    let response;
+    try {
+      response = await fetch(new URL(path, window.location.origin).href, { credentials: "same-origin" });
+    } catch (error) {
+      throw new Error("Could not request " + label + ". Check the preview URL and network connection. " + (error?.message || ""));
+    }
+    if (!response.ok) {
+      if (response.status === 404) throw new Error(label + " was not found (HTTP 404). The card-detail data may not have been generated or published by the site build.");
+      throw new Error(label + " could not be loaded (HTTP " + response.status + ").");
+    }
+    try { return await response.json(); }
+    catch (error) { throw new Error(label + " returned invalid JSON. Rebuild and republish the card-detail data."); }
+  }
+
   async function getLookup() {
-    if (!lookupPromise) lookupPromise = fetch("/data/card-details/index.json").then(response => {
-      if (!response.ok) throw new Error("Card index is not available");
-      return response.json();
-    });
+    if (!lookupPromise) lookupPromise = fetchJson("/data/card-details/index.json", "Card lookup index").catch(error => { lookupPromise = null; throw error; });
     return lookupPromise;
   }
 
   async function getSet(setCode) {
-    const code = String(setCode || "").toUpperCase();
-    if (!/^[A-Z0-9]{2,6}$/.test(code)) throw new Error("Invalid set code");
-    if (!payloadCache.has(code)) {
-      payloadCache.set(code, fetch("/data/card-details/" + code.toLowerCase() + ".json").then(response => {
-        if (!response.ok) throw new Error("No detailed card data is published for " + code);
-        return response.json();
-      }));
-    }
+    const code = String(setCode || "").trim().toUpperCase();
+    if (!/^[A-Z0-9]{2,6}$/.test(code)) throw new Error("Invalid set code “" + code + "”. Set codes must contain 2–6 letters or numbers.");
+    if (!payloadCache.has(code)) payloadCache.set(code, fetchJson("/data/card-details/" + encodeURIComponent(code.toLowerCase()) + ".json", "Card data for " + code).catch(error => { payloadCache.delete(code); throw error; }));
     return payloadCache.get(code);
   }
 
@@ -53,7 +60,7 @@
     const roles = p.roles?.length ? `<p class="card-hud-muted">Detected structural roles: ${p.roles.map(role => esc(humanize(role))).join(", ")}</p>` : "";
     const fits = p.archetypeFits?.length ? `<ul class="card-hud-list">${p.archetypeFits.map(fit => `<li>${esc(fit.archetypeID)} · ${number(fit.value)} / 5 · ${esc(fit.confidence || "")}</li>`).join("")}</ul>` : "";
     const limitations = p.limitations?.length ? `<details class="card-hud-disclosure"><summary>Model limitations</summary><ul class="card-hud-list">${p.limitations.map(item => `<li>${esc(item)}</li>`).join("")}</ul></details>` : "";
-    return section("Oculus Pick Index", `<div class="card-hud-grade"><strong>${esc(score.grades?.oculus || "—")}</strong><span>Pick Index grade</span><small>Index ${number(score.grades?.oculusIndex)} · ${score.grades?.oculusPercentile == null ? "—" : number(score.grades.oculusPercentile) + "th percentile"}</small></div><p class="card-hud-muted">Model ${esc(p.modelVersion || models?.predictive?.modelVersion || "version unavailable")}${models?.predictive?.cutoff ? " · cutoff " + esc(models.predictive.cutoff) : ""}</p><dl class="card-hud-metrics">${rows}</dl>${roles}${fits}${limitations}`);
+    return section("Oculus Pick Index", `<div class="card-hud-grade"><strong>${esc(grades.oculus || "—")}</strong><span>Pick Index grade</span><small>Index ${number(grades.oculusIndex)} · ${grades.oculusPercentile == null ? "—" : number(grades.oculusPercentile) + "th percentile"}</small></div><p class="card-hud-muted">Model ${esc(p.modelVersion || models?.predictive?.modelVersion || "version unavailable")}${models?.predictive?.cutoff ? " · cutoff " + esc(models.predictive.cutoff) : ""}</p><dl class="card-hud-metrics">${rows}</dl>${roles}${fits}${limitations}`);
   }
 
   function observedPanel(score, models) {
@@ -76,7 +83,7 @@
     }).join("");
     const scope = models?.observed?.scope || {};
     const provenance = [scope.eventType, scope.userGroup, models?.observed?.snapshotID ? "Snapshot " + models.observed.snapshotID : ""].filter(Boolean).join(" · ");
-    return section("17Lands Pick Index", `<div class="card-hud-grade"><strong>${esc(score.grades?.lands || "—")}</strong><span>Pick Index grade</span><small>Index ${number(score.grades?.landsIndex)} · ${score.grades?.landsPercentile == null ? "—" : number(score.grades.landsPercentile) + "th percentile"}</small></div><p class="card-hud-muted">${esc(provenance || "Published event scope unavailable")}</p><dl class="card-hud-observed-grid">${rows}</dl>`);
+    return section("17Lands Pick Index", `<div class="card-hud-grade"><strong>${esc(grades.lands || "—")}</strong><span>Pick Index grade</span><small>Index ${number(grades.landsIndex)} · ${grades.landsPercentile == null ? "—" : number(grades.landsPercentile) + "th percentile"}</small></div><p class="card-hud-muted">${esc(provenance || "Published event scope unavailable")}</p><dl class="card-hud-observed-grid">${rows}</dl>`);
   }
 
   function detectionPanel(matches) {
@@ -96,6 +103,7 @@
 
   function renderCard(card, payload, trigger) {
     const score = card.score || {};
+    const grades = card.grades || score.grades || {};
     const fallbackImage = trigger.querySelector("img")?.src || "";
     const image = card.image || fallbackImage;
     title.textContent = card.name || trigger.dataset.cardName || "Card detail";
@@ -116,6 +124,13 @@
     `;
   }
 
+  function showLoadError(error, trigger, suggestSet) {
+    const name = trigger.dataset.cardName || "Card";
+    const image = trigger.querySelector("img")?.src || "";
+    const hint = suggestSet ? '<p class="card-hud-muted">If this card belongs to a specific draft format, add <code>set="ABC"</code> to the shortcode.</p>' : "";
+    content.innerHTML = '<div class="card-hud-overview">' + (image ? '<div class="card-hud-art"><img src="' + esc(image) + '" alt="' + esc(name) + ' card image"></div>' : "") + '<div><h3>' + esc(name) + '</h3><p class="card-hud-muted">' + esc(error.message || "Detailed card data is unavailable.") + '</p>' + hint + '</div></div>';
+  }
+
   async function openRecord(record, trigger) {
     content.innerHTML = '<p class="card-detail-loading">Loading card analysis…</p>';
     try {
@@ -124,9 +139,7 @@
       if (!card) throw new Error("Card details are not present in the published format index.");
       renderCard(card, payload, trigger);
     } catch (error) {
-      const name = trigger.dataset.cardName || "Card";
-      const image = trigger.querySelector("img")?.src || "";
-      content.innerHTML = `<div class="card-hud-overview">${image ? `<div class="card-hud-art"><img src="${esc(image)}" alt="${esc(name)} card image"></div>` : ""}<div><h3>${esc(name)}</h3><p class="card-hud-muted">${esc(error.message || "Detailed card data is not available.")}</p><p class="card-hud-muted">Add a set code to the shortcode to connect this card to its format-specific scores and detections.</p></div></div>`;
+      showLoadError(error, trigger, false);
     }
   }
 
@@ -146,8 +159,7 @@
       if (candidates.length === 1) return openRecord(candidates[0], trigger);
       content.innerHTML = `<div class="card-hud-choice"><p>This card appears in more than one draft format. Choose the format whose scores and detections you want to inspect.</p>${candidates.map(item => `<button type="button" class="card-hud-choice-button" data-set-choice="${esc(item.set)}" data-card-choice-id="${esc(item.id)}"><strong>${esc(item.set)}</strong><span>${esc(item.setName)}</span></button>`).join("")}</div>`;
     } catch (error) {
-      const image = trigger.querySelector("img")?.src || "";
-      content.innerHTML = `<div class="card-hud-overview">${image ? `<div class="card-hud-art"><img src="${esc(image)}" alt=""></div>` : ""}<div><p class="card-hud-muted">${esc(error.message || "Card data is unavailable.")}</p><p class="card-hud-muted">If this card belongs to a specific draft format, add <code>set="ABC"</code> to the shortcode.</p></div></div>`;
+      showLoadError(error, trigger, true);
     }
   }
 
