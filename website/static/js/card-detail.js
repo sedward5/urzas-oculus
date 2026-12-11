@@ -95,8 +95,7 @@
     };
     if (!matches?.length) return section("Detection evidence", '<p class="card-hud-muted">No scoring-model, archetype, role, or downside detections match this card in this format.</p>');
     const groups = [
-      ["Archetype and synergy", matches.filter(item => item.category === "archetype")],
-      ["Scoring model", matches.filter(item => item.category === "predictive")],
+      ["Archetype and synergy", matches.filter(item => item.category === "archetype" || (item.category === "predictive" && item.type === "synergy"))],
       ["Cost and context notes", matches.filter(item => item.category === "annotation")],
       ["Functional roles", matches.filter(item => item.type?.startsWith("role."))],
       ["Downside", matches.filter(item => item.type === "downside")]
