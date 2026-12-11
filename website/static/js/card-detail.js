@@ -83,7 +83,7 @@
       const angle = (-90 + index * 72) * Math.PI / 180;
       const x = cx + Math.cos(angle) * 142;
       const y = cy + Math.sin(angle) * 142;
-      const anchor = Math.cos(angle) > .28 ? "start" : Math.cos(angle) < -.28 ? "end" : "middle";
+      const anchor = "middle";
       const value = index === 3 && !bestFit ? "No match" : (axis.value == null ? "—" : Number(axis.value) + " / 5");
       return `<text x="${x.toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="${anchor}" class="card-hud-radar-label"><tspan>${esc(axis.label)}</tspan><tspan x="${x.toFixed(1)}" dy="12" class="card-hud-radar-value">${esc(value)}</tspan></text>`;
     }).join("");
