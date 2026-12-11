@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-11T18:38:39.247626+00:00",
+  "generated_at": "2026-12-11T19:04:34.832950+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -350,12 +350,12 @@
         "state": "partial",
         "artifact_status": "available",
         "artifact_path": "website/static/data/metrics/TRK/current.json",
-        "generated_at": "2026-12-02T20:32:20Z",
-        "artifact_age_days": 8,
+        "generated_at": "2026-12-11T19:04:31Z",
+        "artifact_age_days": 0,
         "predictive_status": "available",
-        "predictive_run_id": "e7af08bcdac08a7e3d545e9bb5123995483fe86e998b6e027eb8db64b820321d",
-        "predictive_model_version": "predictive-rules-0.1.0",
-        "predictive_cutoff": "2026-11-23T22:42:37.611041+00:00",
+        "predictive_run_id": "507402cbed5451a71553e3937edffd7224ca90ded7d0731e44817a25a56e0e1b",
+        "predictive_model_version": "predictive-rules-0.2.0",
+        "predictive_cutoff": "2026-12-11T18:38:30.576869+00:00",
         "observed_status": "not_imported",
         "observed_snapshot_id": null,
         "observed_scope": null,
@@ -21365,18 +21365,57 @@
       "note": "No unmatched or ambiguous 17Lands card names remain in the reconciliation report."
     }
   },
-  "discovery_generated_at": "2026-12-11T18:38:39.019752+00:00",
+  "discovery_generated_at": "2026-12-11T18:38:39.247626+00:00",
   "workflow_runs": [
+    {
+      "workflow": "publish-card-metrics.yml",
+      "name": "Publish Canonical Card Metrics",
+      "run_number": 14,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-11T18:53:18Z",
+      "run_started_at": "2026-12-11T18:53:18Z",
+      "updated_at": "2026-12-11T19:03:26Z",
+      "duration_seconds": null,
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48852220687",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "build-set-page.yml",
+      "name": ".github/workflows/build-set-page.yml",
+      "run_number": 405,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-11T18:51:53Z",
+      "run_started_at": "2026-12-11T18:51:53Z",
+      "updated_at": "2026-12-11T18:51:53Z",
+      "duration_seconds": 0,
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48851960827",
+      "event": "push"
+    },
+    {
+      "workflow": "build-set-page.yml",
+      "name": ".github/workflows/build-set-page.yml",
+      "run_number": 404,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-11T18:41:03Z",
+      "run_started_at": "2026-12-11T18:41:03Z",
+      "updated_at": "2026-12-11T18:41:03Z",
+      "duration_seconds": 0,
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48849979474",
+      "event": "push"
+    },
     {
       "workflow": "acquire-set-data-bundle.yml",
       "name": "Acquire Set Data (Recommended)",
       "run_number": 30,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-11T18:38:20Z",
       "run_started_at": "2026-12-11T18:38:20Z",
-      "updated_at": "2026-12-11T18:38:26Z",
-      "duration_seconds": null,
+      "updated_at": "2026-12-11T18:38:51Z",
+      "duration_seconds": 31,
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48849478295",
       "event": "workflow_dispatch"
     },
@@ -21625,32 +21664,6 @@
       "updated_at": "2026-12-11T16:49:35Z",
       "duration_seconds": 0,
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48829332808",
-      "event": "push"
-    },
-    {
-      "workflow": "build-set-page.yml",
-      "name": ".github/workflows/build-set-page.yml",
-      "run_number": 385,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-11T16:49:32Z",
-      "run_started_at": "2026-12-11T16:49:32Z",
-      "updated_at": "2026-12-11T16:49:32Z",
-      "duration_seconds": 0,
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48829324077",
-      "event": "push"
-    },
-    {
-      "workflow": "build-set-page.yml",
-      "name": ".github/workflows/build-set-page.yml",
-      "run_number": 384,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-11T16:49:22Z",
-      "run_started_at": "2026-12-11T16:49:22Z",
-      "updated_at": "2026-12-11T16:49:22Z",
-      "duration_seconds": 0,
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48829291850",
       "event": "push"
     },
     {
@@ -22279,18 +22292,18 @@
     }
   ],
   "workflow_estimates": {
+    "acquire-set-data-bundle.yml": {
+      "median_seconds": 26,
+      "min_seconds": 16,
+      "max_seconds": 49,
+      "sample_count": 18,
+      "basis": "successful GitHub Actions runs"
+    },
     "discover-limited-sets.yml": {
       "median_seconds": 34,
       "min_seconds": 18,
       "max_seconds": 94,
       "sample_count": 6,
-      "basis": "successful GitHub Actions runs"
-    },
-    "acquire-set-data-bundle.yml": {
-      "median_seconds": 24,
-      "min_seconds": 16,
-      "max_seconds": 49,
-      "sample_count": 17,
       "basis": "successful GitHub Actions runs"
     },
     "expand-draft-environment.yml": {
