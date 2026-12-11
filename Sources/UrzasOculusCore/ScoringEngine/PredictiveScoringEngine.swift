@@ -114,7 +114,8 @@ public enum PredictiveScoringEngine {
     public static func evaluate(
         card: CardRecord,
         relationships: [PredictiveArchetypeRelationship] = [],
-        roleDetections: [RoleDetectionMatch]
+        roleDetections: [RoleDetectionMatch],
+        detectionMatches: [CardDetectionMatch] = []
     ) -> PredictiveCardScore {
         let text = ([card.oracleText] + card.cardFaces.map(\.oracleText))
             .compactMap { $0 }.joined(separator: "\n").lowercased()
@@ -130,6 +131,8 @@ public enum PredictiveScoringEngine {
         let manaValue = card.manaValue
         let creature = typeLine.contains("creature")
         let body = bestCreatureBody(card: card)
+        let synergyDetections = detectionMatches.filter { $0.detectionType == "synergy" }
+        let downsideDetections = detectionMatches.filter { $0.detectionType == "downside" }
         let reviewed = relationships.filter { $0.reviewStatus == "reviewed" && !$0.archetypeID.isEmpty }
         let archetypeFits = Dictionary(grouping: reviewed, by: \.archetypeID).map { id, items in
             let roleNames = Set(items.map { $0.role.lowercased() })
@@ -148,15 +151,17 @@ public enum PredictiveScoringEngine {
         var powerFeatures = ["baseline.neutral"]
         var powerNotes = ["Starts at the functional Limited baseline."]
         if creature, let manaValue, let body {
-            if body >= manaValue * 2 + 1 {
-                power = 4; powerFeatures.append("creature.body-above-cost")
-                powerNotes.append("Printed power and toughness are above the model's simple mana-value body benchmark.")
-            } else if body < manaValue * 2 {
-                power = 2; powerFeatures.append("creature.body-below-cost")
-                powerNotes.append("Printed body is below the simple mana-value benchmark; text may compensate.")
+            // Use a wider neutral band. The previous 2x-MV threshold penalized
+            // serviceable bodies (for example, a 4/4 for five) as below-rate by default.
+            if body >= manaValue * 2 + 2 {
+                power = 4; powerFeatures.append("creature.body-clearly-above-cost")
+                powerNotes.append("Printed body is materially above the broad mana-value benchmark.")
+            } else if body <= manaValue * 2 - 2 {
+                power = 2; powerFeatures.append("creature.body-clearly-below-cost")
+                powerNotes.append("Printed body is materially below the broad mana-value benchmark; text may compensate.")
             } else {
-                powerFeatures.append("creature.body-on-benchmark")
-                powerNotes.append("Printed body is near the simple mana-value benchmark.")
+                powerFeatures.append("creature.body-neutral-band")
+                powerNotes.append("Printed body is within the broad neutral band for its mana value.")
             }
         } else if roleSet.contains(.removal), (manaValue ?? 99) <= 3 {
             power = 4; powerFeatures.append("spell.cheap-removal")
@@ -175,29 +180,40 @@ public enum PredictiveScoringEngine {
         }
 
         let usefulRoleCount = detectedRoles.count
-        let roleValue = min(5, 2 + usefulRoleCount)
-        let roleFeatures = roleDetections.map { "detection.\($0.detectionID)" }.sorted()
-        let roleRationale = usefulRoleCount == 0
-            ? "No global role detection matched this card."
-            : "Global detections establish \(usefulRoleCount) distinct functional role(s) across \(roleDetections.count) matching detector(s). Multiple detections for one role count once; restrictions and role quality still require format review."
+        // Distinct roles provide breadth, but a long modal text box must not turn into
+        // an automatic 5. Downside detections reduce the value of those roles.
+        let rawRoleValue = min(4, 2 + min(2, usefulRoleCount))
+        let roleValue = max(1, rawRoleValue - (downsideDetections.isEmpty ? 0 : 1))
+        var roleFeatures = roleDetections.map { "detection.\($0.detectionID)" }.sorted()
+        let downsideFeatures = downsideDetections.map { "detection.downside.\($0.detectionID)" }.sorted()
+        roleFeatures += downsideFeatures
+        roleFeatures.sort()
+        let roleRationale = usefulRoleCount == 0 && downsideDetections.isEmpty
+            ? "No global functional-role or downside detection matched this card."
+            : "Global detections establish \(usefulRoleCount) distinct functional role(s); downside evidence is applied as a bounded quality adjustment. Multiple detectors for one role count once."
 
-        let synergyRoles = reviewed.filter { ["enabler", "payoff", "supporting", "signpost"].contains($0.role.lowercased()) }
-        let mechanicalSignals = ["artifact", "graveyard", "token", "second card", "sacrifice", "modified", "counter"]
-            .filter { text.contains($0) }
-        let synergyValue = min(5, 2 + min(2, synergyRoles.count) + (mechanicalSignals.count >= 2 ? 1 : 0))
-        var synergyFeatures = synergyRoles.map { "relationship.\($0.role.lowercased())" }
-        synergyFeatures += mechanicalSignals.map { "text.\($0.replacingOccurrences(of: " ", with: "-"))" }
-        let synergyRationale = synergyRoles.isEmpty && mechanicalSignals.isEmpty
-            ? "No reviewed archetype relationship or repeated mechanic signal was supplied."
-            : "Synergy potential is supported by explicit reviewed relationships and/or repeated mechanic signals; actual deck density is not known."
+        // Synergy is now driven by explicit mechanic detectors and coherent reviewed
+        // archetype relationships. Generic mechanic words alone no longer earn points.
+        let relationshipGroups = Dictionary(grouping: reviewed, by: \.archetypeID)
+        let hasCoherentRelationship = relationshipGroups.values.contains { items in
+            let roles = Set(items.map { $0.role.lowercased() })
+            return roles.contains("payoff") && (roles.contains("enabler") || roles.contains("supporting") || roles.contains("bridge"))
+        }
+        let distinctSynergyDetections = Set(synergyDetections.map(\.detectionID))
+        let synergyValue = min(5, 2 + min(2, distinctSynergyDetections.count) + (hasCoherentRelationship ? 1 : 0))
+        var synergyFeatures = distinctSynergyDetections.sorted().map { "detection.synergy.\($0)" }
+        if hasCoherentRelationship { synergyFeatures.append("relationship.coherent-enabler-payoff") }
+        let synergyRationale = synergyFeatures.isEmpty
+            ? "No explicit synergy detector or coherent reviewed enabler/payoff relationship matched."
+            : "Synergy is supported by explicit mechanic detections and/or a reviewed enabler-to-payoff relationship; actual deck density is not known."
 
         let conditionalTerms = ["if you", "whenever", "when you", "for each", "as long as", "unless", "choose one", "you may", "among"]
         let conditions = conditionalTerms.filter { text.contains($0) }
-        let contextValue = min(5, 2 + min(3, conditions.count))
-        let contextFeatures = conditions.map { "context.\($0.replacingOccurrences(of: " ", with: "-"))" }
-        let contextRationale = conditions.isEmpty
-            ? "Few explicit conditional phrases were detected; actual matchup and deck context can still matter."
-            : "Rules text contains \(conditions.count) conditional or choice signal(s), so realized value is more context-sensitive."
+        let contextValue = min(5, 2 + min(3, conditions.count + (downsideDetections.isEmpty ? 0 : 1)))
+        let contextFeatures = conditions.map { "context.\($0.replacingOccurrences(of: " ", with: "-"))" } + downsideFeatures
+        let contextRationale = conditions.isEmpty && downsideDetections.isEmpty
+            ? "Few explicit conditional or downside signals were detected; actual matchup and deck context can still matter."
+            : "Rules text contains conditional or downside signals, so realized value is more context-sensitive."
 
         return PredictiveCardScore(
             id: card.id,

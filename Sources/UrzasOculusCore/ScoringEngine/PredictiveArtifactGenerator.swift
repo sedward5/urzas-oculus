@@ -266,7 +266,13 @@ public enum PredictiveArtifactGenerator {
                 return $0.role < $1.role
             }
             let roleMatches = try RoleDetectionEngine.evaluate(card: card, registryData: roleDetectionRegistryData)
-            return PredictiveScoringEngine.evaluate(card: card, relationships: relationships, roleDetections: roleMatches)
+            let detectionMatches = try RoleDetectionEngine.evaluateAll(card: card, registryData: roleDetectionRegistryData)
+            return PredictiveScoringEngine.evaluate(
+                card: card,
+                relationships: relationships,
+                roleDetections: roleMatches,
+                detectionMatches: detectionMatches
+            )
         }
         let predictionData = try encodePredictions(predictions)
         let payloadHash = sha256(predictionData)

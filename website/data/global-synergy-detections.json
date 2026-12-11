@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "registry_id": "urza-oculus-global-synergy-detections",
-  "registry_version": "1.4.0",
+  "registry_version": "1.5.0",
   "detections": {
     "det-7db3f53d": {
       "selector": {
@@ -3737,6 +3737,33 @@
         "value": "\\b(?:at the beginning of your upkeep, sacrifice|pay \\d+ life unless|sacrifice this permanent unless)\\b"
       },
       "origin_examples": []
+    },
+    "role-removal-conditional-debuff": {
+      "detection_type": "role.removal",
+      "description": "Applies a targeted temporary power/toughness reduction or -1/-1 counters; effectiveness depends on the target and reduction.",
+      "selector": {
+        "any": [
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\b(?:up to one )?target creature gets -[0-9x]+/-[0-9x]+(?: until end of turn)?\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bput -1/-1 counters? on (?:up to one )?target creature\\b"
+          }
+        ]
+      }
+    },
+    "role-fixing-basic-landcycling": {
+      "detection_type": "role.fixing",
+      "description": "Basic landcycling can find a basic land and improve mana access as an alternative use.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bbasic landcycling\\b"
+      }
     }
   }
 }

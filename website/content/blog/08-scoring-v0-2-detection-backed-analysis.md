@@ -1,0 +1,140 @@
+---
+title: "Scoring v0.2: Let Detections Explain the Card"
+description: "How Urza's Oculus expands card analysis with role, synergy, and downside detections—and how we measure agreement with 17Lands."
+date: 2026-12-10T23:00:00Z
+slug: "scoring-v0-2-detection-backed-analysis"
+categories: ["Methodology"]
+tags: ["Limited", "Predictive Metrics", "17Lands", "Card Evaluation", "Engineering"]
+draft: false
+---
+
+A card is more than its body, its keywords, or the number of jobs we can name.
+
+A useful Limited evaluation needs to understand what a card does, what it works with, and what it asks us to give up. It also needs to know when our understanding is incomplete.
+
+That is the focus of scoring v0.2.
+
+We are expanding the analysis without requiring every set's archetype detections to be fully reviewed first. Detection catalogs are living inputs. They should improve the model over time, not hold it hostage.
+
+## Two kinds of progress
+
+Urza's Oculus now treats prediction quality and detection quality as related, but distinct, work.
+
+**The scoring model** turns card facts and matched detections into consistent evaluation dimensions.
+
+**The detection catalog** describes how we recognize mechanics, roles, synergy patterns, and costs in card text.
+
+A detection correction can improve future predictions without changing the scoring algorithm. That is an input improvement, not a new model version. A change to how detections affect a score is an algorithm change and requires a new model version.
+
+This distinction keeps historical predictions meaningful.
+
+## How we evaluate the evidence
+
+Not every set provides equally mature evidence. We prioritize sets with both predictive and 17Lands observations and a completed archetype review.
+
+SOS and TLA currently meet that stronger review standard. Their results receive the most weight when we decide which detection and scoring rules deserve attention.
+
+HOB, ECL, and TDM also have paired observations, but their archetype detection reviews remain preliminary. They are still useful for finding possible problems and testing whether a rule generalizes. They should not outweigh a pattern that appears in a fully reviewed set.
+
+TRK has a completed archetype review, but it is not part of this paired 17Lands comparison. It can inform mechanics and detection design, not observed agreement.
+
+The final scoring engine does not apply a review-status discount to an individual detection. Once a detector is in the published registry, its match is used at face value. Review maturity affects our confidence during model analysis, not runtime arithmetic.
+
+## What v0.2 changes
+
+### Roles describe capability, not a pile of points
+
+A card may match several detectors for the same role. Those matches now count as one distinct role.
+
+Role value also has diminishing returns. It is capped below the old automatic maximum, and detected downside applies a bounded adjustment. This helps prevent a modal spell from receiving maximum role value simply because its alternative modes match several unrelated selectors.
+
+The registry also recognizes two meaningful omissions:
+
+- Targeted temporary power/toughness reductions and -1/-1 counters can establish conditional removal.
+- Basic landcycling can establish fixing because it offers an alternative route to a basic land.
+
+These are targeted additions, not a claim that text matching understands every rules interaction.
+
+### Synergy needs evidence of a mechanic
+
+The previous heuristic rewarded generic words such as artifact, graveyard, token, sacrifice, modified, and counter. That made unrelated references look like positive synergy.
+
+V0.2 uses explicit synergy detections instead. A matched detector contributes evidence, with a cap to prevent overlapping selectors from inflating the score. A reviewed relationship earns additional credit only when it connects an enabler/support role to a payoff in the same archetype.
+
+A mechanic mention is not automatically a benefit. The detector should describe the interaction, not just a word that appears in the text.
+
+### Downside is part of the evaluation
+
+The registry already contains downside detectors for additional costs, restrictions, and ongoing maintenance. V0.2 finally uses those matches.
+
+Downside does not erase a card's role. It moderates role value and contributes to context sensitivity. A sacrifice cost can be a real cost and still be worthwhile when the card provides enough value. The model records that tension rather than treating the cost as either invisible or disqualifying.
+
+### Creature bodies get a wider neutral band
+
+The old creature benchmark treated a small shortfall against twice mana value as a below-baseline body. That was too brittle.
+
+A 4/4 for five mana, for example, should not automatically receive a 2 because its printed stats miss a simple formula. V0.2 reserves the below-baseline label for a more meaningful gap and likewise requires a clearer surplus before awarding above-baseline credit.
+
+This is still a universal heuristic. It does not claim that every set has the same creature curve.
+
+## What the 17Lands comparison tells us
+
+Our frozen v0.1.0 retrospective includes 1,218 cards with both predictive and observed metrics across five sets.
+
+| Set | Paired cards | Oculus vs. GIH rank correlation |
+|---|---:|---:|
+| SOS — reviewed | 235 | 0.092 |
+| TLA — reviewed | 278 | 0.070 |
+| HOB — preliminary | 176 | 0.081 |
+| ECL — preliminary | 266 | 0.051 |
+| TDM — preliminary | 263 | 0.204 |
+
+Across all five sets:
+
+- 154 cards landed within five percentile points of their 17Lands rank.
+- 270 landed within ten percentile points.
+- Mean absolute rank difference was 30.9 percentile points.
+
+The best overall correlation came from TDM, but its detection review is preliminary. It is a useful signal, not the strongest evidence for deciding what a fully reviewed model should do.
+
+The reviewed SOS and TLA results are modest. They show that we have not yet demonstrated reliable prediction of observed card performance.
+
+That is the honest baseline.
+
+**We are not claiming that v0.2 has improved these numbers yet.** The v0.2 code must be run against the same pinned inputs and paired population before we can make that claim. The comparison will report the same statistics, plus changes in the closest agreements and largest disagreements. A regression is a result too; we will not hide it.
+
+## Why we are not adding set coefficients yet
+
+Sets differ. Some reward synergy heavily. Others reward efficient standalone cards, fast curves, or reliable interaction.
+
+A future model may need coefficients for format speed, synergy density, or the value of particular roles. But those coefficients need evidence that can be reasoned about before release.
+
+Retrospective win rates can help us understand a completed format. They cannot be a prerelease input. We should first see how far a consistent, one-size-fits-all rules model can go with better mechanic recognition and more honest treatment of downside.
+
+If a universal model reaches a clear ceiling, we can revisit set-specific reasoning with a stronger mechanical basis. We should not add coefficients simply because one set's results look different.
+
+## How we measure progress
+
+We keep the prediction and observation streams separate.
+
+For each model version, we compare the same cards and the same pinned 17Lands snapshot. The primary outcome is raw Game-in-Hand win rate. We also report rank correlation, within-five and within-ten percentile agreement, and mean absolute rank gap.
+
+We inspect Average Taken At separately because draft preference and in-game performance answer different questions. We also review play rate and sample counts to understand whether a surprising GIH result has enough support.
+
+The GIH count is copy-weighted. It is not a count of independent games, and a card's result is influenced by the decks and players that use it. These metrics are useful observations, not a perfect ground truth for every individual card.
+
+The goal is not to reproduce 17Lands. It is to make Oculus predictions more useful while preserving the reasons behind them.
+
+## A model that can keep learning
+
+Detection review will continue after v0.2. We can correct a selector, consolidate redundant logic, or add a missing mechanic as the catalog evolves. Those changes affect future predictions when the inputs are regenerated, but they do not create a new scoring version by themselves.
+
+When the scoring rules change, we publish a new model version and compare it with the previous one.
+
+That gives us a cleaner development loop: understand the card, detect the relevant mechanics, score them consistently, compare the result with observations, and keep the misses visible.
+
+The point is not to make every card look good on paper. It is to get better at knowing why a card is good, when it is not, and what we still do not understand.
+
+---
+
+*Scoring model: predictive-rules-0.2.0. Frozen comparison baseline: predictive-rules-0.1.0; 17Lands public PremierDraft, user group all; raw GIH is the primary outcome. Review status reflects the analysis inputs, not runtime score discounts. V0.2 improvement remains unmeasured until the new prediction artifacts are generated against the same snapshots.*

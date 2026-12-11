@@ -15,6 +15,20 @@ public struct RoleDetectionMatch: Codable, Equatable, Sendable {
     }
 }
 
+
+/// One matched global detector, regardless of whether it describes a role, synergy, or downside.
+public struct CardDetectionMatch: Codable, Equatable, Sendable {
+    public let detectionID: String
+    public let detectionType: String
+    public let description: String
+
+    public init(detectionID: String, detectionType: String, description: String) {
+        self.detectionID = detectionID
+        self.detectionType = detectionType
+        self.description = description
+    }
+}
+
 /// Executes the shared global detection registry against normalized Scryfall facts.
 /// Only registry entries with a role.* detection_type contribute to functional roles.
 public enum RoleDetectionEngine {
@@ -23,7 +37,9 @@ public enum RoleDetectionEngine {
         "role.evasion", "role.finisher", "role.sweeper", "role.recursion"
     ]
 
-    public static func evaluate(card: CardRecord, registryData: Data) throws -> [RoleDetectionMatch] {
+    /// Returns every supported scoring detector, not only functional roles.
+    /// Synergy and downside detections are evidence inputs to the predictive dimensions.
+    public static func evaluateAll(card: CardRecord, registryData: Data) throws -> [CardDetectionMatch] {
         let payload: Any
         do { payload = try JSONSerialization.jsonObject(with: registryData) }
         catch { throw RoleDetectionError.invalidRegistry("Registry is not valid JSON: \(error)") }
@@ -35,12 +51,26 @@ public enum RoleDetectionEngine {
         return detections.keys.sorted().compactMap { identifier in
             guard let definition = detections[identifier] as? [String: Any],
                   let type = definition["detection_type"] as? String,
-                  supportedDetectionTypes.contains(type),
+                  supportedDetectionTypes.contains(type) || type == "synergy" || type == "downside",
                   let selector = definition["selector"],
-                  matches(selector: selector, card: card),
-                  let role = role(for: type) else { return nil }
-            return RoleDetectionMatch(detectionID: identifier, detectionType: type, role: role,
-                                      description: definition["description"] as? String ?? type)
+                  matches(selector: selector, card: card) else { return nil }
+            return CardDetectionMatch(
+                detectionID: identifier,
+                detectionType: type,
+                description: definition["description"] as? String ?? type
+            )
+        }
+    }
+
+    public static func evaluate(card: CardRecord, registryData: Data) throws -> [RoleDetectionMatch] {
+        try evaluateAll(card: card, registryData: registryData).compactMap { match in
+            guard let role = role(for: match.detectionType) else { return nil }
+            return RoleDetectionMatch(
+                detectionID: match.detectionID,
+                detectionType: match.detectionType,
+                role: role,
+                description: match.description
+            )
         }
     }
 

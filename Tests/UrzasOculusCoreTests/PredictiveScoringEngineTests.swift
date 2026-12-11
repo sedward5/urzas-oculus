@@ -126,4 +126,38 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertTrue(score.archetypeFits.isEmpty)
         XCTAssertEqual(score.limitations.count, 4)
     }
+    func testSynergyDetectionsReplaceGenericMechanicWordCounting() {
+        let card = CardRecord(
+            id: "synergy-1", name: "Artifact Counter Engine", setCode: "TRK",
+            oracleText: "Whenever you sacrifice an artifact, put a counter on this creature."
+        )
+        let matches = [
+            CardDetectionMatch(detectionID: "det-artifact-sacrifice", detectionType: "synergy", description: "Artifact sacrifice"),
+            CardDetectionMatch(detectionID: "det-counter-payoff", detectionType: "synergy", description: "Counter payoff")
+        ]
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: [], detectionMatches: matches)
+        XCTAssertEqual(score.synergyPotential.value, 4)
+        XCTAssertTrue(score.synergyPotential.featureIDs.contains("detection.synergy.det-artifact-sacrifice"))
+        XCTAssertTrue(score.synergyPotential.featureIDs.contains("detection.synergy.det-counter-payoff"))
+    }
+
+    func testDownsideDetectionModeratesRoleValueAndRaisesContextSensitivity() {
+        let card = CardRecord(id: "downside-2", name: "Costly Answer", setCode: "TRK",
+                              manaValue: 2, oracleText: "Destroy target creature. As an additional cost to cast this spell, discard a card.")
+        let roles = [RoleDetectionMatch(detectionID: "remove", detectionType: "role.removal", role: .removal, description: "Removal")]
+        let downside = [CardDetectionMatch(detectionID: "discard-cost", detectionType: "downside", description: "Additional discard cost")]
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: roles, detectionMatches: downside)
+        XCTAssertEqual(score.roleValue.value, 2)
+        XCTAssertEqual(score.contextSensitivity.value, 3)
+        XCTAssertTrue(score.roleValue.featureIDs.contains("detection.downside.discard-cost"))
+    }
+
+    func testCreatureBodyUsesNeutralBandInsteadOfBinaryBelowCurvePenalty() {
+        let card = CardRecord(id: "body-neutral", name: "Four-Four", setCode: "TRK",
+                              manaValue: 5, power: "4", toughness: "4", typeLine: "Creature — Giant")
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: [])
+        XCTAssertEqual(score.baselinePower.value, 3)
+        XCTAssertTrue(score.baselinePower.featureIDs.contains("creature.body-neutral-band"))
+    }
+
 }

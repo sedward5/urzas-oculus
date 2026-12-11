@@ -259,3 +259,24 @@ The website is presentation-only. A future publisher must create this artifact f
 5. Compare pick behavior, play rate, and game performance separately; investigate outliers and preserve held-out evaluation.
 6. Add regression suites and report both improvements and regressions for every model version.
 7. Wire both independent score streams into live pack recommendations only after draft-state integration and data-readiness contracts exist.
+
+
+## Predictive rules v0.2.0: detection-backed synergy and downside
+
+The v0.2.0 implementation consumes three detector families from the same versioned global registry:
+
+- **Role detections** establish functional roles. Multiple matches for one role remain one role; breadth is capped so a long modal text box does not automatically earn a maximum score.
+- **Synergy detections** provide explicit mechanic evidence. Generic words such as "artifact", "counter", or "sacrifice" no longer earn synergy points by themselves. A coherent reviewed enabler/payoff relationship can add one additional point.
+- **Downside detections** identify costs and restrictions. They apply a bounded one-point adjustment to role value and increase context sensitivity; they do not erase the functional role or automatically make a card unplayable.
+
+The creature-body benchmark now uses a wider neutral band. A small deviation from a simple 2× mana-value heuristic is no longer enough to label a body below baseline. This specifically addresses the retrospective pattern in which serviceable creatures were assigned baseline 2 despite strong observed results.
+
+The global registry adds targeted temporary debuffs/-1/-1 counter effects as removal evidence and basic landcycling as fixing evidence. These are still deterministic text selectors, not a comprehensive Magic rules interpreter. Each detector remains inspectable and testable.
+
+The model continues to use one shared coefficient/rule set across formats. Set-speed coefficients are intentionally deferred: the current data is retrospective, while prerelease scoring needs mechanics-based reasoning that is available before a format has observations. No 17Lands values, rarity, or performance fields enter prediction generation.
+
+### Evaluation status
+
+The December 2026 v0.1.0 retrospective remains the frozen baseline: 1,218 paired cards, 154 within five percentile points of 17Lands rank, 270 within ten, and a 30.9-point mean absolute rank gap. Its full-reviewed sets, SOS and TLA, had GIH rank correlations of 0.092 and 0.070 respectively. Preliminary-review sets are useful diagnostic evidence but are not treated as equally strong evidence when deciding which rules to change.
+
+Those figures describe v0.1.0, not v0.2.0. The new algorithm must be regenerated against the same pinned Scryfall and 17Lands snapshots before we can claim improvement. If the agreement rate improves, the comparison must report the same paired population, raw GIH, rank-correlation, within-five/within-ten rates, and mean absolute rank gap. If it does not improve, that result belongs in the journal too. This keeps input refreshes from silently creating new model versions and makes algorithm changes reproducible.
