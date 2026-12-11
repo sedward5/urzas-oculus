@@ -36,7 +36,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os
-from scripts.archetype_synergy_policy import validate_policy
+          from scripts.archetype_synergy_policy import validate_policy
           from pathlib import Path
           from scripts.build_set_page import SET_TAXONOMY
           code = os.environ["SET_CODE"].upper()
