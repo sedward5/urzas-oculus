@@ -291,4 +291,19 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertFalse(roles.contains(.removal))
     }
 
+    func testOneDetectorWithMultipleOriginRolesDoesNotCreateAFalseCoherentPair() {
+        let card = CardRecord(id: "single-origin", name: "Single Detector", setCode: "SOS", oracleText: "Create a token.")
+        let match = CardDetectionMatch(detectionID: "multi-role", detectionType: "synergy", description: "multi-role",
+                                       originExamples: ["SOS/otters/token-enabler", "SOS/otters/token-payoff"])
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: [], detectionMatches: [match])
+        XCTAssertEqual(score.synergyPotential.value, 4)
+        XCTAssertEqual(score.archetypeFits.first?.value, 4)
+    }
+
+    func testCardDetectionMatchDecodesOlderPayloadWithoutOriginExamples() throws {
+        let data = Data(#"{"detectionID":"legacy","detectionType":"synergy","description":"legacy signal"}"#.utf8)
+        let decoded = try JSONDecoder().decode(CardDetectionMatch.self, from: data)
+        XCTAssertEqual(decoded.originExamples, [])
+    }
+
 }

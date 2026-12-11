@@ -246,7 +246,9 @@ public enum PredictiveScoringEngine {
         let detectorSynergyValue = detectorFitValues.max()
             ?? (unscopedSynergyCount > 0 ? min(5, 2 + min(2, unscopedSynergyCount)) : 2)
         let hasCoherentArchetypePair = allEvidenceByArchetype.values.contains(where: Self.hasCoherentRolePair)
-        let synergyValue = max(detectorSynergyValue, hasCoherentArchetypePair ? 3 : 2)
+        let synergyValue = hasCoherentArchetypePair
+            ? min(5, max(3, detectorSynergyValue + 1))
+            : detectorSynergyValue
         let distinctSynergyDetections = Set(synergyDetections.map(\.detectionID))
         let hasCoherentRelationship = hasCoherentArchetypePair
         var synergyFeatures = distinctSynergyDetections.sorted().map { "detection.synergy.\($0)" }
