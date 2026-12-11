@@ -88,7 +88,7 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
         case synergyPotential, archetypeFits, contextSensitivity, roles, roleDetections, detectionMatches, limitations
     }
 
-    /// Older 0.1.x artifacts predate roleDetections; decode them with an empty evidence list.
+    /// Older 0.1.x artifacts predate roleDetections and detectionMatches; decode them with empty evidence lists.
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)

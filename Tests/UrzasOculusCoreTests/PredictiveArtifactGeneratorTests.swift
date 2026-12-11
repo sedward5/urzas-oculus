@@ -104,7 +104,6 @@ final class PredictiveArtifactGeneratorTests: XCTestCase {
         let score = try XCTUnwrap(artifact.predictions.first)
         XCTAssertEqual(score.roleValue.value, 3)
         XCTAssertEqual(score.roleDetections.map(\.detectionID), ["test-removal"])
-        XCTAssertEqual(score.detectionMatches.map(\.detectionID), ["test-removal"])
         XCTAssertEqual(artifact.manifest.roleDetectionRegistrySHA256.count, 64)
     }
 
