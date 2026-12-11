@@ -116,6 +116,15 @@ These are targeted hypotheses, not proof that the revised rules will fix each ca
 
 **We are not claiming that v0.2 has improved these numbers yet.** The v0.2 code must be run against the same pinned inputs and paired population before we can make that claim. The comparison will report the same statistics, plus changes in the closest agreements and largest disagreements. A regression is a result too; we will not hide it.
 
+
+## Detection coverage and scope
+
+The registry now contains 157 set-scoped synergy detectors, 25 functional-role detectors, and four downside detectors. All synergy detectors are referenced by set policies, and an exact-selector audit found no duplicates.
+
+Role coverage now includes token generation, tap-down interaction, variable card draw, cast-from-exile value, and multi-land ramp. We also corrected targeted-removal detection so blinking your own creature is not mistaken for removal, and graveyard recursion is not mistaken for bounce.
+
+Archetype fits are derived from the matched detector origins. Enabler, support, and payoff signals are grouped within the same archetype. Unrelated detections from different archetypes do not accumulate into an artificially high synergy score. This uses the archetype work already present in the registry without introducing per-set scoring coefficients.
+
 ## Why we are not adding set coefficients yet
 
 Sets differ. Some reward synergy heavily. Others reward efficient standalone cards, fast curves, or reliable interaction.

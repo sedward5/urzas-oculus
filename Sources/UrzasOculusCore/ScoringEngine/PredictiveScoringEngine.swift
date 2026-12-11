@@ -112,6 +112,8 @@ private struct ArchetypeEvidence {
     var detectionIDs: Set<String> = []
     var roleNames: Set<String> = []
     var evidence: Set<String> = []
+    var detectionRoles: [String: Set<String>] = [:]
+    var reviewedRoleNames: Set<String> = []
     var hasReviewedRelationships = false
 }
 
@@ -156,11 +158,13 @@ public enum PredictiveScoringEngine {
                 var detectorEvidence = detectorEvidenceByArchetype[archetypeID] ?? ArchetypeEvidence()
                 detectorEvidence.detectionIDs.insert(match.detectionID)
                 detectorEvidence.roleNames.insert(roleName)
+                detectorEvidence.detectionRoles[match.detectionID, default: []].insert(roleName)
                 detectorEvidence.evidence.insert("\(roleName) (\(match.detectionID))")
                 detectorEvidenceByArchetype[archetypeID] = detectorEvidence
                 var combinedEvidence = allEvidenceByArchetype[archetypeID] ?? ArchetypeEvidence()
                 combinedEvidence.detectionIDs.insert(match.detectionID)
                 combinedEvidence.roleNames.insert(roleName)
+                combinedEvidence.detectionRoles[match.detectionID, default: []].insert(roleName)
                 combinedEvidence.evidence.insert("\(roleName) (\(match.detectionID))")
                 allEvidenceByArchetype[archetypeID] = combinedEvidence
             }
@@ -168,6 +172,7 @@ public enum PredictiveScoringEngine {
         for relationship in reviewed {
             var evidence = allEvidenceByArchetype[relationship.archetypeID] ?? ArchetypeEvidence()
             evidence.roleNames.insert(relationship.role.lowercased())
+            evidence.reviewedRoleNames.insert(relationship.role.lowercased())
             evidence.hasReviewedRelationships = true
             if let text = relationship.evidence, !text.isEmpty { evidence.evidence.insert(text) }
             allEvidenceByArchetype[relationship.archetypeID] = evidence
@@ -240,13 +245,10 @@ public enum PredictiveScoringEngine {
         let unscopedSynergyCount = synergyDetections.filter { $0.originExamples.isEmpty }.count
         let detectorSynergyValue = detectorFitValues.max()
             ?? (unscopedSynergyCount > 0 ? min(5, 2 + min(2, unscopedSynergyCount)) : 2)
-        let synergyValue = max(detectorSynergyValue, hasReviewedPair ? 3 : 2)
+        let hasCoherentArchetypePair = allEvidenceByArchetype.values.contains(where: Self.hasCoherentRolePair)
+        let synergyValue = max(detectorSynergyValue, hasCoherentArchetypePair ? 3 : 2)
         let distinctSynergyDetections = Set(synergyDetections.map(\.detectionID))
-        let hasDetectedPair = detectorEvidenceByArchetype.values.contains { evidence in
-            let roles = Set(evidence.roleNames.compactMap(Self.archetypeRoleClass))
-            return roles.contains("payoff") && (roles.contains("enabler") || roles.contains("support"))
-        }
-        let hasCoherentRelationship = hasReviewedPair || hasDetectedPair
+        let hasCoherentRelationship = hasCoherentArchetypePair
         var synergyFeatures = distinctSynergyDetections.sorted().map { "detection.synergy.\($0)" }
         synergyFeatures += archetypeFits.map { "archetype-fit.\($0.archetypeID)" }
         if hasCoherentRelationship { synergyFeatures.append("relationship.coherent-enabler-payoff") }
@@ -300,11 +302,31 @@ public enum PredictiveScoringEngine {
         return nil
     }
 
+    private static func hasCoherentRolePair(_ evidence: ArchetypeEvidence) -> Bool {
+        let detectionClasses = evidence.detectionRoles.mapValues { Set($0.compactMap(archetypeRoleClass)) }
+        let enablerIDs = Set(detectionClasses.compactMap { id, classes in
+            classes.contains("enabler") || classes.contains("support") ? id : nil
+        })
+        let payoffIDs = Set(detectionClasses.compactMap { id, classes in
+            classes.contains("payoff") ? id : nil
+        })
+        let detectedPair = enablerIDs.contains { enablerID in
+            payoffIDs.contains { payoffID in payoffID != enablerID }
+        }
+        let reviewedClasses = Set(evidence.reviewedRoleNames.compactMap(archetypeRoleClass))
+        let reviewedPair = reviewedClasses.contains("payoff")
+            && (reviewedClasses.contains("enabler") || reviewedClasses.contains("support"))
+        let allDetectedClasses = Set(detectionClasses.values.flatMap { $0 })
+        let mixedPair = (reviewedClasses.contains("payoff")
+                            && (allDetectedClasses.contains("enabler") || allDetectedClasses.contains("support")))
+            || ((reviewedClasses.contains("enabler") || reviewedClasses.contains("support"))
+                            && allDetectedClasses.contains("payoff"))
+        return detectedPair || reviewedPair || mixedPair
+    }
+
     private static func archetypeFitValue(_ evidence: ArchetypeEvidence) -> Int {
         let roleClasses = Set(evidence.roleNames.compactMap(archetypeRoleClass))
-        let hasPair = roleClasses.contains("payoff")
-            && (roleClasses.contains("enabler") || roleClasses.contains("support"))
-        if hasPair { return 5 }
+        if hasCoherentRolePair(evidence) { return 5 }
         if roleClasses.contains("payoff") || evidence.detectionIDs.count >= 2 { return 4 }
         return 3
     }
