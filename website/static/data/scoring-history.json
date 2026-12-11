@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "description": "Frozen retrospective comparison. Values are calculated from the same 1,218 paired cards in five sets; correlation for v0.1 is estimated from the rounded per-set values in the published baseline.",
+  "population": {
+    "paired_cards": 1218,
+    "sets": [
+      "ECL",
+      "HOB",
+      "SOS",
+      "TDM",
+      "TLA"
+    ],
+    "reviewed_sets": [
+      "SOS",
+      "TLA"
+    ],
+    "reviewed_paired_cards": 513
+  },
+  "metrics": {
+    "v0_1": {
+      "within_5_percent": 12.64,
+      "within_10_percent": 22.17,
+      "mean_absolute_rank_gap": 30.9,
+      "weighted_mean_set_spearman_estimate": 10.11
+    },
+    "v0_2": {
+      "within_5_percent": 12.56,
+      "within_10_percent": 23.56,
+      "mean_absolute_rank_gap": 29.77,
+      "weighted_mean_set_spearman": 16.48
+    }
+  },
+  "reviewed_change": {
+    "within_5_percentage_points": 0.78,
+    "within_10_percentage_points": 1.75,
+    "mean_absolute_rank_gap_points": -1.87,
+    "weighted_mean_set_spearman": 0.0976
+  }
+}
