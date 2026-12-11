@@ -114,7 +114,15 @@ The disagreement pattern is especially useful. We still underrate creatures that
 
 These are targeted hypotheses, not proof that the revised rules will fix each card. The v0.2 rerun will tell us whether the changes help the same paired population.
 
-**We are not claiming that v0.2 has improved these numbers yet.** The v0.2 code must be run against the same pinned inputs and paired population before we can make that claim. The comparison will report the same statistics, plus changes in the closest agreements and largest disagreements. A regression is a result too; we will not hide it.
+**We ran v0.2 before merging, against the same pinned Scryfall inputs and the same 17Lands observation snapshots.** The comparison paired 1,218 cards across ECL, HOB, SOS, TDM, and TLA. Both model versions were ranked within each set before comparing them with raw Game-in-Hand win rate.
+
+The fully reviewed SOS and TLA population contains 513 paired cards. On that higher-confidence subset, v0.2 improved every aggregate measure reported by the evaluator: within-five-percentile agreement rose by 0.78 percentage points, within-ten agreement rose by 1.75 points, mean absolute rank gap fell by 1.87 points, and the card-count-weighted mean set Spearman correlation increased by 0.0976.
+
+Across all five paired sets, the result is more mixed. Within-five agreement slipped from 12.64% to 12.56% (a 0.08-point regression). Within-ten agreement rose from 22.17% to 23.56% (+1.40 points), mean absolute rank gap fell from 30.90 to 29.77 points, and weighted mean set Spearman correlation increased from 0.1011 to 0.1648. Preliminary sets remain useful diagnostics, but they should not outweigh the reviewed SOS/TLA result when judging this iteration.
+
+These are retrospective comparisons, not proof that every card got better. The full report preserves per-set results and the largest individual disagreements so we can inspect regressions rather than hide them.
+
+{{< evaluation-charts >}}
 
 
 ## Detection coverage and scope
