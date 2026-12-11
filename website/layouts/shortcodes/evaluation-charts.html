@@ -1,0 +1,19 @@
+<div class="evaluation-chart-grid" aria-label="Scoring model comparison charts">
+  <section class="evaluation-chart">
+    <h3>Agreement with 17Lands</h3>
+    <p>Share of the same 1,218 paired cards ranked within five or ten percentile points.</p>
+    <canvas id="oculus-agreement-chart" role="img" aria-label="Bar chart comparing v0.1 and v0.2 percentile agreement"></canvas>
+  </section>
+  <section class="evaluation-chart">
+    <h3>Average rank error</h3>
+    <p>Mean absolute percentile-point gap. Lower is better.</p>
+    <canvas id="oculus-error-chart" role="img" aria-label="Bar chart comparing mean absolute rank gap"></canvas>
+  </section>
+  <section class="evaluation-chart evaluation-chart-wide">
+    <h3>Overall model profile</h3>
+    <p>Normalized view of four metrics. Higher is better on every axis; rank error is inverted for display.</p>
+    <canvas id="oculus-profile-chart" role="img" aria-label="Radar chart comparing normalized v0.1 and v0.2 model metrics"></canvas>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<script src="/js/scoring-evaluation-charts.js" defer></script>
