@@ -208,7 +208,8 @@ public enum PredictiveScoringEngine {
         } else if roleSet.contains(.removal), (manaValue ?? 99) <= 3 {
             power = 4; powerFeatures.append("spell.cheap-removal")
             powerNotes.append("Low-cost interaction is a meaningful standalone contribution.")
-        } else if roleSet.contains(.cardAdvantage) || roleSet.contains(.sweeper) || roleSet.contains(.finisher) {
+        } else if roleSet.contains(.cardAdvantage) || roleSet.contains(.sweeper)
+                    || roleSet.contains(.finisher) || roleSet.contains(.recursion) {
             power = 4; powerFeatures.append("spell.high-impact-effect")
             powerNotes.append("Rules text contains a high-impact Limited effect.")
         } else if (manaValue ?? 0) >= 6 && !roleSet.contains(.finisher) {

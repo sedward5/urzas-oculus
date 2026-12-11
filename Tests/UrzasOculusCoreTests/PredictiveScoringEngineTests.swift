@@ -306,4 +306,16 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertEqual(decoded.originExamples, [])
     }
 
+    func testHighImpactRecursionCanCompensateForHighManaValue() {
+        let card = CardRecord(id: "modal-recursion", name: "Modal Recursion", setCode: "SOS",
+                              manaValue: 7, typeLine: "Sorcery")
+        let roles = [
+            RoleDetectionMatch(detectionID: "removal", detectionType: "role.removal", role: .removal, description: "Removal"),
+            RoleDetectionMatch(detectionID: "recursion", detectionType: "role.recursion", role: .recursion, description: "Recursion")
+        ]
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: roles)
+        XCTAssertEqual(score.baselinePower.value, 4)
+        XCTAssertEqual(score.roleValue.value, 4)
+    }
+
 }
