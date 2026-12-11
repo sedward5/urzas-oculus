@@ -228,14 +228,20 @@ final class PredictiveScoringEngineTests: XCTestCase {
                                 oracleText: "Create a 1/1 blue Water Tribe Ally creature token. Creatures you control have base power and toughness X/X until end of turn.")
         let tyLee = CardRecord(id: "ty-lee", name: "Ty Lee", setCode: "TLA",
                                oracleText: "Tap up to one target creature. It doesn't untap during its controller's untap step.")
+        let moment = CardRecord(id: "moment", name: "Moment of Reckoning", setCode: "SOS",
+                                oracleText: "Destroy target nonland permanent. Return target nonland permanent card from your graveyard to the battlefield.")
+        let capstone = CardRecord(id: "capstone", name: "Improvisation Capstone", setCode: "SOS",
+                                  oracleText: "Exile cards from the top of your library. You may cast any number of spells from among them without paying their mana costs.")
         let registry = Data(#"""
         {"schema_version":2,"detections":{
           "role-removal-targeted":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"matches","value":"\\b(?:destroy|exile|return)\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\s+you control)\\b|\\bdeals?\\s+(?:x|[0-9]+)\\s+damage\\s+to\\s+(?:any target|target\\s+(?:creature|planeswalker))\\b"}},
           "role-card-advantage-draw":{"detection_type":"role.card_advantage","selector":{"field":"oracle_text","op":"matches","value":"\\b(?:you|target player) draws? (?:x|[0-9]+) cards?\\b"}},
           "role-token-maker-create":{"detection_type":"role.token_maker","selector":{"field":"oracle_text","op":"matches","value":"\\bcreate(?:s)?\\b[^.\\n]{0,100}\\btoken\\b"}},
-          "role-ramp-multiple-land-search":{"detection_type":"role.ramp","selector":{"field":"oracle_text","op":"matches","value":"\\bsearch your library for up to that many basic land cards?, put them onto the battlefield tapped\\b"}},
+          "role-ramp-land":{"detection_type":"role.ramp","selector":{"any":[{"field":"oracle_text","op":"matches","value":"\\bput (?:a|one|two|another) (?:basic )?land card from your library onto the battlefield\\b"},{"field":"oracle_text","op":"matches","value":"\\bsearch your library for up to that many basic land cards?, put them onto the battlefield tapped\\b"}]}},
           "role-finisher-team-pump":{"detection_type":"role.finisher","selector":{"field":"oracle_text","op":"matches","value":"\\bcreatures you control have base power and toughness [0-9x]+/[0-9x]+ until end of turn\\b"}},
-          "role-interaction-tap-down":{"detection_type":"role.interaction","selector":{"field":"oracle_text","op":"matches","value":"\\btap (?:up to one )?target creature\\b"}}
+          "role-interaction-tap-down":{"detection_type":"role.interaction","selector":{"field":"oracle_text","op":"matches","value":"\\btap (?:up to one )?target creature\\b"}},
+          "role-recursion-return":{"detection_type":"role.recursion","selector":{"field":"oracle_text","op":"matches","value":"\\breturn target (?:creature|artifact|enchantment|nonland permanent|permanent|card)(?: card)? from your graveyard to the battlefield\\b"}},
+          "role-card-advantage-cast-from-exile":{"detection_type":"role.card_advantage","selector":{"field":"oracle_text","op":"matches","value":"\\byou may cast any number of spells from among them\\b"}}
         }}
         """#.utf8)
         XCTAssertFalse(try RoleDetectionEngine.evaluate(card: daydream, registryData: registry).contains { $0.role == .removal })
@@ -249,6 +255,10 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertTrue(kataraRoles.contains(.tokenMaker))
         XCTAssertTrue(kataraRoles.contains(.finisher))
         XCTAssertTrue(try RoleDetectionEngine.evaluate(card: tyLee, registryData: registry).contains { $0.role == .interaction })
+        let momentRoles = Set(try RoleDetectionEngine.evaluate(card: moment, registryData: registry).map(\\.role))
+        XCTAssertTrue(momentRoles.contains(.removal))
+        XCTAssertTrue(momentRoles.contains(.recursion))
+        XCTAssertTrue(try RoleDetectionEngine.evaluate(card: capstone, registryData: registry).contains { $0.role == .cardAdvantage })
     }
 
     func testArchetypeFitsUseSetScopedDetectorRolesAndDoNotSumAcrossArchetypes() {

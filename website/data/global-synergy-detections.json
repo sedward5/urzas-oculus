@@ -3418,7 +3418,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\b(?:destroy|exile|return)\\\\s+(?:up to\\\\s+)?target\\\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\\\s+you control)\\\\b|\\\\bdeals?\\\\s+(?:x|[0-9]+)\\\\s+damage\\\\s+to\\\\s+(?:any target|target\\\\s+(?:creature|planeswalker))\\\\b"
+        "value": "\\\\b(?:destroy|exile)\\\\s+(?:up to\\\\s+)?target\\\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\\\s+you control)\\\\b|\\\\breturn\\\\s+(?:up to\\\\s+)?target\\\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)\\\\s+to its owner's hand\\\\b|\\\\bdeals?\\\\s+(?:x|[0-9]+)\\\\s+damage\\\\s+to\\\\s+(?:any target|target\\\\s+(?:creature|planeswalker))\\\\b"
       },
       "origin_examples": []
     },
@@ -3799,15 +3799,6 @@
         "field": "oracle_text",
         "op": "matches",
         "value": "\\\\btap (?:up to one )?target creature\\\\b|\\\\btarget creature doesn't untap during its controller's untap step\\\\b"
-      }
-    },
-    "role-ramp-multiple-land-search": {
-      "detection_type": "role.ramp",
-      "description": "Searches for multiple lands and puts them onto the battlefield.",
-      "selector": {
-        "field": "oracle_text",
-        "op": "matches",
-        "value": "\\\\bsearch your library for up to that many basic land cards?, put them onto the battlefield tapped\\\\b"
       }
     },
     "role-card-advantage-cast-from-exile": {
