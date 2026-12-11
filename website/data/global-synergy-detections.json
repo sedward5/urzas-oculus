@@ -3414,7 +3414,7 @@
     },
     "role-removal-targeted": {
       "detection_type": "role.removal",
-      "description": "Targeted destroy, exile, bounce, or damage answers.",
+      "description": "Targets opposing or unrestricted creatures and permanents with destroy, exile, bounce-to-hand, or damage effects; self-creature blink is excluded.",
       "selector": {
         "field": "oracle_text",
         "op": "matches",
@@ -3758,7 +3758,7 @@
     },
     "role-removal-conditional-debuff": {
       "detection_type": "role.removal",
-      "description": "Applies a targeted temporary power/toughness reduction or -1/-1 counters; effectiveness depends on the target and reduction.",
+      "description": "Applies a targeted temporary power/toughness reduction or -1/-1 counters to a creature not explicitly controlled by you.",
       "selector": {
         "any": [
           {

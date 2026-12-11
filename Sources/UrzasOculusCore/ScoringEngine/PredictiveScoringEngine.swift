@@ -248,7 +248,7 @@ public enum PredictiveScoringEngine {
         }
         let hasCoherentRelationship = hasReviewedPair || hasDetectedPair
         var synergyFeatures = distinctSynergyDetections.sorted().map { "detection.synergy.\($0)" }
-        synergyFeatures += detectorEvidenceByArchetype.keys.sorted().map { "archetype-fit.\($0)" }
+        synergyFeatures += archetypeFits.map { "archetype-fit.\($0.archetypeID)" }
         if hasCoherentRelationship { synergyFeatures.append("relationship.coherent-enabler-payoff") }
         let synergyRationale = synergyFeatures.isEmpty
             ? "No set-scoped synergy detector or coherent reviewed enabler/payoff relationship matched."

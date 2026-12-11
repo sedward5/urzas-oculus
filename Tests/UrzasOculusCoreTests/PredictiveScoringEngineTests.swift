@@ -277,4 +277,18 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertEqual(score.archetypeFits.map(\.value), [3, 5])
     }
 
+    func testGraveyardReturnIsRecursionNotRemoval() throws {
+        let card = CardRecord(id: "return", name: "Return", setCode: "SOS",
+                              oracleText: "Return target nonland permanent card from your graveyard to the battlefield.")
+        let registry = Data(#"""
+        {"schema_version":2,"detections":{
+          "role-removal-targeted":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"matches","value":"\\b(?:destroy|exile)\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\s+you control)\\b|\\breturn\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)\\s+to its owner's hand\\b|\\bdeals?\\s+(?:x|[0-9]+)\\s+damage\\s+to\\s+(?:any target|target\\s+(?:creature|planeswalker))\\b"}},
+          "role-recursion-return":{"detection_type":"role.recursion","selector":{"field":"oracle_text","op":"matches","value":"\\breturn target (?:creature|artifact|enchantment|nonland permanent|permanent|card)(?: card)? from your graveyard to the battlefield\\b"}}
+        }}
+        """#.utf8)
+        let roles = Set(try RoleDetectionEngine.evaluate(card: card, registryData: registry).map(\.role))
+        XCTAssertTrue(roles.contains(.recursion))
+        XCTAssertFalse(roles.contains(.removal))
+    }
+
 }
