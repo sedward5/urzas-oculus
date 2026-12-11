@@ -191,10 +191,12 @@ final class PredictiveScoringEngineTests: XCTestCase {
             id: "landcycler", name: "Basic Landcycler", setCode: "TDM",
             oracleText: "Basic landcycling {2}"
         )
-        let registry = Data(#"{"schema_version":2,"detections":{
+        let registry = Data(#"""
+        {"schema_version":2,"detections":{
           "role-removal-conditional-debuff":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"matches","value":"\\b(?:up to one )?target creature gets -[0-9x]+/-[0-9x]+(?: until end of turn)?\\b"}},
           "role-fixing-basic-landcycling":{"detection_type":"role.fixing","selector":{"field":"oracle_text","op":"matches","value":"\\bbasic landcycling\\b"}}
-        }}"#.utf8)
+        }}
+        """#.utf8)
         let debuffRoles = try RoleDetectionEngine.evaluate(card: debuff, registryData: registry)
         let landcyclingRoles = try RoleDetectionEngine.evaluate(card: landcycler, registryData: registry)
         XCTAssertEqual(debuffRoles.map(\.role), [.removal])
