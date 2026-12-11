@@ -51,8 +51,17 @@ public enum RoleDetectionEngine {
         return detections.keys.sorted().compactMap { identifier in
             guard let definition = detections[identifier] as? [String: Any],
                   let type = definition["detection_type"] as? String,
-                  supportedDetectionTypes.contains(type) || type == "synergy" || type == "downside",
-                  let selector = definition["selector"],
+                  supportedDetectionTypes.contains(type) || type == "synergy" || type == "downside" else { return nil }
+            // Synergy detectors originate in set-specific archetype policies.
+            // Never apply a detector from another set just because the text overlaps.
+            if type == "synergy" {
+                let originExamples = definition["origin_examples"] as? [String] ?? []
+                let currentSet = card.setCode.uppercased()
+                guard originExamples.contains(where: { example in
+                    example.split(separator: "/", omittingEmptySubsequences: true).first.map(String.init)?.uppercased() == currentSet
+                }) else { return nil }
+            }
+            guard let selector = definition["selector"],
                   matches(selector: selector, card: card) else { return nil }
             return CardDetectionMatch(
                 detectionID: identifier,

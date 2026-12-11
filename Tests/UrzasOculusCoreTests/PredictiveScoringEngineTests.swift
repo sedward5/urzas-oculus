@@ -169,7 +169,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
         let registry = Data(#"""
         {"schema_version":2,"detections":{
           "role-removal":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"contains","value":"destroy target creature"}},
-          "synergy-token":{"detection_type":"synergy","selector":{"field":"oracle_text","op":"contains","value":"create a token"}},
+          "synergy-token":{"detection_type":"synergy","origin_examples":["TRK/tokens/token-enabler"],"selector":{"field":"oracle_text","op":"contains","value":"create a token"}},
           "downside-discard":{"detection_type":"downside","selector":{"field":"oracle_text","op":"contains","value":"as an additional cost to cast this spell, discard"}}
         }}
         """#.utf8)
@@ -201,6 +201,19 @@ final class PredictiveScoringEngineTests: XCTestCase {
         let landcyclingRoles = try RoleDetectionEngine.evaluate(card: landcycler, registryData: registry)
         XCTAssertEqual(debuffRoles.map(\.role), [.removal])
         XCTAssertEqual(landcyclingRoles.map(\.role), [.fixing])
+    }
+
+    func testSynergyDetectionsAreScopedToTheirOriginatingSet() throws {
+        let card = CardRecord(id: "set-scope", name: "Token Maker", setCode: "SOS",
+                              oracleText: "Create a token.")
+        let registry = Data(#"""
+        {"schema_version":2,"detections":{
+          "foreign-token":{"detection_type":"synergy","origin_examples":["TLA/airbending/token-enabler"],"selector":{"field":"oracle_text","op":"contains","value":"create a token"}},
+          "local-token":{"detection_type":"synergy","origin_examples":["SOS/otters/token-enabler"],"selector":{"field":"oracle_text","op":"contains","value":"create a token"}}
+        }}
+        """#.utf8)
+        let matches = try RoleDetectionEngine.evaluateAll(card: card, registryData: registry)
+        XCTAssertEqual(matches.map(\.detectionID), ["local-token"])
     }
 
 }

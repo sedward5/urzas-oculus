@@ -38,7 +38,7 @@ HOB, ECL, and TDM also have paired observations, but their archetype detection r
 
 TRK has a completed archetype review, but it is not part of this paired 17Lands comparison. It can inform mechanics and detection design, not observed agreement.
 
-The final scoring engine does not apply a review-status discount to an individual detection. Once a detector is in the published registry, its match is used at face value. Review maturity affects our confidence during model analysis, not runtime arithmetic.
+The final scoring engine does not apply a review-status discount to an individual detection. Once a detector is in the published registry, its match is used at face value. Review maturity affects our confidence during model analysis, not runtime arithmetic. Synergy detectors are still scoped to their originating set; this prevents unrelated set mechanics from being applied cross-format.
 
 ## What v0.2 changes
 
@@ -59,7 +59,7 @@ These are targeted additions, not a claim that text matching understands every r
 
 The previous heuristic rewarded generic words such as artifact, graveyard, token, sacrifice, modified, and counter. That made unrelated references look like positive synergy.
 
-V0.2 uses explicit synergy detections instead. A matched detector contributes evidence, with a cap to prevent overlapping selectors from inflating the score. A reviewed relationship earns additional credit only when it connects an enabler/support role to a payoff in the same archetype.
+V0.2 uses explicit synergy detections instead. Each detector is applied only to the set or sets named in its `origin_examples`; a detector derived from one set's archetype review cannot leak into another format. A matched detector contributes evidence, with a cap to prevent overlapping selectors from inflating the score. A reviewed relationship earns additional credit only when it connects an enabler/support role to a payoff in the same archetype.
 
 A mechanic mention is not automatically a benefit. The detector should describe the interaction, not just a word that appears in the text.
 
@@ -87,7 +87,7 @@ Our frozen v0.1.0 retrospective includes 1,218 cards with both predictive and ob
 | TLA — reviewed | 278 | 0.070 |
 | HOB — preliminary | 176 | 0.081 |
 | ECL — preliminary | 266 | 0.051 |
-| TDM — preliminary | 263 | 0.204 |
+| TDM — preliminary | 263 | 0.206 |
 
 Across all five sets:
 
