@@ -79,6 +79,18 @@ class PredictiveRunEvaluationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "same Scryfall source hash"):
                 build_report(run_root, metrics_root, policy_root, ["SOS"])
 
+    def test_skips_sets_without_observations_before_snapshot_validation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run_root, metrics_root, policy_root = self.make_fixture(Path(temp))
+            metrics_path = metrics_root / "SOS/current.json"
+            metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+            for card in metrics["cards"]:
+                card["observed"] = None
+            metrics["predictive"]["manifest"]["sourceCardSHA256"] = "b" * 64
+            metrics_path.write_text(json.dumps(metrics), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "No paired predictive and 17Lands cards"):
+                build_report(run_root, metrics_root, policy_root, ["SOS"])
+
 
 if __name__ == "__main__":
     unittest.main()

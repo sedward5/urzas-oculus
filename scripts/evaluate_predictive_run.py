@@ -124,6 +124,13 @@ def compare_set(run_root: Path, metrics_root: Path, policy_root: Path, set_code:
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     predictions = json.loads((run_dir / "predictions.json").read_text(encoding="utf-8"))
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    has_paired_observations = any(
+        number(((card.get("observed") or {}).get("rawGIHWinRate"))) is not None
+        and (number(((card.get("observed") or {}).get("gamesInHandCount"))) or 0) > 0
+        for card in metrics.get("cards", [])
+    )
+    if not has_paired_observations:
+        return None, []
     baseline_manifest = ((metrics.get("predictive") or {}).get("manifest") or {})
     source_hash = manifest.get("sourceCardSHA256")
     if not source_hash or source_hash != baseline_manifest.get("sourceCardSHA256"):
