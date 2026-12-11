@@ -58,7 +58,7 @@ function harness({ set = "", fetchImpl }) {
       "card-1": {
         name: "Example Card",
         grades: { oculus: "A", oculusIndex: 4.1, oculusPercentile: 95, lands: "B", landsIndex: 0.57, landsPercentile: 75 },
-        score: { predictive: { modelVersion: "test-0.2" } },
+        score: { predictive: { modelVersion: "test-0.2" }, observed: { regularizedGIHWinRate: 0.57 } },
         matches: []
       }
     }
