@@ -250,9 +250,14 @@ public enum PredictiveScoringEngine {
         var synergyFeatures = distinctSynergyDetections.sorted().map { "detection.synergy.\($0)" }
         synergyFeatures += archetypeFits.map { "archetype-fit.\($0.archetypeID)" }
         if hasCoherentRelationship { synergyFeatures.append("relationship.coherent-enabler-payoff") }
-        let synergyRationale = synergyFeatures.isEmpty
-            ? "No set-scoped synergy detector or coherent reviewed enabler/payoff relationship matched."
-            : "Synergy reflects the strongest individual archetype fit. Set-scoped detector roles prevent unrelated archetypes from accumulating into an inflated score; actual deck density is not known."
+        let synergyRationale: String
+        if detectorEvidenceByArchetype.isEmpty && !hasReviewedPair {
+            synergyRationale = archetypeFits.isEmpty
+                ? "No set-scoped synergy detector or coherent reviewed enabler/payoff relationship matched."
+                : "Reviewed archetype fits are shown separately; no set-scoped detector role pair increases the synergy-potential dimension."
+        } else {
+            synergyRationale = "Synergy reflects the strongest individual archetype fit. Set-scoped detector roles prevent unrelated archetypes from accumulating into an inflated score; actual deck density is not known."
+        }
 
         let conditionalTerms = ["if you", "whenever", "when you", "for each", "as long as", "unless", "choose one", "you may", "among"]
         let conditions = conditionalTerms.filter { text.contains($0) }
