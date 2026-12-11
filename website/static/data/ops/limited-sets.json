@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-11T18:32:33.117750+00:00",
+  "generated_at": "2026-12-11T18:38:39.247626+00:00",
   "sets": [
     {
       "code": "MDD",
@@ -264,7 +264,7 @@
             "artifact_count": 0,
             "invalid_artifacts": []
           },
-          "local_acquired_at": "2026-12-08T00:34:03.741754+00:00",
+          "local_acquired_at": "2026-12-11T18:38:30.576869+00:00",
           "last_updated_date": null,
           "days_since_update": null,
           "refresh_recommended": false,
@@ -293,7 +293,7 @@
       "local_reviewed_cards": "missing",
       "acquisition": {
         "status": "acquired",
-        "generated_at": "2026-12-08T00:34:03.741754+00:00",
+        "generated_at": "2026-12-11T18:38:30.576869+00:00",
         "manifest_present": true,
         "card_file_present": true,
         "card_record_count": 311,
@@ -363,10 +363,10 @@
         "expected_card_count": 311,
         "archive_count": 1,
         "archive_manifest_dates": [
-          "2026-12-08T00:34:03.741754+00:00"
+          "2026-12-11T18:38:30.576869+00:00"
         ],
         "archive_manifest_age_days": [
-          3
+          0
         ],
         "sample_coverage": {},
         "next_action": "Import the recorded public archives and publish the observed section."
@@ -392,7 +392,7 @@
         "draft_probe_status": "available",
         "game_probe_status": "url_not_available",
         "last_checked_at": "2026-12-11T18:32:22.923753+00:00",
-        "local_acquired_at": "2026-12-08T00:34:03.741754+00:00",
+        "local_acquired_at": "2026-12-11T18:38:30.576869+00:00",
         "initial_analysis": true,
         "note": "17Lands guidance is approximate: Draft around day 14 and Game around day 21 after release."
       },
@@ -21365,18 +21365,44 @@
       "note": "No unmatched or ambiguous 17Lands card names remain in the reconciliation report."
     }
   },
-  "discovery_generated_at": "2026-12-11T18:32:22.923753+00:00",
+  "discovery_generated_at": "2026-12-11T18:38:39.019752+00:00",
   "workflow_runs": [
+    {
+      "workflow": "acquire-set-data-bundle.yml",
+      "name": "Acquire Set Data (Recommended)",
+      "run_number": 30,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-11T18:38:20Z",
+      "run_started_at": "2026-12-11T18:38:20Z",
+      "updated_at": "2026-12-11T18:38:26Z",
+      "duration_seconds": null,
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48849478295",
+      "event": "workflow_dispatch"
+    },
+    {
+      "workflow": "build-set-page.yml",
+      "name": ".github/workflows/build-set-page.yml",
+      "run_number": 403,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-11T18:36:40Z",
+      "run_started_at": "2026-12-11T18:36:40Z",
+      "updated_at": "2026-12-11T18:36:40Z",
+      "duration_seconds": 0,
+      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48849172767",
+      "event": "push"
+    },
     {
       "workflow": "discover-limited-sets.yml",
       "name": "Discover Limited Sets and Refresh Ops Inventory",
       "run_number": 11,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-11T18:32:15Z",
       "run_started_at": "2026-12-11T18:32:15Z",
-      "updated_at": "2026-12-11T18:32:19Z",
-      "duration_seconds": null,
+      "updated_at": "2026-12-11T18:32:45Z",
+      "duration_seconds": 30,
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48848354182",
       "event": "workflow_dispatch"
     },
@@ -21625,19 +21651,6 @@
       "updated_at": "2026-12-11T16:49:22Z",
       "duration_seconds": 0,
       "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48829291850",
-      "event": "push"
-    },
-    {
-      "workflow": "build-set-page.yml",
-      "name": ".github/workflows/build-set-page.yml",
-      "run_number": 383,
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-11T16:49:20Z",
-      "run_started_at": "2026-12-11T16:49:20Z",
-      "updated_at": "2026-12-11T16:49:20Z",
-      "duration_seconds": 0,
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/48829287300",
       "event": "push"
     },
     {
@@ -22187,19 +22200,6 @@
       "event": "workflow_dispatch"
     },
     {
-      "workflow": "acquire-set-data-bundle.yml",
-      "name": "Acquire Set Data (Recommended)",
-      "run_number": 10,
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-24T02:39:57Z",
-      "run_started_at": "2026-11-24T02:39:57Z",
-      "updated_at": "2026-11-24T02:40:25Z",
-      "duration_seconds": 28,
-      "html_url": "https://github.com/sedward5/urzas-oculus/actions/runs/45314046880",
-      "event": "workflow_dispatch"
-    },
-    {
       "workflow": "discover-limited-sets.yml",
       "name": "Discover Limited Sets and Refresh Ops Inventory",
       "run_number": 6,
@@ -22279,18 +22279,18 @@
     }
   ],
   "workflow_estimates": {
-    "acquire-set-data-bundle.yml": {
-      "median_seconds": 26,
-      "min_seconds": 16,
-      "max_seconds": 49,
-      "sample_count": 18,
-      "basis": "successful GitHub Actions runs"
-    },
     "discover-limited-sets.yml": {
-      "median_seconds": 37,
+      "median_seconds": 34,
       "min_seconds": 18,
       "max_seconds": 94,
-      "sample_count": 5,
+      "sample_count": 6,
+      "basis": "successful GitHub Actions runs"
+    },
+    "acquire-set-data-bundle.yml": {
+      "median_seconds": 24,
+      "min_seconds": 16,
+      "max_seconds": 49,
+      "sample_count": 17,
       "basis": "successful GitHub Actions runs"
     },
     "expand-draft-environment.yml": {
