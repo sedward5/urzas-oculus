@@ -30,6 +30,9 @@ class PredictiveRunEvaluationTests(unittest.TestCase):
                 "baselinePower": {"value": new_index},
                 "roleValue": {"value": new_index},
                 "synergyPotential": {"value": new_index},
+                "archetypeFits": [{"archetypeID": "otters", "value": 4, "confidence": "low", "evidence": "token-enabler"}],
+                "roleDetections": [{"detectionID": "role-test", "detectionType": "role.token_maker"}],
+                "detectionMatches": [{"detectionID": "det-test", "detectionType": "synergy", "description": "token-enabler", "originExamples": ["SOS/otters/token-enabler"]}],
             })
             cards.append({
                 "printingID": card_id,
@@ -68,6 +71,8 @@ class PredictiveRunEvaluationTests(unittest.TestCase):
             self.assertEqual(result["v0_1"]["within_5_count"], 4)
             self.assertEqual(result["v0_2"]["within_5_count"], 0)
             self.assertEqual(report["groups"]["fully_reviewed_sets"]["sets"], ["SOS"])
+            self.assertEqual(result["v0_2"]["closest_agreements"][0]["dimensions"]["baselinePower"], 5.0)
+            self.assertEqual(result["v0_2"]["closest_agreements"][0]["archetype_fits_v0_2"][0]["archetypeID"], "otters")
 
     def test_rejects_comparisons_with_different_scryfall_snapshots(self):
         with tempfile.TemporaryDirectory() as temp:

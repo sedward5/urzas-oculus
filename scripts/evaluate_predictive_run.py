@@ -89,6 +89,10 @@ def summarize(rows: list[dict[str, Any]], version: str) -> dict[str, Any]:
             "oculus_percentile": round(oculus_rank, 2),
             "seventeenlands_percentile": round(gih_rank, 2),
             "rank_gap_percentile_points": round(oculus_rank - gih_rank, 2),
+            "dimensions": row.get(f"dimensions_{version}", {}),
+            "archetype_fits_v0_2": row.get("archetype_fits_v0_2", []) if version == "v0_2" else [],
+            "role_detections_v0_2": row.get("role_detections_v0_2", []) if version == "v0_2" else [],
+            "detection_matches_v0_2": row.get("detection_matches_v0_2", []) if version == "v0_2" else [],
         })
     absolute = [abs(row["rank_gap_percentile_points"]) for row in ranked]
     within_5 = sum(gap <= 5 for gap in absolute)
@@ -168,6 +172,17 @@ def compare_set(run_root: Path, metrics_root: Path, policy_root: Path, set_code:
             "games_in_hand_count": int(count),
             "index_v0_1": baseline_index,
             "index_v0_2": model_index,
+            "dimensions_v0_1": {
+                key: number(((card.get("predictive") or {}).get(key) or {}).get("value"))
+                for key in ("baselinePower", "roleValue", "synergyPotential", "contextSensitivity")
+            },
+            "dimensions_v0_2": {
+                key: number((prediction.get(key) or {}).get("value"))
+                for key in ("baselinePower", "roleValue", "synergyPotential", "contextSensitivity")
+            },
+            "archetype_fits_v0_2": prediction.get("archetypeFits") or [],
+            "role_detections_v0_2": prediction.get("roleDetections") or [],
+            "detection_matches_v0_2": prediction.get("detectionMatches") or [],
         })
     result = {
         "set_code": set_code,
