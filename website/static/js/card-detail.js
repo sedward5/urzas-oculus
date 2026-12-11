@@ -165,6 +165,7 @@
         <div class="card-hud-art">${image ? `<img src="${esc(image)}" alt="${esc(card.name)} card image">` : '<div class="card-hud-no-art">Card image unavailable</div>'}</div>
         <div class="card-hud-identity"><p class="card-hud-meta">${metadata.map(esc).join(" · ")}</p>${cardText}${faceText}${card.scryfallURI ? `<a class="card-hud-external" href="${esc(card.scryfallURI)}" target="_blank" rel="noopener noreferrer">Open on Scryfall ↗</a>` : ""}</div>
       </div>
+      ${predictiveRadar(score)}
       <div class="card-hud-score-grid">
         ${predictivePanel(score, payload.models, grades)}
         ${observedPanel(score, payload.models, grades)}
