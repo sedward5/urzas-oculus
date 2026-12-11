@@ -101,19 +101,6 @@ The reviewed SOS and TLA results are modest. They show that we have not yet demo
 
 That is the honest baseline.
 
-The same two reviewed sets show both isolated successes and substantial misses:
-
-| Set | Closest agreement | Rank gap | Largest overrating | Rank gap | Largest underrating | Rank gap |
-|---|---|---:|---|---:|---|---:|
-| SOS | Fractal Mascot | 0.0 pp | Glorious Decay | +91.5 pp | Together as One | −94.4 pp |
-| TLA | Avatar's Wrath | −0.4 pp | Waterbender Ascension | +97.3 pp | The Earth King | −93.1 pp |
-
-The examples have meaningful sample sizes: Fractal Mascot had 27,332 GIH copies, Avatar's Wrath 6,831, Glorious Decay 3,082, Together as One 19,184, Waterbender Ascension 4,021, and The Earth King 13,518.
-
-The disagreement pattern is especially useful. We still underrate creatures that have useful text beyond their printed body, while some multi-role or modal cards receive too much credit for capability without enough attention to restrictions and costs. The new conditional-removal detector and wider creature-body neutral band address part of the first problem. Detection-backed synergy and downside adjustments address part of the second.
-
-These are targeted hypotheses, not proof that the revised rules will fix each card. The v0.2 rerun will tell us whether the changes help the same paired population.
-
 **We are not claiming that v0.2 has improved these numbers yet.** The v0.2 code must be run against the same pinned inputs and paired population before we can make that claim. The comparison will report the same statistics, plus changes in the closest agreements and largest disagreements. A regression is a result too; we will not hide it.
 
 ## Why we are not adding set coefficients yet
