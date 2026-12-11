@@ -131,6 +131,16 @@ jobs:
           SET_CODES: ${{ steps.acquired-sets.outputs.codes }}
         run: bash scripts/generate_predictive_artifacts.sh "$RUNNER_TEMP/predictive-artifacts" "$SET_CODES"
 
+      - name: Compare predictions with pinned 17Lands observations
+        if: needs.detect-changes.outputs.predictive == 'true'
+        env:
+          SET_CODES: ${{ steps.acquired-sets.outputs.codes }}
+        run: |
+          python3 scripts/evaluate_predictive_run.py \
+            --run-root "$RUNNER_TEMP/predictive-artifacts/runs" \
+            --set-codes "$SET_CODES" \
+            --output "$RUNNER_TEMP/predictive-artifacts/retrospective-comparison.json"
+
       - name: Upload immutable predictive run bundle
         if: needs.detect-changes.outputs.predictive == 'true'
         uses: actions/upload-artifact@v4
