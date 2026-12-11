@@ -45,6 +45,52 @@
     return `<section class="card-hud-section ${className}"><h3>${esc(titleText)}</h3>${inner}</section>`;
   }
 
+  function predictiveRadar(score) {
+    const p = score?.predictive;
+    if (!p) return "";
+    const bestFit = (p.archetypeFits || []).reduce((best, item) =>
+      Number(item.value) > Number(best?.value ?? -1) ? item : best, null);
+    const axes = [
+      { label: "Baseline power", value: p.baselinePower?.value },
+      { label: "Role value", value: p.roleValue?.value },
+      { label: "Synergy potential", value: p.synergyPotential?.value },
+      { label: "Best archetype fit", value: bestFit?.value ?? 0 },
+      { label: "Context sensitivity", value: p.contextSensitivity?.value }
+    ];
+    const cx = 200, cy = 158, radius = 104;
+    const point = (index, value, scale = 1) => {
+      const angle = (-90 + index * 72) * Math.PI / 180;
+      const distance = radius * scale * Math.max(0, Math.min(5, Number(value) || 0)) / 5;
+      return [cx + Math.cos(angle) * distance, cy + Math.sin(angle) * distance];
+    };
+    const polygon = values => values.map((value, index) => point(index, value).map(n => n.toFixed(1)).join(",")).join(" ");
+    const rings = [1, 2, 3, 4, 5].map(level =>
+      `<polygon points="${polygon([level, level, level, level, level])}" class="card-hud-radar-ring" />`
+    ).join("");
+    const spokes = axes.map((axis, index) => {
+      const [x, y] = point(index, 5);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="card-hud-radar-spoke" />`;
+    }).join("");
+    const values = axes.map(axis => axis.value == null ? 0 : Number(axis.value));
+    const shape = `<polygon points="${polygon(values)}" class="card-hud-radar-shape" />`;
+    const dots = axes.map((axis, index) => {
+      const [x, y] = point(index, axis.value ?? 0);
+      return axis.value == null || (index === 3 && !bestFit)
+        ? ""
+        : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="card-hud-radar-point" />`;
+    }).join("");
+    const labels = axes.map((axis, index) => {
+      const angle = (-90 + index * 72) * Math.PI / 180;
+      const x = cx + Math.cos(angle) * 142;
+      const y = cy + Math.sin(angle) * 142;
+      const anchor = Math.cos(angle) > .28 ? "start" : Math.cos(angle) < -.28 ? "end" : "middle";
+      const value = index === 3 && !bestFit ? "No match" : (axis.value == null ? "—" : Number(axis.value) + " / 5");
+      return `<text x="${x.toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="${anchor}" class="card-hud-radar-label"><tspan>${esc(axis.label)}</tspan><tspan x="${x.toFixed(1)}" dy="12" class="card-hud-radar-value">${esc(value)}</tspan></text>`;
+    }).join("");
+    const svg = `<svg class="card-hud-radar-svg" viewBox="0 0 400 316" role="img" aria-label="Predictive scoring radar: ${axes.map(a => a.label + " " + (a.value ?? "no match") + " out of 5").join(", ")}"><title>Predictive scoring profile</title>${rings}${spokes}${shape}${dots}${labels}</svg>`;
+    return section("Predictive profile · v0.2", `<div class="card-hud-radar">${svg}<p class="card-hud-muted">Five independent dimensions, each scored from 1–5. Archetype fit shows the strongest detected fit; no match is shown when none is present.</p></div>`);
+  }
+
   function predictivePanel(score, models, grades) {
     const p = score?.predictive;
     if (!p) return section("Oculus Pick Index", '<p class="card-hud-muted">No predictive score is available for this printing.</p>');
