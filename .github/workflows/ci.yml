@@ -146,7 +146,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: UrzasOculus-predictive-runs-${{ github.run_number }}
-          path: ${{ runner.temp }}/predictive-artifacts/runs/
+          path: |
+            ${{ runner.temp }}/predictive-artifacts/runs/
+            ${{ runner.temp }}/predictive-artifacts/retrospective-comparison.json
           if-no-files-found: error
           retention-days: 90
 
