@@ -1,6 +1,6 @@
 /* Editorial tables and evaluation charts */
 .blog-article .prose table{display:table;width:100%;border-collapse:separate;border-spacing:0;margin:1.5rem 0 2rem;overflow:hidden;border:1px solid rgba(196,154,82,.28);border-radius:12px;background:linear-gradient(145deg,rgba(38,59,85,.42),rgba(16,29,50,.58));font-size:.88rem;line-height:1.5;font-variant-numeric:tabular-nums}
-.blog-article .blog-article .prose thead{background:linear-gradient(90deg,rgba(196,154,82,.18),rgba(53,189,242,.08))}
+.blog-article .prose thead{background:linear-gradient(90deg,rgba(196,154,82,.18),rgba(53,189,242,.08))}
 .blog-article .prose th{padding:.85rem 1rem;color:var(--pale-brass);font-size:.7rem;font-weight:750;letter-spacing:.09em;text-align:left;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid rgba(196,154,82,.32)}
 .blog-article .prose td{padding:.8rem 1rem;color:var(--mist);vertical-align:top;border-bottom:1px solid rgba(216,226,239,.09)}
 .blog-article .prose tbody tr:nth-child(even){background:rgba(140,235,255,.025)}
