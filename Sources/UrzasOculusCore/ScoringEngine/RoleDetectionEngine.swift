@@ -15,15 +15,45 @@ public struct RoleDetectionMatch: Codable, Equatable, Sendable {
     }
 }
 
+
+/// One matched global detector, regardless of whether it describes a role, synergy, or downside.
+public struct CardDetectionMatch: Codable, Equatable, Sendable {
+    public let detectionID: String
+    public let detectionType: String
+    public let description: String
+    public let originExamples: [String]
+
+    public init(detectionID: String, detectionType: String, description: String, originExamples: [String] = []) {
+        self.detectionID = detectionID
+        self.detectionType = detectionType
+        self.description = description
+        self.originExamples = originExamples
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case detectionID, detectionType, description, originExamples
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        detectionID = try container.decode(String.self, forKey: .detectionID)
+        detectionType = try container.decode(String.self, forKey: .detectionType)
+        description = try container.decode(String.self, forKey: .description)
+        originExamples = try container.decodeIfPresent([String].self, forKey: .originExamples) ?? []
+    }
+}
+
 /// Executes the shared global detection registry against normalized Scryfall facts.
 /// Only registry entries with a role.* detection_type contribute to functional roles.
 public enum RoleDetectionEngine {
     public static let supportedDetectionTypes: Set<String> = [
-        "role.removal", "role.card_advantage", "role.ramp", "role.fixing",
-        "role.evasion", "role.finisher", "role.sweeper", "role.recursion"
+        "role.removal", "role.interaction", "role.card_advantage", "role.ramp", "role.fixing",
+        "role.evasion", "role.finisher", "role.sweeper", "role.recursion", "role.token_maker"
     ]
 
-    public static func evaluate(card: CardRecord, registryData: Data) throws -> [RoleDetectionMatch] {
+    /// Returns every supported scoring detector, not only functional roles.
+    /// Synergy and downside detections are evidence inputs to the predictive dimensions.
+    public static func evaluateAll(card: CardRecord, registryData: Data) throws -> [CardDetectionMatch] {
         let payload: Any
         do { payload = try JSONSerialization.jsonObject(with: registryData) }
         catch { throw RoleDetectionError.invalidRegistry("Registry is not valid JSON: \(error)") }
@@ -35,18 +65,47 @@ public enum RoleDetectionEngine {
         return detections.keys.sorted().compactMap { identifier in
             guard let definition = detections[identifier] as? [String: Any],
                   let type = definition["detection_type"] as? String,
-                  supportedDetectionTypes.contains(type),
-                  let selector = definition["selector"],
-                  matches(selector: selector, card: card),
-                  let role = role(for: type) else { return nil }
-            return RoleDetectionMatch(detectionID: identifier, detectionType: type, role: role,
-                                      description: definition["description"] as? String ?? type)
+                  supportedDetectionTypes.contains(type) || type == "synergy" || type == "downside" else { return nil }
+            // Synergy detectors originate in set-specific archetype policies.
+            // Keep only this set's origins, then preserve their archetype/role paths as evidence.
+            let allOriginExamples = definition["origin_examples"] as? [String] ?? []
+            let currentSet = card.setCode.uppercased()
+            let applicableOrigins = type == "synergy"
+                ? allOriginExamples.filter { example in
+                    example.split(separator: "/", omittingEmptySubsequences: true).first.map(String.init)?.uppercased() == currentSet
+                }
+                : []
+            if type == "synergy" && applicableOrigins.isEmpty { return nil }
+            guard let selector = definition["selector"],
+                  matches(selector: selector, card: card) else { return nil }
+            let originLabels = applicableOrigins.compactMap { $0.split(separator: "/", omittingEmptySubsequences: true).last.map(String.init) }
+            let description = definition["description"] as? String
+                ?? (originLabels.isEmpty ? type : originLabels.joined(separator: ", "))
+            return CardDetectionMatch(
+                detectionID: identifier,
+                detectionType: type,
+                description: description,
+                originExamples: applicableOrigins
+            )
+        }
+    }
+
+    public static func evaluate(card: CardRecord, registryData: Data) throws -> [RoleDetectionMatch] {
+        try evaluateAll(card: card, registryData: registryData).compactMap { match in
+            guard let role = role(for: match.detectionType) else { return nil }
+            return RoleDetectionMatch(
+                detectionID: match.detectionID,
+                detectionType: match.detectionType,
+                role: role,
+                description: match.description
+            )
         }
     }
 
     private static func role(for type: String) -> CardRole? {
         switch type {
         case "role.removal": return .removal
+        case "role.interaction": return .interaction
         case "role.card_advantage": return .cardAdvantage
         case "role.ramp": return .ramp
         case "role.fixing": return .fixing
@@ -54,6 +113,7 @@ public enum RoleDetectionEngine {
         case "role.finisher": return .finisher
         case "role.sweeper": return .sweeper
         case "role.recursion": return .recursion
+        case "role.token_maker": return .tokenMaker
         default: return nil
         }
     }

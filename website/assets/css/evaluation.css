@@ -1,0 +1,18 @@
+/* Editorial tables and evaluation charts */
+.blog-article .prose table{display:table;width:100%;border-collapse:separate;border-spacing:0;margin:1.5rem 0 2rem;overflow:hidden;border:1px solid rgba(196,154,82,.28);border-radius:12px;background:linear-gradient(145deg,rgba(38,59,85,.42),rgba(16,29,50,.58));font-size:.88rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.blog-article .prose thead{background:linear-gradient(90deg,rgba(196,154,82,.18),rgba(53,189,242,.08))}
+.blog-article .prose th{padding:.85rem 1rem;color:var(--pale-brass);font-size:.7rem;font-weight:750;letter-spacing:.09em;text-align:left;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid rgba(196,154,82,.32)}
+.blog-article .prose td{padding:.8rem 1rem;color:var(--mist);vertical-align:top;border-bottom:1px solid rgba(216,226,239,.09)}
+.blog-article .prose tbody tr:nth-child(even){background:rgba(140,235,255,.025)}
+.blog-article .prose tbody tr:hover{background:rgba(53,189,242,.07)}
+.blog-article .prose tbody tr:last-child td{border-bottom:0}
+.blog-article .prose td:last-child,.blog-article .prose th:last-child{text-align:right}
+.blog-article .prose td[align="left"],.blog-article .prose th[align="left"]{text-align:left}
+.blog-article .prose table code{color:var(--cyan);font-size:.82em}
+.evaluation-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0 2rem}
+.evaluation-chart{min-width:0;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(38,59,85,.48),rgba(16,29,50,.62))}
+.evaluation-chart h3{margin:0 0 .35rem;color:var(--mist);font-size:.95rem}
+.evaluation-chart p{margin:0 0 .8rem;color:var(--muted);font-size:.72rem;line-height:1.5}
+.evaluation-chart canvas{display:block;width:100%;max-height:300px}
+.evaluation-chart-wide{grid-column:1/-1}
+@media(max-width:700px){.blog-article .prose table{font-size:.78rem}.blog-article .prose th,.blog-article .prose td{padding:.65rem .6rem}.evaluation-chart-grid{grid-template-columns:1fr}.evaluation-chart-wide{grid-column:auto}}

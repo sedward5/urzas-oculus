@@ -266,7 +266,13 @@ public enum PredictiveArtifactGenerator {
                 return $0.role < $1.role
             }
             let roleMatches = try RoleDetectionEngine.evaluate(card: card, registryData: roleDetectionRegistryData)
-            return PredictiveScoringEngine.evaluate(card: card, relationships: relationships, roleDetections: roleMatches)
+            let detectionMatches = try RoleDetectionEngine.evaluateAll(card: card, registryData: roleDetectionRegistryData)
+            return PredictiveScoringEngine.evaluate(
+                card: card,
+                relationships: relationships,
+                roleDetections: roleMatches,
+                detectionMatches: detectionMatches
+            )
         }
         let predictionData = try encodePredictions(predictions)
         let payloadHash = sha256(predictionData)
@@ -306,7 +312,7 @@ public enum PredictiveArtifactGenerator {
             dimensions: ["baselinePower", "roleValue", "synergyPotential", "archetypeFits", "contextSensitivity"],
             limitations: [
                 "Experimental deterministic rule model; ordinal dimensions are not a pick score or probability.",
-                "Predictive inputs contain normalized Scryfall card data, the versioned global role-detection registry, and explicitly reviewed archetype relationships; no 17Lands observations, rarity, picks, or win rates are used.",
+                "Predictive inputs contain normalized Scryfall card data, the versioned global role/synergy/downside detection registry, and explicitly reviewed archetype relationships; no 17Lands observations, rarity, picks, or win rates are used.",
                 "The declared cutoff bounds the pinned set-catalog acquisition snapshot. It is not a reconstruction of every fact publicly knowable at that historical instant; the separately hashed relationship catalog has its own provenance.",
                 "Set speed, curve demand, deck composition, and draft state are not modeled."
             ]

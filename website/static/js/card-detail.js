@@ -45,6 +45,52 @@
     return `<section class="card-hud-section ${className}"><h3>${esc(titleText)}</h3>${inner}</section>`;
   }
 
+  function predictiveRadar(score) {
+    const p = score?.predictive;
+    if (!p) return "";
+    const bestFit = (p.archetypeFits || []).reduce((best, item) =>
+      Number(item.value) > Number(best?.value ?? -1) ? item : best, null);
+    const axes = [
+      { label: "Baseline power", value: p.baselinePower?.value },
+      { label: "Role value", value: p.roleValue?.value },
+      { label: "Synergy potential", value: p.synergyPotential?.value },
+      { label: "Best archetype fit", value: bestFit?.value ?? 0 },
+      { label: "Context sensitivity", value: p.contextSensitivity?.value }
+    ];
+    const cx = 200, cy = 158, radius = 104;
+    const point = (index, value, scale = 1) => {
+      const angle = (-90 + index * 72) * Math.PI / 180;
+      const distance = radius * scale * Math.max(0, Math.min(5, Number(value) || 0)) / 5;
+      return [cx + Math.cos(angle) * distance, cy + Math.sin(angle) * distance];
+    };
+    const polygon = values => values.map((value, index) => point(index, value).map(n => n.toFixed(1)).join(",")).join(" ");
+    const rings = [1, 2, 3, 4, 5].map(level =>
+      `<polygon points="${polygon([level, level, level, level, level])}" class="card-hud-radar-ring" />`
+    ).join("");
+    const spokes = axes.map((axis, index) => {
+      const [x, y] = point(index, 5);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="card-hud-radar-spoke" />`;
+    }).join("");
+    const values = axes.map(axis => axis.value == null ? 0 : Number(axis.value));
+    const shape = `<polygon points="${polygon(values)}" class="card-hud-radar-shape" />`;
+    const dots = axes.map((axis, index) => {
+      const [x, y] = point(index, axis.value ?? 0);
+      return axis.value == null || (index === 3 && !bestFit)
+        ? ""
+        : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="card-hud-radar-point" />`;
+    }).join("");
+    const labels = axes.map((axis, index) => {
+      const angle = (-90 + index * 72) * Math.PI / 180;
+      const x = cx + Math.cos(angle) * 142;
+      const y = cy + Math.sin(angle) * 142;
+      const anchor = "middle";
+      const value = index === 3 && !bestFit ? "No match" : (axis.value == null ? "—" : Number(axis.value) + " / 5");
+      return `<text x="${x.toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="${anchor}" class="card-hud-radar-label"><tspan>${esc(axis.label)}</tspan><tspan x="${x.toFixed(1)}" dy="12" class="card-hud-radar-value">${esc(value)}</tspan></text>`;
+    }).join("");
+    const svg = `<svg class="card-hud-radar-svg" viewBox="0 0 400 316" role="img" aria-label="Predictive scoring radar: ${axes.map(a => a.label + " " + (a.value ?? "no match") + " out of 5").join(", ")}"><title>Predictive scoring profile</title>${rings}${spokes}${shape}${dots}${labels}</svg>`;
+    return section("Predictive profile · v0.2", `<div class="card-hud-radar">${svg}<p class="card-hud-muted">Five independent dimensions, each scored from 1–5. Archetype fit shows the strongest detected fit; no match is shown when none is present.</p></div>`);
+  }
+
   function predictivePanel(score, models, grades) {
     const p = score?.predictive;
     if (!p) return section("Oculus Pick Index", '<p class="card-hud-muted">No predictive score is available for this printing.</p>');
@@ -58,7 +104,7 @@
       `<div class="card-hud-metric"><dt>${label}</dt><dd>${number(item.value)} / 5 <small>${esc(item.confidence || "confidence unavailable")}</small></dd><p>${esc(item.rationale || "")}</p>${item.featureIDs?.length ? `<span class="card-hud-features">Signals: ${item.featureIDs.map(esc).join(" · ")}</span>` : ""}</div>`
     ).join("");
     const roles = p.roles?.length ? `<p class="card-hud-muted">Detected structural roles: ${p.roles.map(role => esc(humanize(role))).join(", ")}</p>` : "";
-    const fits = p.archetypeFits?.length ? `<ul class="card-hud-list">${p.archetypeFits.map(fit => `<li>${esc(fit.archetypeID)} · ${number(fit.value)} / 5 · ${esc(fit.confidence || "")}</li>`).join("")}</ul>` : "";
+    const fits = p.archetypeFits?.length ? `<ul class="card-hud-list">${p.archetypeFits.map(fit => `<li><strong>${esc(fit.archetypeID)}</strong> · ${number(fit.value)} / 5 · ${esc(fit.confidence || "")}<small>${esc(fit.evidence || "")}</small></li>`).join("")}</ul>` : "";
     const limitations = p.limitations?.length ? `<details class="card-hud-disclosure"><summary>Model limitations</summary><ul class="card-hud-list">${p.limitations.map(item => `<li>${esc(item)}</li>`).join("")}</ul></details>` : "";
     return section("Oculus Pick Index", `<div class="card-hud-grade"><strong>${esc(grades.oculus || "—")}</strong><span>Pick Index grade</span><small>Index ${number(grades.oculusIndex)} · ${grades.oculusPercentile == null ? "—" : number(grades.oculusPercentile) + "th percentile"}</small></div><p class="card-hud-muted">Model ${esc(p.modelVersion || models?.predictive?.modelVersion || "version unavailable")}${models?.predictive?.cutoff ? " · cutoff " + esc(models.predictive.cutoff) : ""}</p><dl class="card-hud-metrics">${rows}</dl>${roles}${fits}${limitations}`);
   }
@@ -87,12 +133,15 @@
   }
 
   function detectionPanel(matches) {
-    const impactFor = item => Number(item.scoreDelta) > 0
-      ? "Archetype score " + item.scoreBefore + " → " + item.scoreAfter + " (+" + item.scoreDelta + ")"
-      : item.impact || "Detected; no scoring impact recorded";
-    if (!matches?.length) return section("Detection evidence", '<p class="card-hud-muted">No reviewed archetype, role, or downside detections match this card in this format.</p>');
+    const impactFor = item => {
+      const base = Number(item.scoreDelta) > 0
+        ? "Archetype score " + item.scoreBefore + " → " + item.scoreAfter + " (+" + item.scoreDelta + ")"
+        : item.impact || "Detected; no scoring impact recorded";
+      return item.modelImpact ? base + " · " + item.modelImpact : base;
+    };
+    if (!matches?.length) return section("Detection evidence", '<p class="card-hud-muted">No scoring-model, archetype, role, or downside detections match this card in this format.</p>');
     const groups = [
-      ["Archetype and synergy", matches.filter(item => item.category === "archetype")],
+      ["Archetype and synergy", matches.filter(item => item.category === "archetype" || (item.category === "predictive" && item.type === "synergy"))],
       ["Cost and context notes", matches.filter(item => item.category === "annotation")],
       ["Functional roles", matches.filter(item => item.type?.startsWith("role."))],
       ["Downside", matches.filter(item => item.type === "downside")]
@@ -116,6 +165,7 @@
         <div class="card-hud-art">${image ? `<img src="${esc(image)}" alt="${esc(card.name)} card image">` : '<div class="card-hud-no-art">Card image unavailable</div>'}</div>
         <div class="card-hud-identity"><p class="card-hud-meta">${metadata.map(esc).join(" · ")}</p>${cardText}${faceText}${card.scryfallURI ? `<a class="card-hud-external" href="${esc(card.scryfallURI)}" target="_blank" rel="noopener noreferrer">Open on Scryfall ↗</a>` : ""}</div>
       </div>
+      ${predictiveRadar(score)}
       <div class="card-hud-score-grid">
         ${predictivePanel(score, payload.models, grades)}
         ${observedPanel(score, payload.models, grades)}

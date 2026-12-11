@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#101d32">
   <title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <link rel="icon" type="image/png" href="/images/oculus-icon.png">
-  {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+  {{ $mainCSS := resources.Get "css/main.css" }}
+  {{ $evaluationCSS := resources.Get "css/evaluation.css" }}
+  {{ $css := slice $mainCSS $evaluationCSS | resources.Concat "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>

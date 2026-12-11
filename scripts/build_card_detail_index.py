@@ -130,7 +130,7 @@ def _score_map(root: Path, code: str, environment: dict) -> dict[str, dict]:
     return result
 
 
-def _card_detection_matches(card: dict, policy: dict, registry: dict) -> list[dict]:
+def _card_detection_matches(card: dict, policy: dict, registry: dict, predictive: dict | None = None) -> list[dict]:
     matches: list[dict] = []
     by_id = registry.get("detections", {})
     full_text = normalized_text(card)
@@ -193,11 +193,54 @@ def _card_detection_matches(card: dict, policy: dict, registry: dict) -> list[di
                 "impact": (f"+{delta} archetype score" if delta > 0 else "Matched; no additional grade step after caps and score bands"),
                 "rationale": signal.get("rationale", ""),
             })
-    # Global role and downside detectors are independent metadata; they do not
-    # currently feed either published score model.
+    # Preserve the exact role, synergy, and downside matches that affected v0.2 scoring.
+    # For older artifacts, retain the selector-based display as detection-only evidence.
+    predictive = predictive or {}
+    scored_ids: set[str] = set()
+    for matched in predictive.get("detectionMatches") or []:
+        detector_id = matched.get("detectionID")
+        dtype = matched.get("detectionType")
+        if not detector_id or not dtype:
+            continue
+        detector = by_id.get(detector_id, {})
+        if dtype.startswith("role."):
+            label = dtype.split(".", 1)[1].replace("_", " ").title()
+            dimensions = ["role value"]
+            impact = "Contributes to role value"
+        elif dtype == "synergy":
+            label = "Synergy"
+            dimensions = ["synergy potential"]
+            impact = "Contributes to synergy potential"
+        elif dtype == "downside":
+            label = "Downside"
+            dimensions = ["role value", "context sensitivity"]
+            impact = "Adjusts role value and context sensitivity"
+        else:
+            continue
+        existing = next((item for item in matches if item.get("id") == detector_id), None)
+        if existing:
+            existing["modelImpact"] = "Also " + impact[0].lower() + impact[1:]
+            existing["scoringModelVersion"] = predictive.get("modelVersion")
+        else:
+            fallback_name = detector_id.removeprefix("role-").removeprefix("downside-").replace("-", " ").title()
+            matches.append({
+                "id": detector_id,
+                "name": detector.get("name") or matched.get("description") or fallback_name,
+                "type": dtype,
+                "category": "predictive",
+                "label": label,
+                "points": 0,
+                "scoreDelta": 0,
+                "impact": impact,
+                "modelDimensions": dimensions,
+                "scoringModelVersion": predictive.get("modelVersion"),
+                "rationale": matched.get("description") or detector.get("description", ""),
+            })
+        scored_ids.add(detector_id)
+
     for detector_id, detector in by_id.items():
         dtype = detector.get("detection_type", "synergy")
-        if not (dtype.startswith("role.") or dtype == "downside"):
+        if not (dtype.startswith("role.") or dtype == "downside") or detector_id in scored_ids:
             continue
         if selector_matches(detector.get("selector", {}), card, full_text):
             label = dtype.split(".", 1)[1].replace("_", " ").title() if dtype.startswith("role.") else "Downside"
@@ -210,7 +253,7 @@ def _card_detection_matches(card: dict, policy: dict, registry: dict) -> list[di
                 "label": label,
                 "points": 0,
                 "scoreDelta": 0,
-                "impact": "Detected; no direct scoring effect in the current model",
+                "impact": "Detected; not included in the available predictive artifact",
                 "rationale": detector.get("description", ""),
             })
     return matches
@@ -265,7 +308,7 @@ def build_indexes(root: Path = ROOT) -> tuple[dict, dict]:
                 "rarity": card.get("rarity", ""),
                 "scryfallURI": card.get("scryfall_uri", ""),
                 "score": score,
-                "matches": _card_detection_matches(card, policy, registry),
+                "matches": _card_detection_matches(card, policy, registry, score.get("predictive") or {}),
             }
             key = " ".join(str(card.get("name", "")).casefold().split())
             if key:

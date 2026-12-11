@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "registry_id": "urza-oculus-global-synergy-detections",
-  "registry_version": "1.4.0",
+  "registry_version": "1.6.0",
   "detections": {
     "det-7db3f53d": {
       "selector": {
@@ -3414,20 +3414,11 @@
     },
     "role-removal-targeted": {
       "detection_type": "role.removal",
-      "description": "Targeted destroy, exile, bounce, or damage answers.",
+      "description": "Targets opposing or unrestricted creatures and permanents with destroy, exile, bounce-to-hand, or damage effects; self-creature blink is excluded.",
       "selector": {
-        "any": [
-          {
-            "field": "oracle_text",
-            "op": "matches",
-            "value": "\\b(?:destroy|exile|return)\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|permanent)\\b"
-          },
-          {
-            "field": "oracle_text",
-            "op": "matches",
-            "value": "deals?\\s+\\d+\\s+damage\\s+to\\s+target\\s+(?:creature|planeswalker)"
-          }
-        ]
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\b(?:destroy|exile)\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\s+you control)\\b|\\breturn\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)\\s+to its owner's hand\\b|\\bdeals?\\s+(?:x|[0-9]+)\\s+damage\\s+to\\s+(?:any target|target\\s+(?:creature|planeswalker))\\b"
       },
       "origin_examples": []
     },
@@ -3469,9 +3460,18 @@
       "detection_type": "role.card_advantage",
       "description": "Draws multiple cards in one effect.",
       "selector": {
-        "field": "oracle_text",
-        "op": "matches",
-        "value": "\\bdraw (?:two|three|four|five|six|seven|eight|nine|ten|\\d+) cards?\\b"
+        "any": [
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bdraw (?:two|three|four|five|six|seven|eight|nine|ten|[0-9]+) cards?\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\b(?:you|target player) draws? (?:x|[0-9]+) cards?\\b"
+          }
+        ]
       },
       "origin_examples": []
     },
@@ -3499,9 +3499,18 @@
       "detection_type": "role.ramp",
       "description": "Puts a land directly onto the battlefield.",
       "selector": {
-        "field": "oracle_text",
-        "op": "matches",
-        "value": "\\bput (?:a|one|two|another) (?:basic )?land card from your library onto the battlefield\\b"
+        "any": [
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bput (?:a|one|two|another) (?:basic )?land card from your library onto the battlefield\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bsearch your library for up to that many basic land cards?, put them onto the battlefield tapped\\b"
+          }
+        ]
       },
       "origin_examples": []
     },
@@ -3602,9 +3611,18 @@
       "detection_type": "role.finisher",
       "description": "Provides a substantial team-wide power increase.",
       "selector": {
-        "field": "oracle_text",
-        "op": "matches",
-        "value": "\\bcreatures you control get \\+\\d+/\\+\\d+ until end of turn\\b"
+        "any": [
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bcreatures you control get \\+[0-9x]+/\\+[0-9x]+ until end of turn\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bcreatures you control have base power and toughness [0-9x]+/[0-9x]+ until end of turn\\b"
+          }
+        ]
       },
       "origin_examples": []
     },
@@ -3682,7 +3700,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\breturn (?:target|up to one target|a) (?:creature|artifact|enchantment|permanent|card)(?: card)? from (?:your|a|target player's) graveyard to (?:your hand|the battlefield)\\b"
+        "value": "\\breturn target (?:creature|artifact|enchantment|nonland permanent|permanent|card)(?: card)? from your graveyard to the battlefield\\b"
       },
       "origin_examples": []
     },
@@ -3737,6 +3755,60 @@
         "value": "\\b(?:at the beginning of your upkeep, sacrifice|pay \\d+ life unless|sacrifice this permanent unless)\\b"
       },
       "origin_examples": []
+    },
+    "role-removal-conditional-debuff": {
+      "detection_type": "role.removal",
+      "description": "Applies a targeted temporary power/toughness reduction or -1/-1 counters to a creature not explicitly controlled by you.",
+      "selector": {
+        "any": [
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\b(?:up to one )?target creature(?!\\s+you control) gets -[0-9x]+/-[0-9x]+(?: until end of turn)?\\b"
+          },
+          {
+            "field": "oracle_text",
+            "op": "matches",
+            "value": "\\bput -1/-1 counters? on (?:up to one )?target creature(?!\\s+you control)\\b"
+          }
+        ]
+      }
+    },
+    "role-fixing-basic-landcycling": {
+      "detection_type": "role.fixing",
+      "description": "Basic landcycling can find a basic land and improve mana access as an alternative use.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bbasic landcycling\\b"
+      }
+    },
+    "role-token-maker-create": {
+      "detection_type": "role.token_maker",
+      "description": "Creates one or more tokens.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\bcreate(?:s)?\\b[^.\\n]{0,100}\\btoken\\b"
+      }
+    },
+    "role-interaction-tap-down": {
+      "detection_type": "role.interaction",
+      "description": "Taps a creature or prevents it from untapping, limiting its ability to participate in combat.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\btap (?:up to one )?target creature(?!\\s+you control)\\b|\\btarget creature(?!\\s+you control) doesn't untap during its controller's untap step\\b"
+      }
+    },
+    "role-card-advantage-cast-from-exile": {
+      "detection_type": "role.card_advantage",
+      "description": "Provides access to additional spells from cards exiled from a library.",
+      "selector": {
+        "field": "oracle_text",
+        "op": "matches",
+        "value": "\\byou may cast any number of spells from among them\\b"
+      }
     }
   }
 }

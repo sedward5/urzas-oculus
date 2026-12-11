@@ -131,12 +131,24 @@ jobs:
           SET_CODES: ${{ steps.acquired-sets.outputs.codes }}
         run: bash scripts/generate_predictive_artifacts.sh "$RUNNER_TEMP/predictive-artifacts" "$SET_CODES"
 
+      - name: Compare predictions with pinned 17Lands observations
+        if: needs.detect-changes.outputs.predictive == 'true'
+        env:
+          SET_CODES: ${{ steps.acquired-sets.outputs.codes }}
+        run: |
+          python3 scripts/evaluate_predictive_run.py \
+            --run-root "$RUNNER_TEMP/predictive-artifacts/runs" \
+            --set-codes "$SET_CODES" \
+            --output "$RUNNER_TEMP/predictive-artifacts/retrospective-comparison.json"
+
       - name: Upload immutable predictive run bundle
         if: needs.detect-changes.outputs.predictive == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: UrzasOculus-predictive-runs-${{ github.run_number }}
-          path: ${{ runner.temp }}/predictive-artifacts/runs/
+          path: |
+            ${{ runner.temp }}/predictive-artifacts/runs/
+            ${{ runner.temp }}/predictive-artifacts/retrospective-comparison.json
           if-no-files-found: error
           retention-days: 90
 
@@ -144,8 +156,9 @@ jobs:
         if: needs.detect-changes.outputs.predictive == 'true'
         run: |
           echo "## Predictive artifacts" >> "$GITHUB_STEP_SUMMARY"
-          echo "Generated deterministic, run-scoped predictions for every acquired set: `${{ steps.acquired-sets.outputs.codes }}`." >> "$GITHUB_STEP_SUMMARY"
-          echo "Download **UrzasOculus-predictive-runs-${{ github.run_number }}** from this workflow run to inspect the per-set manifests and prediction payloads." >> "$GITHUB_STEP_SUMMARY"
+          echo 'Generated deterministic, run-scoped predictions for every acquired set: `'"$SET_CODES"'`.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The artifact also includes `retrospective-comparison.json`, comparing v0.1 and v0.2 on the same pinned Scryfall and 17Lands observations.' >> "$GITHUB_STEP_SUMMARY"
+          echo "Download **UrzasOculus-predictive-runs-${{ github.run_number }}** from this workflow run to inspect the per-set manifests, prediction payloads, and comparison report." >> "$GITHUB_STEP_SUMMARY"
 
   package-app:
     name: Package and verify macOS app
