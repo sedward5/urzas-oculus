@@ -255,7 +255,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
         XCTAssertTrue(kataraRoles.contains(.tokenMaker))
         XCTAssertTrue(kataraRoles.contains(.finisher))
         XCTAssertTrue(try RoleDetectionEngine.evaluate(card: tyLee, registryData: registry).contains { $0.role == .interaction })
-        let momentRoles = Set(try RoleDetectionEngine.evaluate(card: moment, registryData: registry).map(\\.role))
+        let momentRoles = Set(try RoleDetectionEngine.evaluate(card: moment, registryData: registry).map(\.role))
         XCTAssertTrue(momentRoles.contains(.removal))
         XCTAssertTrue(momentRoles.contains(.recursion))
         XCTAssertTrue(try RoleDetectionEngine.evaluate(card: capstone, registryData: registry).contains { $0.role == .cardAdvantage })
