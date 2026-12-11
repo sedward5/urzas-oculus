@@ -3418,7 +3418,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\b(?:destroy|exile)\\\\s+(?:up to\\\\s+)?target\\\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\\\s+you control)\\\\b|\\\\breturn\\\\s+(?:up to\\\\s+)?target\\\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)\\\\s+to its owner's hand\\\\b|\\\\bdeals?\\\\s+(?:x|[0-9]+)\\\\s+damage\\\\s+to\\\\s+(?:any target|target\\\\s+(?:creature|planeswalker))\\\\b"
+        "value": "\\b(?:destroy|exile)\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)(?!\\s+you control)\\b|\\breturn\\s+(?:up to\\s+)?target\\s+(?:creature|planeswalker|artifact|enchantment|nonland permanent|permanent)\\s+to its owner's hand\\b|\\bdeals?\\s+(?:x|[0-9]+)\\s+damage\\s+to\\s+(?:any target|target\\s+(?:creature|planeswalker))\\b"
       },
       "origin_examples": []
     },
@@ -3464,12 +3464,12 @@
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\bdraw (?:two|three|four|five|six|seven|eight|nine|ten|[0-9]+) cards?\\\\b"
+            "value": "\\bdraw (?:two|three|four|five|six|seven|eight|nine|ten|[0-9]+) cards?\\b"
           },
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\b(?:you|target player) draws? (?:x|[0-9]+) cards?\\\\b"
+            "value": "\\b(?:you|target player) draws? (?:x|[0-9]+) cards?\\b"
           }
         ]
       },
@@ -3503,12 +3503,12 @@
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\bput (?:a|one|two|another) (?:basic )?land card from your library onto the battlefield\\\\b"
+            "value": "\\bput (?:a|one|two|another) (?:basic )?land card from your library onto the battlefield\\b"
           },
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\bsearch your library for up to that many basic land cards?, put them onto the battlefield tapped\\\\b"
+            "value": "\\bsearch your library for up to that many basic land cards?, put them onto the battlefield tapped\\b"
           }
         ]
       },
@@ -3615,12 +3615,12 @@
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\bcreatures you control get \\\\+[0-9x]+/\\\\+[0-9x]+ until end of turn\\\\b"
+            "value": "\\bcreatures you control get \\+[0-9x]+/\\+[0-9x]+ until end of turn\\b"
           },
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\bcreatures you control have base power and toughness [0-9x]+/[0-9x]+ until end of turn\\\\b"
+            "value": "\\bcreatures you control have base power and toughness [0-9x]+/[0-9x]+ until end of turn\\b"
           }
         ]
       },
@@ -3700,7 +3700,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\breturn target (?:creature|artifact|enchantment|nonland permanent|permanent|card)(?: card)? from your graveyard to the battlefield\\\\b"
+        "value": "\\breturn target (?:creature|artifact|enchantment|nonland permanent|permanent|card)(?: card)? from your graveyard to the battlefield\\b"
       },
       "origin_examples": []
     },
@@ -3764,12 +3764,12 @@
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\b(?:up to one )?target creature(?!\\\\s+you control) gets -[0-9x]+/-[0-9x]+(?: until end of turn)?\\\\b"
+            "value": "\\b(?:up to one )?target creature(?!\\s+you control) gets -[0-9x]+/-[0-9x]+(?: until end of turn)?\\b"
           },
           {
             "field": "oracle_text",
             "op": "matches",
-            "value": "\\\\bput -1/-1 counters? on (?:up to one )?target creature(?!\\\\s+you control)\\\\b"
+            "value": "\\bput -1/-1 counters? on (?:up to one )?target creature(?!\\s+you control)\\b"
           }
         ]
       }
@@ -3789,7 +3789,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\bcreate(?:s)?\\\\b[^.\\\\n]{0,100}\\\\btoken\\\\b"
+        "value": "\\bcreate(?:s)?\\b[^.\\n]{0,100}\\btoken\\b"
       }
     },
     "role-interaction-tap-down": {
@@ -3798,7 +3798,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\btap (?:up to one )?target creature\\\\b|\\\\btarget creature doesn't untap during its controller's untap step\\\\b"
+        "value": "\\btap (?:up to one )?target creature(?!\\s+you control)\\b|\\btarget creature(?!\\s+you control) doesn't untap during its controller's untap step\\b"
       }
     },
     "role-card-advantage-cast-from-exile": {
@@ -3807,7 +3807,7 @@
       "selector": {
         "field": "oracle_text",
         "op": "matches",
-        "value": "\\\\byou may cast any number of spells from among them\\\\b"
+        "value": "\\byou may cast any number of spells from among them\\b"
       }
     }
   }
