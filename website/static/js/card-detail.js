@@ -45,7 +45,7 @@
     return `<section class="card-hud-section ${className}"><h3>${esc(titleText)}</h3>${inner}</section>`;
   }
 
-  function predictivePanel(score, models) {
+  function predictivePanel(score, models, grades) {
     const p = score?.predictive;
     if (!p) return section("Oculus Pick Index", '<p class="card-hud-muted">No predictive score is available for this printing.</p>');
     const dimensions = [
@@ -63,7 +63,7 @@
     return section("Oculus Pick Index", `<div class="card-hud-grade"><strong>${esc(grades.oculus || "—")}</strong><span>Pick Index grade</span><small>Index ${number(grades.oculusIndex)} · ${grades.oculusPercentile == null ? "—" : number(grades.oculusPercentile) + "th percentile"}</small></div><p class="card-hud-muted">Model ${esc(p.modelVersion || models?.predictive?.modelVersion || "version unavailable")}${models?.predictive?.cutoff ? " · cutoff " + esc(models.predictive.cutoff) : ""}</p><dl class="card-hud-metrics">${rows}</dl>${roles}${fits}${limitations}`);
   }
 
-  function observedPanel(score, models) {
+  function observedPanel(score, models, grades) {
     const o = score?.observed;
     if (!o || !Object.keys(o).length) return section("17Lands Pick Index", '<p class="card-hud-muted">No 17Lands observation is available for this card in this draft environment.</p>');
     const metricLabels = {
@@ -117,8 +117,8 @@
         <div class="card-hud-identity"><p class="card-hud-meta">${metadata.map(esc).join(" · ")}</p>${cardText}${faceText}${card.scryfallURI ? `<a class="card-hud-external" href="${esc(card.scryfallURI)}" target="_blank" rel="noopener noreferrer">Open on Scryfall ↗</a>` : ""}</div>
       </div>
       <div class="card-hud-score-grid">
-        ${predictivePanel(score, payload.models)}
-        ${observedPanel(score, payload.models)}
+        ${predictivePanel(score, payload.models, grades)}
+        ${observedPanel(score, payload.models, grades)}
       </div>
       ${detectionPanel(card.matches || [])}
     `;
