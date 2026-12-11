@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Frozen retrospective comparison. Values are calculated from the same 1,218 paired cards in five sets; correlation for v0.1 is estimated from the rounded per-set values in the published baseline.",
+  "description": "Frozen retrospective comparison. Values are calculated from the same 1,218 paired cards in five sets using the evaluator's full-precision output.",
   "population": {
     "paired_cards": 1218,
     "sets": [
@@ -20,8 +20,8 @@
     "v0_1": {
       "within_5_percent": 12.64,
       "within_10_percent": 22.17,
-      "mean_absolute_rank_gap": 30.9,
-      "weighted_mean_set_spearman_estimate": 10.11
+      "mean_absolute_rank_gap": 30.88,
+      "weighted_mean_set_spearman_estimate": 10.12
     },
     "v0_2": {
       "within_5_percent": 12.56,
