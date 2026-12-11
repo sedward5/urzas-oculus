@@ -112,7 +112,7 @@ The examples have meaningful sample sizes: Fractal Mascot had 27,332 GIH copies,
 
 The disagreement pattern is especially useful. We still underrate creatures that have useful text beyond their printed body, while some multi-role or modal cards receive too much credit for capability without enough attention to restrictions and costs. The new conditional-removal detector and wider creature-body neutral band address part of the first problem. Detection-backed synergy and downside adjustments address part of the second.
 
-These are targeted hypotheses, not proof that the revised rules will fix each card. The v0.2 rerun will tell us whether the changes help the same paired population.
+These are targeted hypotheses, not proof that the revised rules will fix each card. The same-input v0.2 rerun below tests whether the changes help the same paired population.
 
 **We ran v0.2 before merging, against the same pinned Scryfall inputs and the same 17Lands observation snapshots.** The comparison paired 1,218 cards across ECL, HOB, SOS, TDM, and TLA. Both model versions were ranked within each set before comparing them with raw Game-in-Hand win rate.
 
@@ -167,4 +167,4 @@ The point is not to make every card look good on paper. It is to get better at k
 
 ---
 
-*Scoring model: predictive-rules-0.2.0. Frozen comparison baseline: predictive-rules-0.1.0; 17Lands public PremierDraft, user group all; raw GIH is the primary outcome. Review status reflects the analysis inputs, not runtime score discounts. V0.2 improvement remains unmeasured until the new prediction artifacts are generated against the same snapshots.*
+*Scoring model: predictive-rules-0.2.0. Frozen comparison baseline: predictive-rules-0.1.0; 17Lands public PremierDraft, user group all; raw GIH is the primary outcome. Review status reflects the analysis inputs, not runtime score discounts. V0.2 was evaluated against the same Scryfall source hashes and 17Lands observation snapshots as the frozen v0.1.0 baseline. Overall correlation for v0.1.0 is estimated from the rounded per-set values shown above.*
