@@ -32,7 +32,13 @@ class CardDetailIndexTests(unittest.TestCase):
                         "roleValue": {"value": 3, "confidence": "low"},
                         "synergyPotential": {"value": 2, "confidence": "low"},
                         "contextSensitivity": {"value": 4, "confidence": "medium"},
-                        "roles": ["ramp"]
+                        "roles": ["ramp"],
+                        "modelVersion": "predictive-rules-0.2.0",
+                        "detectionMatches": [
+                            {"detectionID": "role-fixing-any-color", "detectionType": "role.fixing", "description": "Fixing any color"},
+                            {"detectionID": "downside-additional-cost-sacrifice", "detectionType": "downside", "description": "Additional sacrifice cost"},
+                            {"detectionID": "det-token-enabler", "detectionType": "synergy", "description": "Token enabler"}
+                        ]
                     }, "observed": {"regularizedGIHWinRate": 0.57, "gamesInHandCount": 100}},
                     {"printingID": "card-2", "predictive": {
                         "baselinePower": {"value": 2}, "roleValue": {"value": 2}, "synergyPotential": {"value": 2}
@@ -104,6 +110,13 @@ class CardDetailIndexTests(unittest.TestCase):
             self.assertEqual(synergy["scoreAfter"], 3)
             self.assertEqual(synergy["scoreDelta"], 2)
             self.assertEqual(synergy["archetype"], "Token Makers")
+            self.assertEqual(synergy["modelImpact"], "Also contributes to synergy potential")
+            role = next(match for match in card["matches"] if match["type"] == "role.fixing")
+            self.assertEqual(role["category"], "predictive")
+            self.assertEqual(role["impact"], "Contributes to role value")
+            downside = next(match for match in card["matches"] if match["type"] == "downside")
+            self.assertEqual(downside["category"], "predictive")
+            self.assertEqual(downside["impact"], "Adjusts role value and context sensitivity")
             self.assertTrue(all(match["scoreDelta"] == 0 for match in card["matches"] if match["type"] != "synergy"))
             self.assertEqual(lookup["cards"]["example card"][0]["id"], "card-1")
             self.assertEqual(outputs["ABC"]["models"]["predictive"]["modelVersion"], "test-0.1")

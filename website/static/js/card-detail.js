@@ -87,12 +87,16 @@
   }
 
   function detectionPanel(matches) {
-    const impactFor = item => Number(item.scoreDelta) > 0
-      ? "Archetype score " + item.scoreBefore + " → " + item.scoreAfter + " (+" + item.scoreDelta + ")"
-      : item.impact || "Detected; no scoring impact recorded";
-    if (!matches?.length) return section("Detection evidence", '<p class="card-hud-muted">No reviewed archetype, role, or downside detections match this card in this format.</p>');
+    const impactFor = item => {
+      const base = Number(item.scoreDelta) > 0
+        ? "Archetype score " + item.scoreBefore + " → " + item.scoreAfter + " (+" + item.scoreDelta + ")"
+        : item.impact || "Detected; no scoring impact recorded";
+      return item.modelImpact ? base + " · " + item.modelImpact : base;
+    };
+    if (!matches?.length) return section("Detection evidence", '<p class="card-hud-muted">No scoring-model, archetype, role, or downside detections match this card in this format.</p>');
     const groups = [
       ["Archetype and synergy", matches.filter(item => item.category === "archetype")],
+      ["Scoring model", matches.filter(item => item.category === "predictive")],
       ["Cost and context notes", matches.filter(item => item.category === "annotation")],
       ["Functional roles", matches.filter(item => item.type?.startsWith("role."))],
       ["Downside", matches.filter(item => item.type === "downside")]
