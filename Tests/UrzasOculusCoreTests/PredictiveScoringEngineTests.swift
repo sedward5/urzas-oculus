@@ -24,7 +24,7 @@ final class PredictiveScoringEngineTests: XCTestCase {
         let score = PredictiveScoringEngine.evaluate(card: card, relationships: [reviewed, unreviewed], roleDetections: [])
         XCTAssertEqual(score.archetypeFits.map(\.archetypeID), ["goblins"])
         XCTAssertEqual(score.archetypeFits.first?.value, 4)
-        XCTAssertEqual(score.synergyPotential.value, 3)
+        XCTAssertEqual(score.synergyPotential.value, 2)
     }
 
     func testNormalCreatureStatsContributeToBaselinePower() {
@@ -158,6 +158,25 @@ final class PredictiveScoringEngineTests: XCTestCase {
         let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: [])
         XCTAssertEqual(score.baselinePower.value, 3)
         XCTAssertTrue(score.baselinePower.featureIDs.contains("creature.body-neutral-band"))
+    }
+
+    func testEvaluateAllReturnsRoleSynergyAndDownsideEvidence() throws {
+        let card = CardRecord(
+            id: "all-detections", name: "Detection Fixture", setCode: "TRK",
+            oracleText: "Destroy target creature. Create a token. As an additional cost to cast this spell, discard a card."
+        )
+        let registry = Data(#"{"schema_version":2,"detections":{
+          "role-removal":{"detection_type":"role.removal","selector":{"field":"oracle_text","op":"contains","value":"destroy target creature"}},
+          "synergy-token":{"detection_type":"synergy","selector":{"field":"oracle_text","op":"contains","value":"create a token"}},
+          "downside-discard":{"detection_type":"downside","selector":{"field":"oracle_text","op":"contains","value":"as an additional cost to cast this spell, discard"}}
+        }}"#.utf8)
+        let all = try RoleDetectionEngine.evaluateAll(card: card, registryData: registry)
+        XCTAssertEqual(Set(all.map(\.detectionType)), ["role.removal", "synergy", "downside"])
+        let roles = try RoleDetectionEngine.evaluate(card: card, registryData: registry)
+        let score = PredictiveScoringEngine.evaluate(card: card, roleDetections: roles, detectionMatches: all)
+        XCTAssertEqual(score.detectionMatches, all)
+        XCTAssertEqual(score.synergyPotential.value, 3)
+        XCTAssertEqual(score.roleValue.value, 2)
     }
 
 }

@@ -59,12 +59,14 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
     public let contextSensitivity: PredictiveDimensionScore
     public let roles: [CardRole]
     public let roleDetections: [RoleDetectionMatch]
+    public let detectionMatches: [CardDetectionMatch]
     public let limitations: [String]
 
     public init(id: String, oracleID: String?, cardName: String, setCode: String, modelVersion: String,
                 baselinePower: PredictiveDimensionScore, roleValue: PredictiveDimensionScore,
                 synergyPotential: PredictiveDimensionScore, archetypeFits: [PredictiveArchetypeFit],
-                contextSensitivity: PredictiveDimensionScore, roles: [CardRole], roleDetections: [RoleDetectionMatch] = [], limitations: [String]) {
+                contextSensitivity: PredictiveDimensionScore, roles: [CardRole], roleDetections: [RoleDetectionMatch] = [],
+                detectionMatches: [CardDetectionMatch] = [], limitations: [String]) {
         self.id = id
         self.oracleID = oracleID
         self.cardName = cardName
@@ -77,12 +79,13 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
         self.contextSensitivity = contextSensitivity
         self.roles = roles
         self.roleDetections = roleDetections
+        self.detectionMatches = detectionMatches
         self.limitations = limitations
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, oracleID, cardName, setCode, modelVersion, baselinePower, roleValue
-        case synergyPotential, archetypeFits, contextSensitivity, roles, roleDetections, limitations
+        case synergyPotential, archetypeFits, contextSensitivity, roles, roleDetections, detectionMatches, limitations
     }
 
     /// Older 0.1.x artifacts predate roleDetections; decode them with an empty evidence list.
@@ -100,6 +103,7 @@ public struct PredictiveCardScore: Codable, Equatable, Sendable, Identifiable {
         contextSensitivity = try container.decode(PredictiveDimensionScore.self, forKey: .contextSensitivity)
         roles = try container.decode([CardRole].self, forKey: .roles)
         roleDetections = try container.decodeIfPresent([RoleDetectionMatch].self, forKey: .roleDetections) ?? []
+        detectionMatches = try container.decodeIfPresent([CardDetectionMatch].self, forKey: .detectionMatches) ?? []
         limitations = try container.decode([String].self, forKey: .limitations)
     }
 }
@@ -228,6 +232,7 @@ public enum PredictiveScoringEngine {
             contextSensitivity: PredictiveDimensionScore(value: contextValue, confidence: .low, rationale: contextRationale, featureIDs: contextFeatures),
             roles: roles,
             roleDetections: roleDetections,
+            detectionMatches: detectionMatches,
             limitations: [
                 "Experimental rule model; ordinal dimensions are not a pick score or probability.",
                 "Creature body benchmark is intentionally simple and does not understand combat math or format-specific removal.",
