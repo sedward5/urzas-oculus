@@ -36,9 +36,15 @@ SOS and TLA currently meet that stronger review standard. Their results receive 
 
 HOB, ECL, and TDM also have paired observations, but their archetype detection reviews remain preliminary. They are still useful for finding possible problems and testing whether a rule generalizes. They should not outweigh a pattern that appears in a fully reviewed set.
 
+The difference is more than a status flag. In SOS and TLA, human review checked the archetype plans against the actual card interactions: which cards enable a strategy, which cards pay it off, where a mechanic is only a cost or condition, and where modal choices must remain alternatives. That review also helped us avoid treating a shared keyword or a passing rules-text reference as synergy.
+
+For the broader catalog, we moved away from treating every set's detector as an isolated one-off. Common patterns now live in a shared global detection registry, so the same underlying mechanic can be recognized consistently and reused where it applies. We also added regular-expression matching alongside simpler text selectors. Regex lets a detector recognize meaningful wording variations without maintaining a long list of near-identical phrases. The set and archetype origin remains attached as provenance, so a shared definition does not mean every mechanic is indiscriminately applied to every format.
+
+The preliminary sets have not had the same depth of human validation of their archetype strategies and detector relationships. Their detections can still contribute to the model, but we treat their results as weaker evidence when evaluating whether a scoring rule reflects the intended Limited interactions. Human review is important because broader matching only helps when the underlying interaction is correct; regex can recognize more wording, but it cannot decide whether that wording represents useful synergy.
+
 TRK has a completed archetype review, but it is not part of this paired 17Lands comparison. It can inform mechanics and detection design, not observed agreement.
 
-The final scoring engine does not apply a review-status discount to an individual detection. Once a detector is in the published registry, its match is used at face value. Review maturity affects our confidence during model analysis, not runtime arithmetic. Archetype fit is now populated from set-scoped detector origins and their enabler, support, and payoff roles; it still cannot know whether a draft actually assembled that archetype. Synergy detectors are still scoped to their originating set; this prevents unrelated set mechanics from being applied cross-format.
+The final scoring engine does not apply a review-status discount to an individual detection. Once a detector is in the published registry, its match is used at face value. Review maturity affects our confidence during model analysis, not runtime arithmetic. Archetype fit is populated from matched detector origins and their enabler, support, and payoff roles; it still cannot know whether a draft actually assembled that archetype. The shared registry provides common detector definitions, while origin metadata preserves the set context that makes those signals relevant.
 
 ## What v0.2 changes
 
@@ -93,7 +99,8 @@ Across all five sets:
 
 - 154 cards landed within five percentile points of their 17Lands rank.
 - 270 landed within ten percentile points.
-- Mean absolute rank difference was 30.9 percentile points.
+- Mean absolute rank difference was 30.88 percentile points.
+- The card-count-weighted mean set Spearman correlation was 0.1012.
 
 The best overall correlation came from TDM, but its detection review is preliminary. It is a useful signal, not the strongest evidence for deciding what a fully reviewed model should do.
 
@@ -118,7 +125,11 @@ These are targeted hypotheses, not proof that the revised rules will fix each ca
 
 The fully reviewed SOS and TLA population contains 513 paired cards. On that higher-confidence subset, v0.2 improved every aggregate measure reported by the evaluator: within-five-percentile agreement rose by 0.78 percentage points, within-ten agreement rose by 1.75 points, mean absolute rank gap fell by 1.87 points, and the card-count-weighted mean set Spearman correlation increased by 0.0976.
 
-Across all five paired sets, the result is more mixed. Within-five agreement slipped from 12.64% to 12.56% (a 0.08-point regression). Within-ten agreement rose from 22.17% to 23.56% (+1.40 points), mean absolute rank gap fell from 30.90 to 29.77 points, and weighted mean set Spearman correlation increased from 0.1011 to 0.1648. Preliminary sets remain useful diagnostics, but they should not outweigh the reviewed SOS/TLA result when judging this iteration.
+Across all five paired sets, the result is more mixed. Within-five agreement slipped from 12.64% to 12.56% (a 0.08-point regression). Within-ten agreement rose from 22.17% to 23.56% (+1.39 points), mean absolute rank gap fell from 30.88 to 29.77 points, and weighted mean set Spearman correlation increased from 0.1012 to 0.1648.
+
+The contrast between review groups is encouraging, though it is not proof of causation. The reviewed SOS/TLA group gained 0.0976 in weighted mean set Spearman correlation. The preliminary ECL/HOB/TDM group gained 0.0389—about 40% as much. The reviewed group also improved across all four aggregate measures, while the preliminary group improved in within-ten agreement and correlation but regressed in within-five agreement. Its mean rank gap improved only slightly.
+
+There are important exceptions. ECL, despite being preliminary, had the largest per-set correlation gain. TDM regressed on correlation and mean rank gap. We have only two reviewed sets and three preliminary sets, so this is a useful association to investigate, not evidence that review depth alone caused the difference. The stronger reviewed-set result supports giving human-validated archetype work more weight when we analyze the model, while continuing to use preliminary sets to find regressions and test generalization.
 
 These are retrospective comparisons, not proof that every card got better. The full report preserves per-set results and the largest individual disagreements so we can inspect regressions rather than hide them.
 
@@ -167,4 +178,4 @@ The point is not to make every card look good on paper. It is to get better at k
 
 ---
 
-*Scoring model: predictive-rules-0.2.0. Frozen comparison baseline: predictive-rules-0.1.0; 17Lands public PremierDraft, user group all; raw GIH is the primary outcome. Review status reflects the analysis inputs, not runtime score discounts. V0.2 was evaluated against the same Scryfall source hashes and 17Lands observation snapshots as the frozen v0.1.0 baseline. Overall correlation for v0.1.0 is estimated from the rounded per-set values shown above.*
+*Scoring model: predictive-rules-0.2.0. Frozen comparison baseline: predictive-rules-0.1.0; 17Lands public PremierDraft, user group all; raw GIH is the primary outcome. Review status reflects the analysis inputs, not runtime score discounts. V0.2 was evaluated against the same Scryfall source hashes and 17Lands observation snapshots as the frozen v0.1.0 baseline. Weighted correlation and rank-gap figures use the evaluator's full-precision comparison output.*
