@@ -1,4 +1,5 @@
 import sys, unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch, MagicMock
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -169,7 +170,7 @@ class CatalogTests(unittest.TestCase):
         from unittest.mock import patch
         import json
         scryfall={"data":[{"code":"TRK","name":"Star Trek","set_type":"expansion",
-            "released_at":"2026-11-20","digital":False,"card_count":311}]}
+            "released_at":(datetime.now(timezone.utc).date() - timedelta(days=7)).isoformat(),"digital":False,"card_count":311}]}
         def fake_fetch(url, timeout=90):
             if url==set_catalog.SETS_API:
                 return json.dumps(scryfall).encode()
@@ -195,7 +196,7 @@ class CatalogTests(unittest.TestCase):
         from unittest.mock import patch
         import json
         scryfall={"data":[{"code":"TRK","name":"Star Trek","set_type":"expansion",
-            "released_at":"2026-11-20","digital":False,"card_count":311}]}
+            "released_at":(datetime.now(timezone.utc).date() - timedelta(days=7)).isoformat(),"digital":False,"card_count":311}]}
         def fake_fetch(url, timeout=90):
             if url==set_catalog.SETS_API: return json.dumps(scryfall).encode()
             if url==set_catalog.LANDS: raise TimeoutError("listing timed out")
@@ -217,7 +218,7 @@ class CatalogTests(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from unittest.mock import patch
         scryfall = {"data": [{"code": "TRK", "name": "Star Trek", "set_type": "expansion",
-            "released_at": "2026-11-20", "digital": False, "card_count": 311}]}
+            "released_at": (datetime.now(timezone.utc).date() - timedelta(days=7)).isoformat(), "digital": False, "card_count": 311}]}
         html = """<table><tr><td>TRK</td><td>PremierDraft</td><td>2026-12-04</td>
         <td><a href="https://17lands-public.s3.amazonaws.com/analysis_data/draft_data/draft_data_public.TRK.PremierDraft.csv.gz">draft</a></td>
         </tr></table>"""

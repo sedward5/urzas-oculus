@@ -27,7 +27,16 @@ Provide an image URL from reviewed card metadata:
 {{< card name="Example Card" image="https://cards.scryfall.io/normal/front/..." >}}
 ```
 
-The preview appears on hover for pointer users and can be opened by tapping the name on touch devices. An image URL is explicit because a card name alone is not a stable image identifier; later catalog enrichment should supply the verified Scryfall image URI.
+The preview appears on hover for pointer users. Clicking or tapping the name opens the shared Card Detail HUD. The HUD shows the full card face, both independent score models and their grades, and all matching archetype/synergy, functional-role, and downside detections. Each match identifies whether it changes an archetype score; metadata-only matches are explicitly marked as having no scoring effect.
+
+Pass a set code when the card name appears in more than one draft format, or when you want a specific format's grades and detections. An optional Scryfall printing ID (`id`) selects an exact printing:
+
+```text
+{{< card name="Example Card" set="ECL" id="scryfall-printing-id" image="https://cards.scryfall.io/normal/front/..." >}}
+{{< card-image name="Example Card" set="ECL" id="scryfall-printing-id" src="https://cards.scryfall.io/normal/front/..." >}}
+```
+
+A unique card name can be resolved automatically. If a name appears in multiple acquired formats, the HUD asks which format to inspect.
 
 ## Image provenance
 
