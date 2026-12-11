@@ -29,6 +29,7 @@ on:
       - 'scripts/test_build_detection_catalog.py'
       - 'scripts/build_card_detail_index.py'
       - 'scripts/test_build_card_detail_index.py'
+      - 'scripts/test_card_detail_js.js'
       - '.github/workflows/website-ci.yml'
   workflow_dispatch:
 

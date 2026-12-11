@@ -86,7 +86,7 @@ function harness({ set = "", fetchImpl }) {
   assert.match(explicitSetFailure.content.innerHTML, /HTTP 404/);
   assert.doesNotMatch(explicitSetFailure.content.innerHTML, /add.*set.*shortcode/i);
 
-  process.stdout.write("Card detail browser-runtime smoke tests passed.\\n");
+  process.stdout.write("Card detail browser-runtime smoke tests passed.\n");
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
