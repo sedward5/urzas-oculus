@@ -2,7 +2,7 @@
   "schema_version": 1,
   "set_code": "TRK",
   "event_type": "PremierDraft",
-  "generated_at": "2026-12-11T18:38:30.576869+00:00",
+  "generated_at": "2026-12-12T04:17:17.705973+00:00",
   "archives": {
     "draft": {
       "url": "https://data.17landscapes.com/analysis_data/draft_data/draft_data_public.TRK.PremierDraft.csv.gz",

@@ -1,6 +1,6 @@
 {
   "set_code": "TRK",
-  "retrieved_at": "2026-12-11T18:38:30.576869+00:00",
+  "retrieved_at": "2026-12-12T04:17:17.705973+00:00",
   "source": "https://api.scryfall.com/cards/search",
   "cards": [
     {
@@ -121,7 +121,7 @@
       "penny_rank": 2343,
       "prices": {
         "usd": "0.21",
-        "usd_foil": "0.31",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.15",
@@ -421,7 +421,7 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.56",
+        "usd": "0.65",
         "usd_foil": "0.80",
         "usd_etched": null,
         "eur": "0.61",
@@ -581,8 +581,8 @@
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.32",
+        "usd": "0.21",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.13",
@@ -722,8 +722,8 @@
       ],
       "edhrec_rank": 18087,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.32",
+        "usd": "0.30",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.23",
@@ -885,7 +885,7 @@
       ],
       "edhrec_rank": 23183,
       "prices": {
-        "usd": "0.39",
+        "usd": "0.40",
         "usd_foil": "0.50",
         "usd_etched": null,
         "eur": "0.23",
@@ -1043,8 +1043,8 @@
       ],
       "edhrec_rank": 15349,
       "prices": {
-        "usd": "9.18",
-        "usd_foil": "9.99",
+        "usd": "9.08",
+        "usd_foil": "10.03",
         "usd_etched": null,
         "eur": "7.94",
         "eur_foil": "8.41",
@@ -1319,8 +1319,8 @@
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.32",
+        "usd": "0.32",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.19",
         "eur_foil": "0.25",
@@ -1480,8 +1480,8 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.37",
+        "usd": "0.30",
+        "usd_foil": "0.36",
         "usd_etched": null,
         "eur": "0.15",
         "eur_foil": "0.29",
@@ -1625,8 +1625,8 @@
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.76",
-        "usd_foil": "1.46",
+        "usd": "0.73",
+        "usd_foil": "1.42",
         "usd_etched": null,
         "eur": "0.77",
         "eur_foil": "1.08",
@@ -1764,7 +1764,7 @@
       "edhrec_rank": 28634,
       "prices": {
         "usd": "0.06",
-        "usd_foil": "0.15",
+        "usd_foil": "0.16",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.10",
@@ -1903,8 +1903,8 @@
       ],
       "edhrec_rank": 14940,
       "prices": {
-        "usd": "9.52",
-        "usd_foil": "10.64",
+        "usd": "9.86",
+        "usd_foil": "10.68",
         "usd_etched": null,
         "eur": "9.73",
         "eur_foil": "10.52",
@@ -2044,7 +2044,7 @@
       ],
       "edhrec_rank": 20782,
       "prices": {
-        "usd": "0.25",
+        "usd": "0.27",
         "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.12",
@@ -2337,7 +2337,7 @@
       ],
       "edhrec_rank": 22238,
       "prices": {
-        "usd": "0.64",
+        "usd": "0.61",
         "usd_foil": "0.92",
         "usd_etched": null,
         "eur": "0.68",
@@ -2616,8 +2616,8 @@
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "4.87",
-        "usd_foil": "4.61",
+        "usd": "5.26",
+        "usd_foil": "4.72",
         "usd_etched": null,
         "eur": "0.97",
         "eur_foil": "1.31",
@@ -2896,7 +2896,7 @@
       "edhrec_rank": 29722,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.27",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.21",
@@ -3039,8 +3039,8 @@
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.23",
+        "usd": "0.15",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.11",
         "eur_foil": "0.06",
@@ -3332,8 +3332,8 @@
       ],
       "edhrec_rank": 28179,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.32",
+        "usd": "0.20",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.18",
@@ -3611,7 +3611,7 @@
       ],
       "edhrec_rank": 14788,
       "prices": {
-        "usd": "4.04",
+        "usd": "4.07",
         "usd_foil": "6.13",
         "usd_etched": null,
         "eur": "3.24",
@@ -3753,8 +3753,8 @@
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.28",
+        "usd": "0.19",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.22",
@@ -3891,8 +3891,8 @@
       ],
       "edhrec_rank": 18835,
       "prices": {
-        "usd": "0.42",
-        "usd_foil": "0.58",
+        "usd": "0.40",
+        "usd_foil": "0.60",
         "usd_etched": null,
         "eur": "0.27",
         "eur_foil": "0.48",
@@ -4308,8 +4308,8 @@
       ],
       "edhrec_rank": 13675,
       "prices": {
-        "usd": "2.52",
-        "usd_foil": "4.29",
+        "usd": "2.73",
+        "usd_foil": "3.85",
         "usd_etched": null,
         "eur": "1.76",
         "eur_foil": "2.34",
@@ -5000,7 +5000,7 @@
       "edhrec_rank": 18859,
       "prices": {
         "usd": "0.22",
-        "usd_foil": "0.31",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.19",
@@ -5136,7 +5136,7 @@
       "edhrec_rank": 30369,
       "prices": {
         "usd": "0.06",
-        "usd_foil": "0.10",
+        "usd_foil": "0.08",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.21",
@@ -5277,8 +5277,8 @@
       ],
       "edhrec_rank": 23799,
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.40",
+        "usd": "0.30",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.20",
@@ -5555,7 +5555,7 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.25",
+        "usd": "0.27",
         "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.12",
@@ -5851,12 +5851,12 @@
       ],
       "edhrec_rank": 17440,
       "prices": {
-        "usd": "1.08",
+        "usd": "1.19",
         "usd_foil": "1.31",
         "usd_etched": null,
         "eur": "0.55",
         "eur_foil": "0.62",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTroubling%2BTribbles",
@@ -6150,7 +6150,7 @@
       ],
       "edhrec_rank": 16129,
       "prices": {
-        "usd": "2.40",
+        "usd": "2.46",
         "usd_foil": "3.99",
         "usd_etched": null,
         "eur": "2.40",
@@ -6295,8 +6295,8 @@
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.35",
+        "usd": "0.24",
+        "usd_foil": "0.36",
         "usd_etched": null,
         "eur": "0.14",
         "eur_foil": "0.25",
@@ -6437,7 +6437,7 @@
       },
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.19",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.09",
@@ -6578,8 +6578,8 @@
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "3.72",
-        "usd_foil": "7.17",
+        "usd": "3.68",
+        "usd_foil": "6.93",
         "usd_etched": null,
         "eur": "5.66",
         "eur_foil": "8.20",
@@ -7018,7 +7018,7 @@
       "edhrec_rank": 29803,
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.21",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.15",
@@ -7293,7 +7293,7 @@
       "edhrec_rank": 19454,
       "penny_rank": 3379,
       "prices": {
-        "usd": "0.16",
+        "usd": "0.17",
         "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.08",
@@ -7432,7 +7432,7 @@
       ],
       "edhrec_rank": 20229,
       "prices": {
-        "usd": "0.26",
+        "usd": "0.27",
         "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.14",
@@ -7705,7 +7705,7 @@
       ],
       "edhrec_rank": 17096,
       "prices": {
-        "usd": "0.32",
+        "usd": "0.31",
         "usd_foil": "0.37",
         "usd_etched": null,
         "eur": "0.17",
@@ -7985,7 +7985,7 @@
       },
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.25",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.11",
@@ -8130,7 +8130,7 @@
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "1.03",
+        "usd": "1.02",
         "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.14",
@@ -8275,8 +8275,8 @@
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.33",
+        "usd": "0.22",
+        "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.16",
@@ -8414,7 +8414,7 @@
       "edhrec_rank": 22262,
       "penny_rank": 3562,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.17",
         "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.09",
@@ -8706,7 +8706,7 @@
       "edhrec_rank": 25523,
       "prices": {
         "usd": "0.27",
-        "usd_foil": "0.34",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.17",
         "eur_foil": "0.36",
@@ -8841,7 +8841,7 @@
       ],
       "edhrec_rank": 26150,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.19",
         "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.11",
@@ -8982,8 +8982,8 @@
       ],
       "edhrec_rank": 23408,
       "prices": {
-        "usd": "0.43",
-        "usd_foil": "0.55",
+        "usd": "0.38",
+        "usd_foil": "0.50",
         "usd_etched": null,
         "eur": "0.25",
         "eur_foil": "0.47",
@@ -9266,7 +9266,7 @@
       ],
       "edhrec_rank": 26773,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.22",
         "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.03",
@@ -9854,12 +9854,12 @@
       ],
       "edhrec_rank": 18507,
       "prices": {
-        "usd": "3.89",
-        "usd_foil": "4.47",
+        "usd": "3.87",
+        "usd_foil": "4.62",
         "usd_etched": null,
         "eur": "5.19",
         "eur_foil": "5.52",
-        "tix": "0.08"
+        "tix": "0.07"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DLieutenant%2BCommander%2BData",
@@ -9994,8 +9994,8 @@
       ],
       "edhrec_rank": 17160,
       "prices": {
-        "usd": "0.42",
-        "usd_foil": "0.48",
+        "usd": "0.40",
+        "usd_foil": "0.47",
         "usd_etched": null,
         "eur": "0.29",
         "eur_foil": "0.51",
@@ -10145,8 +10145,8 @@
       ],
       "edhrec_rank": 21422,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.27",
+        "usd": "0.19",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.18",
@@ -10286,7 +10286,7 @@
       "penny_rank": 5552,
       "prices": {
         "usd": "0.16",
-        "usd_foil": "0.19",
+        "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.10",
@@ -10565,7 +10565,7 @@
       ],
       "edhrec_rank": 13202,
       "prices": {
-        "usd": "20.84",
+        "usd": "20.48",
         "usd_foil": "19.86",
         "usd_etched": null,
         "eur": "11.22",
@@ -10709,11 +10709,11 @@
       "edhrec_rank": 21855,
       "prices": {
         "usd": "0.33",
-        "usd_foil": "0.42",
+        "usd_foil": "0.43",
         "usd_etched": null,
         "eur": "0.26",
         "eur_foil": "0.38",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DNyota%2BUhura%252C%2BCommunications",
@@ -10984,8 +10984,8 @@
       ],
       "edhrec_rank": 23038,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.38",
+        "usd": "0.30",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.18",
         "eur_foil": "0.44",
@@ -11121,7 +11121,7 @@
       "edhrec_rank": 23691,
       "prices": {
         "usd": "0.18",
-        "usd_foil": "0.34",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.23",
@@ -11264,8 +11264,8 @@
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "1.11",
-        "usd_foil": "1.83",
+        "usd": "1.10",
+        "usd_foil": "1.82",
         "usd_etched": null,
         "eur": "1.45",
         "eur_foil": "1.66",
@@ -11403,8 +11403,8 @@
       ],
       "edhrec_rank": 18447,
       "prices": {
-        "usd": "2.84",
-        "usd_foil": "4.15",
+        "usd": "2.76",
+        "usd_foil": "3.96",
         "usd_etched": null,
         "eur": "4.38",
         "eur_foil": "6.01",
@@ -11692,12 +11692,12 @@
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.34",
+        "usd": "0.35",
         "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.18",
         "eur_foil": "0.39",
-        "tix": "0.05"
+        "tix": "0.03"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSubcommander%2BT%2527Pol",
@@ -11978,7 +11978,7 @@
       },
       "prices": {
         "usd": "0.09",
-        "usd_foil": "0.11",
+        "usd_foil": "0.10",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.02",
@@ -12120,7 +12120,7 @@
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.21",
+        "usd": "0.20",
         "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.17",
@@ -12261,8 +12261,8 @@
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.33",
+        "usd": "0.19",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.14",
@@ -12815,8 +12815,8 @@
       ],
       "edhrec_rank": 20407,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.30",
+        "usd": "0.22",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.14",
         "eur_foil": "0.23",
@@ -12957,8 +12957,8 @@
       ],
       "edhrec_rank": 25208,
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.37",
+        "usd": "0.36",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.33",
         "eur_foil": "0.43",
@@ -13093,7 +13093,7 @@
       ],
       "edhrec_rank": 24870,
       "prices": {
-        "usd": "0.15",
+        "usd": "0.14",
         "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.08",
@@ -13367,7 +13367,7 @@
       ],
       "edhrec_rank": 29597,
       "prices": {
-        "usd": "0.17",
+        "usd": "0.16",
         "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.08",
@@ -13667,7 +13667,7 @@
       },
       "prices": {
         "usd": "0.19",
-        "usd_foil": "0.27",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.18",
@@ -13957,8 +13957,8 @@
       ],
       "edhrec_rank": 18009,
       "prices": {
-        "usd": "0.94",
-        "usd_foil": "1.39",
+        "usd": "0.98",
+        "usd_foil": "1.40",
         "usd_etched": null,
         "eur": "2.42",
         "eur_foil": "2.77",
@@ -14393,12 +14393,12 @@
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.21",
+        "usd": "0.18",
         "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.23",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DD%2527Ghor%2BBloodletter",
@@ -14538,8 +14538,8 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "18.34",
-        "usd_foil": "21.65",
+        "usd": "17.88",
+        "usd_foil": "21.87",
         "usd_etched": null,
         "eur": "10.87",
         "eur_foil": "11.18",
@@ -14693,7 +14693,7 @@
       ],
       "edhrec_rank": 27311,
       "prices": {
-        "usd": "0.20",
+        "usd": "0.21",
         "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.18",
@@ -14834,7 +14834,7 @@
       "penny_rank": 5004,
       "prices": {
         "usd": "0.17",
-        "usd_foil": "0.26",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.07",
@@ -14969,7 +14969,7 @@
       "edhrec_rank": 27785,
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.15",
+        "usd_foil": "0.17",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.10",
@@ -15116,7 +15116,7 @@
         "usd_etched": null,
         "eur": "0.18",
         "eur_foil": "0.35",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DElim%2BGarak%252C%2BSimple%2BTailor",
@@ -15539,8 +15539,8 @@
       ],
       "edhrec_rank": 26151,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.38",
+        "usd": "0.27",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.18",
         "eur_foil": "0.31",
@@ -15697,8 +15697,8 @@
       ],
       "edhrec_rank": 20740,
       "prices": {
-        "usd": "2.34",
-        "usd_foil": "3.71",
+        "usd": "2.30",
+        "usd_foil": "4.37",
         "usd_etched": null,
         "eur": "3.58",
         "eur_foil": "4.06",
@@ -15832,7 +15832,7 @@
       "edhrec_rank": 25981,
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.14",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.11",
@@ -15998,7 +15998,7 @@
       ],
       "edhrec_rank": 22779,
       "prices": {
-        "usd": "0.37",
+        "usd": "0.34",
         "usd_foil": "0.40",
         "usd_etched": null,
         "eur": "0.24",
@@ -16140,8 +16140,8 @@
       ],
       "edhrec_rank": 20204,
       "prices": {
-        "usd": "1.20",
-        "usd_foil": "1.95",
+        "usd": "1.18",
+        "usd_foil": "1.96",
         "usd_etched": null,
         "eur": "2.38",
         "eur_foil": "1.22",
@@ -16413,7 +16413,7 @@
       "edhrec_rank": 15728,
       "prices": {
         "usd": "0.16",
-        "usd_foil": "0.27",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.24",
@@ -16572,7 +16572,7 @@
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.20",
+        "usd": "0.22",
         "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.20",
@@ -16737,7 +16737,7 @@
       "edhrec_rank": 27985,
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.34",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.13",
@@ -16881,7 +16881,7 @@
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.11",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DKai%2BWinn%252C%2BFaithless%2BLeader",
@@ -17016,12 +17016,12 @@
       ],
       "edhrec_rank": 21291,
       "prices": {
-        "usd": "2.26",
-        "usd_foil": "6.49",
+        "usd": "2.25",
+        "usd_foil": "6.73",
         "usd_etched": null,
         "eur": "3.45",
         "eur_foil": "3.66",
-        "tix": "0.37"
+        "tix": "0.33"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DKhan%252C%2BVengeful%2BHeart",
@@ -17159,8 +17159,8 @@
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.19",
+        "usd": "0.15",
+        "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.09",
@@ -17296,7 +17296,7 @@
       "edhrec_rank": 22292,
       "prices": {
         "usd": "0.31",
-        "usd_foil": "0.24",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.17",
         "eur_foil": "0.31",
@@ -17437,8 +17437,8 @@
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.49",
+        "usd": "0.37",
+        "usd_foil": "0.48",
         "usd_etched": null,
         "eur": "0.46",
         "eur_foil": "0.57",
@@ -17848,8 +17848,8 @@
       ],
       "edhrec_rank": 18051,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.32",
+        "usd": "0.33",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.28",
@@ -18129,12 +18129,12 @@
       ],
       "edhrec_rank": 27205,
       "prices": {
-        "usd": "3.86",
-        "usd_foil": "2.71",
+        "usd": "3.57",
+        "usd_foil": "2.82",
         "usd_etched": null,
         "eur": "3.62",
         "eur_foil": "3.59",
-        "tix": "9.21"
+        "tix": "10.64"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSalt%2BVampire",
@@ -18288,7 +18288,7 @@
       "edhrec_rank": 27298,
       "penny_rank": 3574,
       "prices": {
-        "usd": "0.26",
+        "usd": "0.25",
         "usd_foil": "0.38",
         "usd_etched": null,
         "eur": "0.19",
@@ -18426,7 +18426,7 @@
       "penny_rank": 574,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.22",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.21",
@@ -18839,8 +18839,8 @@
       ],
       "edhrec_rank": 24085,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.27",
+        "usd": "0.17",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.16",
@@ -18994,7 +18994,7 @@
       "edhrec_rank": 26848,
       "prices": {
         "usd": "0.10",
-        "usd_foil": "0.25",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.19",
@@ -19131,12 +19131,12 @@
       "edhrec_rank": 22091,
       "penny_rank": 2836,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.29",
+        "usd": "0.21",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.20",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTest%2Bof%2BLoyalty",
@@ -19414,7 +19414,7 @@
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.26",
+        "usd": "0.27",
         "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.15",
@@ -19569,7 +19569,7 @@
       "edhrec_rank": 22025,
       "prices": {
         "usd": "0.18",
-        "usd_foil": "0.34",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.20",
@@ -19710,7 +19710,7 @@
       "edhrec_rank": 27850,
       "prices": {
         "usd": "0.24",
-        "usd_foil": "0.30",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.14",
@@ -20003,7 +20003,7 @@
       ],
       "edhrec_rank": 13950,
       "prices": {
-        "usd": "2.92",
+        "usd": "3.00",
         "usd_foil": "3.83",
         "usd_etched": null,
         "eur": "2.00",
@@ -20140,7 +20140,7 @@
       "edhrec_rank": 30697,
       "prices": {
         "usd": "0.09",
-        "usd_foil": "0.11",
+        "usd_foil": "0.10",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.04",
@@ -20296,7 +20296,7 @@
       ],
       "edhrec_rank": 20815,
       "prices": {
-        "usd": "14.16",
+        "usd": "14.09",
         "usd_foil": "17.04",
         "usd_etched": null,
         "eur": "20.22",
@@ -20439,7 +20439,7 @@
       "edhrec_rank": 18067,
       "prices": {
         "usd": "0.27",
-        "usd_foil": "0.31",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.15",
         "eur_foil": "0.17",
@@ -20734,7 +20734,7 @@
       ],
       "edhrec_rank": 21514,
       "prices": {
-        "usd": "0.33",
+        "usd": "0.32",
         "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.22",
@@ -20876,7 +20876,7 @@
       },
       "prices": {
         "usd": "0.08",
-        "usd_foil": "0.14",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.08",
@@ -21028,7 +21028,7 @@
       ],
       "edhrec_rank": 25643,
       "prices": {
-        "usd": "0.28",
+        "usd": "0.29",
         "usd_foil": "0.37",
         "usd_etched": null,
         "eur": "0.18",
@@ -21311,8 +21311,8 @@
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.21",
+        "usd": "0.17",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.15",
@@ -21459,7 +21459,7 @@
       },
       "prices": {
         "usd": "0.26",
-        "usd_foil": "0.34",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.14",
         "eur_foil": "0.32",
@@ -21765,7 +21765,7 @@
       "edhrec_rank": 29706,
       "prices": {
         "usd": "0.10",
-        "usd_foil": "0.14",
+        "usd_foil": "0.15",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.13",
@@ -21906,12 +21906,12 @@
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.46",
+        "usd": "0.43",
         "usd_foil": "0.66",
         "usd_etched": null,
         "eur": "0.49",
         "eur_foil": "0.57",
-        "tix": "0.01"
+        "tix": "0.02"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DInfinite%2BDiversity",
@@ -22182,7 +22182,7 @@
       "edhrec_rank": 30206,
       "prices": {
         "usd": "0.15",
-        "usd_foil": "0.22",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.11",
         "eur_foil": "0.08",
@@ -22465,12 +22465,12 @@
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.83",
-        "usd_foil": "1.12",
+        "usd": "0.88",
+        "usd_foil": "1.15",
         "usd_etched": null,
         "eur": "0.75",
         "eur_foil": "0.99",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DLwaxana%2BTroi%252C%2BCharming%2BGuest",
@@ -22603,7 +22603,7 @@
       ],
       "edhrec_rank": 28979,
       "prices": {
-        "usd": "0.11",
+        "usd": "0.10",
         "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.08",
@@ -22739,12 +22739,12 @@
       ],
       "edhrec_rank": 23307,
       "prices": {
-        "usd": "0.72",
-        "usd_foil": "1.47",
+        "usd": "0.75",
+        "usd_foil": "1.51",
         "usd_etched": null,
         "eur": "1.22",
         "eur_foil": "1.91",
-        "tix": "0.39"
+        "tix": "0.35"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DThe%2BNaked%2BTime",
@@ -23582,7 +23582,7 @@
       ],
       "edhrec_rank": 18243,
       "prices": {
-        "usd": "6.19",
+        "usd": "6.14",
         "usd_foil": "8.04",
         "usd_etched": null,
         "eur": "4.27",
@@ -23749,7 +23749,7 @@
       ],
       "edhrec_rank": 17270,
       "prices": {
-        "usd": "9.34",
+        "usd": "9.37",
         "usd_foil": "10.72",
         "usd_etched": null,
         "eur": "6.40",
@@ -23893,7 +23893,7 @@
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.22",
+        "usd": "0.24",
         "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.13",
@@ -24028,8 +24028,8 @@
       "edhrec_rank": 2074,
       "penny_rank": 375,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.28",
+        "usd": "0.20",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.19",
         "eur_foil": "0.15",
@@ -24308,7 +24308,7 @@
       },
       "prices": {
         "usd": "0.24",
-        "usd_foil": "0.29",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.10",
@@ -24471,7 +24471,7 @@
       "edhrec_rank": 21365,
       "prices": {
         "usd": "0.19",
-        "usd_foil": "0.28",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.17",
@@ -25051,7 +25051,7 @@
       },
       "prices": {
         "usd": "0.09",
-        "usd_foil": "0.24",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.11",
@@ -25351,7 +25351,7 @@
       ],
       "edhrec_rank": 25155,
       "prices": {
-        "usd": "0.26",
+        "usd": "0.25",
         "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.10",
@@ -25628,8 +25628,8 @@
       ],
       "edhrec_rank": 18214,
       "prices": {
-        "usd": "0.61",
-        "usd_foil": "0.79",
+        "usd": "0.60",
+        "usd_foil": "0.82",
         "usd_etched": null,
         "eur": "0.50",
         "eur_foil": "0.60",
@@ -25769,7 +25769,7 @@
       "edhrec_rank": 22120,
       "prices": {
         "usd": "0.35",
-        "usd_foil": "0.36",
+        "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.26",
         "eur_foil": "0.44",
@@ -25906,7 +25906,7 @@
       "edhrec_rank": 24852,
       "prices": {
         "usd": "1.13",
-        "usd_foil": "0.69",
+        "usd_foil": "0.56",
         "usd_etched": null,
         "eur": "0.18",
         "eur_foil": "0.47",
@@ -26203,7 +26203,7 @@
       "edhrec_rank": 25300,
       "prices": {
         "usd": "0.19",
-        "usd_foil": "0.29",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.12",
@@ -26647,7 +26647,7 @@
       "edhrec_rank": 24766,
       "prices": {
         "usd": "0.28",
-        "usd_foil": "0.31",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.19",
         "eur_foil": "0.44",
@@ -26787,8 +26787,8 @@
       ],
       "edhrec_rank": 14761,
       "prices": {
-        "usd": "10.71",
-        "usd_foil": "11.12",
+        "usd": "10.66",
+        "usd_foil": "11.13",
         "usd_etched": null,
         "eur": "6.32",
         "eur_foil": "8.21",
@@ -26929,7 +26929,7 @@
       "edhrec_rank": 19969,
       "prices": {
         "usd": "0.35",
-        "usd_foil": "0.41",
+        "usd_foil": "0.37",
         "usd_etched": null,
         "eur": "0.30",
         "eur_foil": "0.56",
@@ -27354,7 +27354,7 @@
       },
       "prices": {
         "usd": "0.15",
-        "usd_foil": "0.19",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.14",
@@ -27490,7 +27490,7 @@
       "edhrec_rank": 24875,
       "prices": {
         "usd": "0.10",
-        "usd_foil": "0.19",
+        "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.10",
@@ -28068,8 +28068,8 @@
       ],
       "edhrec_rank": 14369,
       "prices": {
-        "usd": "13.31",
-        "usd_foil": "13.56",
+        "usd": "13.03",
+        "usd_foil": "13.96",
         "usd_etched": null,
         "eur": "8.85",
         "eur_foil": "10.15",
@@ -28215,7 +28215,7 @@
       },
       "prices": {
         "usd": "0.37",
-        "usd_foil": "0.41",
+        "usd_foil": "0.42",
         "usd_etched": null,
         "eur": "0.40",
         "eur_foil": "0.60",
@@ -28350,7 +28350,7 @@
       "edhrec_rank": 20106,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.27",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.21",
@@ -28623,8 +28623,8 @@
       ],
       "edhrec_rank": 14763,
       "prices": {
-        "usd": "4.99",
-        "usd_foil": "5.24",
+        "usd": "4.98",
+        "usd_foil": "5.21",
         "usd_etched": null,
         "eur": "6.50",
         "eur_foil": "6.77",
@@ -29075,8 +29075,8 @@
       ],
       "edhrec_rank": 26346,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.18",
+        "usd": "0.13",
+        "usd_foil": "0.16",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.07",
@@ -29225,8 +29225,8 @@
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "17.20",
-        "usd_foil": "19.64",
+        "usd": "17.19",
+        "usd_foil": "19.65",
         "usd_etched": null,
         "eur": "14.54",
         "eur_foil": "15.59",
@@ -29390,8 +29390,8 @@
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.28",
+        "usd": "0.21",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.22",
@@ -29683,8 +29683,8 @@
       ],
       "edhrec_rank": 25566,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.28",
+        "usd": "0.18",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.14",
@@ -29823,7 +29823,7 @@
       ],
       "edhrec_rank": 24105,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.22",
         "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.13",
@@ -29983,7 +29983,7 @@
       "edhrec_rank": 29011,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.26",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.16",
@@ -30310,12 +30310,12 @@
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "1.45",
+        "usd": "1.41",
         "usd_foil": "4.80",
         "usd_etched": null,
         "eur": "1.83",
         "eur_foil": "2.19",
-        "tix": "0.04"
+        "tix": "0.03"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DRok-Tahk%252C%2BBudding%2BScientist",
@@ -30457,7 +30457,7 @@
       },
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.20",
+        "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.17",
@@ -30619,8 +30619,8 @@
       ],
       "edhrec_rank": 24961,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.20",
+        "usd": "0.12",
+        "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.17",
@@ -30762,7 +30762,7 @@
       },
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.24",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.19",
@@ -30924,12 +30924,12 @@
       ],
       "edhrec_rank": 14606,
       "prices": {
-        "usd": "4.39",
-        "usd_foil": "5.37",
+        "usd": "4.56",
+        "usd_foil": "5.48",
         "usd_etched": null,
         "eur": "5.22",
         "eur_foil": "6.58",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DStable%2BWormhole",
@@ -31062,7 +31062,7 @@
       "edhrec_rank": 22551,
       "penny_rank": 5022,
       "prices": {
-        "usd": "0.34",
+        "usd": "0.31",
         "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.13",
@@ -31212,7 +31212,7 @@
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.21",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSylvia%2BTilly%252C%2BJoy%2Bof%2BDiscovery",
@@ -31346,7 +31346,7 @@
       ],
       "edhrec_rank": 21799,
       "prices": {
-        "usd": "0.16",
+        "usd": "0.15",
         "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.06",
@@ -31651,12 +31651,12 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.30",
+        "usd": "0.26",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.31",
         "eur_foil": "0.33",
-        "tix": "0.20"
+        "tix": "0.18"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTest%2Bof%2BCourage",
@@ -31793,12 +31793,12 @@
       ],
       "edhrec_rank": 15327,
       "prices": {
-        "usd": "0.75",
-        "usd_foil": "1.63",
+        "usd": "0.83",
+        "usd_foil": "1.64",
         "usd_etched": null,
         "eur": "0.83",
         "eur_foil": "1.14",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DU.S.S.%2BDiscovery%252C%2Bat%2BBlack%2BAlert",
@@ -31933,12 +31933,12 @@
       ],
       "edhrec_rank": 16505,
       "prices": {
-        "usd": "0.37",
-        "usd_foil": "0.56",
+        "usd": "0.43",
+        "usd_foil": "0.54",
         "usd_etched": null,
         "eur": "0.20",
         "eur_foil": "0.44",
-        "tix": "0.11"
+        "tix": "0.10"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DU.S.S.%2BVoyager%252C%2BLone%2BWanderer",
@@ -32072,8 +32072,8 @@
       ],
       "edhrec_rank": 17697,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.43",
+        "usd": "0.32",
+        "usd_foil": "0.44",
         "usd_etched": null,
         "eur": "0.24",
         "eur_foil": "0.34",
@@ -32216,7 +32216,7 @@
       "edhrec_rank": 23633,
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.26",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.12",
@@ -32639,7 +32639,7 @@
       ],
       "edhrec_rank": 15347,
       "prices": {
-        "usd": "20.54",
+        "usd": "20.24",
         "usd_foil": "27.26",
         "usd_etched": null,
         "eur": "20.22",
@@ -32957,7 +32957,7 @@
       ],
       "edhrec_rank": 25188,
       "prices": {
-        "usd": "0.17",
+        "usd": "0.20",
         "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.10",
@@ -33118,7 +33118,7 @@
       "edhrec_rank": 26053,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.29",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.17",
@@ -33264,8 +33264,8 @@
       ],
       "edhrec_rank": 16753,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.43",
+        "usd": "0.35",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.20",
         "eur_foil": "0.26",
@@ -33405,7 +33405,7 @@
       ],
       "edhrec_rank": 31508,
       "prices": {
-        "usd": "0.10",
+        "usd": "0.11",
         "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.08",
@@ -33695,7 +33695,7 @@
       ],
       "edhrec_rank": 26790,
       "prices": {
-        "usd": "0.22",
+        "usd": "0.20",
         "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.09",
@@ -33997,8 +33997,8 @@
       ],
       "edhrec_rank": 26743,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.30",
+        "usd": "0.24",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.16",
@@ -34139,8 +34139,8 @@
       ],
       "edhrec_rank": 25332,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.37",
+        "usd": "0.26",
+        "usd_foil": "0.36",
         "usd_etched": null,
         "eur": "0.19",
         "eur_foil": "0.28",
@@ -34299,7 +34299,7 @@
       "edhrec_rank": 25730,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.34",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.19",
@@ -34440,7 +34440,7 @@
       "edhrec_rank": 21906,
       "prices": {
         "usd": "0.18",
-        "usd_foil": "0.30",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.23",
@@ -34579,8 +34579,8 @@
       ],
       "edhrec_rank": 17088,
       "prices": {
-        "usd": "1.93",
-        "usd_foil": "3.19",
+        "usd": "2.04",
+        "usd_foil": "3.18",
         "usd_etched": null,
         "eur": "2.26",
         "eur_foil": "2.39",
@@ -34743,8 +34743,8 @@
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.35",
+        "usd": "0.32",
+        "usd_foil": "0.36",
         "usd_etched": null,
         "eur": "0.19",
         "eur_foil": "0.39",
@@ -34886,7 +34886,7 @@
       ],
       "edhrec_rank": 22661,
       "prices": {
-        "usd": "0.35",
+        "usd": "0.36",
         "usd_foil": "0.44",
         "usd_etched": null,
         "eur": "0.21",
@@ -35028,7 +35028,7 @@
       "edhrec_rank": 26204,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.23",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.16",
@@ -35166,8 +35166,8 @@
       ],
       "edhrec_rank": 21011,
       "prices": {
-        "usd": "0.39",
-        "usd_foil": "0.39",
+        "usd": "0.40",
+        "usd_foil": "0.42",
         "usd_etched": null,
         "eur": "0.27",
         "eur_foil": "0.52",
@@ -35309,7 +35309,7 @@
       "penny_rank": 5014,
       "prices": {
         "usd": "0.25",
-        "usd_foil": "0.30",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.15",
         "eur_foil": "0.22",
@@ -35611,8 +35611,8 @@
       ],
       "edhrec_rank": 23000,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.29",
+        "usd": "0.26",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.23",
@@ -35772,8 +35772,8 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.42",
+        "usd": "0.35",
+        "usd_foil": "0.43",
         "usd_etched": null,
         "eur": "0.27",
         "eur_foil": "0.42",
@@ -35916,8 +35916,8 @@
       ],
       "edhrec_rank": 23103,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.47",
+        "usd": "0.38",
+        "usd_foil": "0.46",
         "usd_etched": null,
         "eur": "0.32",
         "eur_foil": "0.22",
@@ -36059,8 +36059,8 @@
       ],
       "edhrec_rank": 23946,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.32",
+        "usd": "0.22",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.17",
@@ -36495,7 +36495,7 @@
       "edhrec_rank": 28867,
       "prices": {
         "usd": "0.18",
-        "usd_foil": "0.30",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.23",
@@ -36640,7 +36640,7 @@
       "edhrec_rank": 25863,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.22",
+        "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.16",
@@ -36783,8 +36783,8 @@
       "edhrec_rank": 23997,
       "penny_rank": 2838,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.28",
+        "usd": "0.17",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.24",
@@ -36926,7 +36926,7 @@
       ],
       "edhrec_rank": 25785,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.20",
         "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.09",
@@ -37210,7 +37210,7 @@
       "penny_rank": 9399,
       "prices": {
         "usd": "0.15",
-        "usd_foil": "0.28",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.12",
@@ -37355,7 +37355,7 @@
       },
       "prices": {
         "usd": "0.21",
-        "usd_foil": "0.33",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.17",
@@ -37485,7 +37485,7 @@
       ],
       "edhrec_rank": 22987,
       "prices": {
-        "usd": "0.20",
+        "usd": "0.22",
         "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.08",
@@ -37620,8 +37620,8 @@
       ],
       "edhrec_rank": 14793,
       "prices": {
-        "usd": "10.14",
-        "usd_foil": "11.50",
+        "usd": "9.65",
+        "usd_foil": "11.52",
         "usd_etched": null,
         "eur": "6.72",
         "eur_foil": "9.50",
@@ -37889,12 +37889,12 @@
       ],
       "edhrec_rank": 9329,
       "prices": {
-        "usd": "53.09",
+        "usd": "53.63",
         "usd_foil": "63.44",
         "usd_etched": null,
         "eur": "31.60",
         "eur_foil": "45.15",
-        "tix": "11.10"
+        "tix": "10.82"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDeep%2BSpace%2B9",
@@ -38022,7 +38022,7 @@
       ],
       "edhrec_rank": 12595,
       "prices": {
-        "usd": "0.43",
+        "usd": "0.48",
         "usd_foil": "0.79",
         "usd_etched": null,
         "eur": "0.87",
@@ -38156,8 +38156,8 @@
       ],
       "edhrec_rank": 21930,
       "prices": {
-        "usd": "0.54",
-        "usd_foil": "0.82",
+        "usd": "0.55",
+        "usd_foil": "0.80",
         "usd_etched": null,
         "eur": "0.37",
         "eur_foil": "0.58",
@@ -38295,8 +38295,8 @@
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.33",
+        "usd": "0.23",
+        "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.24",
@@ -38446,8 +38446,8 @@
       ],
       "edhrec_rank": 15532,
       "prices": {
-        "usd": "1.32",
-        "usd_foil": "1.65",
+        "usd": "1.31",
+        "usd_foil": "1.75",
         "usd_etched": null,
         "eur": "0.83",
         "eur_foil": "1.02",
@@ -38577,7 +38577,7 @@
       "edhrec_rank": 23217,
       "prices": {
         "usd": "0.24",
-        "usd_foil": "0.33",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.17",
@@ -38711,8 +38711,8 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.26",
+        "usd": "0.21",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.07",
@@ -38844,7 +38844,7 @@
       "edhrec_rank": 24880,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.22",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.20",
@@ -38979,8 +38979,8 @@
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.27",
+        "usd": "0.17",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.08",
@@ -39139,7 +39139,7 @@
       },
       "prices": {
         "usd": "0.19",
-        "usd_foil": "0.33",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.20",
@@ -39275,8 +39275,8 @@
       ],
       "edhrec_rank": 14254,
       "prices": {
-        "usd": "0.69",
-        "usd_foil": "1.56",
+        "usd": "0.68",
+        "usd_foil": "1.52",
         "usd_etched": null,
         "eur": "0.49",
         "eur_foil": "0.90",
@@ -39410,8 +39410,8 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.28",
+        "usd": "0.18",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.20",
@@ -39547,7 +39547,7 @@
       ],
       "edhrec_rank": 21566,
       "prices": {
-        "usd": "0.19",
+        "usd": "0.20",
         "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.09",
@@ -39711,7 +39711,7 @@
       },
       "prices": {
         "usd": "0.28",
-        "usd_foil": "0.30",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.15",
         "eur_foil": "0.28",
@@ -39848,7 +39848,7 @@
       "edhrec_rank": 21459,
       "prices": {
         "usd": "0.22",
-        "usd_foil": "0.27",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.13",
@@ -39986,12 +39986,12 @@
       "edhrec_rank": 65,
       "penny_rank": 46,
       "prices": {
-        "usd": "7.27",
-        "usd_foil": "6.80",
+        "usd": "7.29",
+        "usd_foil": "7.03",
         "usd_etched": null,
         "eur": "7.45",
         "eur_foil": "7.53",
-        "tix": "0.01"
+        "tix": "0.02"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DBlood%2BCrypt",
@@ -40125,8 +40125,8 @@
       "edhrec_rank": 61,
       "penny_rank": 27,
       "prices": {
-        "usd": "7.25",
-        "usd_foil": "7.38",
+        "usd": "7.35",
+        "usd_foil": "7.42",
         "usd_etched": null,
         "eur": "7.27",
         "eur_foil": "7.70",
@@ -40262,7 +40262,7 @@
       ],
       "edhrec_rank": 21317,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.23",
         "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.08",
@@ -40399,8 +40399,8 @@
       ],
       "edhrec_rank": 18391,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.27",
+        "usd": "0.23",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.16",
@@ -40536,8 +40536,8 @@
       ],
       "edhrec_rank": 13326,
       "prices": {
-        "usd": "1.25",
-        "usd_foil": "1.97",
+        "usd": "1.28",
+        "usd_foil": "1.95",
         "usd_etched": null,
         "eur": "1.09",
         "eur_foil": "1.24",
@@ -40674,7 +40674,7 @@
       "edhrec_rank": 22395,
       "prices": {
         "usd": "0.27",
-        "usd_foil": "0.24",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.18",
@@ -40836,7 +40836,7 @@
         "previewed_at": "2026-10-30"
       },
       "prices": {
-        "usd": "0.22",
+        "usd": "0.24",
         "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.15",
@@ -40975,7 +40975,7 @@
       "edhrec_rank": 58,
       "penny_rank": 36,
       "prices": {
-        "usd": "6.46",
+        "usd": "6.77",
         "usd_foil": "7.63",
         "usd_etched": null,
         "eur": "7.27",
@@ -41114,8 +41114,8 @@
       "edhrec_rank": 57,
       "penny_rank": 19,
       "prices": {
-        "usd": "6.66",
-        "usd_foil": "7.06",
+        "usd": "6.65",
+        "usd_foil": "6.86",
         "usd_etched": null,
         "eur": "7.20",
         "eur_foil": "7.54",
@@ -41256,8 +41256,8 @@
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "1.26",
-        "usd_foil": "1.52",
+        "usd": "1.24",
+        "usd_foil": "1.63",
         "usd_etched": null,
         "eur": "1.58",
         "eur_foil": "1.64",
@@ -41394,7 +41394,7 @@
       "edhrec_rank": 23254,
       "prices": {
         "usd": "0.17",
-        "usd_foil": "0.29",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.15",
@@ -41532,8 +41532,8 @@
       "edhrec_rank": 71,
       "penny_rank": 69,
       "prices": {
-        "usd": "5.55",
-        "usd_foil": "5.57",
+        "usd": "5.44",
+        "usd_foil": "5.41",
         "usd_etched": null,
         "eur": "6.63",
         "eur_foil": "6.66",
@@ -41669,8 +41669,8 @@
       ],
       "edhrec_rank": 16423,
       "prices": {
-        "usd": "0.60",
-        "usd_foil": "0.63",
+        "usd": "0.62",
+        "usd_foil": "0.64",
         "usd_etched": null,
         "eur": "0.63",
         "eur_foil": "0.76",
@@ -41806,8 +41806,8 @@
       ],
       "edhrec_rank": 23273,
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.26",
+        "usd": "0.22",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.12",
@@ -41943,8 +41943,8 @@
       ],
       "edhrec_rank": 13915,
       "prices": {
-        "usd": "0.90",
-        "usd_foil": "1.83",
+        "usd": "0.96",
+        "usd_foil": "1.82",
         "usd_etched": null,
         "eur": "0.93",
         "eur_foil": "1.14",
@@ -42080,8 +42080,8 @@
       ],
       "edhrec_rank": 18520,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.27",
+        "usd": "0.18",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.16",
@@ -42356,8 +42356,8 @@
       "edhrec_rank": 72,
       "penny_rank": 118,
       "prices": {
-        "usd": "6.90",
-        "usd_foil": "7.08",
+        "usd": "6.89",
+        "usd_foil": "7.05",
         "usd_etched": null,
         "eur": "7.15",
         "eur_foil": "7.57",
@@ -42515,7 +42515,7 @@
       "edhrec_rank": 24149,
       "prices": {
         "usd": "0.19",
-        "usd_foil": "0.23",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.11",
         "eur_foil": "0.25",
@@ -42659,7 +42659,7 @@
       "edhrec_rank": 19253,
       "prices": {
         "usd": "1.19",
-        "usd_foil": "2.03",
+        "usd_foil": "2.08",
         "usd_etched": null,
         "eur": "1.45",
         "eur_foil": "1.46",
@@ -42796,8 +42796,8 @@
       ],
       "edhrec_rank": 62,
       "prices": {
-        "usd": "8.28",
-        "usd_foil": "7.88",
+        "usd": "8.00",
+        "usd_foil": "7.86",
         "usd_etched": null,
         "eur": "7.45",
         "eur_foil": "7.49",
@@ -42935,12 +42935,12 @@
       "edhrec_rank": 68,
       "penny_rank": 39,
       "prices": {
-        "usd": "5.23",
-        "usd_foil": "5.59",
+        "usd": "5.01",
+        "usd_foil": "5.66",
         "usd_etched": null,
         "eur": "5.76",
         "eur_foil": "5.69",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DStomping%2BGround",
@@ -43240,7 +43240,7 @@
       "edhrec_rank": 80,
       "penny_rank": 57,
       "prices": {
-        "usd": "5.25",
+        "usd": "5.45",
         "usd_foil": "4.74",
         "usd_etched": null,
         "eur": "5.66",
@@ -43406,8 +43406,8 @@
         "previewed_at": "2026-10-30"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.37",
+        "usd": "0.25",
+        "usd_foil": "0.36",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.40",
@@ -43544,8 +43544,8 @@
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.25",
+        "usd": "0.22",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.19",
@@ -43681,8 +43681,8 @@
       ],
       "edhrec_rank": 11742,
       "prices": {
-        "usd": "2.78",
-        "usd_foil": "4.92",
+        "usd": "2.56",
+        "usd_foil": "3.72",
         "usd_etched": null,
         "eur": "2.94",
         "eur_foil": "3.53",
@@ -43818,8 +43818,8 @@
       ],
       "edhrec_rank": 18094,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.30",
+        "usd": "0.25",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.14",
@@ -43957,12 +43957,12 @@
       "edhrec_rank": 48,
       "penny_rank": 49,
       "prices": {
-        "usd": "8.25",
-        "usd_foil": "8.52",
+        "usd": "8.28",
+        "usd_foil": "8.59",
         "usd_etched": null,
         "eur": "7.66",
         "eur_foil": "8.14",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DWatery%2BGrave",
@@ -44090,8 +44090,8 @@
         "universesbeyond"
       ],
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.22",
+        "usd": "0.16",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.15",
@@ -44224,7 +44224,7 @@
       ],
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.19",
+        "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.14",
@@ -44357,7 +44357,7 @@
       ],
       "prices": {
         "usd": "0.21",
-        "usd_foil": "0.23",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.16",
@@ -44640,7 +44640,7 @@
         "universesbeyond"
       ],
       "prices": {
-        "usd": "0.11",
+        "usd": "0.12",
         "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.08",
