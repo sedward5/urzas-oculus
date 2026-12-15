@@ -2,18 +2,18 @@
   "schema_version": 1,
   "set_code": "TRK",
   "event_type": "PremierDraft",
-  "generated_at": "2026-12-11T18:38:30.576869+00:00",
+  "generated_at": "2026-12-15T08:43:48.128898+00:00",
   "files": [
     {
       "path": "scryfall/trk-cards.json",
-      "bytes": 2041200,
-      "sha256": "b782583e5c14918069baf86800e45e4a02ade957ea78f00359f53e4858a83a2f",
+      "bytes": 2041227,
+      "sha256": "71dcea1b01553d120399fabb351418cc73f4303ccf467d8aa3b3c0e3da48529e",
       "records": 311
     },
     {
       "path": "wizards/guide-evidence.json",
       "bytes": 14345,
-      "sha256": "1633439e26889fc835296a6cb48efa255f79dd27ac2c0c186ade3875ffb4a74c"
+      "sha256": "d9e891b483b10e874da1658ee14d6075ec78c474707df46ef2e7cba96be41510"
     }
   ],
   "status": {

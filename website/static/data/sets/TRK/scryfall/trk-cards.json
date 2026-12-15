@@ -1,6 +1,6 @@
 {
   "set_code": "TRK",
-  "retrieved_at": "2026-12-11T18:38:30.576869+00:00",
+  "retrieved_at": "2026-12-15T08:43:48.128898+00:00",
   "source": "https://api.scryfall.com/cards/search",
   "cards": [
     {
@@ -117,14 +117,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22555,
-      "penny_rank": 2343,
+      "edhrec_rank": 22371,
+      "penny_rank": 2599,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.31",
+        "usd": "0.20",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.15",
+        "eur": "0.14",
+        "eur_foil": "0.16",
         "tix": "0.02"
       },
       "related_uris": {
@@ -254,14 +254,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 32553,
+      "edhrec_rank": 32537,
       "preview": {
         "source": "Nerdist",
         "source_uri": "https://nerdist.com/article/star-trek-x-magic-the-gathering-cards-reveal-nerdist-exclusive/",
         "previewed_at": "2026-10-27"
       },
       "prices": {
-        "usd": "0.09",
+        "usd": "0.10",
         "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.08",
@@ -414,19 +414,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17331,
+      "edhrec_rank": 17106,
       "preview": {
         "source": "luastardust",
         "source_uri": "https://bsky.app/profile/luastardust.com/post/3myg5zzvunk22",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.56",
-        "usd_foil": "0.80",
+        "usd": "0.47",
+        "usd_foil": "0.95",
         "usd_etched": null,
         "eur": "0.61",
-        "eur_foil": "0.79",
-        "tix": "0.04"
+        "eur_foil": "0.92",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DAntagonist%2BIncorporator",
@@ -573,19 +573,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24227,
-      "penny_rank": 4997,
+      "edhrec_rank": 24017,
+      "penny_rank": 5327,
       "preview": {
         "source": "Herumkommandiert",
         "source_uri": "https://www.youtube.com/shorts/gsPG4tyABcA",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.32",
+        "usd": "0.18",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.13",
+        "eur": "0.15",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
@@ -720,13 +720,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18087,
+      "edhrec_rank": 17860,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.32",
+        "usd": "0.32",
+        "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.16",
-        "eur_foil": "0.23",
+        "eur_foil": "0.26",
         "tix": "0.01"
       },
       "related_uris": {
@@ -883,14 +883,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23183,
+      "edhrec_rank": 23007,
       "prices": {
-        "usd": "0.39",
-        "usd_foil": "0.50",
+        "usd": "0.37",
+        "usd_foil": "0.51",
         "usd_etched": null,
-        "eur": "0.23",
-        "eur_foil": "0.34",
-        "tix": "0.02"
+        "eur": "0.22",
+        "eur_foil": "0.41",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DCaptain%2BBenjamin%2BSisko",
@@ -1041,14 +1041,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 15349,
+      "edhrec_rank": 15085,
       "prices": {
-        "usd": "9.18",
-        "usd_foil": "9.99",
+        "usd": "9.13",
+        "usd_foil": "10.22",
         "usd_etched": null,
-        "eur": "7.94",
-        "eur_foil": "8.41",
-        "tix": "0.14"
+        "eur": "7.97",
+        "eur_foil": "9.16",
+        "tix": "0.13"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DCaptain%2BJean-Luc%2BPicard",
@@ -1175,13 +1175,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21597,
+      "edhrec_rank": 21360,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.17",
+        "usd": "0.15",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.13",
+        "eur": "0.13",
+        "eur_foil": "0.12",
         "tix": "0.02"
       },
       "related_uris": {
@@ -1311,16 +1311,16 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 12547,
-      "penny_rank": 2829,
+      "edhrec_rank": 12279,
+      "penny_rank": 3087,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://x.com/mtgjp/status/2113182317476987013",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.32",
+        "usd": "0.29",
+        "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.19",
         "eur_foil": "0.25",
@@ -1472,18 +1472,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 13992,
-      "penny_rank": 3561,
+      "edhrec_rank": 13734,
+      "penny_rank": 3851,
       "preview": {
         "source": "Takenuma Sage",
         "source_uri": "https://www.bilibili.com/opus/1261844213847293953",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.29",
+        "usd": "0.30",
         "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.15",
+        "eur": "0.16",
         "eur_foil": "0.29",
         "tix": "0.01"
       },
@@ -1618,19 +1618,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17758,
+      "edhrec_rank": 17239,
       "preview": {
         "source": "Brewer's Kitchen",
         "source_uri": "https://x.com/Brewers_Kitchen/status/2114763271807119632",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.76",
-        "usd_foil": "1.46",
+        "usd": "0.80",
+        "usd_foil": "2.22",
         "usd_etched": null,
-        "eur": "0.77",
-        "eur_foil": "1.08",
-        "tix": "0.04"
+        "eur": "0.78",
+        "eur_foil": "1.12",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDeanna%2BTroi%252C%2BPsychic%2BCounsel",
@@ -1761,10 +1761,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28634,
+      "edhrec_rank": 28457,
       "prices": {
         "usd": "0.06",
-        "usd_foil": "0.15",
+        "usd_foil": "0.17",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.10",
@@ -1901,14 +1901,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14940,
+      "edhrec_rank": 14616,
       "prices": {
-        "usd": "9.52",
-        "usd_foil": "10.64",
+        "usd": "9.85",
+        "usd_foil": "10.92",
         "usd_etched": null,
-        "eur": "9.73",
-        "eur_foil": "10.52",
-        "tix": "0.16"
+        "eur": "9.74",
+        "eur_foil": "10.49",
+        "tix": "0.17"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDr.%2BBeverly%2BCrusher",
@@ -2042,13 +2042,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20782,
+      "edhrec_rank": 20336,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.29",
+        "usd": "0.26",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.18",
+        "eur": "0.13",
+        "eur_foil": "0.17",
         "tix": "0.02"
       },
       "related_uris": {
@@ -2178,13 +2178,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25546,
-      "penny_rank": 4589,
+      "edhrec_rank": 25319,
+      "penny_rank": 4909,
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.18",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.06",
         "eur_foil": "0.14",
         "tix": "0.01"
       },
@@ -2335,14 +2335,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22238,
+      "edhrec_rank": 21973,
       "prices": {
-        "usd": "0.64",
-        "usd_foil": "0.92",
+        "usd": "0.68",
+        "usd_foil": "0.96",
         "usd_etched": null,
-        "eur": "0.68",
-        "eur_foil": "0.50",
-        "tix": "0.04"
+        "eur": "0.67",
+        "eur_foil": "0.70",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DExcalbian%2BGamemaster",
@@ -2473,9 +2473,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26468,
+      "edhrec_rank": 26256,
       "prices": {
-        "usd": "0.12",
+        "usd": "0.14",
         "usd_foil": "0.16",
         "usd_etched": null,
         "eur": "0.04",
@@ -2609,18 +2609,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 15091,
+      "edhrec_rank": 14682,
       "preview": {
         "source": "Hareruya",
         "source_uri": "https://article.hareruyamtg.com/article/117161/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "4.87",
-        "usd_foil": "4.61",
+        "usd": "5.26",
+        "usd_foil": "5.66",
         "usd_etched": null,
-        "eur": "0.97",
-        "eur_foil": "1.31",
+        "eur": "1.01",
+        "eur_foil": "1.34",
         "tix": "0.01"
       },
       "related_uris": {
@@ -2755,10 +2755,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28749,
+      "edhrec_rank": 28589,
       "prices": {
         "usd": "0.16",
-        "usd_foil": "0.18",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.08",
@@ -2893,9 +2893,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29722,
+      "edhrec_rank": 29437,
       "prices": {
-        "usd": "0.20",
+        "usd": "0.19",
         "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.10",
@@ -3032,15 +3032,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26599,
+      "edhrec_rank": 26399,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.instagram.com/p/De7-pirDO6e/",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.23",
+        "usd": "0.21",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.11",
         "eur_foil": "0.06",
@@ -3173,13 +3173,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20758,
-      "penny_rank": 1739,
+      "edhrec_rank": 20464,
+      "penny_rank": 1720,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.24",
+        "usd": "0.19",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.11",
         "eur_foil": "0.20",
         "tix": "0.01"
       },
@@ -3330,13 +3330,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28179,
+      "edhrec_rank": 27870,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.32",
+        "usd": "0.20",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.18",
+        "eur_foil": "0.15",
         "tix": "0.01"
       },
       "related_uris": {
@@ -3470,18 +3470,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26696,
+      "edhrec_rank": 26533,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.instagram.com/reels/DexKDcQAbnb/",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.34",
+        "usd": "0.28",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.14",
-        "eur_foil": "0.35",
+        "eur_foil": "0.37",
         "tix": "0.01"
       },
       "related_uris": {
@@ -3609,13 +3609,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14788,
+      "edhrec_rank": 14253,
       "prices": {
-        "usd": "4.04",
-        "usd_foil": "6.13",
+        "usd": "3.82",
+        "usd_foil": "6.61",
         "usd_etched": null,
-        "eur": "3.24",
-        "eur_foil": "3.56",
+        "eur": "3.26",
+        "eur_foil": "3.60",
         "tix": "0.01"
       },
       "related_uris": {
@@ -3746,18 +3746,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21742,
+      "edhrec_rank": 21453,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.28",
+        "usd": "0.18",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.05",
-        "eur_foil": "0.22",
+        "eur": "0.06",
+        "eur_foil": "0.21",
         "tix": "0.01"
       },
       "related_uris": {
@@ -3889,13 +3889,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18835,
+      "edhrec_rank": 18452,
       "prices": {
-        "usd": "0.42",
-        "usd_foil": "0.58",
+        "usd": "0.41",
+        "usd_foil": "0.71",
         "usd_etched": null,
-        "eur": "0.27",
-        "eur_foil": "0.48",
+        "eur": "0.26",
+        "eur_foil": "0.46",
         "tix": "0.01"
       },
       "related_uris": {
@@ -4025,15 +4025,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 32340,
+      "edhrec_rank": 32247,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.13",
+        "usd": "0.11",
+        "usd_foil": "0.15",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.03",
@@ -4169,13 +4169,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25182,
+      "edhrec_rank": 25040,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.25",
+        "usd": "0.16",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.12",
+        "eur": "0.10",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
@@ -4306,13 +4306,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 13675,
+      "edhrec_rank": 13405,
       "prices": {
-        "usd": "2.52",
-        "usd_foil": "4.29",
+        "usd": "2.18",
+        "usd_foil": "4.01",
         "usd_etched": null,
-        "eur": "1.76",
-        "eur_foil": "2.34",
+        "eur": "1.80",
+        "eur_foil": "2.28",
         "tix": "0.01"
       },
       "related_uris": {
@@ -4442,15 +4442,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29138,
+      "edhrec_rank": 28881,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/exclusive-see-7-new-cards-from-magic-the-gathering-star-trek-including-1-that-remembers-the-most-iconic-drink-of-tng",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.12",
+        "usd": "0.12",
+        "usd_foil": "0.15",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.11",
@@ -4585,13 +4585,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24144,
+      "edhrec_rank": 23950,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.29",
+        "usd": "0.23",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.19",
+        "eur_foil": "0.21",
         "tix": "0.02"
       },
       "related_uris": {
@@ -4727,12 +4727,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28968,
+      "edhrec_rank": 28810,
       "prices": {
-        "usd": "0.14",
+        "usd": "0.19",
         "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.05",
         "eur_foil": "0.12",
         "tix": "0.01"
       },
@@ -4863,12 +4863,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22249,
+      "edhrec_rank": 22043,
       "prices": {
         "usd": "0.16",
-        "usd_foil": "0.23",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.06",
         "eur_foil": "0.15",
         "tix": "0.01"
       },
@@ -4997,13 +4997,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18859,
+      "edhrec_rank": 18551,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.31",
+        "usd": "0.21",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.19",
+        "eur": "0.07",
+        "eur_foil": "0.20",
         "tix": "0.01"
       },
       "related_uris": {
@@ -5133,9 +5133,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30369,
+      "edhrec_rank": 30200,
       "prices": {
-        "usd": "0.06",
+        "usd": "0.07",
         "usd_foil": "0.10",
         "usd_etched": null,
         "eur": "0.02",
@@ -5275,14 +5275,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23799,
+      "edhrec_rank": 23579,
       "prices": {
         "usd": "0.29",
-        "usd_foil": "0.40",
+        "usd_foil": "0.39",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.20",
-        "tix": "0.02"
+        "eur": "0.21",
+        "eur_foil": "0.17",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSulu%252C%2BSpace%2BSwashbuckler",
@@ -5411,10 +5411,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25108,
+      "edhrec_rank": 24918,
       "prices": {
-        "usd": "0.06",
-        "usd_foil": "0.14",
+        "usd": "0.08",
+        "usd_foil": "0.15",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.13",
@@ -5548,14 +5548,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20488,
+      "edhrec_rank": 20152,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.bilibili.com/opus/1261875137653768196",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.25",
+        "usd": "0.29",
         "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.12",
@@ -5688,16 +5688,16 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24380,
-      "penny_rank": 5025,
+      "edhrec_rank": 24070,
+      "penny_rank": 5361,
       "preview": {
         "source": "MaryCherry",
         "source_uri": "https://www.instagram.com/p/DexbldLks2P",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.17",
+        "usd": "0.16",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.11",
         "eur_foil": "0.12",
@@ -5849,13 +5849,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17440,
+      "edhrec_rank": 16951,
       "prices": {
-        "usd": "1.08",
-        "usd_foil": "1.31",
+        "usd": "1.17",
+        "usd_foil": "1.44",
         "usd_etched": null,
-        "eur": "0.55",
-        "eur_foil": "0.62",
+        "eur": "0.56",
+        "eur_foil": "0.59",
         "tix": "0.02"
       },
       "related_uris": {
@@ -5988,10 +5988,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28936,
+      "edhrec_rank": 28766,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.20",
+        "usd": "0.20",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.15",
@@ -6148,13 +6148,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 16129,
+      "edhrec_rank": 15905,
       "prices": {
-        "usd": "2.40",
-        "usd_foil": "3.99",
+        "usd": "2.38",
+        "usd_foil": "3.68",
         "usd_etched": null,
-        "eur": "2.40",
-        "eur_foil": "3.12",
+        "eur": "2.42",
+        "eur_foil": "3.10",
         "tix": "0.09"
       },
       "related_uris": {
@@ -6288,7 +6288,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21363,
+      "edhrec_rank": 21125,
       "preview": {
         "source": "ZBexx",
         "source_uri": "https://www.instagram.com/zbexx/reel/De98GNmsdqm/",
@@ -6296,10 +6296,10 @@
       },
       "prices": {
         "usd": "0.25",
-        "usd_foil": "0.35",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.25",
+        "eur": "0.13",
+        "eur_foil": "0.27",
         "tix": "0.02"
       },
       "related_uris": {
@@ -6429,19 +6429,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28652,
+      "edhrec_rank": 28481,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/exclusive-see-7-new-cards-from-magic-the-gathering-star-trek-including-1-that-remembers-the-most-iconic-drink-of-tng",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.19",
+        "usd": "0.14",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.09",
         "eur_foil": "0.09",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DVexing%2BDrone",
@@ -6571,19 +6571,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 11882,
+      "edhrec_rank": 11232,
       "preview": {
         "source": "Der Standard",
         "source_uri": "https://www.derstandard.de/story/3000000345741/magic-the-gathering-exklusive-kartenpreview-im-universum-von-star-trek",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "3.72",
-        "usd_foil": "7.17",
+        "usd": "3.69",
+        "usd_foil": "7.68",
         "usd_etched": null,
-        "eur": "5.66",
-        "eur_foil": "8.20",
-        "tix": "1.07"
+        "eur": "5.43",
+        "eur_foil": "7.84",
+        "tix": "0.78"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DAnthropological%2BMission",
@@ -6719,13 +6719,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22137,
+      "edhrec_rank": 21865,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.37",
+        "usd": "0.29",
+        "usd_foil": "0.36",
         "usd_etched": null,
         "eur": "0.16",
-        "eur_foil": "0.40",
+        "eur_foil": "0.36",
         "tix": "0.01"
       },
       "related_uris": {
@@ -6857,15 +6857,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27405,
+      "edhrec_rank": 27211,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.20",
+        "usd": "0.18",
+        "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.13",
@@ -7015,10 +7015,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29803,
+      "edhrec_rank": 29609,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.21",
+        "usd": "0.14",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.15",
@@ -7153,13 +7153,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29129,
-      "penny_rank": 5001,
+      "edhrec_rank": 29047,
+      "penny_rank": 5330,
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.12",
+        "usd": "0.13",
+        "usd_foil": "0.14",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.07",
         "eur_foil": "0.10",
         "tix": "0.01"
       },
@@ -7290,10 +7290,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 19454,
-      "penny_rank": 3379,
+      "edhrec_rank": 19180,
+      "penny_rank": 3657,
       "prices": {
-        "usd": "0.16",
+        "usd": "0.17",
         "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.08",
@@ -7430,14 +7430,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20229,
+      "edhrec_rank": 19890,
       "prices": {
-        "usd": "0.26",
+        "usd": "0.30",
         "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.14",
-        "eur_foil": "0.25",
-        "tix": "0.02"
+        "eur_foil": "0.26",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DData%252C%2BNew%2BLife",
@@ -7567,14 +7567,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22855,
+      "edhrec_rank": 22593,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.38",
+        "usd": "0.22",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.35",
-        "tix": "0.02"
+        "eur": "0.20",
+        "eur_foil": "0.31",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDeep%2BSpace%2BScan",
@@ -7703,7 +7703,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17096,
+      "edhrec_rank": 16728,
       "prices": {
         "usd": "0.32",
         "usd_foil": "0.37",
@@ -7841,10 +7841,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26954,
+      "edhrec_rank": 26718,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.14",
+        "usd": "0.14",
+        "usd_foil": "0.16",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.15",
@@ -7977,7 +7977,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29369,
+      "edhrec_rank": 29184,
       "preview": {
         "source": "galaxyAUS",
         "source_uri": "https://www.instagram.com/p/DexcjdME_hb",
@@ -7985,9 +7985,9 @@
       },
       "prices": {
         "usd": "0.13",
-        "usd_foil": "0.25",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.11",
         "eur_foil": "0.11",
         "tix": "0.01"
       },
@@ -8123,15 +8123,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23193,
+      "edhrec_rank": 22830,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.youtube.com/shorts/0G5qQWPW3O8",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "1.03",
-        "usd_foil": "0.22",
+        "usd": "1.07",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.14",
         "eur_foil": "0.15",
@@ -8268,18 +8268,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23783,
+      "edhrec_rank": 23556,
       "preview": {
         "source": "ZBexx",
         "source_uri": "https://www.instagram.com/zbexx/reel/De98GNmsdqm/",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.33",
+        "usd": "0.21",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.16",
+        "eur": "0.12",
+        "eur_foil": "0.22",
         "tix": "0.02"
       },
       "related_uris": {
@@ -8411,13 +8411,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22262,
-      "penny_rank": 3562,
+      "edhrec_rank": 21968,
+      "penny_rank": 3854,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.23",
+        "usd": "0.15",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.11",
         "eur_foil": "0.13",
         "tix": "0.01"
       },
@@ -8546,10 +8546,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 31246,
+      "edhrec_rank": 31176,
       "prices": {
         "usd": "0.08",
-        "usd_foil": "0.13",
+        "usd_foil": "0.15",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.02",
@@ -8703,13 +8703,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25523,
+      "edhrec_rank": 25259,
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.34",
+        "usd": "0.28",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.36",
+        "eur": "0.18",
+        "eur_foil": "0.37",
         "tix": "0.01"
       },
       "related_uris": {
@@ -8839,13 +8839,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26150,
+      "edhrec_rank": 25953,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.30",
+        "usd": "0.19",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.11",
-        "eur_foil": "0.17",
+        "eur_foil": "0.18",
         "tix": "0.01"
       },
       "related_uris": {
@@ -8980,13 +8980,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23408,
+      "edhrec_rank": 23139,
       "prices": {
-        "usd": "0.43",
-        "usd_foil": "0.55",
+        "usd": "0.33",
+        "usd_foil": "0.43",
         "usd_etched": null,
-        "eur": "0.25",
-        "eur_foil": "0.47",
+        "eur": "0.26",
+        "eur_foil": "0.46",
         "tix": "0.01"
       },
       "related_uris": {
@@ -9121,9 +9121,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29688,
+      "edhrec_rank": 29567,
       "prices": {
-        "usd": "0.16",
+        "usd": "0.17",
         "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.04",
@@ -9264,12 +9264,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26773,
+      "edhrec_rank": 26478,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.28",
+        "usd": "0.17",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.03",
+        "eur": "0.04",
         "eur_foil": "0.23",
         "tix": "0.01"
       },
@@ -9400,7 +9400,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 31408,
+      "edhrec_rank": 31301,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
@@ -9408,7 +9408,7 @@
       },
       "prices": {
         "usd": "0.09",
-        "usd_foil": "0.09",
+        "usd_foil": "0.11",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.02",
@@ -9547,17 +9547,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24308,
+      "edhrec_rank": 24087,
       "preview": {
         "source": "Der Standard",
         "source_uri": "https://www.derstandard.de/story/3000000345741/magic-the-gathering-exklusive-kartenpreview-im-universum-von-star-trek",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.26",
+        "usd": "0.17",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.08",
         "eur_foil": "0.18",
         "tix": "0.01"
       },
@@ -9712,14 +9712,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23357,
+      "edhrec_rank": 23030,
       "prices": {
-        "usd": "1.12",
-        "usd_foil": "1.35",
+        "usd": "1.18",
+        "usd_foil": "1.47",
         "usd_etched": null,
-        "eur": "1.52",
+        "eur": "1.50",
         "eur_foil": "1.62",
-        "tix": "0.08"
+        "tix": "0.07"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DKobayashi%2BMaru%2BScenario",
@@ -9852,14 +9852,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18507,
+      "edhrec_rank": 18224,
       "prices": {
-        "usd": "3.89",
-        "usd_foil": "4.47",
+        "usd": "3.91",
+        "usd_foil": "4.69",
         "usd_etched": null,
-        "eur": "5.19",
-        "eur_foil": "5.52",
-        "tix": "0.08"
+        "eur": "5.20",
+        "eur_foil": "5.53",
+        "tix": "0.05"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DLieutenant%2BCommander%2BData",
@@ -9992,14 +9992,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17160,
+      "edhrec_rank": 16900,
       "prices": {
-        "usd": "0.42",
+        "usd": "0.51",
         "usd_foil": "0.48",
         "usd_etched": null,
-        "eur": "0.29",
-        "eur_foil": "0.51",
-        "tix": "0.02"
+        "eur": "0.30",
+        "eur_foil": "0.49",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DLt.%2BCmdr.%2BGeordi%2BLa%2BForge",
@@ -10143,14 +10143,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21422,
+      "edhrec_rank": 21081,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.27",
+        "usd": "0.21",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.18",
-        "tix": "0.02"
+        "eur": "0.18",
+        "eur_foil": "0.19",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DMake%2BIt%2BSo",
@@ -10282,13 +10282,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28359,
-      "penny_rank": 5552,
+      "edhrec_rank": 28120,
+      "penny_rank": 5910,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.19",
+        "usd": "0.17",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.11",
         "eur_foil": "0.10",
         "tix": "0.01"
       },
@@ -10423,10 +10423,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26027,
+      "edhrec_rank": 25776,
       "prices": {
         "usd": "0.11",
-        "usd_foil": "0.15",
+        "usd_foil": "0.16",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.10",
@@ -10563,13 +10563,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 13202,
+      "edhrec_rank": 12679,
       "prices": {
-        "usd": "20.84",
-        "usd_foil": "19.86",
+        "usd": "19.80",
+        "usd_foil": "20.34",
         "usd_etched": null,
         "eur": "11.22",
-        "eur_foil": "13.97",
+        "eur_foil": "14.06",
         "tix": "0.06"
       },
       "related_uris": {
@@ -10706,14 +10706,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21855,
+      "edhrec_rank": 21550,
       "prices": {
-        "usd": "0.33",
+        "usd": "0.29",
         "usd_foil": "0.42",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.38",
-        "tix": "0.02"
+        "eur": "0.25",
+        "eur_foil": "0.40",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DNyota%2BUhura%252C%2BCommunications",
@@ -10842,13 +10842,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23972,
-      "penny_rank": 5016,
+      "edhrec_rank": 23671,
+      "penny_rank": 5348,
       "prices": {
-        "usd": "0.15",
+        "usd": "0.13",
         "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.15",
         "eur_foil": "0.06",
         "tix": "0.01"
       },
@@ -10982,13 +10982,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23038,
+      "edhrec_rank": 22828,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.38",
+        "usd": "0.27",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.18",
-        "eur_foil": "0.44",
+        "eur_foil": "0.47",
         "tix": "0.01"
       },
       "related_uris": {
@@ -11118,10 +11118,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23691,
+      "edhrec_rank": 23287,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.34",
+        "usd": "0.20",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.23",
@@ -11257,18 +11257,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24234,
+      "edhrec_rank": 24049,
       "preview": {
         "source": "TCGplayer",
         "source_uri": "https://www.tcgplayer.com/content/article/Check-Out-Our-EXCLUSIVE-Magic-The-Gathering-Star-Trek-Preview-Card/de3e6d42-6b71-4f66-bdb7-014fb3426462/",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "1.11",
-        "usd_foil": "1.83",
+        "usd": "0.92",
+        "usd_foil": "1.75",
         "usd_etched": null,
-        "eur": "1.45",
-        "eur_foil": "1.66",
+        "eur": "1.48",
+        "eur_foil": "1.50",
         "tix": "0.04"
       },
       "related_uris": {
@@ -11401,14 +11401,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18447,
+      "edhrec_rank": 18106,
       "prices": {
-        "usd": "2.84",
-        "usd_foil": "4.15",
+        "usd": "3.09",
+        "usd_foil": "4.43",
         "usd_etched": null,
-        "eur": "4.38",
-        "eur_foil": "6.01",
-        "tix": "0.06"
+        "eur": "4.45",
+        "eur_foil": "6.60",
+        "tix": "0.03"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSeven%2Bof%2BNine%252C%2BUnassimilated",
@@ -11539,7 +11539,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 32309,
+      "edhrec_rank": 32246,
       "preview": {
         "source": "Nerdist",
         "source_uri": "https://nerdist.com/article/star-trek-x-magic-the-gathering-cards-reveal-nerdist-exclusive/",
@@ -11547,7 +11547,7 @@
       },
       "prices": {
         "usd": "0.06",
-        "usd_foil": "0.12",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.02",
@@ -11685,19 +11685,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23178,
+      "edhrec_rank": 22882,
       "preview": {
         "source": "YuchenLiu",
         "source_uri": "https://www.bilibili.com/opus/1262610902075572241",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.31",
+        "usd": "0.37",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.39",
-        "tix": "0.05"
+        "eur": "0.20",
+        "eur_foil": "0.35",
+        "tix": "0.04"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSubcommander%2BT%2527Pol",
@@ -11827,15 +11827,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23469,
+      "edhrec_rank": 23208,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.24",
+        "usd": "0.19",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.12",
@@ -11970,15 +11970,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30716,
+      "edhrec_rank": 30635,
       "preview": {
         "source": "Nerdist",
         "source_uri": "https://nerdist.com/article/star-trek-x-magic-the-gathering-cards-reveal-nerdist-exclusive/",
         "previewed_at": "2026-10-27"
       },
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.11",
+        "usd": "0.10",
+        "usd_foil": "0.10",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.02",
@@ -12112,20 +12112,20 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18607,
-      "penny_rank": 5023,
+      "edhrec_rank": 18251,
+      "penny_rank": 3869,
       "preview": {
         "source": "Emperor's Uncle Liu",
         "source_uri": "https://www.bilibili.com/opus/1262973496088068099",
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.31",
+        "usd": "0.19",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.30",
-        "tix": "0.02"
+        "eur": "0.16",
+        "eur_foil": "0.29",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTest%2Bof%2BPriorities",
@@ -12254,17 +12254,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26926,
+      "edhrec_rank": 26605,
       "preview": {
         "source": "Quest Daily",
         "source_uri": "https://questdaily.com.au/news/magic-the-gathering-card-reveal-star-trek-those-old-scientists/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.33",
+        "usd": "0.22",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.09",
         "eur_foil": "0.14",
         "tix": "0.01"
       },
@@ -12399,13 +12399,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25589,
+      "edhrec_rank": 25420,
       "prices": {
         "usd": "0.13",
         "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.15",
+        "eur_foil": "0.16",
         "tix": "0.01"
       },
       "related_uris": {
@@ -12533,13 +12533,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27882,
+      "edhrec_rank": 27564,
       "prices": {
-        "usd": "0.14",
+        "usd": "0.17",
         "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.09",
-        "eur_foil": "0.21",
+        "eur_foil": "0.22",
         "tix": "0.01"
       },
       "related_uris": {
@@ -12674,13 +12674,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22845,
+      "edhrec_rank": 22494,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.38",
+        "usd": "0.32",
+        "usd_foil": "0.34",
         "usd_etched": null,
-        "eur": "0.21",
-        "eur_foil": "0.40",
+        "eur": "0.20",
+        "eur_foil": "0.42",
         "tix": "0.01"
       },
       "related_uris": {
@@ -12813,10 +12813,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20407,
+      "edhrec_rank": 20138,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.30",
+        "usd": "0.22",
+        "usd_foil": "0.29",
         "usd_etched": null,
         "eur": "0.14",
         "eur_foil": "0.23",
@@ -12955,13 +12955,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25208,
+      "edhrec_rank": 24814,
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.37",
+        "usd": "1.16",
+        "usd_foil": "0.41",
         "usd_etched": null,
         "eur": "0.33",
-        "eur_foil": "0.43",
+        "eur_foil": "0.44",
         "tix": "0.01"
       },
       "related_uris": {
@@ -13091,13 +13091,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24870,
+      "edhrec_rank": 24703,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.23",
+        "usd": "0.18",
+        "usd_foil": "0.24",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.15",
+        "eur_foil": "0.16",
         "tix": "0.01"
       },
       "related_uris": {
@@ -13229,10 +13229,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26959,
+      "edhrec_rank": 26714,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.18",
+        "usd": "0.12",
+        "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.08",
@@ -13365,12 +13365,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29597,
+      "edhrec_rank": 29381,
       "prices": {
         "usd": "0.17",
-        "usd_foil": "0.25",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.07",
         "eur_foil": "0.11",
         "tix": "0.02"
       },
@@ -13503,12 +13503,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27581,
+      "edhrec_rank": 27363,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.15",
+        "usd": "0.15",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.14",
+        "eur": "0.16",
         "eur_foil": "0.15",
         "tix": "0.01"
       },
@@ -13658,8 +13658,8 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27171,
-      "penny_rank": 452,
+      "edhrec_rank": 26951,
+      "penny_rank": 509,
       "preview": {
         "source": "AleksDavidRoyt",
         "source_uri": "https://www.instagram.com/p/DezeK-Cuc6i",
@@ -13669,7 +13669,7 @@
         "usd": "0.19",
         "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.11",
         "eur_foil": "0.18",
         "tix": "0.01"
       },
@@ -13818,10 +13818,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28525,
+      "edhrec_rank": 28377,
       "prices": {
-        "usd": "0.06",
-        "usd_foil": "0.08",
+        "usd": "0.07",
+        "usd_foil": "0.11",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.07",
@@ -13955,14 +13955,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18009,
+      "edhrec_rank": 17725,
       "prices": {
-        "usd": "0.94",
-        "usd_foil": "1.39",
+        "usd": "0.81",
+        "usd_foil": "1.44",
         "usd_etched": null,
-        "eur": "2.42",
+        "eur": "2.41",
         "eur_foil": "2.77",
-        "tix": "0.45"
+        "tix": "0.26"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DCollation%2BTrimatrix",
@@ -14091,13 +14091,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22558,
+      "edhrec_rank": 22389,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.36",
+        "usd": "0.26",
+        "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.18",
-        "eur_foil": "0.17",
+        "eur_foil": "0.16",
         "tix": "0.01"
       },
       "related_uris": {
@@ -14249,10 +14249,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27587,
+      "edhrec_rank": 27377,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.23",
+        "usd": "0.12",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.08",
@@ -14385,20 +14385,20 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21663,
-      "penny_rank": 9310,
+      "edhrec_rank": 21293,
+      "penny_rank": 9686,
       "preview": {
         "source": "Miabyte",
         "source_uri": "https://www.instagram.com/reels/DezWOtsMQko/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.30",
+        "usd": "0.22",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.23",
-        "tix": "0.02"
+        "eur": "0.14",
+        "eur_foil": "0.22",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DD%2527Ghor%2BBloodletter",
@@ -14531,19 +14531,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 16143,
+      "edhrec_rank": 15868,
       "preview": {
         "source": "luastardust",
         "source_uri": "https://bsky.app/profile/luastardust.com/post/3myg5zzvunk22",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "18.34",
-        "usd_foil": "21.65",
+        "usd": "16.89",
+        "usd_foil": "24.28",
         "usd_etched": null,
-        "eur": "10.87",
-        "eur_foil": "11.18",
-        "tix": "0.03"
+        "eur": "11.37",
+        "eur_foil": "11.24",
+        "tix": "0.02"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDeath%2BIs%2BIrrelevant",
@@ -14691,13 +14691,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27311,
+      "edhrec_rank": 27138,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.34",
+        "usd": "0.22",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.23",
+        "eur": "0.17",
+        "eur_foil": "0.21",
         "tix": "0.01"
       },
       "related_uris": {
@@ -14830,10 +14830,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28833,
-      "penny_rank": 5004,
+      "edhrec_rank": 28429,
+      "penny_rank": 5333,
       "prices": {
-        "usd": "0.17",
+        "usd": "0.20",
         "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.12",
@@ -14966,10 +14966,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27785,
+      "edhrec_rank": 27541,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.15",
+        "usd": "0.15",
+        "usd_foil": "0.18",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.10",
@@ -15109,14 +15109,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21370,
+      "edhrec_rank": 21113,
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.38",
+        "usd": "0.31",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.35",
-        "tix": "0.02"
+        "eur": "0.17",
+        "eur_foil": "0.44",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DElim%2BGarak%252C%2BSimple%2BTailor",
@@ -15245,17 +15245,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30358,
+      "edhrec_rank": 30091,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.10",
+        "usd": "0.12",
         "usd_foil": "0.13",
         "usd_etched": null,
-        "eur": "0.02",
+        "eur": "0.03",
         "eur_foil": "0.07",
         "tix": "0.01"
       },
@@ -15392,17 +15392,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28995,
+      "edhrec_rank": 28696,
       "preview": {
         "source": "MoQiQi",
         "source_uri": "https://www.bilibili.com/opus/1263715717939724291",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.19",
+        "usd": "0.18",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.05",
         "eur_foil": "0.12",
         "tix": "0.01"
       },
@@ -15537,12 +15537,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26151,
+      "edhrec_rank": 25945,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.38",
+        "usd": "0.25",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.18",
+        "eur": "0.17",
         "eur_foil": "0.31",
         "tix": "0.01"
       },
@@ -15695,13 +15695,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20740,
+      "edhrec_rank": 20398,
       "prices": {
-        "usd": "2.34",
-        "usd_foil": "3.71",
+        "usd": "2.45",
+        "usd_foil": "5.02",
         "usd_etched": null,
-        "eur": "3.58",
-        "eur_foil": "4.06",
+        "eur": "3.55",
+        "eur_foil": "3.89",
         "tix": "0.75"
       },
       "related_uris": {
@@ -15829,12 +15829,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25981,
+      "edhrec_rank": 25692,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.14",
+        "usd": "0.14",
+        "usd_foil": "0.15",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.05",
         "eur_foil": "0.11",
         "tix": "0.01"
       },
@@ -15996,13 +15996,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22779,
+      "edhrec_rank": 22388,
       "prices": {
-        "usd": "0.37",
+        "usd": "0.33",
         "usd_foil": "0.40",
         "usd_etched": null,
         "eur": "0.24",
-        "eur_foil": "0.32",
+        "eur_foil": "0.36",
         "tix": "0.01"
       },
       "related_uris": {
@@ -16138,14 +16138,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20204,
+      "edhrec_rank": 19706,
       "prices": {
-        "usd": "1.20",
-        "usd_foil": "1.95",
+        "usd": "1.30",
+        "usd_foil": "2.06",
         "usd_etched": null,
-        "eur": "2.38",
-        "eur_foil": "1.22",
-        "tix": "0.04"
+        "eur": "2.42",
+        "eur_foil": "1.34",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DGul%2BDukat%252C%2BColonial%2BPrefect",
@@ -16274,9 +16274,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28141,
+      "edhrec_rank": 27947,
       "prices": {
-        "usd": "0.13",
+        "usd": "0.15",
         "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.05",
@@ -16410,13 +16410,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 15728,
+      "edhrec_rank": 15530,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.27",
+        "usd": "0.21",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.24",
+        "eur": "0.12",
+        "eur_foil": "0.23",
         "tix": "0.01"
       },
       "related_uris": {
@@ -16565,18 +16565,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18704,
+      "edhrec_rank": 18252,
       "preview": {
         "source": "Ella Lowgren",
         "source_uri": "https://www.instagram.com/p/De2lNxlGVav",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.33",
+        "usd": "0.30",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.26",
+        "eur": "0.19",
+        "eur_foil": "0.24",
         "tix": "0.01"
       },
       "related_uris": {
@@ -16734,13 +16734,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27985,
+      "edhrec_rank": 27833,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.34",
+        "usd": "0.16",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.06",
-        "eur_foil": "0.13",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
@@ -16874,14 +16874,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29968,
+      "edhrec_rank": 29769,
       "prices": {
         "usd": "0.27",
-        "usd_foil": "0.35",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.16",
         "eur_foil": "0.11",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DKai%2BWinn%252C%2BFaithless%2BLeader",
@@ -17014,14 +17014,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21291,
+      "edhrec_rank": 21014,
       "prices": {
-        "usd": "2.26",
-        "usd_foil": "6.49",
+        "usd": "2.57",
+        "usd_foil": "6.05",
         "usd_etched": null,
-        "eur": "3.45",
-        "eur_foil": "3.66",
-        "tix": "0.37"
+        "eur": "3.44",
+        "eur_foil": "3.29",
+        "tix": "0.28"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DKhan%252C%2BVengeful%2BHeart",
@@ -17152,17 +17152,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22826,
+      "edhrec_rank": 22574,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.19",
+        "usd": "0.15",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.11",
         "eur_foil": "0.09",
         "tix": "0.01"
       },
@@ -17293,13 +17293,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22292,
+      "edhrec_rank": 22093,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.24",
+        "usd": "0.22",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.17",
-        "eur_foil": "0.31",
+        "eur": "0.16",
+        "eur_foil": "0.33",
         "tix": "0.01"
       },
       "related_uris": {
@@ -17430,18 +17430,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 19488,
+      "edhrec_rank": 19228,
       "preview": {
         "source": "Sol4r1s",
         "source_uri": "https://www.instagram.com/sol4r1s/p/De8zLpzCKVj/",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.36",
-        "usd_foil": "0.49",
+        "usd": "0.40",
+        "usd_foil": "0.53",
         "usd_etched": null,
-        "eur": "0.46",
-        "eur_foil": "0.57",
+        "eur": "0.47",
+        "eur_foil": "0.60",
         "tix": "0.02"
       },
       "related_uris": {
@@ -17570,17 +17570,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28451,
+      "edhrec_rank": 28168,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.16",
+        "usd": "0.16",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.14",
         "eur_foil": "0.16",
         "tix": "0.01"
       },
@@ -17713,12 +17713,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28473,
+      "edhrec_rank": 28245,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.18",
+        "usd": "0.12",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.08",
         "eur_foil": "0.04",
         "tix": "0.01"
       },
@@ -17846,14 +17846,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18051,
+      "edhrec_rank": 17840,
       "prices": {
-        "usd": "0.30",
-        "usd_foil": "0.32",
+        "usd": "0.31",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.16",
-        "eur_foil": "0.28",
-        "tix": "0.02"
+        "eur": "0.17",
+        "eur_foil": "0.25",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DResistance%2BIs%2BFutile",
@@ -17987,11 +17987,11 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26652,
-      "penny_rank": 5020,
+      "edhrec_rank": 26493,
+      "penny_rank": 5355,
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.20",
+        "usd": "0.14",
+        "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.06",
@@ -18127,14 +18127,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27205,
+      "edhrec_rank": 26857,
       "prices": {
-        "usd": "3.86",
-        "usd_foil": "2.71",
+        "usd": "4.06",
+        "usd_foil": "3.53",
         "usd_etched": null,
-        "eur": "3.62",
-        "eur_foil": "3.59",
-        "tix": "9.21"
+        "eur": "3.72",
+        "eur_foil": "3.84",
+        "tix": "10.20"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSalt%2BVampire",
@@ -18285,14 +18285,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27298,
-      "penny_rank": 3574,
+      "edhrec_rank": 27039,
+      "penny_rank": 3866,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.38",
+        "usd": "0.25",
+        "usd_foil": "0.37",
         "usd_etched": null,
         "eur": "0.19",
-        "eur_foil": "0.15",
+        "eur_foil": "0.13",
         "tix": "0.01"
       },
       "related_uris": {
@@ -18422,15 +18422,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28570,
-      "penny_rank": 574,
+      "edhrec_rank": 28304,
+      "penny_rank": 680,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.22",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.21",
-        "tix": "0.02"
+        "eur": "0.14",
+        "eur_foil": "0.18",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DStoried%2BVeteran",
@@ -18559,7 +18559,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25583,
+      "edhrec_rank": 25329,
       "prices": {
         "usd": "0.16",
         "usd_foil": "0.15",
@@ -18697,9 +18697,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24978,
+      "edhrec_rank": 24624,
       "prices": {
-        "usd": "0.11",
+        "usd": "0.12",
         "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.04",
@@ -18837,13 +18837,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24085,
+      "edhrec_rank": 23823,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.27",
+        "usd": "0.17",
+        "usd_foil": "0.25",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.16",
+        "eur": "0.09",
+        "eur_foil": "0.19",
         "tix": "0.01"
       },
       "related_uris": {
@@ -18991,14 +18991,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26848,
+      "edhrec_rank": 26536,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.25",
+        "usd": "0.13",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.19",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTenacious%2BDrone",
@@ -19128,15 +19128,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22091,
-      "penny_rank": 2836,
+      "edhrec_rank": 21803,
+      "penny_rank": 3095,
       "prices": {
-        "usd": "0.20",
+        "usd": "0.19",
         "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.13",
+        "eur": "0.12",
         "eur_foil": "0.20",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTest%2Bof%2BLoyalty",
@@ -19270,13 +19270,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24381,
+      "edhrec_rank": 24171,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.49",
+        "usd": "0.29",
+        "usd_foil": "0.46",
         "usd_etched": null,
         "eur": "0.24",
-        "eur_foil": "0.36",
+        "eur_foil": "0.35",
         "tix": "0.01"
       },
       "related_uris": {
@@ -19407,15 +19407,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23243,
+      "edhrec_rank": 22680,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.facebook.com/MagicTheGathering.jp/posts/pfbid0jfuaE2zZ7KphcvJETsoj3Aj7BntxGk57gT2XcBWxkTUgtsjY5HD3GBaQCxva3E1Vl",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.28",
+        "usd": "0.29",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.15",
         "eur_foil": "0.21",
@@ -19566,9 +19566,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22025,
+      "edhrec_rank": 21651,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.22",
         "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.12",
@@ -19707,12 +19707,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27850,
+      "edhrec_rank": 27754,
       "prices": {
         "usd": "0.24",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.02",
+        "eur": "0.04",
         "eur_foil": "0.14",
         "tix": "0.01"
       },
@@ -19861,17 +19861,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28708,
+      "edhrec_rank": 28452,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.16",
+        "usd": "0.14",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.09",
         "eur_foil": "0.13",
         "tix": "0.01"
       },
@@ -20001,14 +20001,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 13950,
+      "edhrec_rank": 13403,
       "prices": {
-        "usd": "2.92",
-        "usd_foil": "3.83",
+        "usd": "2.75",
+        "usd_foil": "5.93",
         "usd_etched": null,
-        "eur": "2.00",
-        "eur_foil": "1.74",
-        "tix": "0.05"
+        "eur": "1.99",
+        "eur_foil": "1.78",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DBrazen%2BBluff",
@@ -20137,9 +20137,9 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30697,
+      "edhrec_rank": 30594,
       "prices": {
-        "usd": "0.09",
+        "usd": "0.12",
         "usd_foil": "0.11",
         "usd_etched": null,
         "eur": "0.03",
@@ -20294,14 +20294,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20815,
+      "edhrec_rank": 20642,
       "prices": {
-        "usd": "14.16",
-        "usd_foil": "17.04",
+        "usd": "14.55",
+        "usd_foil": "17.69",
         "usd_etched": null,
-        "eur": "20.22",
+        "eur": "19.52",
         "eur_foil": "24.29",
-        "tix": "17.98"
+        "tix": "17.83"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DCaptain%2BJames%2BT.%2BKirk",
@@ -20436,13 +20436,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18067,
+      "edhrec_rank": 17715,
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.31",
+        "usd": "0.30",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.17",
+        "eur": "0.17",
+        "eur_foil": "0.16",
         "tix": "0.01"
       },
       "related_uris": {
@@ -20576,10 +20576,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30984,
+      "edhrec_rank": 30817,
       "prices": {
-        "usd": "0.05",
-        "usd_foil": "0.15",
+        "usd": "0.06",
+        "usd_foil": "0.16",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.11",
@@ -20732,13 +20732,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21514,
+      "edhrec_rank": 21192,
       "prices": {
-        "usd": "0.33",
+        "usd": "0.32",
         "usd_foil": "0.39",
         "usd_etched": null,
-        "eur": "0.22",
-        "eur_foil": "0.39",
+        "eur": "0.21",
+        "eur_foil": "0.41",
         "tix": "0.01"
       },
       "related_uris": {
@@ -20868,15 +20868,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30738,
+      "edhrec_rank": 30615,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/exclusive-see-7-new-cards-from-magic-the-gathering-star-trek-including-1-that-remembers-the-most-iconic-drink-of-tng",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.14",
+        "usd": "0.10",
+        "usd_foil": "0.15",
         "usd_etched": null,
         "eur": "0.04",
         "eur_foil": "0.08",
@@ -21026,14 +21026,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25643,
+      "edhrec_rank": 25216,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.37",
+        "usd": "0.31",
+        "usd_foil": "0.40",
         "usd_etched": null,
         "eur": "0.18",
-        "eur_foil": "0.23",
-        "tix": "0.02"
+        "eur_foil": "0.21",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDominion%2BInfiltration",
@@ -21163,13 +21163,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22384,
+      "edhrec_rank": 21971,
       "prices": {
-        "usd": "0.34",
+        "usd": "0.28",
         "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.40",
-        "eur_foil": "0.55",
+        "eur_foil": "0.64",
         "tix": "0.01"
       },
       "related_uris": {
@@ -21304,17 +21304,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26549,
+      "edhrec_rank": 26354,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.youtube.com/watch?v=g5OL_rHOQFU",
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.21",
+        "usd": "0.19",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.07",
         "eur_foil": "0.15",
         "tix": "0.01"
       },
@@ -21450,16 +21450,16 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20358,
-      "penny_rank": 2347,
+      "edhrec_rank": 20014,
+      "penny_rank": 2200,
       "preview": {
         "source": "Press Start",
         "source_uri": "https://press-start.com.au/news/2026/10/24/heres-our-exclusive-magic-the-gathering-x-star-trek-card-reveal/",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.34",
+        "usd": "0.25",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.14",
         "eur_foil": "0.32",
@@ -21615,7 +21615,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27326,
+      "edhrec_rank": 27121,
       "preview": {
         "source": "Nerdist",
         "source_uri": "https://nerdist.com/article/star-trek-x-magic-the-gathering-cards-reveal-nerdist-exclusive/",
@@ -21623,7 +21623,7 @@
       },
       "prices": {
         "usd": "0.11",
-        "usd_foil": "0.18",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.09",
@@ -21762,12 +21762,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29706,
+      "edhrec_rank": 29520,
       "prices": {
         "usd": "0.10",
-        "usd_foil": "0.14",
+        "usd_foil": "0.16",
         "usd_etched": null,
-        "eur": "0.02",
+        "eur": "0.05",
         "eur_foil": "0.13",
         "tix": "0.01"
       },
@@ -21899,17 +21899,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25431,
+      "edhrec_rank": 25142,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.youtube.com/watch?v=g5OL_rHOQFU",
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.46",
+        "usd": "0.51",
         "usd_foil": "0.66",
         "usd_etched": null,
-        "eur": "0.49",
+        "eur": "0.53",
         "eur_foil": "0.57",
         "tix": "0.01"
       },
@@ -22038,12 +22038,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26413,
+      "edhrec_rank": 26111,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.27",
+        "usd": "0.23",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.12",
         "eur_foil": "0.19",
         "tix": "0.01"
       },
@@ -22179,12 +22179,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30206,
+      "edhrec_rank": 29978,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.22",
+        "usd": "0.17",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.11",
+        "eur": "0.12",
         "eur_foil": "0.08",
         "tix": "0.01"
       },
@@ -22318,12 +22318,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30980,
+      "edhrec_rank": 30818,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.22",
+        "usd": "0.09",
+        "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.06",
         "eur_foil": "0.14",
         "tix": "0.01"
       },
@@ -22458,19 +22458,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 15131,
+      "edhrec_rank": 14617,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.youtube.com/shorts/QBK9-rr6cis",
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.83",
-        "usd_foil": "1.12",
+        "usd": "0.74",
+        "usd_foil": "1.76",
         "usd_etched": null,
-        "eur": "0.75",
-        "eur_foil": "0.99",
-        "tix": "0.02"
+        "eur": "0.74",
+        "eur_foil": "1.00",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DLwaxana%2BTroi%252C%2BCharming%2BGuest",
@@ -22601,12 +22601,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28979,
+      "edhrec_rank": 28703,
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.19",
+        "usd": "0.13",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.09",
         "eur_foil": "0.16",
         "tix": "0.02"
       },
@@ -22737,14 +22737,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23307,
+      "edhrec_rank": 22858,
       "prices": {
-        "usd": "0.72",
-        "usd_foil": "1.47",
+        "usd": "0.73",
+        "usd_foil": "1.76",
         "usd_etched": null,
-        "eur": "1.22",
-        "eur_foil": "1.91",
-        "tix": "0.39"
+        "eur": "1.05",
+        "eur_foil": "1.84",
+        "tix": "0.30"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DThe%2BNaked%2BTime",
@@ -22878,14 +22878,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27867,
+      "edhrec_rank": 27603,
       "prices": {
         "usd": "0.25",
         "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.17",
         "eur_foil": "0.19",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DPah-Wraith",
@@ -23015,11 +23015,11 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25607,
-      "penny_rank": 9360,
+      "edhrec_rank": 25388,
+      "penny_rank": 9731,
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.10",
+        "usd": "0.13",
+        "usd_foil": "0.11",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.06",
@@ -23150,10 +23150,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30041,
+      "edhrec_rank": 29875,
       "prices": {
         "usd": "0.14",
-        "usd_foil": "0.15",
+        "usd_foil": "0.17",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.09",
@@ -23288,10 +23288,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30839,
+      "edhrec_rank": 30711,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.08",
+        "usd": "0.11",
+        "usd_foil": "0.10",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.04",
@@ -23422,10 +23422,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28202,
+      "edhrec_rank": 28004,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.14",
+        "usd": "0.16",
+        "usd_foil": "0.17",
         "usd_etched": null,
         "eur": "0.03",
         "eur_foil": "0.23",
@@ -23580,13 +23580,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18243,
+      "edhrec_rank": 18041,
       "prices": {
-        "usd": "6.19",
-        "usd_foil": "8.04",
+        "usd": "5.54",
+        "usd_foil": "8.89",
         "usd_etched": null,
-        "eur": "4.27",
-        "eur_foil": "5.37",
+        "eur": "4.25",
+        "eur_foil": "5.44",
         "tix": "0.59"
       },
       "related_uris": {
@@ -23747,14 +23747,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17270,
+      "edhrec_rank": 16848,
       "prices": {
-        "usd": "9.34",
-        "usd_foil": "10.72",
+        "usd": "8.41",
+        "usd_foil": "10.96",
         "usd_etched": null,
-        "eur": "6.40",
+        "eur": "6.42",
         "eur_foil": "6.99",
-        "tix": "0.05"
+        "tix": "0.04"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DQuark%252C%2BHumble%2BProprietor",
@@ -23886,7 +23886,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 32356,
+      "edhrec_rank": 32308,
       "preview": {
         "source": "TechRadar Gaming",
         "source_uri": "https://www.techradar.com/gaming/exclusive-weve-got-a-first-look-at-two-new-star-trek-magic-the-gathering-cards-including-a-red-tolarian-terror-that-im-very-glad-isnt-common",
@@ -23894,7 +23894,7 @@
       },
       "prices": {
         "usd": "0.22",
-        "usd_foil": "0.20",
+        "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.29",
@@ -24026,13 +24026,13 @@
         "universesbeyond"
       ],
       "edhrec_rank": 2074,
-      "penny_rank": 375,
+      "penny_rank": 373,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.28",
+        "usd": "0.17",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.15",
+        "eur": "0.20",
+        "eur_foil": "0.13",
         "tix": "0.01"
       },
       "related_uris": {
@@ -24160,12 +24160,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30989,
+      "edhrec_rank": 30836,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.19",
         "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.06",
         "eur_foil": "0.08",
         "tix": "0.01"
       },
@@ -24300,17 +24300,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24462,
+      "edhrec_rank": 24104,
       "preview": {
         "source": "Big Cotton Candy",
         "source_uri": "https://www.bilibili.com/video/BV1WAxL62EAL/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.29",
+        "usd": "0.25",
+        "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.11",
         "eur_foil": "0.10",
         "tix": "0.01"
       },
@@ -24468,13 +24468,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21365,
+      "edhrec_rank": 20835,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.28",
+        "usd": "0.25",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.17",
+        "eur": "0.11",
+        "eur_foil": "0.20",
         "tix": "0.01"
       },
       "related_uris": {
@@ -24606,10 +24606,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 32113,
+      "edhrec_rank": 32081,
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.12",
+        "usd": "0.11",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.02",
@@ -24763,13 +24763,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29847,
-      "penny_rank": 2351,
+      "edhrec_rank": 29621,
+      "penny_rank": 2607,
       "prices": {
         "usd": "0.12",
-        "usd_foil": "0.10",
+        "usd_foil": "0.11",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.06",
         "eur_foil": "0.07",
         "tix": "0.01"
       },
@@ -24900,7 +24900,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25719,
+      "edhrec_rank": 25217,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
@@ -24908,9 +24908,9 @@
       },
       "prices": {
         "usd": "0.21",
-        "usd_foil": "0.17",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.10",
         "eur_foil": "0.16",
         "tix": "0.01"
       },
@@ -25043,15 +25043,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30953,
+      "edhrec_rank": 30829,
       "preview": {
         "source": "Rubee",
         "source_uri": "https://x.com/RubeePlays/status/2114843193254748466",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.24",
+        "usd": "0.11",
+        "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.05",
         "eur_foil": "0.11",
@@ -25207,18 +25207,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28371,
+      "edhrec_rank": 28224,
       "preview": {
         "source": "ScreenHub",
         "source_uri": "https://www.screenhub.com.au/news/games/magic-the-gathering-star-trek-exclusive-preview-card-2709700/",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.30",
+        "usd": "0.31",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.18",
-        "eur_foil": "0.20",
+        "eur": "0.19",
+        "eur_foil": "0.27",
         "tix": "0.01"
       },
       "related_uris": {
@@ -25349,12 +25349,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25155,
+      "edhrec_rank": 24811,
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.32",
+        "usd": "0.23",
+        "usd_foil": "0.33",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.12",
         "eur_foil": "0.23",
         "tix": "0.01"
       },
@@ -25485,8 +25485,8 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30862,
-      "penny_rank": 3578,
+      "edhrec_rank": 30656,
+      "penny_rank": 3871,
       "prices": {
         "usd": "0.14",
         "usd_foil": "0.13",
@@ -25626,13 +25626,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18214,
+      "edhrec_rank": 17861,
       "prices": {
-        "usd": "0.61",
-        "usd_foil": "0.79",
+        "usd": "0.46",
+        "usd_foil": "0.77",
         "usd_etched": null,
-        "eur": "0.50",
-        "eur_foil": "0.60",
+        "eur": "0.49",
+        "eur_foil": "0.65",
         "tix": "0.01"
       },
       "related_uris": {
@@ -25766,13 +25766,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22120,
+      "edhrec_rank": 21790,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.36",
+        "usd": "0.31",
+        "usd_foil": "0.30",
         "usd_etched": null,
         "eur": "0.26",
-        "eur_foil": "0.44",
+        "eur_foil": "0.47",
         "tix": "0.01"
       },
       "related_uris": {
@@ -25903,13 +25903,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24852,
+      "edhrec_rank": 24518,
       "prices": {
-        "usd": "1.13",
-        "usd_foil": "0.69",
+        "usd": "0.31",
+        "usd_foil": "0.58",
         "usd_etched": null,
         "eur": "0.18",
-        "eur_foil": "0.47",
+        "eur_foil": "0.50",
         "tix": "0.01"
       },
       "related_uris": {
@@ -26057,17 +26057,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 32071,
+      "edhrec_rank": 31963,
       "preview": {
         "source": "Beijing Premodern",
         "source_uri": "https://www.bilibili.com/opus/1262632789216329766",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.19",
+        "usd": "0.12",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.02",
+        "eur": "0.03",
         "eur_foil": "0.23",
         "tix": "0.01"
       },
@@ -26200,12 +26200,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25300,
+      "edhrec_rank": 25041,
       "prices": {
         "usd": "0.19",
-        "usd_foil": "0.29",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.11",
         "eur_foil": "0.12",
         "tix": "0.01"
       },
@@ -26338,14 +26338,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 31362,
+      "edhrec_rank": 31227,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.07",
+        "usd": "0.08",
         "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.06",
@@ -26480,19 +26480,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20676,
+      "edhrec_rank": 20318,
       "preview": {
         "source": "Magic Small White",
         "source_uri": "https://www.bilibili.com/opus/1262988412473835528",
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "0.32",
-        "usd_foil": "0.39",
+        "usd": "0.29",
+        "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.25",
-        "eur_foil": "0.40",
-        "tix": "0.02"
+        "eur_foil": "0.38",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DBranching%2BTimeline",
@@ -26644,13 +26644,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24766,
+      "edhrec_rank": 24556,
       "prices": {
-        "usd": "0.28",
-        "usd_foil": "0.31",
+        "usd": "0.26",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.44",
+        "eur": "0.18",
+        "eur_foil": "0.45",
         "tix": "0.01"
       },
       "related_uris": {
@@ -26785,13 +26785,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14761,
+      "edhrec_rank": 14493,
       "prices": {
-        "usd": "10.71",
-        "usd_foil": "11.12",
+        "usd": "10.60",
+        "usd_foil": "11.53",
         "usd_etched": null,
-        "eur": "6.32",
-        "eur_foil": "8.21",
+        "eur": "6.35",
+        "eur_foil": "8.50",
         "tix": "0.01"
       },
       "related_uris": {
@@ -26926,13 +26926,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 19969,
+      "edhrec_rank": 19614,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.41",
+        "usd": "0.36",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.30",
-        "eur_foil": "0.56",
+        "eur_foil": "0.55",
         "tix": "0.01"
       },
       "related_uris": {
@@ -27066,10 +27066,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27724,
+      "edhrec_rank": 27537,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.12",
+        "usd": "0.08",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.04",
@@ -27200,13 +27200,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27613,
+      "edhrec_rank": 27360,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.09",
+        "usd": "0.10",
+        "usd_foil": "0.11",
         "usd_etched": null,
         "eur": "0.04",
-        "eur_foil": "0.15",
+        "eur_foil": "0.13",
         "tix": "0.01"
       },
       "related_uris": {
@@ -27346,17 +27346,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28378,
+      "edhrec_rank": 28146,
       "preview": {
         "source": "Checkpoint",
         "source_uri": "https://checkpointgaming.net/news/2026/10/mtg-star-trek-exclusive-card-reveal-culber-and-stamets-star-crossed/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.19",
+        "usd": "0.16",
+        "usd_foil": "0.21",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.07",
         "eur_foil": "0.14",
         "tix": "0.01"
       },
@@ -27487,12 +27487,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24875,
+      "edhrec_rank": 24659,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.19",
+        "usd": "0.12",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.08",
         "eur_foil": "0.10",
         "tix": "0.01"
       },
@@ -27651,13 +27651,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22787,
+      "edhrec_rank": 22433,
       "prices": {
         "usd": "0.25",
         "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.15",
-        "eur_foil": "0.27",
+        "eur_foil": "0.29",
         "tix": "0.01"
       },
       "related_uris": {
@@ -27790,10 +27790,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30860,
+      "edhrec_rank": 30752,
       "prices": {
-        "usd": "0.07",
-        "usd_foil": "0.12",
+        "usd": "0.08",
+        "usd_foil": "0.13",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.10",
@@ -27926,12 +27926,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22159,
+      "edhrec_rank": 21861,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.16",
+        "usd": "0.11",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.06",
         "eur_foil": "0.23",
         "tix": "0.01"
       },
@@ -28066,14 +28066,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14369,
+      "edhrec_rank": 13822,
       "prices": {
-        "usd": "13.31",
-        "usd_foil": "13.56",
+        "usd": "12.67",
+        "usd_foil": "14.27",
         "usd_etched": null,
-        "eur": "8.85",
-        "eur_foil": "10.15",
-        "tix": "0.11"
+        "eur": "8.84",
+        "eur_foil": "10.33",
+        "tix": "0.07"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDr.%2BJoseph%2BM%2527Benga",
@@ -28207,18 +28207,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21160,
+      "edhrec_rank": 20777,
       "preview": {
         "source": "ScottNoMana",
         "source_uri": "https://www.instagram.com/p/DfA4TlDko_8",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.37",
-        "usd_foil": "0.41",
+        "usd": "0.35",
+        "usd_foil": "0.42",
         "usd_etched": null,
-        "eur": "0.40",
-        "eur_foil": "0.60",
+        "eur": "0.39",
+        "eur_foil": "0.62",
         "tix": "0.01"
       },
       "related_uris": {
@@ -28347,13 +28347,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20106,
+      "edhrec_rank": 19757,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.27",
+        "usd": "0.16",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.21",
+        "eur": "0.10",
+        "eur_foil": "0.20",
         "tix": "0.01"
       },
       "related_uris": {
@@ -28483,14 +28483,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27256,
-      "penny_rank": 1506,
+      "edhrec_rank": 27087,
+      "penny_rank": 1716,
       "prices": {
-        "usd": "0.11",
+        "usd": "0.12",
         "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.14",
-        "eur_foil": "0.03",
+        "eur": "0.13",
+        "eur_foil": "0.06",
         "tix": "0.01"
       },
       "related_uris": {
@@ -28621,14 +28621,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14763,
+      "edhrec_rank": 14265,
       "prices": {
-        "usd": "4.99",
-        "usd_foil": "5.24",
+        "usd": "5.08",
+        "usd_foil": "4.75",
         "usd_etched": null,
-        "eur": "6.50",
-        "eur_foil": "6.77",
-        "tix": "1.09"
+        "eur": "6.55",
+        "eur_foil": "6.79",
+        "tix": "0.91"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DGenesis%2BDevice",
@@ -28776,15 +28776,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29395,
+      "edhrec_rank": 29341,
       "preview": {
         "source": "denfaminicogamer",
         "source_uri": "https://news.denfaminicogamer.jp/kikakuthetower/261027c",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.26",
-        "usd_foil": "0.33",
+        "usd": "0.28",
+        "usd_foil": "0.35",
         "usd_etched": null,
         "eur": "0.17",
         "eur_foil": "0.21",
@@ -28934,18 +28934,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29541,
+      "edhrec_rank": 29318,
       "preview": {
         "source": "Kess Wylie",
         "source_uri": "https://bsky.app/profile/kesswylie.kess.co/post/3mygjjmxxkk22",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.15",
+        "usd": "0.16",
         "usd_foil": "0.22",
         "usd_etched": null,
         "eur": "0.07",
-        "eur_foil": "0.13",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
@@ -29073,12 +29073,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26346,
+      "edhrec_rank": 26083,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.18",
+        "usd": "0.15",
+        "usd_foil": "0.17",
         "usd_etched": null,
-        "eur": "0.03",
+        "eur": "0.04",
         "eur_foil": "0.07",
         "tix": "0.01"
       },
@@ -29218,19 +29218,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 16491,
+      "edhrec_rank": 16029,
       "preview": {
         "source": "Chen Mingyang",
         "source_uri": "https://www.bilibili.com/opus/1263004054766747672",
         "previewed_at": "2026-10-24"
       },
       "prices": {
-        "usd": "17.20",
-        "usd_foil": "19.64",
+        "usd": "18.12",
+        "usd_foil": "18.71",
         "usd_etched": null,
-        "eur": "14.54",
-        "eur_foil": "15.59",
-        "tix": "0.17"
+        "eur": "14.55",
+        "eur_foil": "16.17",
+        "tix": "0.14"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DJadzia%2BDax%252C%2BLiving%2BLegacy",
@@ -29383,17 +29383,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23659,
+      "edhrec_rank": 23344,
       "preview": {
         "source": "TechRadar Gaming",
         "source_uri": "https://www.techradar.com/gaming/exclusive-weve-got-a-first-look-at-two-new-star-trek-magic-the-gathering-cards-including-a-red-tolarian-terror-that-im-very-glad-isnt-common",
         "previewed_at": "2026-10-23"
       },
       "prices": {
-        "usd": "0.22",
+        "usd": "0.21",
         "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.08",
         "eur_foil": "0.22",
         "tix": "0.01"
       },
@@ -29543,13 +29543,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30075,
+      "edhrec_rank": 29918,
       "prices": {
         "usd": "0.27",
-        "usd_foil": "0.38",
+        "usd_foil": "0.39",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.21",
+        "eur": "0.25",
+        "eur_foil": "0.22",
         "tix": "0.01"
       },
       "related_uris": {
@@ -29681,13 +29681,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25566,
+      "edhrec_rank": 25187,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.28",
+        "usd": "0.18",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.14",
+        "eur_foil": "0.13",
         "tix": "0.01"
       },
       "related_uris": {
@@ -29821,13 +29821,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24105,
+      "edhrec_rank": 23815,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.33",
+        "usd": "0.25",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.22",
+        "eur": "0.14",
+        "eur_foil": "0.24",
         "tix": "0.01"
       },
       "related_uris": {
@@ -29980,10 +29980,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29011,
+      "edhrec_rank": 28726,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.26",
+        "usd": "0.16",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.16",
@@ -30136,18 +30136,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 31012,
-      "penny_rank": 1986,
+      "edhrec_rank": 30901,
+      "penny_rank": 2206,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.20",
+        "usd": "0.14",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.03",
+        "eur": "0.04",
         "eur_foil": "0.09",
         "tix": "0.01"
       },
@@ -30303,19 +30303,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21922,
+      "edhrec_rank": 21574,
       "preview": {
         "source": "Good Games Morley",
         "source_uri": "https://www.threads.com/@goodgamesmorley/post/DfDq0kgkvt_",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "1.45",
-        "usd_foil": "4.80",
+        "usd": "1.61",
+        "usd_foil": "4.83",
         "usd_etched": null,
-        "eur": "1.83",
+        "eur": "1.86",
         "eur_foil": "2.19",
-        "tix": "0.04"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DRok-Tahk%252C%2BBudding%2BScientist",
@@ -30449,7 +30449,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28960,
+      "edhrec_rank": 28814,
       "preview": {
         "source": "NGA",
         "source_uri": "https://bbs.nga.cn/read.php?tid=47799927&rand=433",
@@ -30459,7 +30459,7 @@
         "usd": "0.13",
         "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.08",
         "eur_foil": "0.17",
         "tix": "0.01"
       },
@@ -30617,13 +30617,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24961,
+      "edhrec_rank": 24638,
       "prices": {
-        "usd": "0.10",
-        "usd_foil": "0.20",
+        "usd": "0.19",
+        "usd_foil": "0.21",
         "usd_etched": null,
         "eur": "0.03",
-        "eur_foil": "0.17",
+        "eur_foil": "0.18",
         "tix": "0.01"
       },
       "related_uris": {
@@ -30754,15 +30754,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28965,
+      "edhrec_rank": 28768,
       "preview": {
         "source": "Based Deck Department",
         "source_uri": "https://x.com/BasedDeckDept/status/2115564884939403649",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.13",
-        "usd_foil": "0.24",
+        "usd": "0.15",
+        "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.07",
         "eur_foil": "0.19",
@@ -30922,14 +30922,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14606,
+      "edhrec_rank": 13960,
       "prices": {
-        "usd": "4.39",
-        "usd_foil": "5.37",
+        "usd": "4.79",
+        "usd_foil": "5.24",
         "usd_etched": null,
-        "eur": "5.22",
-        "eur_foil": "6.58",
-        "tix": "0.02"
+        "eur": "5.01",
+        "eur_foil": "6.13",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DStable%2BWormhole",
@@ -31059,11 +31059,11 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22551,
-      "penny_rank": 5022,
+      "edhrec_rank": 22193,
+      "penny_rank": 5359,
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.32",
+        "usd": "0.29",
+        "usd_foil": "0.37",
         "usd_etched": null,
         "eur": "0.13",
         "eur_foil": "0.21",
@@ -31200,19 +31200,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 30969,
+      "edhrec_rank": 30903,
       "preview": {
         "source": "Wizards of the Coast",
         "source_uri": "https://www.youtube.com/shorts/OO96lBhM9hw",
         "previewed_at": "2026-10-26"
       },
       "prices": {
-        "usd": "0.09",
-        "usd_foil": "0.18",
+        "usd": "0.10",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.09",
         "eur_foil": "0.21",
-        "tix": "0.02"
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSylvia%2BTilly%252C%2BJoy%2Bof%2BDiscovery",
@@ -31344,12 +31344,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21799,
+      "edhrec_rank": 21559,
       "prices": {
         "usd": "0.16",
-        "usd_foil": "0.19",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.06",
+        "eur": "0.07",
         "eur_foil": "0.17",
         "tix": "0.01"
       },
@@ -31501,7 +31501,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29601,
+      "edhrec_rank": 29375,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
@@ -31509,7 +31509,7 @@
       },
       "prices": {
         "usd": "0.07",
-        "usd_foil": "0.16",
+        "usd_foil": "0.17",
         "usd_etched": null,
         "eur": "0.02",
         "eur_foil": "0.11",
@@ -31643,20 +31643,20 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23382,
-      "penny_rank": 1337,
+      "edhrec_rank": 23019,
+      "penny_rank": 1323,
       "preview": {
         "source": "Kess Wylie",
         "source_uri": "https://bsky.app/profile/kesswylie.kess.co/post/3mygjjmxxkk22",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.30",
+        "usd": "0.28",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.31",
-        "eur_foil": "0.33",
-        "tix": "0.20"
+        "eur": "0.29",
+        "eur_foil": "0.35",
+        "tix": "0.21"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTest%2Bof%2BCourage",
@@ -31791,14 +31791,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 15327,
+      "edhrec_rank": 14970,
       "prices": {
-        "usd": "0.75",
-        "usd_foil": "1.63",
+        "usd": "0.81",
+        "usd_foil": "2.07",
         "usd_etched": null,
-        "eur": "0.83",
-        "eur_foil": "1.14",
-        "tix": "0.02"
+        "eur": "0.84",
+        "eur_foil": "1.17",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DU.S.S.%2BDiscovery%252C%2Bat%2BBlack%2BAlert",
@@ -31931,14 +31931,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 16505,
+      "edhrec_rank": 16118,
+      "penny_rank": 5362,
       "prices": {
-        "usd": "0.37",
-        "usd_foil": "0.56",
+        "usd": "0.36",
+        "usd_foil": "0.46",
         "usd_etched": null,
-        "eur": "0.20",
+        "eur": "0.21",
         "eur_foil": "0.44",
-        "tix": "0.11"
+        "tix": "0.08"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DU.S.S.%2BVoyager%252C%2BLone%2BWanderer",
@@ -32070,13 +32071,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17697,
+      "edhrec_rank": 17225,
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.43",
+        "usd": "0.33",
+        "usd_foil": "0.39",
         "usd_etched": null,
         "eur": "0.24",
-        "eur_foil": "0.34",
+        "eur_foil": "0.33",
         "tix": "0.01"
       },
       "related_uris": {
@@ -32213,13 +32214,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23633,
+      "edhrec_rank": 23284,
       "prices": {
         "usd": "0.13",
         "usd_foil": "0.26",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.12",
+        "eur_foil": "0.11",
         "tix": "0.01"
       },
       "related_uris": {
@@ -32351,12 +32352,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27011,
+      "edhrec_rank": 26731,
       "prices": {
-        "usd": "0.08",
-        "usd_foil": "0.15",
+        "usd": "0.10",
+        "usd_foil": "0.19",
         "usd_etched": null,
-        "eur": "0.02",
+        "eur": "0.08",
         "eur_foil": "0.07",
         "tix": "0.01"
       },
@@ -32490,18 +32491,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 29450,
+      "edhrec_rank": 29240,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.29",
-        "usd_foil": "0.35",
+        "usd": "0.32",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.35",
+        "eur": "0.14",
+        "eur_foil": "0.38",
         "tix": "0.01"
       },
       "related_uris": {
@@ -32637,14 +32638,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 15347,
+      "edhrec_rank": 15072,
       "prices": {
-        "usd": "20.54",
-        "usd_foil": "27.26",
+        "usd": "19.64",
+        "usd_foil": "27.87",
         "usd_etched": null,
-        "eur": "20.22",
+        "eur": "20.48",
         "eur_foil": "24.55",
-        "tix": "0.10"
+        "tix": "0.09"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DBorg%2BCube",
@@ -32794,13 +32795,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28224,
+      "edhrec_rank": 28069,
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.35",
+        "usd": "0.33",
+        "usd_foil": "0.44",
         "usd_etched": null,
         "eur": "0.19",
-        "eur_foil": "0.39",
+        "eur_foil": "0.38",
         "tix": "0.01"
       },
       "related_uris": {
@@ -32955,10 +32956,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25188,
+      "edhrec_rank": 24902,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.27",
+        "usd": "0.23",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.17",
@@ -33115,12 +33116,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26053,
+      "edhrec_rank": 25863,
       "prices": {
         "usd": "0.20",
-        "usd_foil": "0.29",
+        "usd_foil": "0.31",
         "usd_etched": null,
-        "eur": "0.05",
+        "eur": "0.06",
         "eur_foil": "0.17",
         "tix": "0.01"
       },
@@ -33262,13 +33263,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 16753,
+      "edhrec_rank": 16293,
       "prices": {
-        "usd": "0.33",
-        "usd_foil": "0.43",
+        "usd": "0.28",
+        "usd_foil": "0.38",
         "usd_etched": null,
-        "eur": "0.20",
-        "eur_foil": "0.26",
+        "eur": "0.21",
+        "eur_foil": "0.27",
         "tix": "0.01"
       },
       "related_uris": {
@@ -33403,12 +33404,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 31508,
+      "edhrec_rank": 31455,
       "prices": {
-        "usd": "0.10",
+        "usd": "0.12",
         "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.07",
         "eur_foil": "0.18",
         "tix": "0.01"
       },
@@ -33547,18 +33548,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21529,
+      "edhrec_rank": 21168,
       "preview": {
         "source": "Nerdist",
         "source_uri": "https://nerdist.com/article/star-trek-x-magic-the-gathering-cards-reveal-nerdist-exclusive/",
         "previewed_at": "2026-10-27"
       },
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "1.20",
+        "usd": "0.29",
+        "usd_foil": "1.23",
         "usd_etched": null,
-        "eur": "0.26",
-        "eur_foil": "0.39",
+        "eur": "0.25",
+        "eur_foil": "0.44",
         "tix": "0.01"
       },
       "related_uris": {
@@ -33693,12 +33694,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26790,
+      "edhrec_rank": 26515,
       "prices": {
-        "usd": "0.22",
+        "usd": "0.23",
         "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.08",
         "eur_foil": "0.23",
         "tix": "0.01"
       },
@@ -33852,12 +33853,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27046,
+      "edhrec_rank": 26826,
       "prices": {
-        "usd": "0.18",
+        "usd": "0.19",
         "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.11",
+        "eur": "0.10",
         "eur_foil": "0.26",
         "tix": "0.01"
       },
@@ -33995,13 +33996,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26743,
+      "edhrec_rank": 26442,
       "prices": {
-        "usd": "0.21",
+        "usd": "0.22",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.13",
-        "eur_foil": "0.16",
+        "eur": "0.14",
+        "eur_foil": "0.15",
         "tix": "0.01"
       },
       "related_uris": {
@@ -34137,13 +34138,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25332,
+      "edhrec_rank": 25078,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.37",
+        "usd": "0.27",
+        "usd_foil": "0.36",
         "usd_etched": null,
-        "eur": "0.19",
-        "eur_foil": "0.28",
+        "eur": "0.18",
+        "eur_foil": "0.30",
         "tix": "0.01"
       },
       "related_uris": {
@@ -34296,10 +34297,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25730,
+      "edhrec_rank": 25446,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.34",
+        "usd": "0.24",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.12",
         "eur_foil": "0.19",
@@ -34437,10 +34438,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21906,
+      "edhrec_rank": 21722,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.30",
+        "usd": "0.22",
+        "usd_foil": "0.32",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.23",
@@ -34577,14 +34578,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17088,
+      "edhrec_rank": 16525,
       "prices": {
-        "usd": "1.93",
-        "usd_foil": "3.19",
+        "usd": "2.24",
+        "usd_foil": "2.92",
         "usd_etched": null,
-        "eur": "2.26",
+        "eur": "2.24",
         "eur_foil": "2.39",
-        "tix": "0.22"
+        "tix": "0.19"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DHit%2BIt%2521",
@@ -34736,18 +34737,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26078,
+      "edhrec_rank": 25789,
       "preview": {
         "source": "Polygon",
         "source_uri": "https://www.polygon.com/magic-the-gathering-star-trek-exclusive-reveal/",
         "previewed_at": "2026-10-22"
       },
       "prices": {
-        "usd": "0.31",
-        "usd_foil": "0.35",
+        "usd": "0.32",
+        "usd_foil": "0.40",
         "usd_etched": null,
         "eur": "0.19",
-        "eur_foil": "0.39",
+        "eur_foil": "0.37",
         "tix": "0.01"
       },
       "related_uris": {
@@ -34884,10 +34885,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22661,
+      "edhrec_rank": 22513,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.44",
+        "usd": "0.32",
+        "usd_foil": "0.37",
         "usd_etched": null,
         "eur": "0.21",
         "eur_foil": "0.38",
@@ -35025,13 +35026,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26204,
+      "edhrec_rank": 26051,
       "prices": {
-        "usd": "0.20",
+        "usd": "0.18",
         "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.10",
-        "eur_foil": "0.16",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
@@ -35164,13 +35165,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21011,
+      "edhrec_rank": 20542,
       "prices": {
-        "usd": "0.39",
-        "usd_foil": "0.39",
+        "usd": "0.42",
+        "usd_foil": "0.44",
         "usd_etched": null,
         "eur": "0.27",
-        "eur_foil": "0.52",
+        "eur_foil": "0.48",
         "tix": "0.01"
       },
       "related_uris": {
@@ -35305,14 +35306,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14628,
-      "penny_rank": 5014,
+      "edhrec_rank": 14393,
+      "penny_rank": 5343,
       "prices": {
-        "usd": "0.25",
+        "usd": "0.22",
         "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.22",
+        "eur": "0.14",
+        "eur_foil": "0.20",
         "tix": "0.01"
       },
       "related_uris": {
@@ -35448,12 +35449,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28944,
+      "edhrec_rank": 28795,
       "prices": {
-        "usd": "0.13",
+        "usd": "0.14",
         "usd_foil": "0.23",
         "usd_etched": null,
-        "eur": "0.04",
+        "eur": "0.05",
         "eur_foil": "0.07",
         "tix": "0.01"
       },
@@ -35609,12 +35610,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23000,
+      "edhrec_rank": 22639,
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.29",
+        "usd": "0.24",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.13",
         "eur_foil": "0.23",
         "tix": "0.01"
       },
@@ -35765,18 +35766,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26520,
+      "edhrec_rank": 26150,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/exclusive-see-7-new-cards-from-magic-the-gathering-star-trek-including-1-that-remembers-the-most-iconic-drink-of-tng",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.34",
-        "usd_foil": "0.42",
+        "usd": "0.33",
+        "usd_foil": "0.43",
         "usd_etched": null,
-        "eur": "0.27",
-        "eur_foil": "0.42",
+        "eur": "0.26",
+        "eur_foil": "0.39",
         "tix": "0.01"
       },
       "related_uris": {
@@ -35914,14 +35915,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23103,
+      "edhrec_rank": 22752,
       "prices": {
-        "usd": "0.35",
-        "usd_foil": "0.47",
+        "usd": "0.36",
+        "usd_foil": "0.49",
         "usd_etched": null,
-        "eur": "0.32",
-        "eur_foil": "0.22",
-        "tix": "0.04"
+        "eur": "0.33",
+        "eur_foil": "0.12",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DNog%252C%2BAmbitious%2BCadet",
@@ -36057,10 +36058,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23946,
+      "edhrec_rank": 23585,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.32",
+        "usd": "0.22",
+        "usd_foil": "0.33",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.17",
@@ -36203,14 +36204,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24567,
+      "edhrec_rank": 24368,
       "preview": {
         "source": "Collider",
         "source_uri": "https://collider.com/star-trek-magic-the-gathering-sarek-cards-images/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.31",
+        "usd": "0.29",
         "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.16",
@@ -36351,13 +36352,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21093,
+      "edhrec_rank": 20858,
       "prices": {
         "usd": "0.24",
-        "usd_foil": "0.32",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.20",
+        "eur": "0.10",
+        "eur_foil": "0.22",
         "tix": "0.02"
       },
       "related_uris": {
@@ -36492,13 +36493,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 28867,
+      "edhrec_rank": 28677,
       "prices": {
-        "usd": "0.18",
-        "usd_foil": "0.30",
+        "usd": "0.17",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.12",
-        "eur_foil": "0.23",
+        "eur": "0.13",
+        "eur_foil": "0.22",
         "tix": "0.01"
       },
       "related_uris": {
@@ -36637,10 +36638,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25863,
+      "edhrec_rank": 25615,
       "prices": {
-        "usd": "0.14",
-        "usd_foil": "0.22",
+        "usd": "0.15",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.16",
@@ -36780,14 +36781,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23997,
-      "penny_rank": 2838,
+      "edhrec_rank": 23512,
+      "penny_rank": 3099,
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.28",
+        "usd": "0.25",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.12",
-        "eur_foil": "0.24",
+        "eur_foil": "0.22",
         "tix": "0.01"
       },
       "related_uris": {
@@ -36924,13 +36925,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25785,
+      "edhrec_rank": 25557,
       "prices": {
         "usd": "0.21",
         "usd_foil": "0.27",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.11",
+        "eur": "0.10",
+        "eur_foil": "0.10",
         "tix": "0.02"
       },
       "related_uris": {
@@ -37063,12 +37064,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 26421,
+      "edhrec_rank": 26018,
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.36",
+        "usd": "0.23",
+        "usd_foil": "0.37",
         "usd_etched": null,
-        "eur": "0.16",
+        "eur": "0.15",
         "eur_foil": "0.26",
         "tix": "0.01"
       },
@@ -37206,11 +37207,11 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 31520,
-      "penny_rank": 9399,
+      "edhrec_rank": 31355,
+      "penny_rank": 9791,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.28",
+        "usd": "0.16",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.12",
@@ -37347,18 +37348,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 17099,
+      "edhrec_rank": 16790,
       "preview": {
         "source": "Nerdist",
         "source_uri": "https://nerdist.com/article/star-trek-x-magic-the-gathering-cards-reveal-nerdist-exclusive/",
         "previewed_at": "2026-10-27"
       },
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.33",
+        "usd": "0.23",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.17",
+        "eur": "0.12",
+        "eur_foil": "0.19",
         "tix": "0.01"
       },
       "related_uris": {
@@ -37483,12 +37484,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22987,
+      "edhrec_rank": 22601,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.31",
+        "usd": "0.24",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.08",
+        "eur": "0.09",
         "eur_foil": "0.17",
         "tix": "0.01"
       },
@@ -37618,14 +37619,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14793,
+      "edhrec_rank": 14556,
       "prices": {
-        "usd": "10.14",
-        "usd_foil": "11.50",
+        "usd": "9.32",
+        "usd_foil": "13.78",
         "usd_etched": null,
-        "eur": "6.72",
-        "eur_foil": "9.50",
-        "tix": "0.15"
+        "eur": "6.82",
+        "eur_foil": "9.39",
+        "tix": "0.11"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DCrystalline%2BEntity",
@@ -37752,10 +37753,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 25996,
+      "edhrec_rank": 25851,
       "prices": {
-        "usd": "0.15",
-        "usd_foil": "0.20",
+        "usd": "0.18",
+        "usd_foil": "0.19",
         "usd_etched": null,
         "eur": "0.06",
         "eur_foil": "0.07",
@@ -37887,14 +37888,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 9329,
+      "edhrec_rank": 8969,
       "prices": {
-        "usd": "53.09",
-        "usd_foil": "63.44",
+        "usd": "54.61",
+        "usd_foil": "65.20",
         "usd_etched": null,
-        "eur": "31.60",
-        "eur_foil": "45.15",
-        "tix": "11.10"
+        "eur": "32.26",
+        "eur_foil": "44.70",
+        "tix": "10.40"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DDeep%2BSpace%2B9",
@@ -38020,14 +38021,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 12595,
+      "edhrec_rank": 12579,
       "prices": {
-        "usd": "0.43",
+        "usd": "0.51",
         "usd_foil": "0.79",
         "usd_etched": null,
-        "eur": "0.87",
-        "eur_foil": "1.06",
-        "tix": "0.57"
+        "eur": "0.90",
+        "eur_foil": "1.08",
+        "tix": "0.51"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DEngineered%2BExplosives",
@@ -38154,13 +38155,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21930,
+      "edhrec_rank": 21668,
       "prices": {
-        "usd": "0.54",
-        "usd_foil": "0.82",
+        "usd": "0.52",
+        "usd_foil": "0.77",
         "usd_etched": null,
-        "eur": "0.37",
-        "eur_foil": "0.58",
+        "eur": "0.38",
+        "eur_foil": "0.53",
         "tix": "0.01"
       },
       "related_uris": {
@@ -38287,18 +38288,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23094,
-      "penny_rank": 1105,
+      "edhrec_rank": 22761,
+      "penny_rank": 1147,
       "preview": {
         "source": "Chroniques du Duel Commander",
         "source_uri": "https://www.youtube.com/shorts/1l4S627xofg",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "0.25",
-        "usd_foil": "0.33",
+        "usd": "0.21",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.13",
+        "eur": "0.12",
         "eur_foil": "0.24",
         "tix": "0.01"
       },
@@ -38444,14 +38445,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 15532,
+      "edhrec_rank": 15097,
       "prices": {
-        "usd": "1.32",
-        "usd_foil": "1.65",
+        "usd": "1.24",
+        "usd_foil": "2.12",
         "usd_etched": null,
-        "eur": "0.83",
-        "eur_foil": "1.02",
-        "tix": "0.02"
+        "eur": "0.86",
+        "eur_foil": "0.98",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DReplicator",
@@ -38574,13 +38575,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23217,
+      "edhrec_rank": 22721,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.33",
+        "usd": "0.27",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.10",
-        "eur_foil": "0.17",
+        "eur_foil": "0.18",
         "tix": "0.01"
       },
       "related_uris": {
@@ -38704,18 +38705,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22377,
+      "edhrec_rank": 22099,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/exclusive-see-7-new-cards-from-magic-the-gathering-star-trek-including-1-that-remembers-the-most-iconic-drink-of-tng",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.26",
+        "usd": "0.19",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.07",
+        "eur": "0.10",
+        "eur_foil": "0.08",
         "tix": "0.01"
       },
       "related_uris": {
@@ -38841,12 +38842,12 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24880,
+      "edhrec_rank": 24537,
       "prices": {
-        "usd": "0.20",
-        "usd_foil": "0.22",
+        "usd": "0.18",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.09",
+        "eur": "0.10",
         "eur_foil": "0.20",
         "tix": "0.01"
       },
@@ -38972,7 +38973,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 27577,
+      "edhrec_rank": 27347,
       "preview": {
         "source": "yystv",
         "source_uri": "https://www.bilibili.com/opus/1262230760931196930",
@@ -38980,10 +38981,10 @@
       },
       "prices": {
         "usd": "0.18",
-        "usd_foil": "0.27",
+        "usd_foil": "0.29",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.08",
+        "eur": "0.10",
+        "eur_foil": "0.10",
         "tix": "0.01"
       },
       "related_uris": {
@@ -39131,18 +39132,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 20876,
+      "edhrec_rank": 20532,
       "preview": {
         "source": "PixelsMixel",
         "source_uri": "https://x.com/pixelsmixel/status/2115929824997113952",
         "previewed_at": "2026-10-30"
       },
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.33",
+        "usd": "0.21",
+        "usd_foil": "0.35",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.20",
+        "eur": "0.11",
+        "eur_foil": "0.22",
         "tix": "0.01"
       },
       "related_uris": {
@@ -39273,13 +39274,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 14254,
+      "edhrec_rank": 13994,
       "prices": {
-        "usd": "0.69",
-        "usd_foil": "1.56",
+        "usd": "0.54",
+        "usd_foil": "1.96",
         "usd_etched": null,
-        "eur": "0.49",
-        "eur_foil": "0.90",
+        "eur": "0.50",
+        "eur_foil": "0.93",
         "tix": "0.01"
       },
       "related_uris": {
@@ -39403,18 +39404,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18747,
+      "edhrec_rank": 18524,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/exclusive-see-7-new-cards-from-magic-the-gathering-star-trek-including-1-that-remembers-the-most-iconic-drink-of-tng",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.16",
-        "usd_foil": "0.28",
+        "usd": "0.23",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.10",
-        "eur_foil": "0.20",
+        "eur": "0.11",
+        "eur_foil": "0.21",
         "tix": "0.01"
       },
       "related_uris": {
@@ -39545,10 +39546,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21566,
+      "edhrec_rank": 21195,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.29",
+        "usd": "0.20",
+        "usd_foil": "0.27",
         "usd_etched": null,
         "eur": "0.09",
         "eur_foil": "0.14",
@@ -39703,7 +39704,7 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22576,
+      "edhrec_rank": 22190,
       "preview": {
         "source": "Dark Scale",
         "source_uri": "https://www.bilibili.com/opus/1264472733857611778",
@@ -39711,10 +39712,10 @@
       },
       "prices": {
         "usd": "0.28",
-        "usd_foil": "0.30",
+        "usd_foil": "0.28",
         "usd_etched": null,
-        "eur": "0.15",
-        "eur_foil": "0.28",
+        "eur": "0.16",
+        "eur_foil": "0.27",
         "tix": "0.01"
       },
       "related_uris": {
@@ -39845,13 +39846,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21459,
+      "edhrec_rank": 21085,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.27",
+        "usd": "0.23",
+        "usd_foil": "0.23",
         "usd_etched": null,
         "eur": "0.09",
-        "eur_foil": "0.13",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
@@ -39986,11 +39987,11 @@
       "edhrec_rank": 65,
       "penny_rank": 46,
       "prices": {
-        "usd": "7.27",
-        "usd_foil": "6.80",
+        "usd": "6.76",
+        "usd_foil": "7.30",
         "usd_etched": null,
-        "eur": "7.45",
-        "eur_foil": "7.53",
+        "eur": "7.48",
+        "eur_foil": "7.45",
         "tix": "0.01"
       },
       "related_uris": {
@@ -40123,12 +40124,12 @@
         "universesbeyond"
       ],
       "edhrec_rank": 61,
-      "penny_rank": 27,
+      "penny_rank": 28,
       "prices": {
-        "usd": "7.25",
-        "usd_foil": "7.38",
+        "usd": "6.81",
+        "usd_foil": "8.37",
         "usd_etched": null,
-        "eur": "7.27",
+        "eur": "7.25",
         "eur_foil": "7.70",
         "tix": "0.01"
       },
@@ -40260,13 +40261,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21317,
+      "edhrec_rank": 20938,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.29",
+        "usd": "0.23",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.16",
+        "eur": "0.09",
+        "eur_foil": "0.18",
         "tix": "0.01"
       },
       "related_uris": {
@@ -40397,13 +40398,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18391,
+      "edhrec_rank": 18051,
       "prices": {
         "usd": "0.22",
-        "usd_foil": "0.27",
+        "usd_foil": "0.26",
         "usd_etched": null,
-        "eur": "0.08",
-        "eur_foil": "0.16",
+        "eur": "0.09",
+        "eur_foil": "0.17",
         "tix": "0.01"
       },
       "related_uris": {
@@ -40534,14 +40535,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 13326,
+      "edhrec_rank": 12867,
       "prices": {
-        "usd": "1.25",
-        "usd_foil": "1.97",
+        "usd": "1.41",
+        "usd_foil": "2.10",
         "usd_etched": null,
-        "eur": "1.09",
-        "eur_foil": "1.24",
-        "tix": "0.13"
+        "eur": "1.12",
+        "eur_foil": "1.28",
+        "tix": "0.17"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DFederation%2BOutpost",
@@ -40671,10 +40672,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22395,
+      "edhrec_rank": 22040,
       "prices": {
-        "usd": "0.27",
-        "usd_foil": "0.24",
+        "usd": "0.31",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.18",
@@ -40829,17 +40830,17 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21611,
+      "edhrec_rank": 21232,
       "preview": {
         "source": "MKAU Gaming",
         "source_uri": "https://www.mkaugaming.com/all-review-list/magic-the-gathering-star-trek-gaseous-anomaly-card-preview/",
         "previewed_at": "2026-10-30"
       },
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.33",
+        "usd": "0.24",
+        "usd_foil": "0.32",
         "usd_etched": null,
-        "eur": "0.15",
+        "eur": "0.14",
         "eur_foil": "0.21",
         "tix": "0.01"
       },
@@ -40975,10 +40976,10 @@
       "edhrec_rank": 58,
       "penny_rank": 36,
       "prices": {
-        "usd": "6.46",
-        "usd_foil": "7.63",
+        "usd": "7.37",
+        "usd_foil": "7.03",
         "usd_etched": null,
-        "eur": "7.27",
+        "eur": "7.28",
         "eur_foil": "7.44",
         "tix": "0.01"
       },
@@ -41114,12 +41115,12 @@
       "edhrec_rank": 57,
       "penny_rank": 19,
       "prices": {
-        "usd": "6.66",
-        "usd_foil": "7.06",
+        "usd": "6.57",
+        "usd_foil": "6.57",
         "usd_etched": null,
-        "eur": "7.20",
-        "eur_foil": "7.54",
-        "tix": "0.02"
+        "eur": "7.23",
+        "eur_foil": "7.51",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DHallowed%2BFountain",
@@ -41249,19 +41250,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 13711,
+      "edhrec_rank": 13274,
       "preview": {
         "source": "White kite",
         "source_uri": "https://www.bilibili.com/opus/1264457271996317715/",
         "previewed_at": "2026-10-28"
       },
       "prices": {
-        "usd": "1.26",
-        "usd_foil": "1.52",
+        "usd": "1.21",
+        "usd_foil": "1.65",
         "usd_etched": null,
-        "eur": "1.58",
-        "eur_foil": "1.64",
-        "tix": "0.14"
+        "eur": "1.56",
+        "eur_foil": "1.62",
+        "tix": "0.10"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DNi%2527Var%2BScience%2BAcademy",
@@ -41391,13 +41392,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23254,
+      "edhrec_rank": 22892,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.29",
+        "usd": "0.19",
+        "usd_foil": "0.18",
         "usd_etched": null,
-        "eur": "0.06",
-        "eur_foil": "0.15",
+        "eur": "0.07",
+        "eur_foil": "0.13",
         "tix": "0.01"
       },
       "related_uris": {
@@ -41532,11 +41533,11 @@
       "edhrec_rank": 71,
       "penny_rank": 69,
       "prices": {
-        "usd": "5.55",
-        "usd_foil": "5.57",
+        "usd": "5.86",
+        "usd_foil": "5.79",
         "usd_etched": null,
-        "eur": "6.63",
-        "eur_foil": "6.66",
+        "eur": "6.66",
+        "eur_foil": "6.55",
         "tix": "0.01"
       },
       "related_uris": {
@@ -41667,13 +41668,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 16423,
+      "edhrec_rank": 15919,
       "prices": {
-        "usd": "0.60",
-        "usd_foil": "0.63",
+        "usd": "0.53",
+        "usd_foil": "0.65",
         "usd_etched": null,
-        "eur": "0.63",
-        "eur_foil": "0.76",
+        "eur": "0.64",
+        "eur_foil": "0.78",
         "tix": "0.01"
       },
       "related_uris": {
@@ -41804,13 +41805,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 23273,
+      "edhrec_rank": 22900,
       "prices": {
         "usd": "0.23",
-        "usd_foil": "0.26",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.09",
-        "eur_foil": "0.12",
+        "eur_foil": "0.13",
         "tix": "0.01"
       },
       "related_uris": {
@@ -41941,14 +41942,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 13915,
+      "edhrec_rank": 13487,
       "prices": {
-        "usd": "0.90",
-        "usd_foil": "1.83",
+        "usd": "1.01",
+        "usd_foil": "1.28",
         "usd_etched": null,
         "eur": "0.93",
         "eur_foil": "1.14",
-        "tix": "0.08"
+        "tix": "0.05"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DQuark%2527s%2BBar",
@@ -42078,10 +42079,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18520,
+      "edhrec_rank": 18159,
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.27",
+        "usd": "0.21",
+        "usd_foil": "0.25",
         "usd_etched": null,
         "eur": "0.08",
         "eur_foil": "0.16",
@@ -42215,13 +42216,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 22996,
+      "edhrec_rank": 22613,
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.29",
+        "usd": "0.20",
+        "usd_foil": "0.30",
         "usd_etched": null,
-        "eur": "0.07",
-        "eur_foil": "0.13",
+        "eur": "0.09",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
@@ -42354,14 +42355,14 @@
         "universesbeyond"
       ],
       "edhrec_rank": 72,
-      "penny_rank": 118,
+      "penny_rank": 119,
       "prices": {
-        "usd": "6.90",
-        "usd_foil": "7.08",
+        "usd": "6.87",
+        "usd_foil": "8.13",
         "usd_etched": null,
-        "eur": "7.15",
-        "eur_foil": "7.57",
-        "tix": "0.01"
+        "eur": "7.20",
+        "eur_foil": "7.68",
+        "tix": "0.02"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSacred%2BFoundry",
@@ -42512,13 +42513,13 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 24149,
+      "edhrec_rank": 23851,
       "prices": {
-        "usd": "0.19",
-        "usd_foil": "0.23",
+        "usd": "0.17",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.11",
-        "eur_foil": "0.25",
+        "eur": "0.10",
+        "eur_foil": "0.24",
         "tix": "0.01"
       },
       "related_uris": {
@@ -42656,10 +42657,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 19253,
+      "edhrec_rank": 19021,
       "prices": {
-        "usd": "1.19",
-        "usd_foil": "2.03",
+        "usd": "1.30",
+        "usd_foil": "2.10",
         "usd_etched": null,
         "eur": "1.45",
         "eur_foil": "1.46",
@@ -42796,11 +42797,11 @@
       ],
       "edhrec_rank": 62,
       "prices": {
-        "usd": "8.28",
-        "usd_foil": "7.88",
+        "usd": "7.38",
+        "usd_foil": "8.77",
         "usd_etched": null,
-        "eur": "7.45",
-        "eur_foil": "7.49",
+        "eur": "7.49",
+        "eur_foil": "7.48",
         "tix": "0.05"
       },
       "related_uris": {
@@ -42935,12 +42936,12 @@
       "edhrec_rank": 68,
       "penny_rank": 39,
       "prices": {
-        "usd": "5.23",
-        "usd_foil": "5.59",
+        "usd": "5.13",
+        "usd_foil": "6.64",
         "usd_etched": null,
-        "eur": "5.76",
-        "eur_foil": "5.69",
-        "tix": "0.02"
+        "eur": "5.77",
+        "eur_foil": "5.63",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DStomping%2BGround",
@@ -43099,10 +43100,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21187,
+      "edhrec_rank": 20875,
       "prices": {
-        "usd": "0.22",
-        "usd_foil": "0.29",
+        "usd": "0.20",
+        "usd_foil": "0.31",
         "usd_etched": null,
         "eur": "0.11",
         "eur_foil": "0.18",
@@ -43237,15 +43238,15 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 80,
+      "edhrec_rank": 79,
       "penny_rank": 57,
       "prices": {
-        "usd": "5.25",
-        "usd_foil": "4.74",
+        "usd": "5.14",
+        "usd_foil": "5.98",
         "usd_etched": null,
-        "eur": "5.66",
-        "eur_foil": "5.58",
-        "tix": "0.02"
+        "eur": "5.70",
+        "eur_foil": "5.63",
+        "tix": "0.01"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DTemple%2BGarden",
@@ -43398,19 +43399,19 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 21259,
-      "penny_rank": 1741,
+      "edhrec_rank": 20818,
+      "penny_rank": 1939,
       "preview": {
         "source": "Magic Arena - MundoTK",
         "source_uri": "",
         "previewed_at": "2026-10-30"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.37",
+        "usd": "0.27",
+        "usd_foil": "0.34",
         "usd_etched": null,
         "eur": "0.16",
-        "eur_foil": "0.40",
+        "eur_foil": "0.38",
         "tix": "0.01"
       },
       "related_uris": {
@@ -43537,18 +43538,18 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 19014,
+      "edhrec_rank": 18597,
       "preview": {
         "source": "IGN",
         "source_uri": "https://www.ign.com/articles/exclusive-see-7-new-cards-from-magic-the-gathering-star-trek-including-1-that-remembers-the-most-iconic-drink-of-tng",
         "previewed_at": "2026-10-21"
       },
       "prices": {
-        "usd": "0.23",
-        "usd_foil": "0.25",
+        "usd": "0.25",
+        "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.09",
-        "eur_foil": "0.19",
+        "eur": "0.11",
+        "eur_foil": "0.18",
         "tix": "0.01"
       },
       "related_uris": {
@@ -43679,14 +43680,14 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 11742,
+      "edhrec_rank": 11280,
       "prices": {
-        "usd": "2.78",
-        "usd_foil": "4.92",
+        "usd": "3.02",
+        "usd_foil": "4.37",
         "usd_etched": null,
-        "eur": "2.94",
-        "eur_foil": "3.53",
-        "tix": "0.08"
+        "eur": "3.04",
+        "eur_foil": "3.38",
+        "tix": "0.10"
       },
       "related_uris": {
         "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DThe%2BUnicomplex",
@@ -43816,10 +43817,10 @@
       "promo_types": [
         "universesbeyond"
       ],
-      "edhrec_rank": 18094,
+      "edhrec_rank": 17806,
       "prices": {
-        "usd": "0.24",
-        "usd_foil": "0.30",
+        "usd": "0.26",
+        "usd_foil": "0.28",
         "usd_etched": null,
         "eur": "0.10",
         "eur_foil": "0.14",
@@ -43955,13 +43956,13 @@
         "universesbeyond"
       ],
       "edhrec_rank": 48,
-      "penny_rank": 49,
+      "penny_rank": 52,
       "prices": {
-        "usd": "8.25",
-        "usd_foil": "8.52",
+        "usd": "8.12",
+        "usd_foil": "8.73",
         "usd_etched": null,
-        "eur": "7.66",
-        "eur_foil": "8.14",
+        "eur": "7.65",
+        "eur_foil": "8.19",
         "tix": "0.02"
       },
       "related_uris": {
@@ -44090,10 +44091,10 @@
         "universesbeyond"
       ],
       "prices": {
-        "usd": "0.17",
-        "usd_foil": "0.22",
+        "usd": "0.16",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.10",
+        "eur": "0.09",
         "eur_foil": "0.15",
         "tix": "0.01"
       },
@@ -44223,10 +44224,10 @@
         "universesbeyond"
       ],
       "prices": {
-        "usd": "0.12",
-        "usd_foil": "0.19",
+        "usd": "0.16",
+        "usd_foil": "0.20",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.06",
         "eur_foil": "0.14",
         "tix": "0.01"
       },
@@ -44356,10 +44357,10 @@
         "universesbeyond"
       ],
       "prices": {
-        "usd": "0.21",
-        "usd_foil": "0.23",
+        "usd": "0.19",
+        "usd_foil": "0.24",
         "usd_etched": null,
-        "eur": "0.07",
+        "eur": "0.06",
         "eur_foil": "0.16",
         "tix": "0.01"
       },
@@ -44489,10 +44490,10 @@
         "universesbeyond"
       ],
       "prices": {
-        "usd": "0.15",
+        "usd": "0.17",
         "usd_foil": "0.22",
         "usd_etched": null,
-        "eur": "0.12",
+        "eur": "0.11",
         "eur_foil": "0.17",
         "tix": "0.01"
       },
@@ -44640,11 +44641,11 @@
         "universesbeyond"
       ],
       "prices": {
-        "usd": "0.11",
-        "usd_foil": "0.18",
+        "usd": "0.14",
+        "usd_foil": "0.20",
         "usd_etched": null,
         "eur": "0.08",
-        "eur_foil": "0.15",
+        "eur_foil": "0.14",
         "tix": "0.01"
       },
       "related_uris": {
